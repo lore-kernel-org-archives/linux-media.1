@@ -1,110 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798100011;
-	b=QYylqCu0ko6tLYXK2Wh3bQNZr1F+oCzF4XZ0awF3uI7szQG/npLVJlEoH9Ou59Z8UZ/b
-	 1Txs1iAmr/yIZ0Z3tmm3cXyrJhJHkW54O2xt3uXt5GTE4b9Ew7eItYcSH5RImcGEy3+uJ
-	 GMmConghIpZCq4HL/cITVResOxxg4WW5+8wvhwHa92Vae99cb08V9bYzcCzymT8nqo3K2
-	 QsgvpFgz7UD2clCaJ1FVbGLwKX413dSpctYz/sk+PnHatrlSLqnjESUjBlwYjdgN+Ozdd
-	 dJizJOqdM6wpCOOj21LYO9VcRnN7oXy+Wut7h0PlNkQ1dShohRzVEZRPa/CJTugPN5g==
+	t=1798100652;
+	b=FKJn+A5IIX8Obi/qeRJtPbBYzh7/kbbQC1oRgaXB80+ibzbk+wB7BYJy87Yi0QbBJiAG
+	 s2beqDcprkhWovkL0zcErhggt3rHVLnRw+GH7WdFqa5pOpmtetQCHEvAi6hE9jLfRmmy/
+	 ikUAlF8mdpOEuFQMY+0r6jtTu4pVTJzlp/XYtNYr45IZgx5e5An9EKuaDRYMneGm83YcP
+	 GR6FBX1eCC+3P1nEDwE/s0a8V3FJXrE9KWSVKXp6mr5okfkDr1YWwwdiazdETb5hjVsPW
+	 4u18NqvUbWLH4EiiaIN0WTuf6u0386yIweP+sikpPmfC8hZ/uJlwlfgKAbVdqdhozAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798100011;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798100652;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=udoicjDKayRJsOUxQcCCwfknkEfZyCDsmYdYGwJeLjg=;
-	b=dA0qGBfnekDZiVWHW5VJDX1nM0isdipnLpkWRQV8rWSSMOdsGt6lw2md4PfqShbmbswU
-	 mfGWwxRIxCohxDu+UyRGIKnYBd+nnhM5oN7+p/jQFsCIxj23HqyiJdc7tqeQMplF7H0vJ
-	 iwyUQtTy9mB1HN6AakbUGJKYlz9FTCamfQIEy0bcf6KUzaMuwv1fILMYLPo84ard77bQi
-	 50v5KI7CGdRyZHNOI6UVp/WqSL4Cy3Ghe7LEr90JwhZpumo09e6B5yXdEDixeotMi0iza
-	 41Ami2db1WlCBQ5+qwnexs6PQ95OAtFxaHdchm5mqsQpSHXpdb+9tiUBYo9HwuQnYpg==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=SHKXRytdu2a0X9KnsX9Saq/YZBriTapVvCjxgU7+8jw=;
+	b=yUcArBbUOkiEyEfL6tqIEOYPtGZOuA93Fk74/wW/u4mLOiuKuMI4rxzx2wcItETMp7OK
+	 MeBgsbtZKsoJ7mRhYgwX8oHoTLWwXkEeuIsBOpPWGQDuU/TeCLdY2tvwD8DUm5qLgxlyB
+	 5pS/EQERz/pHAQMYPAefhGVPdEegpanGhCpTGIyaNsDlMog6MeKjaHoZfhGVnw8Aak0DN
+	 v4VC2rierE3HNuD60DN9MHjKDXIKJs1ADu6jFKFq0X1X5MyLGcepu2i2YAMPx9X45sXyJ
+	 fS9NaBfx1bbU9g/wEmtm2/0F6BOWNoKAkz8f1yMZM1OwcXwP18ipY9m+9f0BV5jtp3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mYyR0KqF;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VdBGOqrC;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DpiSqQot;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eOAvFDqy;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F204606A31A
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:13:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F204606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95532606A31A
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:24:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95532606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mYyR0KqF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VdBGOqrC
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SNkw2769711
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:13:30 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DpiSqQot;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eOAvFDqy
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5Shbf742651
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:24:10 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	udoicjDKayRJsOUxQcCCwfknkEfZyCDsmYdYGwJeLjg=; b=mYyR0KqFe1aHcMA0
-	NAjivRE8ZwlzW7Y6LNUeCzhVEOjdNyBIcfund1SyNAiqJC9zih+M06DadWz8C70l
-	T9ROUa+t8R25Ky/DOE3zvTnu3SxP9tnvzbw1rdWQ+D4yAdLwmwjN9tuOGGaTmitA
-	Hn4lWRzI6tjco+yk+ef/ap8tES0pkCjvyaOIFLm/1xgmGQilj8BKrWq3MVl1M3Kq
-	4Sg8fQxR9ImQUF87BkoJJlSLDVtpbEzw2FHYgjQBJZ8baC6yCzQ76Sqs+ues6mXF
-	G6Cm4eYS/6SeS90sly8R6vGxk6AZCxkCTNQCswAUhYL9niFcV32DleWpvyS0D8Ey
-	qCnWFg==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrd4buffv-1
+	SHKXRytdu2a0X9KnsX9Saq/YZBriTapVvCjxgU7+8jw=; b=DpiSqQot0kjTt4B6
+	Chqai/H3vr8bLnT18OfUrBadNHm9ErFv7mZSwsw/x8DqhV6cERDGkqFxrsxSJrHY
+	aPb5gJciuG1l07IoFx+oZbEBqIPLuYENOlMR6NSqoSWkAEAylVfIrD/xUpXa1qvs
+	AfFrCykNC/x1uVxIj50bl4KW28OEqH/HAV6huFNDRlYLi5rzT2xuSEMkc3QINP8M
+	Gggav29HSw/tHEgjmHIiR1tjXfL4qILrPI7Mqd22G6pctqReJChpthVGcTr8R1Kh
+	lK50wFHUqTD7GxUV6xXOsXPxlP9VHSyPEoqdy5FlfkslPJpHiyKN6D2Hdt07maSz
+	Lm7Vzw==
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfxnjuen-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:13:29 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e119cacab1so2201856b3a.0
-        for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 00:13:29 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:24:10 +0000 (GMT)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd60e4e8bc3so2090262a12.1
+        for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 00:24:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798100009; x=1798704809; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798100650; x=1798705450; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=udoicjDKayRJsOUxQcCCwfknkEfZyCDsmYdYGwJeLjg=;
-        b=VdBGOqrCUt7VfKsHpvV7NU2Sk2vqlfymQ408C3v6kTe+HZA/7bV78WUbx/YwDxpb8C
-         X4RIqfaragth4yry3adoGznzHrd1hrWgXAyKYtf7PqdU2alZZOfC8NeU6I2IQGQMuCC3
-         utUQIj34haRIyPFbK1KCqDKpM6yuBhqQauNz+FAe+KcBME6hBB7yaPze4LvsnOWZ/9St
-         kKUmCAMAZi1F6KXsGs9xEbUy3fnZivddgryEky2tsFMkMAV+j1/fUtzjahQ9buD1TV7e
-         R198Fw3dDUmCOu99S97xzlPCNJ0ndfhaJqnWxVb4UUSjYtTA6u6lK0PAqkA3USy5lnN2
-         oNCA==
+        bh=SHKXRytdu2a0X9KnsX9Saq/YZBriTapVvCjxgU7+8jw=;
+        b=eOAvFDqyxHN88hXVHSdZqtn4nWnfSM/qErjt4dcmrnrd2S9Dg+ZP45sgOOVut9XmC1
+         W61cWeSmvRn5z2ERxdA4NXQNkhseUDbpMCbkQDmkddc5e1nit4vfuuNIi2eAYkpOELhw
+         99rNI+8LkN0MX/ArlevjnLGSwJCVq9GZD0cUhbvtBJng2hjNppVkerR+MU8+7oOsQkOd
+         pQ6jJxf97jv+CbrzUtwNL6Aj8fXL+EFwOX+cXXQaBhqCg5DrTAP8JH9cwNN5G+QEGAGC
+         puLBlhSlUksBNnlN86uTYEPsbGTEQ915v0WRA7QxQfBbNR9PeJEnw6y7mlm6Iyaw+lMp
+         WZGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798100009; x=1798704809;
+        d=1e100.net; s=20260707; t=1798100650; x=1798705450;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=udoicjDKayRJsOUxQcCCwfknkEfZyCDsmYdYGwJeLjg=;
-        b=R+3ql+a0+BzwB+TdeE8uaIy85umhJvv55vo/BEtz2ieo67+UTViKvK2535kr50qpmF
-         HrdzYZ+WHewSvgUurVyWJbRYxBiIsHU7g7o901uNQ7nV/ixh7CSfN3U8Bw8QaTSoIHHC
-         Cz8YOAU0TNBI2JiYm2GW9tZYtDsWlI7AOV2rRuHnzm8YI1yToBrz8CiWJ/SMSr/VfBeS
-         J7u1OARS2+K6hCc3RZIqk4SP8UAJGMI4VMqhsKjij9kL9kIjKmKuniTjD3p/yFyFZJsV
-         Pj7BBGgg4cwcKxCx/zJYGtL83yHRxpOW2HoATi1Duutox8IdpKgvDWIj8X9hEPYW6AIz
-         zEQw==
-X-Gm-Message-State: AB4q+uHxqPx84PQt2i5u14toTjRvYasi5cTEXmV8KxJiDs56FUCnKOwK
-	B3eayEJFkJ0xWVTG5GPuf0dgaDLU++Q0RFHmgroQfxH3g/JzHxxQn5SV1FS4O5DKL+VMBGr86E3
-	HSD9Z7eFzB1EkBAq/AbpoV6PTLjXWndTfLtTEOeOHKcLFsFvRtsH0GEIe56j/Ufq4wg==
-X-Gm-Gg: AZFdTZeqiGk/ENKTNZWbkguVpQLXaxRObiodIMKgHRy6+/zcTZg7wruLopZjRbfJOuu
-	xZP5awZaplXpsdltReFAosDd/w3Yw4Fm+4Oqfk6d1ivwAHpE8F7t82FKyxCA5Xr6boJd18lUhk2
-	0mLZH40V0mOaxlaqcNr8G0PoCbvm+9R8eTO25B3Vbn9Y0SVBMWYr4OvXaXRoehw8/jBW/t6dAtD
-	byOnPMwRzt09eGklpm9OwLgwP7OpzWmOHo01kIgmBDAoEBPFvOCxSTTjWX9c5EkjKRShyXTjncn
-	1CAyPjScGZQL/08h81d7n3QzOOB05ddYYjagIKCv1T3y7vLF9gg/AxYV2aiFEjBjVR8FPnwuBKp
-	oxrjm+mq/wPnei+z0M2Pzu8prINNU+IOD3RSz887Zywb6CbIALHcpzi/ij4NNYDZT4lBOsSC5L9
-	ZU9CkqRPiRv93O
-X-Received: by 2002:a17:902:d58b:b0:2f7:653a:5d28 with SMTP id d9443c01a7336-2f7723261fbmr73786515ad.42.1798100009014;
-        Thu, 24 Dec 2026 00:13:29 -0800 (PST)
-X-Received: by 2002:a17:902:d58b:b0:2f7:653a:5d28 with SMTP id d9443c01a7336-2f7723261fbmr73786235ad.42.1798100008544;
-        Thu, 24 Dec 2026 00:13:28 -0800 (PST)
-Received: from [192.168.0.6] ([183.82.187.43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72cf31eaesm85477545ad.17.2026.12.24.00.13.23
+        bh=SHKXRytdu2a0X9KnsX9Saq/YZBriTapVvCjxgU7+8jw=;
+        b=sdUD3H4yr7Q7bEJKr3rkYd0guw1N0d2hspyfwdbLgEbtjcss3/fUUBUjDYC20YQcDk
+         lD8592fTz8IxpyzM0p7fial5QY0I0DjV5Idi1PwEuK1dcIs21WrPZWsYehbhNLXJyKHA
+         TA5ouDW+edvPA+5hj2dOj28VcqDNHfHIBtwOn4lApJd5tmyO0M/FBmGT0z32+/3elfS/
+         TC1P4jnZYO1R0+B+HGzeI+6kDQjnot9Eq0RqBq8+Ypsr4t8vIZUNDaQ+NKB013VsYVBT
+         pPceEGT1xr1Qj787wDBsv2VNVJXvk2tGe9ismwjRkXMhKRcjN8djznmno5rht621Vlkn
+         DgrA==
+X-Forwarded-Encrypted: i=1; AL+hErGIOashRWUM5qS6a22lhu2vBf24meOpqaGht6YFgwrUgxZKJWG91hGJLsScSDd3Z0jgTUDS8R4WeoOdzg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmQiQ08GqlQ2/6iFLFMg1xjsMWrpaketRByRqduuu5lPCa05Hf
+	yIHf2mb+Rfx/SmsvdqM0tqJGHhwqux/c52EmTfhS7dGgemkNSrufD9WfoJcAhabOVxNOoHAV7yL
+	osdk4042Ypdie5XE0iXKhnxtNgdSNoFfNM5JHyYm+feIlUToCM9kidE01XMjiCNNh/g==
+X-Gm-Gg: AZFdTZe81hR6FWZalz1RiMJobzXwksGpxD8bL/xQI9fhWAf/y9xJDpeHzoVgPxrzyGE
+	I3O/1To3IpOckp88P368nhssjojufKLDh7kaWdeStrbnmRwtx38dTiC75CcWn+6tuBfQ0P/M9H0
+	b+tc/pk9h3VJum4cnLOFSY44cCXEinYWbgiOysOsk/2nxFWuFdrsQ7kyk2V23WfCmHTigV7Rkky
+	o0x7BibG/xxW4MOFE3ggLIXigvGJp3mijpTKZv/qwSTXYDHEqfAcPrElilxaWCO2nVrw7zJpG86
+	v/RjPyCzRAyq4l8PNPBhRKLmrPvP/ABKyoiJIdG/OzNMx+nMV4B6uiD7e3Xxbq3znIfHxm1bci7
+	LA9dub7ji7TSZ3HZhv0bfkor/1F8KPZww3QeaNQQ2djpZwcksIK90NLjHzeeiqt5YIXMWAkDzwy
+	Lg5ckwTZTVu70iGw==
+X-Received: by 2002:a05:6a21:6116:b0:41c:1f8a:f228 with SMTP id adf61e73a8af0-430dda1dd12mr8327595637.62.1798100649899;
+        Thu, 24 Dec 2026 00:24:09 -0800 (PST)
+X-Received: by 2002:a05:6a21:6116:b0:41c:1f8a:f228 with SMTP id adf61e73a8af0-430dda1dd12mr8327561637.62.1798100649341;
+        Thu, 24 Dec 2026 00:24:09 -0800 (PST)
+Received: from [192.168.88.8] ([183.82.128.157])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce43c12aed8sm7809212a12.27.2026.12.24.00.24.04
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 00:13:28 -0800 (PST)
-Message-ID: <8a1a0056-a433-4f69-b305-093805f396f5@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 13:43:21 +0530
+        Thu, 24 Dec 2026 00:24:09 -0800 (PST)
+Message-ID: <b541ddb9-a8c2-484a-bbc9-48b39c572e84@oss.qualcomm.com>
+Date: Thu, 24 Dec 2026 13:54:01 +0530
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -115,97 +117,169 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/3] media: iris: Use firmware reported count for
- output buffers
-To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Vedang Nagar <quic_vnagar@quicinc.com>,
-        Hans Verkuil <hverkuil@kernel.org>,
-        Stefan Schmidt <stefan.schmidt@linaro.org>,
-        Hans Verkuil <hverkuil+cisco@kernel.org>,
-        Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>, stable@vger.kernel.org,
-        Shigeaki Asai <asai.6265@gmail.com>
-References: <20261218-fix_dec_seek-v4-0-e05542fc5440@oss.qualcomm.com>
- <20261218-fix_dec_seek-v4-3-e05542fc5440@oss.qualcomm.com>
+Subject: Re: [PATCH 01/36] dt-bindings: media: Add Qualcomm Glymur AV1E video
+ encoder
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
+        dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
+        abelvesa@kernel.org, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+ <20261217184700.2460913-2-dipayaan.roy@oss.qualcomm.com>
+ <20261222-melodic-transparent-lynx-d9db8c@quoll>
 Content-Language: en-US
-From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-In-Reply-To: <20261218-fix_dec_seek-v4-3-e05542fc5440@oss.qualcomm.com>
+From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+In-Reply-To: <20261222-melodic-transparent-lynx-d9db8c@quoll>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: p0P_8a3eRnLcDAW5fnZvj4_Jqs6P1XxI
-X-Proofpoint-GUID: p0P_8a3eRnLcDAW5fnZvj4_Jqs6P1XxI
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzMiBTYWx0ZWRfX/+mCBnnAtC1i
- w4jEngt2ZjVPUsgGP4qG+4AGcVLonwJqyHT58WL5ZlABFSqq24aj810kGjkYnHCjK3/6PErzF59
- uvfkyHf/RmIDekzpiCWwFYg85Mm/zlk=
-X-Authority-Analysis: v=2.4 cv=ANQlMPdo c=1 sm=1 tr=0 ts=6b2cd429 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=Kw8OHdQ2vmpEK0yXMDyT3g==:17
+X-Proofpoint-GUID: 5NAHT0iOKWiPE-VymPwA6EhUQz2T_Zhy
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzMyBTYWx0ZWRfXze6sGqbdSfcY
+ 76ploiTHVoRoT5fh7gXNCSdQFmB6V6oqv7BGwXJCPPW3dI1ccxVCVSl75+8tCNKsg5qepQlk39H
+ 377AXj8dZQQpfbst6dnS+IcGt8JxSAzJUkRRsRXn5At1pIUqa5arzDCiMqClFINRUe5Wshm17/q
+ bnAbUhBjVXoc2LP79DkmNaYDb5RzvBoEpI6F9/9G9lH1fBbw4QFzpyPHgZ1rDfYBcQ7no3Rr1sQ
+ WGFb+EqKYs2SVfxt5W9u8EQK8z6wPPbUEw/o/4akh9QUucnu+La39bPOyfkHZ6hpdYbxt+oeRLZ
+ bmyqrEraDAlUH622+pvC3OAe8kdi8TtYi+P2FQbeUBmYDKCOLBv98Qh52lDjTzZ01zVSWXF+qNM
+ zz6EH8/Ii2Q/omWAkLORXstKth4gz3/T2PAkwYP9F1KoMJG74ZfhN9vHE50XUEQ2UbUpN3QJbjQ
+ j0Kzuyy6oeUdsTeRwqQ==
+X-Proofpoint-ORIG-GUID: 5NAHT0iOKWiPE-VymPwA6EhUQz2T_Zhy
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzMyBTYWx0ZWRfX3MUdPhvezebL
+ yflqcEOT318SBMktveH4dD+SwI0EgOuD5VY8WeHd0zqCjaIxx5RXA0cvjNBE3goWtIFrOhdeXDW
+ v8hy8Z7bWTE3T4nOZ2+E7tqLtjM8EiQ=
+X-Authority-Analysis: v=2.4 cv=J4U/fwnS c=1 sm=1 tr=0 ts=6b2cd6aa cx=c_pps
+ a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=1VSHnFdfnKU9UjGYDkvCTQ==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=9EQrpMpjZpN_LU763MwA:9
- a=QEXdDO2ut3YA:10 a=OpyuDcXvxspvyRM73sMx:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzMiBTYWx0ZWRfXzsQ7fG+c7S/s
- 4AMT70nJ1eR+xkGKugRE6oLriZDYPa9eipt6fH+DNPysLJk/eC5JPFCgp9JAVjtCVh4f3vcPWxx
- m3DgX8vji9YgM+8OxZxq3+wmSBB/piJSFan9/vEPIXhgrF3DzLiqc4yBVys7NKIKc5oTbQM7gNc
- jyl6/7zqst5fHWCOwxm3SagLw4h2g5dPOptZqXdTzNsHF+7fr80MMaNPSeTKRV4z6yNByOpDpf0
- OOSWiUxjcpH2wNSLTwe10Gbh6Wm9i4PLraOTvTmNDd2ngLiiwenO4i4rrLITFPYcayhP/cEz+5G
- U18k1FAaT10YcgDnT99mcz6vxo2hNEokaJX/T3Uj5L1OTJXXOavdgpAzGjQsCSgRnkSuvOMg3Ec
- Z2NvPMHqYdmu2Mr7COXhyG11c4Ryg1Eqw84R1DtZJZatlA2FDvLPMTfonxF63soLjYYJGMeKPjB
- Pzc20+iI0aaOm2KP2nQ==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=cw6sbYFnbh4AYX04eMMA:9 a=QEXdDO2ut3YA:10
+ a=3WC7DwWrALyhR5TkjVHa:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 adultscore=0 malwarescore=0 phishscore=0
- suspectscore=0 clxscore=1015 priorityscore=1501 spamscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
+ malwarescore=0 phishscore=0 suspectscore=0 spamscore=0 impostorscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612240032
+ definitions=main-2612240033
 
-On 12/18/2026 3:27 PM, Vishnu Reddy wrote:
-> Once the firmware reports its minimum output buffer count, the driver
-> caps it at 4 for VP9 and AV1. The firmware reported count can be
-> greater than 4 after a seek. The driver then reports a lower minimum
-> output buffer count than the firmware needs, the firmware reports
-> insufficient output buffers and the seek fails.
+On 22-12-2026 16:22, Krzysztof Kozlowski wrote:
+> On Fri, Dec 18, 2026 at 12:15:49AM +0530, Dipayaan Roy wrote:
+>> Glymur has an AV1 encode accelerator, AV1E. It has a clock controller
+>> of its own (qcom,glymur-av1ecc), its own GDSC and its own firmware,
+>> loaded and authenticated through the secure world, and is driven over
+>> a host interface of its own, so it gets a binding of its own.
+>>
+>> The registers are three regions: the wrapper, top level and NoC
+>> registers, the UBWC read client and the encoder core. They cannot be
+>> merged into one, the AV1ECC block sits between them.
+>>
+>> The firmware runs on a stream ID of its own. It is described by a
+>> video-firmware child node, which gets its own IOMMU domain; a second
+>> iommus entry in the parent would share the domain used for the
+>> encoder's DMA buffers.
+>>
+>> Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 > 
-> Use the firmware reported minimum count without capping it.
+> Cover letter speaks about dependencies, so not sure what to do here
+> because maybe this could not be tested by automation.
 > 
-> Fixes: e1f5d32608ec ("media: iris: Add internal buffer calculation for HEVC and VP9 decoders")
-> Cc: stable@vger.kernel.org
-> Tested-by: Shigeaki Asai <asai.6265@gmail.com>
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> ---
->  drivers/media/platform/qcom/iris/iris_vpu_buffer.c | 10 ++--------
->  1 file changed, 2 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-> index 574df1b8e62c..9845d18978c4 100644
-> --- a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-> +++ b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-> @@ -2374,14 +2374,8 @@ static int output_min_count(struct iris_inst *inst)
->  	int output_min_count = 4;
->  
->  	/* fw_min_count > 0 indicates reconfig event has already arrived */
-> -	if (inst->fw_min_count) {
-> -		if (iris_split_mode_enabled(inst) &&
-> -		    (inst->codec == V4L2_PIX_FMT_VP9 ||
-> -		     inst->codec == V4L2_PIX_FMT_AV1))
-> -			return min_t(u32, 4, inst->fw_min_count);
-> -		else
-> -			return inst->fw_min_count;
-> -	}
-> +	if (inst->fw_min_count)
-> +		return inst->fw_min_count;
->  
->  	if (inst->codec == V4L2_PIX_FMT_VP9)
->  		output_min_count = 9;
-> 
+> Best regards,
+> Krzysztof
 
-Reviewed-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+Hi Krzysztof,
+ 
+The AV1ECC clock controller dependency mentioned in cover letter is already available in linux-next,
+and all 36 patches from the submitted series apply cleanly on top of linux-next(tag:next-20261221).
+ 
+I have validated the AV1E binding and Glymur CRD device tree on this base using dtschema 2026.12 and
+the following checks completed without errors or warnings(logs shared below):
+ 
+- dt_binding_check for qcom,glymur-av1e.yaml
+- Glymur CRD DTB validation against the AV1E schema
+- Glymur CRD DTB validation with CHECK_DTBS=y, without restricting the schema
+ 
+Please let me know if this addresses your concern regarding automated validation.
+
+
+diproy@hu-diproy-hyd:/local/mnt/workspace/diproy/dx/linux-next-dtcheck> git describe --tags --match 'next-*' --abbrev=0
+next-20261221
+
+diproy@hu-diproy-hyd:/local/mnt/workspace/diproy/dx/linux-next-dtcheck> which dt-validate
+/local/mnt/workspace/diproy/dx/tools/dtschema-2026.12-venv/bin/dt-validate
+diproy@hu-diproy-hyd:/local/mnt/workspace/diproy/dx/linux-next-dtcheck> dt-validate --version
+2026.12
+
+diproy@hu-diproy-hyd:/local/mnt/workspace/diproy/dx/linux-next-dtcheck> make O=/local/mnt/workspace/diproy/dx/linux-next-dtcheck-build ARCH=arm64 dt_binding_check DT_SCHEMA_FILES=media/qcom,glymur-av1e.yaml |& tee /local/mnt/workspace/diproy/dx/linux-next-dtcheck-binding.log
+  make[1]: Entering directory '/local/mnt/workspace/diproy/dx/linux-next-dtcheck-build'
+    SCHEMA  Documentation/devicetree/bindings/processed-schema.json
+    HOSTCC  scripts/basic/fixdep
+    HOSTCC  scripts/dtc/dtc.o
+    HOSTCC  scripts/dtc/flattree.o
+    HOSTCC  scripts/dtc/fstree.o
+    HOSTCC  scripts/dtc/data.o
+    HOSTCC  scripts/dtc/livetree.o
+    HOSTCC  scripts/dtc/treesource.o
+    HOSTCC  scripts/dtc/srcpos.o
+    HOSTCC  scripts/dtc/checks.o
+    HOSTCC  scripts/dtc/util.o
+    LEX     scripts/dtc/dtc-lexer.lex.c
+    YACC    scripts/dtc/dtc-parser.tab.[ch]
+    HOSTCC  scripts/dtc/dtc-lexer.lex.o
+    HOSTCC  scripts/dtc/dtc-parser.tab.o
+    HOSTLD  scripts/dtc/dtc
+    CHKDT   /local/mnt/workspace/diproy/dx/linux-next-dtcheck/Documentation/devicetree/bindings
+    LINT    /local/mnt/workspace/diproy/dx/linux-next-dtcheck/Documentation/devicetree/bindings
+    STYLE   /local/mnt/workspace/diproy/dx/linux-next-dtcheck/Documentation/devicetree/bindings
+    DTEX    Documentation/devicetree/bindings/media/qcom,glymur-av1e.example.dts
+    DTC [C] Documentation/devicetree/bindings/media/qcom,glymur-av1e.example.dtb
+  make[1]: Leaving directory '/local/mnt/workspace/diproy/dx/linux-next-dtcheck-build'
+
+diproy@hu-diproy-hyd:/local/mnt/workspace/diproy/dx/linux-next-dtcheck> make O=/local/mnt/workspace/diproy/dx/linux-next-dtcheck-build ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- defconfig
+make[1]: Entering directory '/local/mnt/workspace/diproy/dx/linux-next-dtcheck-build'
+  UPD     /local/mnt/workspace/diproy/dx/linux-next-dtcheck-build/Makefile
+  HOSTCC  scripts/kconfig/conf.o
+  HOSTCC  scripts/kconfig/confdata.o
+  HOSTCC  scripts/kconfig/expr.o
+  LEX     scripts/kconfig/lexer.lex.c
+  YACC    scripts/kconfig/parser.tab.[ch]
+  HOSTCC  scripts/kconfig/lexer.lex.o
+  HOSTCC  scripts/kconfig/menu.o
+  HOSTCC  scripts/kconfig/parser.tab.o
+  HOSTCC  scripts/kconfig/preprocess.o
+  HOSTCC  scripts/kconfig/symbol.o
+  HOSTCC  scripts/kconfig/util.o
+  HOSTLD  scripts/kconfig/conf
+*** Default configuration is based on 'defconfig'
+#
+# configuration written to .config
+#
+make[1]: Leaving directory '/local/mnt/workspace/diproy/dx/linux-next-dtcheck-build'
+diproy@hu-diproy-hyd:/local/mnt/workspace/diproy/dx/linux-next-dtcheck> rm -f /local/mnt/workspace/diproy/dx/linux-next-dtcheck-build/arch/arm64/boot/dts/qcom/glymur-crd.dtb
+diproy@hu-diproy-hyd:/local/mnt/workspace/diproy/dx/linux-next-dtcheck> make O=/local/mnt/workspace/diproy/dx/linux-next-dtcheck-build ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- CHECK_DTBS=y DT_SCHEMA_FILES=media/qcom,glymur-av1e.yaml qcom/glymur-crd.dtb |& tee /local/mnt/workspace/diproy/dx/linux-next-dtcheck-dtbs.log
+make[1]: Entering directory '/local/mnt/workspace/diproy/dx/linux-next-dtcheck-build'
+  HOSTCC  scripts/dtc/libfdt/fdt.o
+  HOSTCC  scripts/dtc/libfdt/fdt_ro.o
+  HOSTCC  scripts/dtc/libfdt/fdt_wip.o
+  HOSTCC  scripts/dtc/libfdt/fdt_sw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_rw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_strerror.o
+  HOSTCC  scripts/dtc/libfdt/fdt_empty_tree.o
+  HOSTCC  scripts/dtc/libfdt/fdt_addresses.o
+  HOSTCC  scripts/dtc/libfdt/fdt_overlay.o
+  HOSTCC  scripts/dtc/fdtoverlay.o
+  HOSTLD  scripts/dtc/fdtoverlay
+  UPD     include/config/kernel.release
+  DTC [C] arch/arm64/boot/dts/qcom/glymur-crd.dtb
+make[1]: Leaving directory '/local/mnt/workspace/diproy/dx/linux-next-dtcheck-build'
+diproy@hu-diproy-hyd:/local/mnt/workspace/diproy/dx/linux-next-dtcheck> rm -f /local/mnt/workspace/diproy/dx/linux-next-dtcheck-build/arch/arm64/boot/dts/qcom/glymur-crd.dtb
+diproy@hu-diproy-hyd:/local/mnt/workspace/diproy/dx/linux-next-dtcheck> make O=/local/mnt/workspace/diproy/dx/linux-next-dtcheck-build ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- CHECK_DTBS=y qcom/glymur-crd.dtb |& tee /local/mnt/workspace/diproy/dx/linux-next-dtcheck-dtbs-all.log
+make[1]: Entering directory '/local/mnt/workspace/diproy/dx/linux-next-dtcheck-build'
+  DTC [C] arch/arm64/boot/dts/qcom/glymur-crd.dtb
+make[1]: Leaving directory '/local/mnt/workspace/diproy/dx/linux-next-dtcheck-build'
+
+
+
+Regards
+Dipayaan Roy
+
