@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798092043;
-	b=JQBi52FKkgXudwqNUt9i6/M7Ud8chNJvSanPS3N07eM5cu/FeJxBaKGjBFk33Y8EyqYm
-	 kZMeRIUbEFafBuNXrrTPCgqoVgb4Sa83tAjgdPoI/8wzHYXCxjAqEQVdDSOfUYh/89z5w
-	 UFDwH2ZiQtzJPFQGOXBk/0l/Efp9wBqRiItcqtl2VgHwSHmOLRRPJ3zmea6jy2oA83NOP
-	 ZNMroXnYbQtJcxv3CbT8zciK6gCGjBO1nees4n3ozrCOEU3IJvLY2q5TYGpHTfTgbwPq+
-	 dSF+Lg/p/N5kjlxhOym0ZiALTl8AmNtuDxgDxIEN8HvpsMbTICdp/20L7CNB4/LRUqw==
+	t=1798092050;
+	b=Qj7K6A8It+BAZ+SsyC+kpoo1cIprmBlZenM10q2o90wdtDg/WaJDwK/z6X8BFvkKuPy5
+	 IvA+yGjjdD21CasIqDJrTgV96PjHCSm3fLKTYy6hOvdG+9tmj/6Tz60Sc/Usbp6RrT/Lu
+	 +Ix91VrmqKOq1iEdeBZt7Ozjd7vhFY7nr1IebdX2w/OU91W4oDIfvmyXHWFBru/042hZt
+	 ZH7n7wxYY/tU8fZsdBZibddbBVk+TZWaBUliPaW8sFRG6bHCdl4CRw3G2MkJLOM62zH1d
+	 NjG2Qa6lvA/IfB0YFJRdOQtU3YvAQfze496Xc1fE/Xowo+h8t7lz2NdXyEfyjBDMzJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798092050;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=GVxB/tbvMYRXltI3t8eUNLgkkaWVOnFjT9i5GXsJy+A=;
-	b=YWOpUHhDEiPF8bd8umjJpTHfEITYvt4T/xgLPYfXoGduKKM/FRby1HU1Rl1W/4W8lPrL
-	 YnqRIEN+C8T7DExlBuZYoAqmJBaOEqDflo3V/Pfi8ASukc5NgZrPdYuPp52YA+Q8qCGmz
-	 Y4qqcesBq9Ced4fPN7LHLEhx2kwkOZhPMzjm/Gsl4QrmAtroYTLcv4juOewfPyRp7lH0q
-	 kYqAkuf1De8vzOKtQapQDdlstEWGPAVg5EN/xLdRzodkXiclXJsvR6BSB5hlbj/wB7Ntb
-	 tMaz+aau7MmyLvfzejh9OC6F6dsur/+m+dKzLE2LDIrNGFCHfsZf/5+nBp+trZ1VVsg==
+	bh=LHZCQw+BwhdV/gYk3Y21e4TIPLAifzSbi+LUN7TjXTA=;
+	b=QBfxZmnHiCuJKZcX9u8It2OchFsWu0Bh6JWnQ/6gaCpJ27rJ7ioDzz+oA/AkWDLb9olH
+	 NkpQ16r9McvFvtQNk6nTn2j2E+lmxNBu2j658vrbewWXyZ195WS5UiPXHij3a9QvgWb9E
+	 bC3VceQjyf6eyZis2Krxp1Hjko0hpspVwwtPsq51opaaelPw9+MmmutJQ8j9dbbYOUo6C
+	 AjAZ+GGDvvycOt5bSxnRGFm9BsjLtfAZcntA1Y6RzVmFGSt+MpL2/P/WbnFHz4jFsatE4
+	 2xuVYtDqgS6wwSjcVpo6JfT58INW7ju6dIeNSsrnUeskmVmqhjBTq9sk/HJ80GJ+yog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DR95OBhL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JnBOA64R;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="WB/8WdXd";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OyZUNcY6;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5DE4606A689
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 06:00:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5DE4606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7211C606A689
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 06:00:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7211C606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DR95OBhL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JnBOA64R
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SRv5518988
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 06:00:42 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WB/8WdXd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OyZUNcY6
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SNUE804712
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 06:00:49 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	GVxB/tbvMYRXltI3t8eUNLgkkaWVOnFjT9i5GXsJy+A=; b=DR95OBhLkaBMap0V
-	0xpknv4ehkmfshT3JSIOnu4DdncwQrDfyQwXk1oLDoXRte0fH7E5WzPGAj6nktOo
-	B5xhpoFtSmvXKiZvNqW6gZ3nCVEBda3PRj/XKBmvXSi1+PUat1PiPvWkcPFtUpXX
-	EnYk+8AB1N4BPJBEtSOiRkeac7ATrcyParNZQJ0m/9cdELZExcHzw5TlHE+yBS/V
-	4a/kNCDLwKCfmPZjPsdH7jZd/J0GSi3uzzqCV/ZwG8VLtOjMJ/gn1QV24bY5+bZO
-	fJoXhT5PHPxf/PR9UgdPQ2cot2MVU3gU84KaGUQYiIC0EfBEIeCrJtsFvusMrNLc
-	f+RU1g==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmamsg8s-1
+	LHZCQw+BwhdV/gYk3Y21e4TIPLAifzSbi+LUN7TjXTA=; b=WB/8WdXdSACfpqRu
+	fe4riDzHaz12S8lnyloFWHhudl1Shm1VKV+QSdAqEA1BuQ699ZPRo3wYiWCFgvm+
+	NCboWVt+3f/Fc1RQvyRL4rwzg9hF4QX88UXTtnMlR+S1m3tsiURTBurOgMNxp6Ge
+	SuuUATpVm3wucSWX+uerLQ+XTwf8wUTrPMD4QEAAgzNCNRlLd4JM8IWzRZ2zfrP0
+	xzy5Hl9B9RaRZsCCXV6E0YBeIgR+d2Pxefd6jR/+sjpqaOLKDq9s49wAS1S8J8R8
+	/RCKij6G1BIFbg+MllAPsmId7BiKXb6ajBW/0pGFAc/qeewYqTncs8QyMFqUS6JR
+	NXhe+A==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr9stbr3t-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 06:00:41 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f1a5506329so24630945ad.0
-        for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 22:00:41 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 06:00:49 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bb8581b2f8so2224426a91.0
+        for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 22:00:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798092041; x=1798696841; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798092048; x=1798696848; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GVxB/tbvMYRXltI3t8eUNLgkkaWVOnFjT9i5GXsJy+A=;
-        b=JnBOA64RpcFUgww+2S9vWGgmYOc4wmkudJSw9qtgXQM0mMZZpawpN2BOKoTUsQls/g
-         vBfVy3l2YnMfUsKyX+XmnmUJYr2JNvRJYXcSTS/zaT51d15S40GlT+OjYpOTpHfDMxqs
-         Yl/Fb2asZtxBjogoGOSXDoA+/w5wUCD0rtQpkTjv/kyd6gbiturWo7uLojxasUZrDtgA
-         OcQGFLGWb6u+PNI3HPe1y9IDvMk/QXm/i6aFlSLrkoO2so+4krtOKOP1KCnmL8IHVWzW
-         5AhbLgZa3zTdhFz+nqliC1Pc3I90Qzc9I9KAxzugTLsyLyaa3IXl4ZujpTv7GEJMsA+m
-         zd9A==
+        bh=LHZCQw+BwhdV/gYk3Y21e4TIPLAifzSbi+LUN7TjXTA=;
+        b=OyZUNcY6WBtuhhF6GZsXs6vpF2vuiMplfsg/8XSnSHT/eWI6duSoJGxlPxcHHLDYeu
+         1XHWLqr+kuhZ0b9rgxQj/ch2j5s2EIygcgWUmbvKjaaeChTorJXqvdATCeAxKGunyQQK
+         aiLzUZcsxRv6H205nJRN+7i6AWxZZHBet6bReQ2QMAXxQHWVfRMmOG6J3c7NvnpqBypA
+         yx3ZuaHbUZxt/gvh5EYyAG3IxyjpdpAqkU1vJXd9Ia+uUTletx4tuRS0iP+gdUEh9Y41
+         WA+vwqQnV40FFUqBUm30S9lbqC92db/vqcQo/z/fx8oNWq2cCi6+lDhZOgDBXvezBlAH
+         WA3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798092041; x=1798696841;
+        d=1e100.net; s=20260707; t=1798092048; x=1798696848;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GVxB/tbvMYRXltI3t8eUNLgkkaWVOnFjT9i5GXsJy+A=;
-        b=GBxDAwH2JR4e0N9U4nIz7f1zb3N+w13ACDqfvQCYdrS0DaK/pGulh8xDVYv7jiT755
-         t3umV3HFOKitOosEn4milUxPIqx4ZdQxZ3Vc7mLO+F3q3pgGPJ11CHzshIPDK0YRaEN5
-         3pJaACjOqTgev+hXS48ahd6Ekx/bqkr4Q6euVHP+vPmEM2VZfiYT+ovywf2g6VgGoN6t
-         iuoHeYVzISAjhAVfGywE9HusK9RaWmB2k8EI+/bPTAgzGRv9bLrkrr5nTtmK+rMb4YHt
-         HebfrcyyrPbFwyvf9r14KSZJxAWnTugGXBNL/Bf9UjwM7PqXpJnGY685KBzvm+ZwzYAY
-         DYzA==
-X-Forwarded-Encrypted: i=1; AL+hErG6KN0SNnm4yekZMwxBfXEWD7cQMuiYpsaEv1aC+hixgI6dX0sBlww0k0OpPWQs8k2dfB6x68VPhGcpGQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1Ipv4bvjJ4Enhtu+RXRNEhDOqmKvl8okhhVIygzvILBpyMSWz
-	42+sguBOezHmdX002TjknMnJNmigVLg9bKsHc/zP6YOauTB8VJ8zfJiYr3fP4BCbxumyixBAMzu
-	WaBFEms1SZCsKSYyI8sEEnHEo3NfBcaW5nFGI0NKzIRwBTwL1yTU/HML4Af23l2ShsA==
-X-Gm-Gg: AZFdTZc7dGtcM9j2a/8InIaeFldajeySl8OYRQoDkKkmyEhJAa/qyT40jV4H/wE8W1v
-	tjNF+sNft7tP9H94KpvawwV7DPyj3OqSSAz7twbV2ijnc43Hjm36khShzC/JMNjwvTXXLxUmwoW
-	Ivjyhc/uWlhdSa9P5GLvNLGKm1ZprBrxYpCfHMS31JL9aOQDfF8/ycip3FLbUUCEs8cny4mCKT6
-	AGPEuXSAJux9/GbH15X4uW2WzieopgPxk7XwsM5FlQr4eLIx/tNDFBRN9kt7ilo/7fTvLXm85Zn
-	v1gFGsedUGQVYd1Qg1/vXYQrDp+kUshxYPg3LrIt9IdxHJn7krUgYXg27A4SDOesh4CS8vdI+nP
-	EnyJIqe9KcQXZObMQ9uJkHfDHI1NsaVK3kNTumDXwOY+vvPvwkdXtk3y2wRXCePfgsh0TI/0f3a
-	kyIFH4u2xKIfT+4OAQENw=
-X-Received: by 2002:a17:90b:4f42:b0:3bc:25c:4ef5 with SMTP id 98e67ed59e1d1-3bc026b923cmr1556927a91.42.1798092037492;
-        Wed, 23 Dec 2026 22:00:37 -0800 (PST)
-X-Received: by 2002:a17:90b:4f42:b0:3bc:25c:4ef5 with SMTP id 98e67ed59e1d1-3bc026b923cmr1556891a91.42.1798092036872;
-        Wed, 23 Dec 2026 22:00:36 -0800 (PST)
+        bh=LHZCQw+BwhdV/gYk3Y21e4TIPLAifzSbi+LUN7TjXTA=;
+        b=SWffbyOW/5TMAMrk6NRHWMj1zeMxEpHjkCz94Cw7sVjNv/JOBwXMIWWHjCzb0FmmSk
+         G00Kvmc7WNz6KmYbJvar1dFcuT0LpAUouGbf5eu8Rh74kP3c75tJpJfR8IPirQbtOTdA
+         y+5VSA6O9O9U6SchWljp42tn/tv1SWRFmR8Cw56CbvqBFJNLlKc5Tg4Eic69Hbs2+qG/
+         lk+JJDsidUfENlkfNLgbsuF3TE/tizhO41Kg6flm3igfY3wKGXPDKKgQfgP2/XrRu6FT
+         WAUpnoEENGVcfF9oZNfvrHvQfJBMHANVbcB19DB/X0ZEYaJ/B0VIdqK9eRIee1qlxSSn
+         x+FA==
+X-Forwarded-Encrypted: i=1; AL+hErHv6QiDLorVUsmCJpoBKTYtg05XzFi539bVdsUc62FXDgmRnc13BZKl0Qlo2XXKG0lxHFMOP+vw42wNMw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKnVcW21orYmxZ7WGAh+4ZV8mwNIaWrFdW81203C5Ka40yDAVv
+	WJOAMukhR9EBI0EksFHFE1nHqgolN6yehOWwVCtfRTKGm9EaB1/pfC1YwxZ1guoDH3AjW09cYB9
+	Y4HFzaX2PZfN8W5xGN4VdWeJ9FvYyBSdlcdQ/vaQLLW44hym3tKOe2TyRyUfiM1YIhg==
+X-Gm-Gg: AZFdTZdcN5L7nWxa1GSm26ZCgt4uj7gnqOjadphXlGVsiW1QhMyUlcCKJOzRDQpXXha
+	yvtZt8132k4lYsfaDuPGmD8YbvPeBiiZ/FbfuYxjMqg6/w6tjWBcP8f1VWa5cktM+uKJJB70S8M
+	N8ZXXttbpX8Bz0AVkAmXOBLAdYhiqc9pfIas6GXnDiXLF6+bxIpk5EXbGRlVekZPRh0xv50EmYU
+	2vfBS1ICrbEGja+xG7phZGnV2J73pYM6t2EVwHoqPYbNaRA7298vlp1u/eD+Ae54zvXIlf/NFH5
+	uvkOCOSqBGS2NGy8sxfTbk+xK7lxQVelPbaJ6KW6p1Yyk7eRK69Hxe344jXKhFyLJ/mhKCw5SBe
+	EMn/8GZfKIem6XkGZDu04REzsIWGP9yuPHwTh9ln5tsjYeNAf42S9P0owGZA2WW3oAiNfzGkR/s
+	AQBMMr/SpFk/LWEj7ti7k=
+X-Received: by 2002:a17:90b:c05:b0:3b8:dac9:d328 with SMTP id 98e67ed59e1d1-3bbadd467f2mr4680379a91.53.1798092048241;
+        Wed, 23 Dec 2026 22:00:48 -0800 (PST)
+X-Received: by 2002:a17:90b:c05:b0:3b8:dac9:d328 with SMTP id 98e67ed59e1d1-3bbadd467f2mr4680328a91.53.1798092047685;
+        Wed, 23 Dec 2026 22:00:47 -0800 (PST)
 Received: from hu-jshekhar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm12490778b3a.21.2026.12.23.22.00.26
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm12490778b3a.21.2026.12.23.22.00.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:00:36 -0800 (PST)
+        Wed, 23 Dec 2026 22:00:47 -0800 (PST)
 From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 11:27:18 +0530
-Subject: [PATCH v4 18/25] drm/msm/dcp: Register DCP display pipeline
+Date: Thu, 24 Dec 2026 11:27:19 +0530
+Subject: [PATCH v4 19/25] drm/msm: Export GPU component matching helper
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -117,8 +117,8 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-jshekhar-dcp-v4-v4-18-cc623f1deaa0@oss.qualcomm.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261224-jshekhar-dcp-v4-v4-19-cc623f1deaa0@oss.qualcomm.com>
 References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
 In-Reply-To: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
 To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
@@ -154,748 +154,88 @@ Cc: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
         linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
         iommu@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798091829; l=19775;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798091829; l=1828;
  i=jayant.shekhar@oss.qualcomm.com; s=20260925; h=from:subject:message-id;
- bh=XZJm1mm4+BMe/iApFUxTeVuqFVfIuBorfuMaX/+pZe8=;
- b=m8l6QvjlbIZDOOltM4TQNeX7DIq+xOKj7g8JcxM+Azuq6UFuhzQM7jAG9OkAxg3PJX72XPMlJ
- ALdYQm+h52YCJ0jzXK0woFqqTRO6oVkU3BuNoG4nbG/rqjjdtZxCHZI
+ bh=AjlG6R+6ThUxOIMtim8G8y03J9b8sk//ac0hM7AwAno=;
+ b=tUkO+apGqiC1YM2ZVA/Ba/r6hLEKjaYWmSKC97zBCq1u/M6ZlZ9gP2niaSKQiJfYCuLJ42nGy
+ Tp1NH2nZGZvCbo+IEIUeYEyGHu0eluIn1/xoO9qCBJX2PpeMnth4jlN
 X-Developer-Key: i=jayant.shekhar@oss.qualcomm.com; a=ed25519;
  pk=saYTwtCCpug4b0Hz0jHFoATgDtdhFVicwMzDJo2z5ZE=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX5vJxzV6THbI5
- i0KeUPNXUnGVqQfeYe/fbGrklqtt/3WBw94Iw+oUL2kj3FOtjGfvWdo8e7RQf3ICZAoxknHIXt8
- R8FUrpLV5NfK5Ouh3lxSFgpz6zb15TY=
-X-Authority-Analysis: v=2.4 cv=ULBIjyfy c=1 sm=1 tr=0 ts=6b2cb509 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX0zEjaBajQV7G
+ e/NYWttDV6pigBzQ27eWmLMY/DdmFd+xNw6i4doYuS8n7eGqOg2LsCYINTdQwvkzhAFz2QEHm+5
+ eCunt6PjMCjYOMrI2TxcAT7ykXYbcCs=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX4uYTeyK+dwgo
+ lx2ValYbILd5Z2p/9ksLEu7Q/iNjcJJX5huCXBLnZyNOMncEwPx1ESwb8SSuG3DJsiDaOe2VuRI
+ +yTxvQlnjFQ1QT5GHvbyt2HK/m+flf9pOjD0cO7Hfz7TCiJNmu/nibcFyUxq9lUOiOR8ptpxU3A
+ ks3M+yL2SmBOEsU8bbSE8brFhEG+g5EBUZDd5fT10lEc9hhD3/GNwsSuKCBUhSG7/+fH7XStE6M
+ n/sAj47Q2shjBL4qaRVSy+0vD597GaHNnQYkQ7mDqIh9+j8Vb4GdxoF+SLFpwitEPCZ9z+HMANg
+ H/qTRgyVG8WIlbRYl4rJzJD6Z3LJbtJdjmiWN6V0UVbKSLsUYfMlC13al9ktp6OWGHGH8LagLWO
+ JCkEVlHGvH1fiudwWHmq6mhxtBpOxuw6Qrs5wtihDq01qeWnPESQtZRpf5Peh0KWWGmgtWKJu1w
+ IRrEkSovyGXQbtLx7rw==
+X-Authority-Analysis: v=2.4 cv=Tv1zFzXh c=1 sm=1 tr=0 ts=6b2cb511 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=O7Cj744LGNAf-SsC5jEA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-GUID: GIRaOhE2Tfzc10pHmr0zp-k_VJLHgZgb
-X-Proofpoint-ORIG-GUID: GIRaOhE2Tfzc10pHmr0zp-k_VJLHgZgb
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX82WxJQIsOjoL
- kEofo8qyuWi5b7J9EZTVnLh/A1ZmDCuafvaNINSo55UsCz2SLmvSdm4Z9fhrRFQwo7FyO35NyIN
- JLnnq/u+ORgYCwtoQG0DVV4C8K2zKpeJ2Yu4QA4Db7LNp1jQd6YvEnJCkSoE52fTn8oQdLgrjDC
- OMufMb6NDmU5v7p0qvRh3BS5dK+EQ2dEhQT8B04R3MgbzZ94jhegd0iTjlR9XbfpkFfEpWUGfzo
- 9dt9Gy1eJ8z4/WRVu6ZNRtL8mSbNV1HhSEHPl/9ypTzalKzKdMwdsBzJG2FB3qFqsYE8iu/kzk1
- ki/UKeU+Z2++L/4ypZP8MVHvyLwgVmp+O67VVOxXMSagMHB7WcpXFdGEmYOVGp+KL2hUTZyi+FZ
- Wc4W0GyovsYdKHvDo4KDURnJsLsp07UntrEkXO/M0cDuKwmYCBqlVLzarZNI7CPC0BFnGfhHo9y
- W9Oc8Tvl11NyjOzEi7g==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=mz8N674Hdxlc7ZGPZMMA:9 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-ORIG-GUID: gnBnt_bowNfOtAyJbvSSos4iYqtkR6Rh
+X-Proofpoint-GUID: gnBnt_bowNfOtAyJbvSSos4iYqtkR6Rh
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 clxscore=1015 adultscore=0 lowpriorityscore=0
- bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 impostorscore=0
+ adultscore=0 suspectscore=0 spamscore=0 impostorscore=0 clxscore=1015
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240023
 
-Register the DCP display pipeline from firmware capabilities and
-the device-tree display graph. DCP exposes display resources through
-firmware rather than host-visible display registers, so KMS objects
-cannot be registered from a static hardware catalog alone.
-
-Integrate power and IOMMU setup, parse capabilities and display
-graph data, and create the DRM planes, CRTCs, encoders, bridges,
-and connectors used by the DCP backend.
+The DCP DRM master needs to reuse MSM's GPU-component matching logic.
 
 Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c | 660 ++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h |   3 +
- 2 files changed, 663 insertions(+)
+ drivers/gpu/drm/msm/msm_drv.c | 8 ++++----
+ drivers/gpu/drm/msm/msm_drv.h | 3 +++
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
-index 61a4d8565359..67a4abd4fac2 100644
---- a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
-+++ b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
-@@ -4,10 +4,29 @@
-  * DCP KMS driver.
-  */
+diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
+index 42cf102e9fd5..be00e72bc624 100644
+--- a/drivers/gpu/drm/msm/msm_drv.c
++++ b/drivers/gpu/drm/msm/msm_drv.c
+@@ -1103,9 +1103,9 @@ static const struct of_device_id msm_gpu_match[] = {
+ 	{ },
+ };
  
-+#include <linux/of.h>
-+#include <linux/of_graph.h>
-+#include <linux/pm_runtime.h>
-+
-+#include <drm/drm_atomic.h>
-+#include <drm/drm_bridge.h>
-+#include <drm/drm_bridge_connector.h>
- #include <drm/drm_crtc.h>
-+#include <drm/drm_encoder.h>
-+#include <drm/drm_of.h>
-+#include <drm/drm_plane.h>
-+
-+#include "msm_drv.h"
-+#include "msm_gem.h"
-+#include "msm_kms.h"
+-static int add_gpu_components(struct device *dev,
+-			      struct device_node *gpu_np,
+-			      struct component_match **matchptr)
++int msm_add_gpu_components(struct device *dev,
++			   struct device_node *gpu_np,
++			   struct component_match **matchptr)
+ {
+ 	struct device_node *np __free(device_node) = gpu_np ?
+ 		of_node_get(gpu_np) : of_find_matching_node(NULL, msm_gpu_match);
+@@ -1173,7 +1173,7 @@ int msm_drv_probe(struct device *master_dev,
+ 	}
  
- #include "dcp_dpu_kms.h"
- #include "dcp_dsi_bridge.h"
-+#include "dcp_crtc.h"
-+#include "dcp_drv.h"
-+#include "dcp_encoder.h"
-+#include "dcp_hfi.h"
-+#include "dcp_plane.h"
+ 	if (!kms_init || !msm_separate_gpu_kms_components()) {
+-		ret = add_gpu_components(master_dev, gpu_np, &match);
++		ret = msm_add_gpu_components(master_dev, gpu_np, &match);
+ 		if (ret)
+ 			return ret;
+ 	}
+diff --git a/drivers/gpu/drm/msm/msm_drv.h b/drivers/gpu/drm/msm/msm_drv.h
+index 3357c32ffd21..102b855129cf 100644
+--- a/drivers/gpu/drm/msm/msm_drv.h
++++ b/drivers/gpu/drm/msm/msm_drv.h
+@@ -526,6 +526,9 @@ static inline unsigned long timeout_to_jiffies(const ktime_t *timeout)
+ /* Driver helpers */
  
- int dcp_dpu_kms_prepare_crtc_session(struct dcp_dpu_kms *dcp_kms,
- 				     struct drm_crtc *crtc)
-@@ -59,3 +78,644 @@ bool dcp_dpu_kms_needs_dirtyfb(struct dcp_dpu_kms *dcp_kms,
+ extern const struct component_master_ops msm_drm_ops;
++int msm_add_gpu_components(struct device *dev,
++			   struct device_node *gpu_np,
++			   struct component_match **matchptr);
  
- 	return false;
- }
-+
-+void dcp_dpu_kms_cleanup_bridges(struct dcp_dpu_kms *dcp_kms)
-+{
-+	u32 i;
-+
-+	for (i = 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
-+		if (!dcp_kms->dsi_bridge[i])
-+			continue;
-+
-+		dcp_dsi_bridge_cleanup(dcp_kms->dsi_bridge[i]);
-+		dcp_kms->dsi_bridge[i] = NULL;
-+	}
-+}
-+
-+static void dcp_dpu_kms_dump_caps(struct dcp_dpu_kms *dcp_kms)
-+{
-+	const struct dcp_caps *caps = dcp_kms->caps;
-+	u32 i;
-+
-+	drm_dbg_driver(dcp_kms->dev, "DCP caps: hw=%u.%u fw=%u displays=%u\n",
-+		       caps->dcp_hw_rev, caps->hw_rev, caps->fw_rev,
-+		       caps->num_displays);
-+	drm_dbg_driver(dcp_kms->dev, "DCP caps: max_planes=%u max=%ux%u\n",
-+		       caps->max_planes, caps->max_width, caps->max_height);
-+
-+	drm_dbg_driver(dcp_kms->dev, "DCP caps: VIG pipes=%u virt=%u\n",
-+		       caps->num_vig_pipes, caps->virt_vig_count);
-+	for (i = 0; i < min_t(u32, caps->num_vig_pipes,
-+			      DCP_MAX_SSPP_COUNT); i++)
-+		drm_dbg_driver(dcp_kms->dev, "DCP caps: VIG[%u] pipe=%u r1=%u\n", i,
-+			       caps->vig_pipe_ids[i], caps->vig_r1_indices[i]);
-+
-+	drm_dbg_driver(dcp_kms->dev, "DCP caps: DMA pipes=%u virt=%u\n",
-+		       caps->num_dma_pipes, caps->virt_dma_count);
-+	for (i = 0; i < min_t(u32, caps->num_dma_pipes,
-+			      DCP_MAX_SSPP_COUNT); i++)
-+		drm_dbg_driver(dcp_kms->dev, "DCP caps: DMA[%u] pipe=%u r1=%u\n", i,
-+			       caps->dma_pipe_ids[i], caps->dma_r1_indices[i]);
-+
-+	drm_dbg_driver(dcp_kms->dev, "DCP caps: DSI count=%u\n", caps->dsi_count);
-+}
-+
-+static int dcp_dpu_kms_hw_init(struct msm_kms *kms)
-+{
-+	struct dcp_dpu_kms *dcp_kms = to_dcp_dpu_kms(kms);
-+	struct drm_device *dev = dcp_kms->dev;
-+	struct drm_gpuvm *vm;
-+	unsigned int i;
-+	int ret;
-+
-+	kms->irq = IRQ_NOTCONNECTED;
-+	dev->mode_config.cursor_width  = 512;
-+	dev->mode_config.cursor_height = 512;
-+
-+	ret = pm_runtime_resume_and_get(dcp_kms->pm_dev);
-+	if (ret < 0) {
-+		drm_err(dev, "failed to enable power: %d\n", ret);
-+		return ret;
-+	}
-+
-+	vm = msm_kms_init_vm(dev, NULL);
-+	if (IS_ERR(vm)) {
-+		drm_err(dev, "SMMU/IOMMU init failed: %pe\n", vm);
-+		ret = PTR_ERR(vm);
-+		goto err_cleanup;
-+	}
-+	kms->vm = vm;
-+
-+	for (i = 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
-+		if (!dcp_kms->dsi_bridge[i])
-+			continue;
-+
-+		ret = dcp_dsi_bridge_map_buffers(dcp_kms->dsi_bridge[i]);
-+		if (ret) {
-+			drm_err(dev, "failed to map DSI%u DCS buffers: %d\n", i, ret);
-+			goto err_cleanup;
-+		}
-+	}
-+
-+	if (!dcp_kms->hfi) {
-+		drm_err(dev, "HFI unavailable, cannot initialize DCP KMS\n");
-+		ret = -ENODEV;
-+		goto err_cleanup;
-+	}
-+	if (!dcp_kms->caps) {
-+		drm_err(dev, "DCP caps unavailable, cannot initialize DCP KMS\n");
-+		ret = -ENODEV;
-+		goto err_cleanup;
-+	}
-+
-+	dcp_dpu_kms_dump_caps(dcp_kms);
-+
-+	dev->mode_config.min_width  = 0;
-+	dev->mode_config.min_height = 0;
-+	dev->mode_config.max_width  = max(dcp_kms->caps->max_width,
-+					  dcp_kms->caps->max_height);
-+	dev->mode_config.max_height = dev->mode_config.max_width;
-+	dev->max_vblank_count = 0xffffffff;
-+	dev->vblank_disable_immediate = true;
-+
-+	ret = dcp_dpu_drm_obj_init(dcp_kms);
-+	if (ret) {
-+		dev_err_probe(dev->dev, ret, "DRM object init failed\n");
-+		goto err_cleanup;
-+	}
-+
-+	pm_runtime_put_autosuspend(dcp_kms->pm_dev);
-+	drm_dbg_driver(dev, "DCP hw_init complete\n");
-+	return 0;
-+
-+err_cleanup:
-+	for (i = 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
-+		if (dcp_kms->dsi_bridge[i])
-+			dcp_dsi_bridge_unmap_buffers(dcp_kms->dsi_bridge[i]);
-+	}
-+
-+	if (kms->vm) {
-+		struct msm_gem_vm *msm_vm = to_msm_vm(kms->vm);
-+
-+		if (msm_vm->mmu && msm_vm->mmu->funcs->detach)
-+			msm_vm->mmu->funcs->detach(msm_vm->mmu);
-+		drm_gpuvm_put(kms->vm);
-+		kms->vm = NULL;
-+	}
-+	pm_runtime_put_autosuspend(dcp_kms->pm_dev);
-+	return ret;
-+}
-+
-+static void dcp_dpu_kms_enable_commit(struct msm_kms *kms)
-+{
-+	struct dcp_dpu_kms *dcp_kms = to_dcp_dpu_kms(kms);
-+	int ret;
-+
-+	ret = pm_runtime_resume_and_get(dcp_kms->pm_dev);
-+	if (ret < 0) {
-+		dcp_kms->commit_pm_active = false;
-+		drm_err_ratelimited(dcp_kms->dev,
-+				    "pm_runtime_resume_and_get failed: %d\n",
-+				    ret);
-+		return;
-+	}
-+
-+	dcp_kms->commit_pm_active = true;
-+}
-+
-+static void dcp_dpu_kms_disable_commit(struct msm_kms *kms)
-+{
-+	struct dcp_dpu_kms *dcp_kms = to_dcp_dpu_kms(kms);
-+
-+	if (dcp_kms->commit_pm_active) {
-+		pm_runtime_put_autosuspend(dcp_kms->pm_dev);
-+		dcp_kms->commit_pm_active = false;
-+	}
-+}
-+
-+static int dcp_dpu_kms_check_mode_changed(struct msm_kms *kms,
-+					  struct drm_atomic_commit *state)
-+{
-+	struct drm_crtc_state *new_crtc_state, *old_crtc_state;
-+	struct drm_crtc *crtc;
-+	int i;
-+
-+	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state,
-+				      new_crtc_state, i) {
-+		if (!drm_atomic_crtc_needs_modeset(new_crtc_state))
-+			continue;
-+		if (!new_crtc_state->active)
-+			continue;
-+		new_crtc_state->planes_changed = true;
-+	}
-+
-+	return 0;
-+}
-+
-+static void dcp_dpu_kms_flush_commit(struct msm_kms *kms, unsigned int crtc_mask)
-+{
-+	struct dcp_dpu_kms *dcp_kms = to_dcp_dpu_kms(kms);
-+	struct drm_crtc *crtc;
-+
-+	for_each_crtc_mask(dcp_kms->dev, crtc, crtc_mask) {
-+		if (!crtc->state || !crtc->state->active)
-+			continue;
-+		dcp_crtc_commit_kickoff(crtc);
-+	}
-+}
-+
-+static void dcp_dpu_kms_wait_flush(struct msm_kms *kms, unsigned int crtc_mask)
-+{
-+	struct dcp_dpu_kms *dcp_kms = to_dcp_dpu_kms(kms);
-+	struct drm_crtc *crtc;
-+
-+	for_each_crtc_mask(dcp_kms->dev, crtc, crtc_mask)
-+		dcp_crtc_wait_for_commit_done(crtc);
-+}
-+
-+static void dcp_dpu_kms_complete_commit(struct msm_kms *kms, unsigned int crtc_mask)
-+{
-+	struct dcp_dpu_kms *dcp_kms = to_dcp_dpu_kms(kms);
-+	struct drm_crtc *crtc;
-+
-+	for_each_crtc_mask(dcp_kms->dev, crtc, crtc_mask)
-+		dcp_crtc_complete_commit(crtc);
-+}
-+
-+static int dcp_dpu_kms_enable_vblank(struct msm_kms *kms, struct drm_crtc *crtc)
-+{
-+	return dcp_crtc_vblank(crtc, true);
-+}
-+
-+static void dcp_dpu_kms_disable_vblank(struct msm_kms *kms,
-+				       struct drm_crtc *crtc)
-+{
-+	dcp_crtc_vblank(crtc, false);
-+}
-+
-+static void dcp_dpu_kms_destroy(struct msm_kms *kms)
-+{
-+	struct dcp_dpu_kms *dcp_kms = to_dcp_dpu_kms(kms);
-+
-+	dcp_dpu_kms_cleanup_bridges(dcp_kms);
-+
-+	if (kms->vm) {
-+		struct msm_gem_vm *msm_vm = to_msm_vm(kms->vm);
-+
-+		if (msm_vm->mmu && msm_vm->mmu->funcs->detach) {
-+			drm_dbg_driver(dcp_kms->dev,
-+				       "detaching IOMMU domain from dcp-dpus\n");
-+			msm_vm->mmu->funcs->detach(msm_vm->mmu);
-+		}
-+
-+		drm_gpuvm_put(kms->vm);
-+		kms->vm = NULL;
-+	}
-+
-+	if (dcp_kms->rpm_enabled) {
-+		pm_runtime_disable(dcp_kms->pm_dev);
-+		dcp_kms->rpm_enabled = false;
-+	}
-+
-+	msm_kms_destroy(&dcp_kms->base);
-+}
-+
-+static void dcp_dpu_kms_irq_preinstall(struct msm_kms *kms) {}
-+static void dcp_dpu_kms_irq_uninstall(struct msm_kms *kms) {}
-+
-+static irqreturn_t dcp_dpu_kms_irq(struct msm_kms *kms)
-+{
-+	return IRQ_NONE;
-+}
-+
-+static void dcp_dpu_kms_snapshot(struct msm_disp_state *disp_state,
-+				 struct msm_kms *kms)
-+{
-+	struct dcp_dpu_kms *dcp_kms = to_dcp_dpu_kms(kms);
-+
-+	drm_dbg_driver(dcp_kms->dev,
-+		       "DCP snapshot: max %ux%u\n",
-+		       dcp_kms->caps->max_width,
-+		       dcp_kms->caps->max_height);
-+}
-+
-+const struct msm_kms_funcs dcp_dpu_kms_funcs = {
-+	.irq_preinstall     = dcp_dpu_kms_irq_preinstall,
-+	.irq_uninstall      = dcp_dpu_kms_irq_uninstall,
-+	.irq                = dcp_dpu_kms_irq,
-+	.enable_commit      = dcp_dpu_kms_enable_commit,
-+	.disable_commit     = dcp_dpu_kms_disable_commit,
-+	.check_mode_changed = dcp_dpu_kms_check_mode_changed,
-+	.flush_commit       = dcp_dpu_kms_flush_commit,
-+	.wait_flush         = dcp_dpu_kms_wait_flush,
-+	.complete_commit    = dcp_dpu_kms_complete_commit,
-+	.enable_vblank      = dcp_dpu_kms_enable_vblank,
-+	.disable_vblank     = dcp_dpu_kms_disable_vblank,
-+	.destroy            = dcp_dpu_kms_destroy,
-+	.snapshot           = dcp_dpu_kms_snapshot,
-+};
-+
-+static u32 dcp_dpu_kms_resolve_fw_display_id(struct dcp_dpu_kms *dcp_kms,
-+					     u32 dsi_idx)
-+{
-+	const struct dcp_caps *caps = dcp_kms->caps;
-+	u32 count;
-+	const u32 *ids;
-+	u32 id;
-+
-+	count = caps->dsi_count;
-+	ids = caps->dsi_indices;
-+
-+	if (dsi_idx >= count) {
-+		drm_err(dcp_kms->dev,
-+			"DSI%u: no catalog entry (%u)\n", dsi_idx, count);
-+		return U32_MAX;
-+	}
-+
-+	id = ids[dsi_idx];
-+
-+	if (id > 0xFF) {
-+		drm_err(dcp_kms->dev,
-+			"DSI%u: catalog id 0x%x exceeds 8-bit range\n",
-+			dsi_idx, id);
-+		return U32_MAX;
-+	}
-+
-+	return id;
-+}
-+
-+int dcp_dpu_kms_init_dsi_bridges(struct dcp_dpu_kms *dcp_kms,
-+				 struct component_match **matchptr)
-+{
-+	struct device_node *dpu_np = dcp_kms->dpus_np;
-+	struct device_node *ep_np, *dsi_np, *child_np, *proto_np;
-+	struct of_endpoint ep;
-+	int ret;
-+
-+	for_each_of_graph_port(dpu_np, port_np) {
-+		u32 intf_idx, dsi_idx, fw_display_id;
-+		struct drm_bridge *bridge;
-+
-+		ep_np = of_get_next_child(port_np, NULL);
-+		if (!ep_np)
-+			continue;
-+
-+		ret = of_graph_parse_endpoint(ep_np, &ep);
-+		of_node_put(ep_np);
-+		if (ret)
-+			continue;
-+
-+		intf_idx = ep.port;
-+		dsi_np = NULL;
-+		for_each_available_child_of_node(dpu_np, child_np) {
-+			u32 reg;
-+
-+			if (!of_node_name_prefix(child_np, "interface") ||
-+			    of_property_read_u32(child_np, "reg", &reg) ||
-+			    reg != intf_idx)
-+				continue;
-+
-+			for_each_available_child_of_node(child_np, proto_np) {
-+				if (!of_node_name_prefix(proto_np, "dsi") ||
-+				    of_property_read_u32(proto_np, "reg", &dsi_idx))
-+					continue;
-+
-+				dsi_np = of_node_get(proto_np);
-+				break;
-+			}
-+			of_node_put(proto_np);
-+			break;
-+		}
-+		of_node_put(child_np);
-+		if (!dsi_np)
-+			return -ENODEV;
-+
-+		if (dsi_idx >= ARRAY_SIZE(dcp_kms->dsi_bridge)) {
-+			of_node_put(dsi_np);
-+			return -E2BIG;
-+		}
-+
-+		if (dcp_kms->dsi_bridge[dsi_idx]) {
-+			drm_err(dcp_kms->dev,
-+				"multiple INTFs refer to DSI%u\n", dsi_idx);
-+			of_node_put(dsi_np);
-+			return -EINVAL;
-+		}
-+
-+		fw_display_id =
-+			dcp_dpu_kms_resolve_fw_display_id(dcp_kms, dsi_idx);
-+		if (fw_display_id == U32_MAX) {
-+			of_node_put(dsi_np);
-+			return -EINVAL;
-+		}
-+
-+		bridge = dcp_dsi_bridge_init(dcp_kms, dsi_np, dpu_np,
-+					     intf_idx, dsi_idx, fw_display_id);
-+		if (IS_ERR(bridge)) {
-+			ret = PTR_ERR(bridge);
-+			of_node_put(dsi_np);
-+			return ret;
-+		}
-+
-+		dcp_kms->dsi_bridge[dsi_idx] = to_dcp_dsi_bridge(bridge);
-+		drm_of_component_match_add(dcp_kms->pm_dev, matchptr,
-+					   component_compare_of, dsi_np);
-+		of_node_put(dsi_np);
-+	}
-+
-+	return 0;
-+}
-+
-+static struct dcp_dsi_bridge *
-+dcp_dpu_kms_find_dsi_bridge(struct dcp_dpu_kms *dcp_kms, u32 intf_idx)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
-+		if (dcp_kms->dsi_bridge[i] &&
-+		    dcp_kms->dsi_bridge[i]->intf_idx == intf_idx)
-+			return dcp_kms->dsi_bridge[i];
-+	}
-+
-+	return NULL;
-+}
-+
-+static int dcp_dpu_kms_setup_bridges(struct dcp_dpu_kms *dcp_kms,
-+				     struct device_node *dpu_np)
-+{
-+	struct drm_device *dev = dcp_kms->dev;
-+	struct device_node *ep_np, *remote_np;
-+	struct of_endpoint ep;
-+	struct drm_encoder *encoder;
-+	struct drm_bridge *bridge;
-+	struct dcp_dsi_bridge *dsi_bridge;
-+	struct drm_connector *connector;
-+	int ret = 0;
-+	int intf_idx;
-+
-+	for_each_of_graph_port(dpu_np, port_np) {
-+		ep_np = of_get_next_child(port_np, NULL);
-+		if (!ep_np)
-+			continue;
-+
-+		ret = of_graph_parse_endpoint(ep_np, &ep);
-+		if (ret) {
-+			of_node_put(ep_np);
-+			continue;
-+		}
-+
-+		remote_np = of_graph_get_remote_port_parent(ep_np);
-+		of_node_put(ep_np);
-+		if (!remote_np)
-+			continue;
-+
-+		if (!of_device_is_available(remote_np)) {
-+			of_node_put(remote_np);
-+			continue;
-+		}
-+
-+		intf_idx = ep.port;
-+		drm_dbg_driver(dev, "port@%u: DSI bridge intf_idx=%u\n",
-+			       ep.port, intf_idx);
-+		dsi_bridge = dcp_dpu_kms_find_dsi_bridge(dcp_kms, intf_idx);
-+		if (!dsi_bridge) {
-+			of_node_put(remote_np);
-+			drm_err(dev, "port@%u: no DSI bridge for INTF%u\n",
-+				ep.port, intf_idx);
-+			ret = -ENODEV;
-+			goto out;
-+		}
-+		bridge = &dsi_bridge->bridge;
-+
-+		of_node_put(remote_np);
-+
-+		encoder = dcp_encoder_init(dev, DRM_MODE_ENCODER_DSI);
-+		if (IS_ERR(encoder)) {
-+			ret = PTR_ERR(encoder);
-+			drm_err(dev, "encoder init failed: %d\n", ret);
-+			goto out;
-+		}
-+
-+		ret = drm_bridge_attach(encoder, bridge, NULL,
-+					DRM_BRIDGE_ATTACH_NO_CONNECTOR);
-+		if (ret) {
-+			if (ret == -EPROBE_DEFER) {
-+				drm_dbg_driver(dev,
-+					       "port@%u bridge deferred; panel not ready\n",
-+					       ep.port);
-+				goto out;
-+			}
-+			drm_err(dev, "bridge attach failed: %d\n", ret);
-+			goto out;
-+		}
-+
-+		connector = drm_bridge_connector_init(dev, encoder);
-+		if (IS_ERR(connector)) {
-+			ret = PTR_ERR(connector);
-+			drm_err(dev, "bridge connector init failed: %d\n", ret);
-+			goto out;
-+		}
-+	}
-+
-+out:
-+	if (ret)
-+		dcp_dpu_kms_cleanup_bridges(dcp_kms);
-+	return ret;
-+}
-+
-+static int dcp_dpu_setup_pipeline(struct dcp_dpu_kms *dcp_kms,
-+				  struct device_node *dpu_np)
-+{
-+	struct drm_device *dev = dcp_kms->dev;
-+	struct drm_plane *primary_planes[DCP_DPU_MAX_CRTCS];
-+	struct drm_plane *plane;
-+	struct drm_crtc *crtc;
-+	struct drm_encoder *encoder;
-+	int primary_idx = 0;
-+	int max_crtc_count;
-+	int total_planes;
-+	int i, ret;
-+
-+	ret = dcp_dpu_kms_setup_bridges(dcp_kms, dpu_np);
-+	if (ret)
-+		return dev_err_probe(dev->dev, ret, "bridge setup failed\n");
-+
-+	max_crtc_count = 0;
-+	drm_for_each_encoder(encoder, dev)
-+		max_crtc_count++;
-+
-+	max_crtc_count = min(max_crtc_count, DCP_DPU_MAX_CRTCS);
-+	max_crtc_count = min_t(int, max_crtc_count,
-+			       dcp_kms->caps->num_displays);
-+	max_crtc_count = min_t(int, max_crtc_count,
-+			       ARRAY_SIZE(dcp_kms->dsi_bridge));
-+
-+	total_planes = min_t(int, dcp_kms->caps->max_planes,
-+			     DCP_DPU_MAX_CRTCS * DCP_DPU_MAX_PLANES);
-+
-+	for (i = 0; i < total_planes; i++) {
-+		enum drm_plane_type type;
-+		unsigned long possible_crtcs;
-+
-+		possible_crtcs = ((1UL << max_crtc_count) - 1)
-+				 << dev->mode_config.num_crtc;
-+
-+		if (primary_idx < max_crtc_count)
-+			type = DRM_PLANE_TYPE_PRIMARY;
-+		else
-+			type = DRM_PLANE_TYPE_OVERLAY;
-+
-+		plane = dcp_plane_init(dev, U32_MAX, type, possible_crtcs);
-+		if (IS_ERR(plane)) {
-+			ret = PTR_ERR(plane);
-+			drm_err(dev, "plane init failed: %d\n", ret);
-+			goto err_cleanup_bridges;
-+		}
-+
-+		if (type == DRM_PLANE_TYPE_PRIMARY)
-+			primary_planes[primary_idx++] = plane;
-+	}
-+
-+	max_crtc_count = min(max_crtc_count, primary_idx);
-+
-+	dcp_kms->num_crtcs = 0;
-+	for (i = 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
-+		u32 display_id;
-+
-+		if (dcp_kms->num_crtcs >= max_crtc_count)
-+			break;
-+		if (!dcp_kms->dsi_bridge[i])
-+			continue;
-+
-+		display_id = dcp_kms->dsi_bridge[i]->fw_display_id;
-+		if (dcp_dpu_kms_get_crtc(dcp_kms, display_id)) {
-+			drm_err(dev, "duplicate firmware display ID %u\n",
-+				display_id);
-+			ret = -EINVAL;
-+			goto err_cleanup_bridges;
-+		}
-+
-+		crtc = dcp_crtc_init(dcp_kms, primary_planes[dcp_kms->num_crtcs],
-+				     display_id);
-+		if (IS_ERR(crtc)) {
-+			ret = PTR_ERR(crtc);
-+			drm_err(dev, "CRTC init failed: %d\n", ret);
-+			goto err_cleanup_bridges;
-+		}
-+		dcp_kms->crtcs[dcp_kms->num_crtcs].crtc = crtc;
-+		dcp_kms->crtcs[dcp_kms->num_crtcs++].display_id = display_id;
-+	}
-+
-+	return 0;
-+
-+err_cleanup_bridges:
-+	dcp_dpu_kms_cleanup_bridges(dcp_kms);
-+	return ret;
-+}
-+
-+int dcp_dpu_drm_obj_init(struct dcp_dpu_kms *dcp_kms)
-+{
-+	struct drm_device *dev = dcp_kms->dev;
-+	struct device_node *dpus_np = dcp_kms->dpus_np;
-+	struct drm_encoder *encoder;
-+	int enc_idx = 0;
-+	int ret;
-+
-+	if (!dpus_np) {
-+		drm_err(dev, "no DCP subsystem node — cannot create DRM objects\n");
-+		return -ENODEV;
-+	}
-+
-+	ret = dcp_dpu_setup_pipeline(dcp_kms, dpus_np);
-+	if (ret)
-+		return dev_err_probe(dev->dev, ret, "pipeline setup failed\n");
-+
-+	/* v1 - Encoders map one-to-one to CRTCs; cloning is unsupported. */
-+	drm_for_each_encoder(encoder, dev) {
-+		encoder->possible_crtcs = BIT(enc_idx);
-+		encoder->possible_clones = 0;
-+		enc_idx++;
-+	}
-+
-+	drm_dbg_driver(dev,
-+		       "DCP KMS: DPU ready — %d CRTCs, %d planes, %d encoders\n",
-+		       dev->mode_config.num_crtc,
-+		       dev->mode_config.num_total_plane,
-+		       dev->mode_config.num_encoder);
-+
-+	return 0;
-+}
-+
-+int dcp_kms_init(struct drm_device *ddev)
-+{
-+	struct msm_drm_private *priv = ddev->dev_private;
-+	struct dcp_dpu_kms *dcp_kms = to_dcp_dpu_kms(priv->kms);
-+	struct dcp_drv *drv = dcp_kms->drv;
-+	int ret;
-+
-+	dcp_kms->dev = ddev;
-+	if (drv) {
-+		drv->kms = dcp_kms;
-+		dcp_kms->pm_dev = &drv->dcp_subsystem_dev->dev;
-+	}
-+
-+	if (!dcp_kms->hfi)
-+		return -ENODEV;
-+	if (!dcp_kms->caps)
-+		return -ENODEV;
-+
-+	ret = msm_kms_init(&dcp_kms->base, &dcp_dpu_kms_funcs);
-+	if (ret)
-+		return ret;
-+
-+	pm_runtime_enable(dcp_kms->pm_dev);
-+	dcp_kms->rpm_enabled = true;
-+
-+	ret = dcp_dpu_kms_hw_init(&dcp_kms->base);
-+	if (ret) {
-+		dcp_dpu_kms_destroy(&dcp_kms->base);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-diff --git a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h
-index 8d50039c5f67..32f53c5e18bf 100644
---- a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h
-+++ b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h
-@@ -51,6 +51,9 @@ int dcp_dpu_kms_prepare_crtc_session(struct dcp_dpu_kms *dcp_kms,
- 				     struct drm_crtc *crtc);
- 
- int dcp_dpu_drm_obj_init(struct dcp_dpu_kms *dcp_kms);
-+void dcp_dpu_kms_cleanup_bridges(struct dcp_dpu_kms *dcp_kms);
-+int dcp_dpu_kms_init_dsi_bridges(struct dcp_dpu_kms *dcp_kms,
-+				 struct component_match **matchptr);
- extern const struct msm_kms_funcs dcp_dpu_kms_funcs;
- int dcp_kms_init(struct drm_device *ddev);
+ struct msm_drm_private *msm_drm_get_priv(struct device *dev);
  
 
 -- 
