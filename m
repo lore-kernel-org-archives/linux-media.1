@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798097791;
-	b=xP7GY+9y2PxJxkw/2DDhxW3SSA4/XALQdK+H9xUhLBEyRrt3ed1b1WXtB4Ccm8QBA7pK
-	 gwNlb2CJTE+CYmeakSFAv6Z9lgNq89Ub5knglqwmyUOoYLcQyj7FlBj/OUqCPRXD557X0
-	 fZNjevNk7LTrRPhhOW43TQv8yirWrnS+qDNAae7dzZpWe0MWgMhn/4yQu6+IT/7mWXemW
-	 puRZnIhhj54pf2ubr3Cu+XDXq8GNls/+xBdERQhgopss0crBbQpK/HF4aQabXUGvRTbT0
-	 p2M4NudQ28gLLvq/8Jl+ORuWKf344yF409kLw7J5+6HgPEYA60SAyTZWpHj9y+kuAmQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798097791;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=TCzp3bblOri0UdoQ4dcwOAmxhyvIkCdcVdgvlFEyN7o=;
-	b=tRUh9NWMCP6MvjCFSF65/lvggd2DevXyebsocXT+bBKphOwCYPhf/PcKj+pyWKqRCtzy
-	 65rz5RqT6aEdP+nqzAwBegcGHaytLezF4qY7MwqB/9/D+oTxJufMzzPRKEWk7OSIXzoUu
-	 wr2n2I2Dpw5zV5JyOAbuEUc2eouQWoHNKxHCOJjovid7zWgFKNcrgnLkBt4YYGZRhemHV
-	 eYrkOab6Ts8CpvCuv8uXjLQ4E/vuJVW7J9E06JdMZ/K63ornfUqLKyDOYqLd7af98rEHd
-	 KaGWxE5TMe4tV9PB26bUXrx5SzKcwWE2YInofxPx5c5tBQdmQMvZR1Ug4IYqyw/HydQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=auCS2bnO;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798098621;
+	b=ozHXyKDjTXv/i8M4LZBXljRiT81UKfLt8qodAXYdro7jZQGUxaXMCmrdYbE2N875qFvC
+	 JbXi9qN9Phq8Qnk+bTgzotJwLxDZVK7QCcjO/7jqTAp5ISzne2CSSpoIUj8A/kw4DhFdt
+	 wNs/Oi7lI0iofB70nQ3d/ddd/N+9xTymnUDhUDafsMonRaSff0bz/fw88ghYTheEjRcXh
+	 Z60f13ceHBdjTuuLOkD/CXQMQLvjjlbZJHre9BLnVLv5m+8WEAEyPENvIsxH+vWCUtTK0
+	 S87CY65EBQ3YnAaurwvuKgksuF+WosqZBemqNkKh3FydHkx38aDmmyWlvi3avVdL/mQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798098621;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=wxVJaD01U8tIPMxCxZnBmhrDNqJxSGal391HcIcRHwY=;
+	b=FnbC30McpcQpBMTlLZKldS3z220YARxJeNSNMDfvJmF472szCqnpbZZGcV0XaXRVTVB2
+	 nV/DPLtQLkbf8l5QU9n9bzK+FbzvMNfiRSlGAcwK9yOUBuRUeUahhHsHLZDhsGUBf2b5a
+	 bhvf9RsWkQiN6Y2/RtT2OB/3Ilfh8kINpxsIqRWCxssCj3DK1NOAIWm6nQ6z3WmNgj8yi
+	 gcF6mYbIfkgv2+34iltBdJnbggGyQ5vCzfP2Fg3nZCv6P/VeofIRcH1MkKq8e5Fg8ExWW
+	 LEUx8g7dvp4ZlOodsZcF6itBpkU8UzO/Burw5JOsiPov+ntbB2aSpB8CaMY7EegPYAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCyB9EH9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E9F606A31A;
+	Thu, 24 Dec 2026 07:50:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCyB9EH9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798098620;
+	b=PecTYgiNHTscQbni6NC4/bDN0gpehPz/rotc4eajnq4HrYhzQtJ9VG4BsiFs11SKVtX6
+	 d0r6RlfKlzb/y06eInKgv/4f9DZIPblsF+7tYrkHTueZY825dKN2AeOlLWYHeYBvO2QBj
+	 EEK+we4EZrGdjWKXVjzS82FGV8/G8NmKY/xltyQHVQ9VrjmeGeg4WYBgDF5yATkPnD4nk
+	 cj7eeHKRRt2IwPNE9067QJL+nXKVhM2h3lQLwTCNHtmq/KsHubQ9Td3je52MTx0V80g0c
+	 Phn4mswQqFkGM9ASqOjQE0U/Anl6Ffb00EiSGVW+3C3SZMLQwP16deVAY5j4mNCCeGg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798098620;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=wxVJaD01U8tIPMxCxZnBmhrDNqJxSGal391HcIcRHwY=;
+	b=HMQFgGuZyw/XZgtrbpd214j7tJ7pPEZtfqiwTdSQKlHMaRtrr7XaHO8p70pvhsa/uEOs
+	 TUHusBijBX3EBYUMAg3DSgXqmH4+yoZ/k+pgRVPQXpTK8DOEvU43LqXxfp+sD2R5xKzfH
+	 Jm1MLSD92qZvylxMImOEySZFPsy/j4rPru4g4GlS8KPDnxUGsdIRZGMsgg1WYdFkptOed
+	 OBCiYsqhfYDqt1TZH+ql3Oj0uXmKWK0S5EWMcoOlTfFFt6bVzBqLUnzqurHtpry2i2q6h
+	 PgAQFzbFzoaaLTiuV+ukS86rvaMaK9Ae+n15oPpHEhLZ4xGrdCeN0d5xY5fyl+Z3lZQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E65606A31A
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 07:36:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E65606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=auCS2bnO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=TC
-	zp3bblOri0UdoQ4dcwOAmxhyvIkCdcVdgvlFEyN7o=; b=auCS2bnOOngj5cYAyP
-	7mXL3u/kBW8Ex1Qgf5DzAhVmfRnJ8M465R3BhcVdOYKq3Xh91SSKLaJEuzniKYIJ
-	0PoSL0fcvhz6W3xVaEdvYYDjY8QjeXm+pHXr8IwoHAV2eYJwWuH8BjmjfKgqry37
-	coGnDNP/Pt/NwJj+uqIbjHEEU=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3T_5ayyxrkwdVSA--.35280S2;
-	Thu, 24 Dec 2026 15:35:55 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org
-Subject: [PATCH] media: verisilicon: validate AV1 input tile ranges
-Date: Thu, 24 Dec 2026 07:35:54 +0000
-Message-Id: <20261224073554.1581766-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 200271F000D9;
+	Thu, 24 Dec 2026 07:50:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798098620;
+	bh=wxVJaD01U8tIPMxCxZnBmhrDNqJxSGal391HcIcRHwY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=hCyB9EH9BzMg1nKcwSpzaZdxDA3OhKlLvkCpKv3/wysHUHSz7UBWfqojsIdU3s8au
+	 FO0oW2XpgE1szmbBBgAbgz8a7X02dUomLvk4ydNDaHnCjE1Rl89/19dKaBDT6PWLcd
+	 DPqTTlPgVS9jyTm7YMXEgbk0XO5V+ycGrLn5msgjfHXfqrZqvw58828Os+Q3X6flbf
+	 iYsQTjWrRugRp9NDHEiqX/q5CuvVVRfL0nfAQrsLsML0lPSTKVPVeONt4b1sXYaHnj
+	 1N1luc76Zakmqzzu8mYt0QbO1MUXhupBZEQp3t/9O9cVIgF+fkIHh4iv8j+XUq6g2P
+	 aEBwJnGTzFY7Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A1984573E9;
+	Thu, 24 Dec 2026 07:50:19 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Subject: [PATCH v3 0/6] media: venus: add support for Qualcomm MSM8937
+Date: Thu, 24 Dec 2026 08:50:17 +0100
+Message-Id: <20261224-b4-msm8937-venus-v3-0-9e01cb0176b4@proton.me>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -63,323 +83,147 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3T_5ayyxrkwdVSA--.35280S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3CFW3Ar17KFW3tFWxCr4fAFb_yoWktFyDpF
-	90vrW7Kr4aqrnrWF1xtr1rua9Ik397WFy5GrZrWw15Zry3tFn7WF1kXa4ayayDAr93ZFWY
-	yF15Kw47Cw47Zr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j8cTQUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8Rvu-Gssy1sUawAA3Q
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23OQQ6CMBAF0KuYrq3CAKW48h7GRVsHqAkt6WCjM
+ dxdqjEh0eXvTN+fJyMMFokdNk8WMFqy3i2h2G6Y6ZXrkNvLkhlkIHKAnOuSDzTIpqh5RHcjXgk
+ ls6YSQrUXtnwbA7b2/iZP50+mm76imZKTNrQi5DooZ/r05IPtrNsPiiYMad5bmnx4vG+KeXK+9
+ fBbH3OecRCNkUKXUoM8jsFP3u0GZKk+whoo/gCwAC00WKIWWKNZA/M8vwCSQWOhIwEAAA==
+X-Change-ID: 20261221-b4-msm8937-venus-56a809566afd
+To: Bryan O'Donoghue <bod@kernel.org>, 
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>, 
+ Devon Openheim <devopenm@proton.me>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798098618; l=5945;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=0n8B/F/miNuo9dn3oQdaJYp5duJmdk8oKRJIHTOauqE=;
+ b=/r3iWextf2m5KoBN4RiCj9axCDd7bMAMM6POiqpZf2niERQiBiIRPekLwvcpHjK23EH4FjSCQ
+ Zsl73kNRZNWBrHZzSsKdWnLWhZSrSn5snO4ZQrw9rIdpelNYAuTRUuA
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
 
-The VPU981 AV1 decoder advances AV1_INPUT_STREAM to the 16-byte-aligned
-first tile offset, but programs the stream and buffer lengths from the
-unadjusted source plane. The tile offsets and sizes also reach hardware
-without being checked against the payload.
+This series adds Venus hardware video encode and decode support for
+Qualcomm MSM8937:
 
-Validate each tile range against the payload and derive both programmed
-lengths from the adjusted input address. KUnit coverage checks a valid
-aligned window and rejects invalid offsets, sizes, payload lengths, and
-ordering.
+1. Document the qcom,msm8937-venus devicetree binding schema.
+2. Guard vdec_power_v3() and venc_power_v3() against pulsing wrapper
+   power control when vcodec0_clks / vcodec1_clks are unused.
+3. Wire up opp_pmdomain and device tree OPP table registration in
+   core_get_v1(), restore the lowest OPP vote before enabling domains
+   and clocks on POWER_ON in core_power_v1(), and drop the vote after
+   disabling clocks and domains on POWER_OFF.
+4. Add MSM8937 frequency, bandwidth, and resource tables using
+   HFI_VERSION_3XX, the "cx" OPP power domain, and the default
+   qcom/venus-3.0/venus.mbn firmware in the venus driver.
+5. Switch iommu-ctx@16000 (VENUS_NS) to qcom,msm-iommu-v1-sec so
+   qcom_iommu_sec_ptbl_init() runs before PAS authentication.
+6. Add the disabled-by-default video-codec@1d00000 node (with the
+   RPMPD_VDDCX "cx" power domain) and OPP table to msm8937.dtsi.
 
-Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
+Runtime dependency: this series depends at runtime on the separate
+gcc-msm8917 clock fix series (clk: qcom: gcc-msm8917: fix Venus
+vcodec0 clock configuration) authored by Barnabás Czémán, which fixes
+the vcodec0_clk_src parent map and marks gcc_venus0_core0_vcodec0_clk
+with BRANCH_HALT_SKIP:
+
+https://patch.msgid.link/20261221-b4-gcc-msm8917-venus-clks-v1-0-3ce1fb96cab8@proton.me
+
+Tested on Motorola Moto G5S (motorola-montana, MSM8937) running Linux
+7.4.0 with the separate gcc-msm8917 clock fixes applied:
+- Default qcom/venus-3.0/venus.mbn firmware and 4 MiB venus_mem region
+  initialized cleanly with iommu sec page table size 135168.
+- /dev/video0 (encoder) and /dev/video1 (decoder) registered cleanly
+  with unpatched mainline hfi_parser.c.
+- mpv --hwdec=v4l2m2m-copy decoded 720p30 H.264 cleanly to EOF with
+  zero Venus, HFI, or IOMMU errors in dmesg.
+
+Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
-Tested: Hantro AV1 input KUnit: 5/5 under QEMU; W=1 Verisilicon and
-full x86_64 builds; checkpatch; git apply --check. No physical VPU981
-hardware was available.
-Verification summary: https://gist.github.com/shaos26/17a6aeaa7082eb8111f61285fbc7dff7
+Changes in v3:
+- Split v2 patch 2 into two patches: the vdec_power_v3() /
+  venc_power_v3() clock presence guard (patch 2) and opp_pmdomain /
+  OPP table / core_power_v1() support (patch 3).
+- In patch 3 (pm_helpers.c): drop the OPP performance state vote after
+  core_clks_disable() and vcodec_domains_disable() on POWER_OFF, and
+  restore the lowest enabled OPP vote via dev_pm_opp_find_freq_ceil()
+  and dev_pm_opp_set_rate() before enabling vcodec domains and clocks
+  on POWER_ON (dropping it in the error unwind path on failure).
+- In patch 3 (pm_helpers.c): simplify core_get_v1() to call
+  devm_pm_opp_of_add_table() directly without a dynamic OPP fallback
+  (PD_FLAG_REQUIRED_OPP guarantees operating-points-v2 with
+  required-opps is present in DT) and leave core_get_v4() untouched.
+- Add Reviewed-by from Bryan O'Donoghue to patch 4 (MSM8937
+  resources).
+- Split v2 patch 4 into two patches: switch iommu-ctx@16000 to
+  qcom,msm-iommu-v1-sec (patch 5) before adding video-codec@1d00000
+  and venus_opp_table (patch 6).
+- Link to v2: https://patch.msgid.link/20261223-b4-msm8937-venus-v2-0-f29e4eb6e7ec@proton.me
 
-drivers/media/platform/verisilicon/Kconfig         |   11 ++
- drivers/media/platform/verisilicon/Makefile        |    2 
- drivers/media/platform/verisilicon/hantro_av1.c    |   31 ++++++
- drivers/media/platform/verisilicon/hantro_av1.h    |   10 ++
- .../media/platform/verisilicon/hantro_av1_test.c   |  104 ++++++++++++++++++++
- .../verisilicon/rockchip_vpu981_hw_av1_dec.c       |   37 ++++---
- 6 files changed, 178 insertions(+), 17 deletions(-)
+Changes in v2:
+- Add a prep patch in pm_helpers.c to wire up opp_pmdomain attachment
+  and OPP table registration in core_get_v1() (extracting
+  core_opp_table_get() from core_get_v4()), drop the performance state
+  vote on power-off in core_power_v1(), and clean up dynamically added
+  OPPs on error or remove via dev_pm_opp_remove_all_dynamic() and
+  devm_add_action_or_reset().
+- Guard vdec_power_v3() and venc_power_v3() to return 0 without pulsing
+  WRAPPER_VDEC_VCODEC_POWER_CONTROL / WRAPPER_VENC_VCODEC_POWER_CONTROL
+  when vcodec_clks_num is 0 or vcodec0_clks[0] / vcodec1_clks[0] is
+  NULL (single-core SoCs declaring vcodec0_core in vcodec_clks).
+- Add the "cx" (RPMPD_VDDCX) power domain to qcom,msm8937-venus.yaml,
+  msm8937_res (.opp_pmdomain / .opp_pmdomain_num), and msm8937.dtsi.
+- Reorder properties, required, and examples in
+  qcom,msm8937-venus.yaml into canonical DT order.
+- Drop Krzysztof Kozlowski's v1 Reviewed-by tag from patch 1
+  (qcom,msm8937-venus.yaml) because v2 adds the cx power domain
+  (maxItems: 2 -> 3) and reorders properties.
+- Update msm8937_freq_table, msm8937_bw_table_enc, and
+  msm8937_bw_table_dec in core.c per Barnabás Czémán's review of v1
+  patch 2/3: compute worst-case encoding loads as floor(freq / 2316)
+  from downstream qcom,profile-enc (rather than 0, since load_scale_v1()
+  pins any non-zero load to 360 MHz when loads are 0), replace the
+  qcm2290-derived bandwidth tables with the downstream MSM8937 tables
+  sorted descending (moving 72000 before 48600 so mbs_to_bw() selects
+  VGA60 accurately), and zero the 10-bit bandwidth columns (10-bit is
+  unsupported on MSM8937).
+- Note on gcc_venus0_core0_vcodec0_clk HW_CTRL warning: already handled
+  by the BRANCH_HALT_SKIP fix in the linked gcc-msm8917 clock fix
+  series (Series 1).
+- Link to v1: https://patch.msgid.link/20261222-b4-msm8937-venus-v1-0-269c86b48b28@proton.me
 
-diff --git a/drivers/media/platform/verisilicon/Kconfig b/drivers/media/platform/verisilicon/Kconfig
-index 3272a24db71d2..99c0062447181 100644
---- a/drivers/media/platform/verisilicon/Kconfig
-+++ b/drivers/media/platform/verisilicon/Kconfig
-@@ -68,3 +68,14 @@ config VIDEO_HANTRO_STM32MP25
- 	default y
- 	help
- 	  Enable support for STM32MP25 SoCs.
-+
-+config VIDEO_HANTRO_AV1_KUNIT_TEST
-+	bool "KUnit tests for Hantro AV1 input validation" if !KUNIT_ALL_TESTS
-+	depends on KUNIT
-+	depends on VIDEO_HANTRO=y
-+	default KUNIT_ALL_TESTS
-+	help
-+	  Verify validation of userspace-provided AV1 tile offsets and sizes.
-+	  Reject tile ranges that extend beyond the compressed input payload.
-+	  Check the input DMA window derived from a valid tile group.
-+	  These tests run without a Rockchip VPU.
-diff --git a/drivers/media/platform/verisilicon/Makefile b/drivers/media/platform/verisilicon/Makefile
-index a1dd6c2d29be3..682156bb3f430 100644
---- a/drivers/media/platform/verisilicon/Makefile
-+++ b/drivers/media/platform/verisilicon/Makefile
-@@ -43,3 +43,5 @@ hantro-vpu-$(CONFIG_VIDEO_HANTRO_SUNXI) += \
- 
- hantro-vpu-$(CONFIG_VIDEO_HANTRO_STM32MP25) += \
- 		stm32mp25_vpu_hw.o
-+
-+obj-$(CONFIG_VIDEO_HANTRO_AV1_KUNIT_TEST) += hantro_av1_test.o
-diff --git a/drivers/media/platform/verisilicon/hantro_av1.c b/drivers/media/platform/verisilicon/hantro_av1.c
-index 2e79de145f484..523027d7e2111 100644
---- a/drivers/media/platform/verisilicon/hantro_av1.c
-+++ b/drivers/media/platform/verisilicon/hantro_av1.c
-@@ -428,6 +428,37 @@ int hantro_av1_prepare_run(struct hantro_ctx *ctx)
- 	return hantro_av1_tiles_reallocate(ctx);
- }
- 
-+int hantro_av1_input(const struct v4l2_ctrl_av1_tile_group_entry *entries,
-+		     unsigned int num_tiles, u32 src_len, u32 src_buf_len,
-+		     struct hantro_av1_input_buffer *params)
-+{
-+	u32 first_offset, offset;
-+	unsigned int i;
-+
-+	if (!entries || !num_tiles || !params || src_len > src_buf_len)
-+		return -EINVAL;
-+
-+	first_offset = entries[0].tile_offset;
-+	if (first_offset >= src_len)
-+		return -EINVAL;
-+
-+	for (i = 0; i < num_tiles; i++) {
-+		u32 tile_offset = entries[i].tile_offset;
-+
-+		if (tile_offset < first_offset || tile_offset > src_len ||
-+		    entries[i].tile_size > src_len - tile_offset)
-+			return -EINVAL;
-+	}
-+
-+	offset = first_offset & ~0xf;
-+	params->offset = offset;
-+	params->start_bit = (first_offset & 0xf) * 8;
-+	params->stream_len = src_len - offset;
-+	params->buffer_len = src_buf_len - offset;
-+
-+	return 0;
-+}
-+
- static int hantro_av1_get_msb(u32 n)
- {
- 	if (n == 0)
-diff --git a/drivers/media/platform/verisilicon/hantro_av1.h b/drivers/media/platform/verisilicon/hantro_av1.h
-index d91c814eefcb6..7cf02a9540d13 100644
---- a/drivers/media/platform/verisilicon/hantro_av1.h
-+++ b/drivers/media/platform/verisilicon/hantro_av1.h
-@@ -8,6 +8,13 @@
- #define MAX_FRAME_DISTANCE	31
- #define AV1DEC_MAX_PIC_BUFFERS	24
- 
-+struct hantro_av1_input_buffer {
-+	u32 offset;
-+	u32 start_bit;
-+	u32 stream_len;
-+	u32 buffer_len;
-+};
-+
- #define SCALE_NUMERATOR 8
- #define SUPERRES_SCALE_DENOMINATOR_MIN (SCALE_NUMERATOR + 1)
- 
-@@ -47,6 +54,9 @@ size_t hantro_av1_chroma_size(struct hantro_ctx *ctx);
- void hantro_av1_exit(struct hantro_ctx *ctx);
- int hantro_av1_init(struct hantro_ctx *ctx);
- int hantro_av1_prepare_run(struct hantro_ctx *ctx);
-+int hantro_av1_input(const struct v4l2_ctrl_av1_tile_group_entry *entries,
-+		     unsigned int num_tiles, u32 src_len, u32 src_buf_len,
-+		     struct hantro_av1_input_buffer *params);
- void hantro_av1_set_global_model(struct hantro_ctx *ctx);
- int hantro_av1_tile_log2(int target);
- int hantro_av1_get_dist(struct hantro_ctx *ctx, int a, int b);
-diff --git a/drivers/media/platform/verisilicon/hantro_av1_test.c b/drivers/media/platform/verisilicon/hantro_av1_test.c
-new file mode 100644
-index 0000000000000..836c5aefde7a5
---- /dev/null
-+++ b/drivers/media/platform/verisilicon/hantro_av1_test.c
-@@ -0,0 +1,104 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <linux/module.h>
-+#include <kunit/test.h>
-+
-+#include "hantro.h"
-+#include "hantro_av1.h"
-+
-+static void hantro_av1_input_buffer_params_test(struct kunit *test)
-+{
-+	struct v4l2_ctrl_av1_tile_group_entry entries[] = {
-+		{ .tile_offset = 19, .tile_size = 20 },
-+		{ .tile_offset = 64, .tile_size = 64 },
-+	};
-+	struct hantro_av1_input_buffer params;
-+	int ret;
-+
-+	ret = hantro_av1_input(entries, ARRAY_SIZE(entries), 128, 256, &params);
-+
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, params.offset, (u32)16);
-+	KUNIT_EXPECT_EQ(test, params.start_bit, (u32)24);
-+	KUNIT_EXPECT_EQ(test, params.stream_len, (u32)112);
-+	KUNIT_EXPECT_EQ(test, params.buffer_len, (u32)240);
-+}
-+
-+static void hantro_av1_input_buffer_offset_test(struct kunit *test)
-+{
-+	struct v4l2_ctrl_av1_tile_group_entry entry = {
-+		.tile_offset = 129,
-+		.tile_size = 1,
-+	};
-+	struct hantro_av1_input_buffer params;
-+	int ret;
-+
-+	ret = hantro_av1_input(&entry, 1, 128, 256, &params);
-+	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
-+
-+	entry.tile_offset = 128;
-+	entry.tile_size = 0;
-+	ret = hantro_av1_input(&entry, 1, 128, 256, &params);
-+	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
-+}
-+
-+static void hantro_av1_input_buffer_size_test(struct kunit *test)
-+{
-+	struct v4l2_ctrl_av1_tile_group_entry entry = {
-+		.tile_offset = 96,
-+		.tile_size = 33,
-+	};
-+	struct hantro_av1_input_buffer params;
-+	int ret;
-+
-+	ret = hantro_av1_input(&entry, 1, 128, 256, &params);
-+	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
-+}
-+
-+static void hantro_av1_input_buffer_group_test(struct kunit *test)
-+{
-+	struct v4l2_ctrl_av1_tile_group_entry entries[] = {
-+		{ .tile_offset = 16, .tile_size = 32 },
-+		{ .tile_offset = 120, .tile_size = 9 },
-+	};
-+	struct hantro_av1_input_buffer params;
-+	int ret;
-+
-+	ret = hantro_av1_input(entries, ARRAY_SIZE(entries), 128, 256, &params);
-+	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
-+
-+	ret = hantro_av1_input(entries, ARRAY_SIZE(entries), 256, 128, &params);
-+	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
-+}
-+
-+static void hantro_av1_input_buffer_order_test(struct kunit *test)
-+{
-+	struct v4l2_ctrl_av1_tile_group_entry entries[] = {
-+		{ .tile_offset = 32, .tile_size = 8 },
-+		{ .tile_offset = 31, .tile_size = 1 },
-+	};
-+	struct hantro_av1_input_buffer params;
-+	int ret;
-+
-+	ret = hantro_av1_input(entries, ARRAY_SIZE(entries), 128, 256, &params);
-+	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
-+}
-+
-+static struct kunit_case hantro_av1_test_cases[] = {
-+	KUNIT_CASE(hantro_av1_input_buffer_params_test),
-+	KUNIT_CASE(hantro_av1_input_buffer_offset_test),
-+	KUNIT_CASE(hantro_av1_input_buffer_size_test),
-+	KUNIT_CASE(hantro_av1_input_buffer_group_test),
-+	KUNIT_CASE(hantro_av1_input_buffer_order_test),
-+	{}
-+};
-+
-+static struct kunit_suite hantro_av1_test_suite = {
-+	.name = "hantro-av1-input",
-+	.test_cases = hantro_av1_test_cases,
-+};
-+
-+kunit_test_suite(hantro_av1_test_suite);
-+
-+MODULE_DESCRIPTION("KUnit tests for Hantro AV1 input validation");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-index f143df99cdb50..f3183e256793e 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-@@ -1323,29 +1323,19 @@ static void rockchip_vpu981_av1_dec_set_parameters(struct hantro_ctx *ctx)
- 
- static void
- rockchip_vpu981_av1_dec_set_input_buffer(struct hantro_ctx *ctx,
--					 struct vb2_v4l2_buffer *vb2_src)
-+						 struct vb2_v4l2_buffer *vb2_src,
-+						 const struct hantro_av1_input_buffer *input)
- {
--	struct hantro_av1_dec_hw_ctx *av1_dec = &ctx->av1_dec;
--	struct hantro_av1_dec_ctrls *ctrls = &av1_dec->ctrls;
--	const struct v4l2_ctrl_av1_tile_group_entry *group_entry =
--	    ctrls->tile_group_entry;
- 	struct hantro_dev *vpu = ctx->dev;
- 	dma_addr_t src_dma;
--	u32 src_len, src_buf_len;
--	int start_bit, offset;
- 
- 	src_dma = vb2_dma_contig_plane_dma_addr(&vb2_src->vb2_buf, 0);
--	src_len = vb2_get_plane_payload(&vb2_src->vb2_buf, 0);
--	src_buf_len = vb2_plane_size(&vb2_src->vb2_buf, 0);
--
--	start_bit = (group_entry[0].tile_offset & 0xf) * 8;
--	offset = group_entry[0].tile_offset & ~0xf;
- 
--	hantro_reg_write(vpu, &av1_strm_buffer_len, src_buf_len);
--	hantro_reg_write(vpu, &av1_strm_start_bit, start_bit);
--	hantro_reg_write(vpu, &av1_stream_len, src_len);
-+	hantro_reg_write(vpu, &av1_strm_buffer_len, input->buffer_len);
-+	hantro_reg_write(vpu, &av1_strm_start_bit, input->start_bit);
-+	hantro_reg_write(vpu, &av1_stream_len, input->stream_len);
- 	hantro_reg_write(vpu, &av1_strm_start_offset, 0);
--	hantro_write_addr(vpu, AV1_INPUT_STREAM, src_dma + offset);
-+	hantro_write_addr(vpu, AV1_INPUT_STREAM, src_dma + input->offset);
- }
- 
- static void
-@@ -1377,6 +1367,10 @@ int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
- {
- 	struct hantro_dev *vpu = ctx->dev;
- 	struct vb2_v4l2_buffer *vb2_src;
-+	struct hantro_av1_dec_ctrls *ctrls = &ctx->av1_dec.ctrls;
-+	struct hantro_av1_input_buffer input;
-+	size_t src_len, src_buf_len;
-+	u32 num_tiles;
- 	int ret;
- 
- 	hantro_start_prepare_run(ctx);
-@@ -1391,6 +1385,15 @@ int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
- 		goto prepare_error;
- 	}
- 
-+	num_tiles = (u32)ctrls->frame->tile_info.tile_cols *
-+		ctrls->frame->tile_info.tile_rows;
-+	src_len = vb2_get_plane_payload(&vb2_src->vb2_buf, 0);
-+	src_buf_len = vb2_plane_size(&vb2_src->vb2_buf, 0);
-+	ret = hantro_av1_input(ctrls->tile_group_entry, num_tiles,
-+			       src_len, src_buf_len, &input);
-+	if (ret)
-+		goto prepare_error;
-+
- 	hantro_av1_clean_refs(ctx);
- 	hantro_av1_frame_ref(ctx, vb2_src->vb2_buf.timestamp);
- 
-@@ -1430,7 +1433,7 @@ int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
- 	hantro_reg_write(vpu, &av1_timeout_override_e, 1);
- 
- 	rockchip_vpu981_av1_dec_set_output_buffer(ctx);
--	rockchip_vpu981_av1_dec_set_input_buffer(ctx, vb2_src);
-+	rockchip_vpu981_av1_dec_set_input_buffer(ctx, vb2_src, &input);
- 
- 	hantro_end_prepare_run(ctx);
- 
+---
+Devon Openheim (6):
+      dt-bindings: media: qcom: Document MSM8937 Venus
+      media: venus: pm_helpers: guard v3 vcodec power control when clocks are absent
+      media: venus: pm_helpers: support OPP power domain on v1/v3
+      media: venus: add MSM8937 resources
+      arm64: dts: qcom: msm8937: switch Venus IOMMU context bank to secure mode
+      arm64: dts: qcom: msm8937: add Venus video codec node
+
+ .../bindings/media/qcom,msm8937-venus.yaml         | 106 +++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/msm8937.dtsi              |  50 +++++++++-
+ drivers/media/platform/qcom/venus/core.c           |  68 +++++++++++++
+ drivers/media/platform/qcom/venus/pm_helpers.c     |  46 ++++++++-
+ 4 files changed, 268 insertions(+), 2 deletions(-)
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261221-b4-msm8937-venus-56a809566afd
+
+Best regards,
+--  
+Devon Openheim <devopenm@proton.me>
+
 
