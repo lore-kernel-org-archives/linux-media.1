@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798082949;
-	b=qgdNr2XoEmbuMakT6AD1ye8E05hQmEs+rTTUOu2F704JfptQvg5nzVd4eOmQjG/NTKer
-	 0Yu6FjWI1yPVzjr7tWZXWmAjdSxmRWOkgRX0yMO718dELdNQZOQf0cvmp2utJ6nzRNjrg
-	 CWyMjY6vXTChZXcdjzNKMhMOz48VE6JxE4JST2dmFBIZ8psQuVd/3pPfaBEQdMbWpdZTd
-	 sfRRgWasPzkP0LGzcm4dBCesXMzWhPE9COe4xCyuarv1pprIjo2/cJQYTmJn6VYh0XDwI
-	 PKxsFzbLR5KdsyOGBqemBPPiOjlF1FGEVRddJHntG/8qi6/OTiZYfAA4d2/YI+asZTw==
+	b=zFpFYmeZgRQMtGlyvoMfZ+B8ylUz9NbCoviv0YOrzXgpXFnTX7wLmRt9HWWzucqMINAn
+	 qwMnJQm1iGwxHGdYjSNN+iirOGimnDUbON+NdqHWHSrNiRE3wo39atSzi2udG0RDR/ZGw
+	 kSgKsjc2rTT/oEySfG6PBDYsI1qlkYbqtOWXFt3nZWmNUv6O7ovwU+dr+k8zvTnh5sGSH
+	 tajSAZxXR9/lr2YEukrCI5y3V8RI3xBbF1d0IWkPOsS+TjqZfPiqvvCz5RY1yAcwFdzYe
+	 02rWKH85VUssAqZVyP897GNxDq3HyAazNTcTDiSTr3vVPJ4uzYiuSsXUpvOAm4/cXHA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798082949;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=IieiUp8k3WjG4gMDYUQxPJYF4taJmKZt5utYP22jbAU=;
-	b=MQy6YRFk59nRoD1qYzMGyVSsrm++qhJkSWkaib1KiwsdXjQlOTPdq0DAk6jBohdKqYSz
-	 HEjO72MnyOI2hCUESSh7ROA0gsB2WbflO9XCEgTyqgdKqHz4JgZM18TwB6cmsSiDeTZd/
-	 ogxJAtxb14I7Dw4Xfk+bvq9bizwkXcw9KFIjMZnlhSkcwSXmjooVNfP93ZENUl2Z6wHSj
-	 ELrjylQB1hxVPsDr8j+5sEiTTgzXDVC74e4J860f5hE8sNbnYMefrTXvHX6j5E0VQa8Zr
-	 OjGDthfm8L6JhQU9JrRLqn29icTvJJwC5YlW9BiPKNbsAaMpu1ZErIORbZ7inlpJ+nA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4MmxjjW7xQYCxA/atV4llw2Gjgmz6K2XBXhMOpzdAdI=;
+	b=gZAlRj3Y/C55GBGLXJtF83EqHQujU/5u9YwIpJrzmh4uZIan/xsh5g+GB0zC5nGcz8Up
+	 CwHQpFFwmVt8gz7qVXoktWrO9xoPs/tXWS4qWqjU9pKoOn/5i1Z1pFo0LlMybWs9Y2DUc
+	 h75psrcNT78/kCnqyktKCFxmkb0cypx5DU/Sv2rk01TYcB2MW9s6jJIMPQPJ57hlqk4+f
+	 F4RHVasZAr3EiYOmBmNjf0Ld9Y7tfcWnEkQo2L+S6zmJf9vZIpTEpk1yLuqrQzsvs1Tcx
+	 gwZ67QLyyQQ49R37oSRjfLMSn2aUpzUGfEBt6b9C11GenVqsul3glHXn/eQiY2VXloA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WatyV33x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZgOpe3R;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D750606A334;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6019606A31A;
 	Thu, 24 Dec 2026 03:29:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WatyV33x
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZgOpe3R
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798082949;
-	b=BNUMExj0bV/HkvpopbJcn64qdd+mTGmcpb80A7eP9wxObAJ0uXlih2FPuW555P5iaHDv
-	 YgaQO0VJdzIefw2f8tkfAcJVvN+Oud5+OjpA0TEHB5vvjBBFQ8JVv0tbjpfJxhajWOaZD
-	 K+jCTVI9EjYKDJRXfD7fPFbMiQHIhl6dT0DVEmrKS8NKghp/SWdREsl+hBN93VPBztZFh
-	 TiqVcjlrwoOgvkHouxguYxLiZJLQdt0AuQZwN90Utx4Vh4t4pfwDdWFbFH8pRauedBsXU
-	 XVoBwKqufpIUpxgmeH8J7tQRN20TlBjNWmS3+vStX6nkAU882KeE1CIHZKkUZb6UcMA==
+	b=swSRkacmEF1gADqjJ6oHgquERRWQrcq57cYfgO2bKom8H1szxOHKfQFkpimbQ7M+ZpBc
+	 EZmyy4hyZrc0hpBnIKDxbsNbR7XR23eq1fYkybHlyfUs7G4lMYsInmpCwndzxAHe2/5mI
+	 FSTKVhhAvVxGqM5KkG7Rreo2C+Z8ANpex+BoLYOwsBNgDZrvG+swquyMRKaUlHKjrUGAk
+	 z8yd2/FPS97KIvnAo9EM4WvwLmHiqG5LVLn9IIYxpoEEafbRw71WTcJWm9MIfTxvkgbZB
+	 u/4HFuzS3+aaAj/2qpvgJsJdQk1Bf+NFZ13G0cRWE9BToxbGpgpqnP4ROZ4Iv+BYI9g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798082949;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=IieiUp8k3WjG4gMDYUQxPJYF4taJmKZt5utYP22jbAU=;
-	b=Ak2oCboujL6VNBfm0WbJXe1hBfSf5SNFKqew44jHwaIGpvXJsuDEgK2KHkCQpFmtkiio
-	 mpuzr+brM+dIDlSXySi9aQUXb1f2+h9EPgKphhS1qcHFFw/xlzSqlTXX7k+nfIhpO1e+V
-	 fOCBg6+gKvX2rdFADCpSGyaWBd5YqS7CwmLhDC5Ikfo4xIWPjaHff9uEyJVYRuVljXfLK
-	 XruVLP0NhL1iKSIb5SDEPZZVumi7xjMWwOeubl0396hWXkMnOqUc752o0TR70mug9E1wY
-	 9CEnNCjsAAMH00/GRFz0ChHTckAukC/fC3GKTU8Qq97Icr6Ej2QtwnrGYxueZXFjaTw==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4MmxjjW7xQYCxA/atV4llw2Gjgmz6K2XBXhMOpzdAdI=;
+	b=IeVgxtR/BNmCELfGUvauJppu211vY7j3jLLsanFgqSDAKJLQaOA1CPe1z4mDuGQ6Rw1m
+	 LXXdpcnKd6IijxQ+CgG5ML7qH/0o7mjaGpnTUuBNohrFI2BHUt+YHdUopjpXP5RDhyLd1
+	 eZD3UN+4oHGRyl7IMwqe/g4iQ32kjjV4MIkwt8oD7agjXXLW+PnQYpQADWJfVTdGPrYc8
+	 ThNX0ISKIz6M5JRnTLJg0jbpNSjKR2/ioSWh81EOaudH1S2Mdo63UxeO+lyluTc/p2eUW
+	 iTnxe4RL597S6q2hAnm1gn4yvBMx0K7XyhBBsWUp/IOWdotNJmh/kyhHQSJdwU2337A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 647701F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id A8B5D1F000D9;
 	Thu, 24 Dec 2026 03:29:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798082949;
-	bh=IieiUp8k3WjG4gMDYUQxPJYF4taJmKZt5utYP22jbAU=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=WatyV33xLVin5j+YeHVGMdr0RZVUzAWkT04jcsXoVGjlHy0uSccP1D1sCU0sBXGLO
-	 P/ySqIhADdqNuNRqc+gN1+HTPcLUVKTK6r90b14uwa6hsgechZs49wxXOB5avuH8Nn
-	 YOdCZoNoFGuia2jekHCIF5X7cSTPjSf5Zbq6PPaweSDSRd3bJi8AFNTxzQDBxdmulW
-	 HWFRlBjARRlv7Cln5euBtjUwjZ8r0qs7eUZhwB4RaztW7OUIH/L3z+Su13Gq3M/1EO
-	 tOp1NTLR8XESRyIDXhBMj5nn1MnkzdFeNMVDOBsljdmCC/jh5Ao/SnljmcqHiScoN5
-	 vdpUu2gydzw+g==
+	bh=4MmxjjW7xQYCxA/atV4llw2Gjgmz6K2XBXhMOpzdAdI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DZgOpe3RvNmxZ0aJ782kKW8qMPgpXxBGXtdWm9LUn6LkVsXU9WGi7csGTHgomN8s/
+	 hskG9BWdRiFYIp41R0Vd1WAawvjySkYKeV4vfkB7nGpM8pfvYbRCp5tNfSt3OMDtFL
+	 mI9omzMe1DEqVfCYDR3dDTluXTGW+WU2a+HNiD3p7RYx6Oby39o3yuqY+flwp3UmNE
+	 jv9O1pb7H9RO7Lq89H23bq7hY56ZaXIO2hx6x1Y/rMQu3yJvrj6d9X8tciSjXbgG+t
+	 Pt0EKSo1VbDiCRVQ7xBBo+mFkBjB31k/rMbbcBTkj2a8lwIWUqVuceX89IHJigFoyj
+	 KQdDZ1p/n/AxQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E9EB1572FC;
-	Thu, 24 Dec 2026 03:29:07 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3ADAB57313;
+	Thu, 24 Dec 2026 03:29:08 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Subject: [PATCH v2 0/4] media: i2c: dw9807-vcm: Add DW9808 support and
- power supplies
-Date: Thu, 24 Dec 2026 03:29:04 +0000
-Message-Id: <20261224-b4-dw9808-v2-0-bd526d8a1176@enser.io>
+Date: Thu, 24 Dec 2026 03:29:05 +0000
+Subject: [PATCH v2 1/4] media: dt-bindings: dongwoon,dw9807-vcm: Add DW9808
+ and supplies
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02PwQ6CMAyGX4X0bJUuTIYn38NwYKPIPAyzIWII7
- +4GMfH4tX++9l8gsLcc4JIt4HmywQ4ugjhkYPrG3RltGxlELs4kSKEusH1XKldYKRJl2UqqlIC
- Yf3ru7Ly5bvXO4aUfbMYkSAndBEbtG2f6NEp4cjyPuNsFpVBvwzj4z/bRREkGv/Xf8YkwR0nS5
- B3JQhq+sotVjnaAel3XL0s4lf7YAAAA
-X-Change-ID: 20261218-b4-dw9808-981277d51982
+Message-Id: <20261224-b4-dw9808-v2-1-bd526d8a1176@enser.io>
+References: <20261224-b4-dw9808-v2-0-bd526d8a1176@enser.io>
+In-Reply-To: <20261224-b4-dw9808-v2-0-bd526d8a1176@enser.io>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Mauro Carvalho Chehab <mchehab@kernel.org>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -99,84 +95,110 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082947; l=3361;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082947; l=2792;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=WTfJh6sLVnvBIMAHz19NEwo9EtGkSrj9nIeP73tQ2vI=;
- b=kAzqjlWl248/m7S2oefAlrJx+xGMguw++e1WmW7PAplcYPOQ+diH4VZxPMj/YXyZHcYxKitUR
- vGM/Y3QCxlhC9jXgXP4CHghtGmfSFCXov/z4n4w9OJnKkkyF3dUjpuc
+ bh=HPXjnXaKoarSb/yQI1vrN4rDVZVWS2m/eRev+bPm/UU=;
+ b=BLAOnt73cmDSv5u23wTbhZklIbnRilHQtxAj4OqO7vW+hT0/wwkVDDp5IvAzu9Lp0NdWAMhdg
+ CjAhMBt2Kp/Ah9W78PEuNAnPBPVuKSpHj5UdwEJoMmcKtIRnIULS1uf
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
 X-Original-From: Erik Peterson <emcp@enser.io>
 Reply-To: emcp@enser.io
+Content-Transfer-Encoding: 7bit
 
-The Dongwoon DW9808 lens actuator in the rear cameras of the Samsung
-Galaxy Tab S6 (SM8150) and Tab S7+ (SM8250) uses the DW9807 register
-interface. It also has a ring (SAC) drive mode, which the DW9807 register
-map already describes (MODE 0x06, RESONANCE 0x07) but the driver never
-set up. On both tablets the actuator's supplies are switched and shared
-with the camera sensor, and the driver never turns them on.
+From: Erik Peterson <emcp@enser.io>
 
-Patch 1 adds the DW9808 compatible, with dongwoon,dw9807-vcm as its
-fallback, and the vdd and vio supplies (required for the DW9808).
-Patch 2 makes probe power the device up only when runtime PM will not
-(an ACPI device in D0, or CONFIG_PM=n), as dw9768 does, and fixes remove
-to match. Patch 3 lets the driver manage the supplies. Patch 4 adds the
-DW9808 ring-mode setup.
+The DW9808 is a voice coil lens driver programmed through the DW9807
+registers: CTL, the 10-bit DAC in MSB/LSB and STATUS at the same
+addresses. Add it with "dongwoon,dw9807-vcm" as the fallback, so that
+a driver that knows only the DW9807 still binds and drives the lens.
 
-Tested on a Galaxy Tab S7+ (next-20261218 kernel; this series' driver
-loaded as a module):
+Also document the core and I/O supplies. The part does not work without
+them. They are required for the DW9808. For "dongwoon,dw9807-vcm" alone
+they stay optional, because its users so far are ACPI systems that
+describe no supplies in DT.
 
- - The lens binds and stays runtime-suspended with both rails off; it
-   powers up on open, focus_absolute 0 to 768 reads back, and it is
-   suspended with the rails off again after close, 20 times in a row.
- - A focus sweep on the rear camera gives a single sharpness peak, 5.7
-   times the minimum. Alternating between two focus positions gives the
-   same 2.6x ratio four times in a row.
- - With the board's compatible reduced to the fallback alone, the driver
-   uses the DW9807 sequence (no ring setup on the bus) and the lens still
-   moves the same way: one peak, 5.5x.
- - s2idle with the lens suspended: no errors, the lens resumes suspended.
+On the Samsung Galaxy Tab S6 and Tab S7+ the two rails are switched and
+shared with the rear camera sensor, and they are off whenever the sensor
+is powered down.
 
-Not tested: a board without the supplies (the ACPI users of the
-DW9807), and the DW9807 itself.
-
+Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
-Changes in v2:
-- Patch 1: dongwoon,dw9808 now falls back to dongwoon,dw9807-vcm. vdd
-  and vio are required for the DW9808 and stay optional for the DW9807,
-  whose users are ACPI. The ring-mode description is corrected. (Conor,
-  Sashiko)
-- Patch 2 is new: probe and remove follow the dw9768 pattern for
-  CONFIG_PM=n and ACPI, remove unregisters the subdev before powering
-  down, a focus write while suspended is only stored, and the PM ops use
-  DEFINE_RUNTIME_DEV_PM_OPS() and pm_ptr(). (Sashiko)
-- Patch 3: the supplies come from devm_regulator_get(), so there is no
-  optional or vio-only corner, and a failed power-down write no longer
-  fails runtime suspend. (Conor, Sashiko)
-- Patch 4: DW9808 writes go through i2c_smbus_write_byte_data(), so a
-  short write is an error. A failed ring setup powers the chip down
-  before the supplies are cut. Probe runs the setup when it powers the
-  device up. (Sashiko)
-- Dropped the AI-assistance paragraph. (Conor)
-- Link to v1: https://lore.kernel.org/r/20261221-b4-dw9808-v1-0-515c0f1545ce@enser.io
+ .../bindings/media/i2c/dongwoon,dw9807-vcm.yaml    | 35 ++++++++++++++++++++--
+ 1 file changed, 32 insertions(+), 3 deletions(-)
 
----
-Erik Peterson (4):
-      media: dt-bindings: dongwoon,dw9807-vcm: Add DW9808 and supplies
-      media: i2c: dw9807-vcm: Power up in probe without runtime PM
-      media: i2c: dw9807-vcm: Add power supplies
-      media: i2c: dw9807-vcm: Add DW9808 support
+diff --git a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.yaml b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.yaml
+index aae246ca3fcf..e2483daac536 100644
+--- a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.yaml
++++ b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.yaml
+@@ -5,26 +5,48 @@
+ $id: http://devicetree.org/schemas/media/i2c/dongwoon,dw9807-vcm.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Dongwoon Anatech DW9807 voice coil lens driver
++title: Dongwoon Anatech DW9807 and DW9808 voice coil lens drivers
+ 
+ maintainers:
+   - Sakari Ailus <sakari.ailus@linux.intel.com>
+ 
+ description: |
+   DW9807 is a 10-bit DAC with current sink capability. It is intended for
+-  controlling voice coil lenses.
++  controlling voice coil lenses. DW9808 is programmed through the same
++  registers.
+ 
+ properties:
+   compatible:
+-    const: dongwoon,dw9807-vcm
++    oneOf:
++      - const: dongwoon,dw9807-vcm
++      - items:
++          - const: dongwoon,dw9808
++          - const: dongwoon,dw9807-vcm
+ 
+   reg:
+     maxItems: 1
+ 
++  vdd-supply:
++    description: Core supply.
++
++  vio-supply:
++    description: I2C I/O supply.
++
+ required:
+   - compatible
+   - reg
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: dongwoon,dw9808
++    then:
++      required:
++        - vdd-supply
++        - vio-supply
++
+ additionalProperties: false
+ 
+ examples:
+@@ -37,5 +59,12 @@ examples:
+             compatible = "dongwoon,dw9807-vcm";
+             reg = <0x0e>;
+         };
++
++        lens@c {
++            compatible = "dongwoon,dw9808", "dongwoon,dw9807-vcm";
++            reg = <0x0c>;
++            vdd-supply = <&vreg_cam_vaf>;
++            vio-supply = <&vreg_cam_vio>;
++        };
+     };
+ ...
 
- .../bindings/media/i2c/dongwoon,dw9807-vcm.yaml    |  35 ++-
- drivers/media/i2c/dw9807-vcm.c                     | 275 ++++++++++++++++-----
- 2 files changed, 244 insertions(+), 66 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261218-b4-dw9808-981277d51982
-
-Best regards,
---  
-Erik Peterson <emcp@enser.io>
+-- 
+2.56.1
 
 
