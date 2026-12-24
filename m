@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798111269;
-	b=4F5tv7bKmvrmeOxiBeiwIdNPrdGVq2wqtvIBDSCpuKQmWTEeUNNQ5M5D7o13l5OCzti3
-	 e3ajmQvpmsWTwdJTfCw2T7Aj6KxaXDPifUTN33eMXls9IeDP/IXZ/p8LrbA7SgshgbIVo
-	 /XJhmjOGKHvOUAnzpURGaAIU7WCctvo+X92OkEVS/xWJkL2mV7uDulkyBSS9RNaObN1ru
-	 M/Vk6O7ctCQ9Ge2qrV2aMWxhnCTTzBDrGM0RvNv3XWk0fAGpI6rw1woDAKp8uoIFK3QYy
-	 tH77Q+BJ3RzDKqK1VNRAF9vrwdxAHtgMlEAIu8xcQplIlllaHt+ByDldaw1nqKaka9w==
+	t=1798111640;
+	b=pqi5WGgGatDBLrsTGJgRxIOcig0NHLz8ezb2J+s4g0JS4akjNEz4pubuA+WuOHbhjdH3
+	 BTntoAEgE1wSKIuGEncZPv/w4/idtoe02+lJkZNcb0Jol+pA0umtdWhVSuLtRcqReI67f
+	 Sgc4Es/Wr5rvqqnAPMhkeMaOJqt6cOdXNuVeGAMy2R+2oJnq2sABzy9O3kslbfujWAt2Q
+	 6alhZOtrUW2OlrKz75P8qZR/j3qCZsiGPuq21LBHVlxlMIwRlH16pRNoAL5C84O2s31GR
+	 dbZH/iY+pi63pUPF5mIb9kWlsB2IAa9xvgVU/iZ5NGUtwZGbs/4IiJaEFTH66DD8bGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798111269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798111640;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=avfBidjeKBiiYibOGaxUARwqhOfPvguwyXG1KfNDe7E=;
-	b=j3R1DZCsa/xyiScenSPcnr/wd1wH8Ch+TKm2bkSan73qiEm8J1s5pKlRDJ0KTYv1fb+t
-	 2Coo0fYt9qZPc4bg+IfhxRO+0xw06vBxzds1ATFcrvGms+ZSgQ/hlh48D56OuS2xhNRrF
-	 Axc9zPegOQnRRyFjJd8bz67QfL+bi76YSC4GGisoRAT7ghlnHc+bWFKXe1pdouhGPb53U
-	 Kk8+7pKT08lr682yvBvnxiAl5dD5Aecs+IwQ8QWDMJ6Np5/Vu8BVfEuXZqXTem3qEWYOA
-	 BnPlf2e3tcDh8feh56Z9lYVttYv64PYYLThFkEERVS29q7Vph+pG1BcLk5OpzfbLDyA==
+	bh=toKv+jsNmEZz4rLa6HJySPXittcMtp6/+qoWSv+d5Ts=;
+	b=l8NL/fTR3/sP2wuhXaQTQKSjtQYlja37GwseFaYTJIr3MEtFnPRxs/nS09c2Z1wxrt2m
+	 MXMb3oCQ8RVC1Iqm7eyXZH4cLqAprB/Te0WVIxBFy7F7lmM+aDyv1Re7Jlyf5hC7XNAdD
+	 GCd9vA/JIaOkFZxvis0ZpVDumVLpKbH4JRFKdJxoVzXx2b18LRkVP8wf0vqCasepeY5j0
+	 lgcin28OHTYDP47R7bqSLjj7wJu/9d74gVV98DT4nBwJGjAPDkS4syaYb513WwFWCvIuI
+	 IciSFminc35DVN+7lTn64M5MT4LtfU/xqUqVkZkV0U7oxJwp2W1DVabfpDxdr2YHlew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jI600cal;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nOlMJOLl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78108606A334;
-	Thu, 24 Dec 2026 11:21:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4985606A31A;
+	Thu, 24 Dec 2026 11:27:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jI600cal
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60B9B1F000DA;
-	Thu, 24 Dec 2026 11:21:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nOlMJOLl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AABC1F000D9;
+	Thu, 24 Dec 2026 11:27:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798111269;
-	bh=avfBidjeKBiiYibOGaxUARwqhOfPvguwyXG1KfNDe7E=;
+	s=k20260515; t=1798111640;
+	bh=toKv+jsNmEZz4rLa6HJySPXittcMtp6/+qoWSv+d5Ts=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jI600calUk8D1j9MhL2khprE00PDLVlAFBpphRcaSC10KW8/jW8y6Jp9y1E6FL9KK
-	 2UoJcXj7zzmD8/IVAuhAxFGvinwsOWbPUs9OIx0OfQkPdl3Y+TqgUyxFA7fzo2roMj
-	 cx4o9LB9I+OWSYAhC40uShjBAbg9Oeqzvdalyn4iDqVztc2knQeqP0dWtO0igFcpFG
-	 wTRxgCnblb3+9qgL9jO+y2VD/9blIyzjFN2xcdL3lU8NSiqoHd5Isk6Rgds31HuWXb
-	 Mc8uxlT77X3hCQDGCoIiPrGIh6lC/Bp/lCeXotZKVgDCpyPWQu2BsuVagZmjHjCh0Z
-	 Vezr/k06RSyEA==
-Message-ID: <f0dbd9a3-a0fd-428b-92fa-8620e7ddf536@kernel.org>
-Date: Thu, 24 Dec 2026 13:21:03 +0200
+	b=nOlMJOLlVOdXLtBn7egysXqMMubCmk8J50w+QlCLGYa0Bq1s7QdnuGG4fcBGPwUvO
+	 tw4alk7mU057s5IePpzftxQxlye+8UFBhsPFjZDWPOsc2CZ+epaPFZWcA3MFtfCKxf
+	 e/VSBiw6vF6d9zhEO4nvr3t2LcE5YfjZZeTXVEEUawdMDIf/nuN+ciSRUbXSTER/md
+	 VzfcOdYE8w/TIM2+cu2m1bEjaJoZg7so56e6E0x2g2NXDWN2AwO5mt42gZZYu0lIcv
+	 VJBlnNiY98BPh6K57Nd/JRkIhdKk+mPyra9/tQuFpLT5KEXhn+qNbe7o5VDri/humB
+	 yzQvR9BnwnYQA==
+Message-ID: <1c9ac1d9-b0c4-4832-ab7d-6c6579d8766f@kernel.org>
+Date: Thu, 24 Dec 2026 13:27:16 +0200
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -52,111 +52,95 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 02/14] media: microchip-isc: set SAM9X7 maximum
- resolution per SoC
+Subject: Re: [PATCH v2 04/14] media: microchip-isc: keep WB on SAMA7G5 Bayer
+ output
 To: Balakrishnan Sambath <balakrishnan.s@microchip.com>
 Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
  mchehab@kernel.org, conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org
 References: <20261223130545.696994-1-balakrishnan.s@microchip.com>
  <20261223130555.697160-1-balakrishnan.s@microchip.com>
+ <20261223130555.697160-3-balakrishnan.s@microchip.com>
 From: Eugen Hristev <ehristev@kernel.org>
 Content-Language: en-US
-In-Reply-To: <20261223130555.697160-1-balakrishnan.s@microchip.com>
+In-Reply-To: <20261223130555.697160-3-balakrishnan.s@microchip.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/23/26 15:05, Balakrishnan Sambath wrote:
-> SAM9X7 tops out at 2560x1920, SAMA7G5 at 3264x2464. Take the limits from
-> of_device_get_match_data(). of_machine_is_compatible() only checks the
-> root node.
-
-My feeling is that in here you are doing more than that, you are adding
-support for sam9x7 .
-You are only mentioning fixing the maximum resolution, but in fact
-adding a new compatible.
-Do this in increment steps : prepare the match_data for sama7g5, and
-then you can add the new sam9x7 with the new data.
-
-
-By the way, why do you even write about of_machine_is_compatible() ? is
-this function even used in your patch or the driver ?
-
-Eugen
-
+> Set bits_pipeline to WB_ENABLE only for raw formats in
+> isc_sama7g5_adapt_pipeline(). With DPC_BLCENABLE now in
+> ISC_SAMA7G5_PIPELINE, raw formats would otherwise get DPC black level
+> correction too. Y10 is not in the raw format list, so this path does not
+> change it.
+> 
+> Arm the histogram and activate do_wb_ctrl only when WB_ENABLE is set in
+> bits_pipeline, including the AWB auto restart path.
 > 
 > Co-developed-by: Balamanikandan Gunasundar <balamanikandan.gunasundar@microchip.com>
 > Signed-off-by: Balamanikandan Gunasundar <balamanikandan.gunasundar@microchip.com>
 > Signed-off-by: Balakrishnan Sambath <balakrishnan.s@microchip.com>
 > ---
->  .../microchip/microchip-sama7g5-isc.c         | 29 +++++++++++++++----
->  1 file changed, 24 insertions(+), 5 deletions(-)
+>  drivers/media/platform/microchip/microchip-isc-base.c |  7 +++++--
+>  .../media/platform/microchip/microchip-sama7g5-isc.c  | 11 +++++++++++
+>  2 files changed, 16 insertions(+), 2 deletions(-)
 > 
+> diff --git a/drivers/media/platform/microchip/microchip-isc-base.c b/drivers/media/platform/microchip/microchip-isc-base.c
+> index 963d5fd53b58..4cbdc43da715 100644
+> --- a/drivers/media/platform/microchip/microchip-isc-base.c
+> +++ b/drivers/media/platform/microchip/microchip-isc-base.c
+> @@ -316,8 +316,9 @@ static int isc_configure(struct isc_device *isc)
+>  	/*
+>  	 * The current implemented histogram is available for RAW R, B, GB, GR
+>  	 * channels. We need to check if sensor is outputting RAW BAYER
+> +	 * and that the pipeline still has the WB stage.
+>  	 */
+> -	if (isc->ctrls.awb &&
+> +	if (isc->ctrls.awb && (pipeline & WB_ENABLE) &&
+>  	    ISC_IS_FORMAT_RAW(isc->config.sd_format->mbus_code))
+>  		isc_set_histogram(isc, true);
+>  	else
+> @@ -387,7 +388,8 @@ static int isc_start_streaming(struct vb2_queue *vq, unsigned int count)
+>  	spin_unlock_irqrestore(&isc->dma_queue_lock, flags);
+>  
+>  	/* if we streaming from RAW, we can do one-shot white balance adj */
+> -	if (ISC_IS_FORMAT_RAW(isc->config.sd_format->mbus_code))
+> +	if (ISC_IS_FORMAT_RAW(isc->config.sd_format->mbus_code) &&
+> +	    (isc->config.bits_pipeline & WB_ENABLE))
+>  		v4l2_ctrl_activate(isc->do_wb_ctrl, true);
+>  
+>  	return 0;
+> @@ -1539,6 +1541,7 @@ static int isc_s_awb_ctrl(struct v4l2_ctrl *ctrl)
+>  
+>  		/* if we have autowhitebalance on, start histogram procedure */
+>  		if (ctrls->awb == ISC_WB_AUTO &&
+> +		    (isc->config.bits_pipeline & WB_ENABLE) &&
+>  		    vb2_is_streaming(&isc->vb2_vidq) &&
+>  		    ISC_IS_FORMAT_RAW(isc->config.sd_format->mbus_code))
+>  			isc_set_histogram(isc, true);
 > diff --git a/drivers/media/platform/microchip/microchip-sama7g5-isc.c b/drivers/media/platform/microchip/microchip-sama7g5-isc.c
-> index 31a5681fadcf..2f4f69b78b5e 100644
+> index 57cc00c5593f..ade810377413 100644
 > --- a/drivers/media/platform/microchip/microchip-sama7g5-isc.c
 > +++ b/drivers/media/platform/microchip/microchip-sama7g5-isc.c
-> @@ -35,6 +35,7 @@
->  #include <linux/module.h>
->  #include <linux/mutex.h>
->  #include <linux/of.h>
-> +#include <linux/of_device.h>
->  #include <linux/of_graph.h>
->  #include <linux/platform_device.h>
->  #include <linux/pm_runtime.h>
-> @@ -53,8 +54,20 @@
->  #include "microchip-isc-regs.h"
->  #include "microchip-isc.h"
+> @@ -335,6 +335,17 @@ static void isc_sama7g5_config_rlp(struct isc_device *isc)
 >  
-> -#define ISC_SAMA7G5_MAX_SUPPORT_WIDTH   3264
-> -#define ISC_SAMA7G5_MAX_SUPPORT_HEIGHT  2464
-> +struct isc_xisc_data {
-> +	u32 max_width;
-> +	u32 max_height;
-> +};
+>  static void isc_sama7g5_adapt_pipeline(struct isc_device *isc)
+>  {
+> +	const struct isc_format *fmt;
+> +	u32 i;
 > +
-> +static const struct isc_xisc_data isc_sama7g5_data = {
-> +	.max_width = 3264,
-> +	.max_height = 2464,
-> +};
+> +	for (i = 0; i < isc->controller_formats_size; i++) {
+> +		fmt = &isc->controller_formats[i];
+> +		if (fmt->fourcc == isc->try_config.fourcc && fmt->raw) {
+> +			isc->try_config.bits_pipeline = WB_ENABLE;
+
+did you intend to rewrite the bits to all zeros and then set WB ? or
+maybe you wanted just to enable WB ?
+
+> +			return;
+> +		}
+> +	}
 > +
-> +static const struct isc_xisc_data isc_sam9x7_data = {
-> +	.max_width = 2560,
-> +	.max_height = 1920,
-> +};
+>  	isc->try_config.bits_pipeline &= ISC_SAMA7G5_PIPELINE;
+>  }
 >  
->  #define ISC_SAMA7G5_PIPELINE \
->  	(WB_ENABLE | CFA_ENABLE | CC_ENABLE | GAM_ENABLES | CSC_ENABLE | \
-> @@ -402,6 +415,7 @@ static int microchip_xisc_probe(struct platform_device *pdev)
->  	struct isc_device *isc;
->  	void __iomem *io_base;
->  	struct isc_subdev_entity *subdev_entity;
-> +	const struct isc_xisc_data *data;
->  	int irq;
->  	int ret;
->  	u32 ver;
-> @@ -449,8 +463,12 @@ static int microchip_xisc_probe(struct platform_device *pdev)
->  	isc->gamma_table = isc_sama7g5_gamma_table;
->  	isc->gamma_max = 0;
->  
-> -	isc->max_width = ISC_SAMA7G5_MAX_SUPPORT_WIDTH;
-> -	isc->max_height = ISC_SAMA7G5_MAX_SUPPORT_HEIGHT;
-> +	data = of_device_get_match_data(dev);
-> +	if (!data)
-> +		return dev_err_probe(dev, -ENODEV, "no match data\n");
-> +
-> +	isc->max_width = data->max_width;
-> +	isc->max_height = data->max_height;
->  
->  	isc->config_dpc = isc_sama7g5_config_dpc;
->  	isc->config_csc = isc_sama7g5_config_csc;
-> @@ -625,7 +643,8 @@ static const struct dev_pm_ops microchip_xisc_dev_pm_ops = {
->  
->  #if IS_ENABLED(CONFIG_OF)
->  static const struct of_device_id microchip_xisc_of_match[] = {
-> -	{ .compatible = "microchip,sama7g5-isc" },
-> +	{ .compatible = "microchip,sama7g5-isc", .data = &isc_sama7g5_data },
-> +	{ .compatible = "microchip,sam9x7-isc", .data = &isc_sam9x7_data },
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(of, microchip_xisc_of_match);
 
