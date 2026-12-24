@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798082528;
-	b=TYhO2Bl37NY5QxogVxTnVdd4VgCDQDWCwVnTifHSG4FWMOypswaACr3BQRVFDBRUsVTr
-	 8XrIJyjarTlUnUXRfOH82ujR0KHdGnPmcmR9A66t8VpPu3Wy3hWjmSh9sbYKGeeeUTjyl
-	 z4fIEtZayNdRBlZLM2kPtWJ3ZWc/M1R754PTQ/+YT4WHfterx2onMwfaZoqhSmkq0Ivtb
-	 vnoZVf7m5b9UXKa7LIuWZzVptHBb+xDUsnf1Moi9EYAlO8g/qXnsqE3s4HxiYqpziIeg3
-	 E2b6dhC3LO4r32YbatbZLl2AoZOhif+dxkty5qhfZoLhKfwprgU31wN5ZGq7ou6d/3Q==
+	b=qp5c9AqhNm99DDM4lq/1RZotp6dLet5/n28Z7/uQ83ErShat/vHX+rrBg/AWHKAbWIvK
+	 l6gPgf/qqQdkBp34+gu9PEzHtoNWGGJagd17bBkyG+0NHBno5PaoYppEsXmcUv1fB76vE
+	 iy8fvRT74VXJDg4eqe9QicNrPU8M+1ephkjK5LnyhyQoVTIA4Zz6pJyfZ/F4UvHBzHYGr
+	 pBPbDHP6Jued8z5rIA910eVOzAEICZGmEAs81EmwWVzDVWxgo4ECIGlUmv5yFtyn8Z5OC
+	 ukiW9kcMk3B3ZueBKFhnmqu5bzPZHddiUlgq2Vlj0KqTxwcUPhpcsAIAtRvPjzbqFFg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798082528;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VWRnOXOtFirYa0MeUMaCiLtX3a9woxoBFsUIBHWYnKs=;
-	b=g/ei/jJ6wMNQ/jKqumaE/19rj16aBw/XVgBuYV1nAzT8kAFcZLRLx61IyoHuh2ZZK7b/
-	 lGA2pOtgBb7xS/CxWhtlttypGgU8Zi5w9HBKKZ3swJVcIF4fNOnLNJkhS8dl0WIxycWUg
-	 aSvS1MBtZ0R2Ow8GI6HAv+Ye2bq793qMs10xkiPd/6yrqsljuC4DE+n0ehChTnhEbJn2P
-	 1tD3SER0L3/L4mjY+yIXSvcMx4g1VADQUdrvp3uK+ESa6wgCsIUNrD3uMP3LXGKs6E07M
-	 xMDL3In46JU3ibyMRi8juBaYJDBKA23kxWpNhrtD+W6yNBnwhuzjXxD6HFEsBE51FDw==
+	bh=0V0P6OAhaTGSfvDoXgC2N8O0solw3RfQ9Ndb3RXrAp4=;
+	b=5X3ZQsYanNDpNVdYT5FDu5zWk3n+GqOY3IV+Y4Ri+sJmPJmAv73W7fiNvXN/5zdWmeyU
+	 35eelAm09R4MJPyIhO2hqJ+uusAr0SFq2j7R9vFNYA894agWjUL+E7jeuuHrzJiAYnCA5
+	 IYnDCgBfkUfpQg4MQuCkKo4IbhlAIQmhn4b6hemX95EDgMo1IwVjGpWKMGKxxH4g6mewo
+	 uFWLp24sw2TMusGrvWUnmKqbKi4UEtCrw7LLp7Spp8wwg30MEAsbzVa+D9YP+6LqS+Tp7
+	 hbIBYpilZrlufBWCgwrznfC9nvwRtpw4m8O9nZzEgx+NblKQALFXMuUKd4Kaehc7ctQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrrjF35E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JG5W6zuK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074CD606A685;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AAFB606A693;
 	Thu, 24 Dec 2026 03:22:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrrjF35E
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JG5W6zuK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082527;
-	b=PHAA4maMs+dasctKi7mezCwKGALWVxHT4zZdKyiE84C0d4Vir/+a7ZmfzH6gpjoZzFyS
-	 VyqxS7HG2FCvqSCkyjoruRf/xhuZqOLvot5CrTDoFmzkhP+GFP2MKayfzWWSAJkPrUfnV
-	 6yd3Vaj1l9R02KscfuPeLFwOJKm+gl/FR4HhEKZAj16O/Tq/vrvuhgNUJrFxDdzzCibHF
-	 v/0kIcrbC40UXj0CsFonSfdRMhfGKrsxfoNeotSnjbTT+r5sX5PaX1mTPyFOyq5WsCr3c
-	 bgQiF9rgHJ6IhJOLLw3d3+Rp+L8stBE+obGwt4SYunUiNzE75E7cbZqN6z/c8M1m0vA==
+	t=1798082528;
+	b=2X5NL1ojtacIneAJ78fEICoX1y42igb9FnVV69UYPo8tiqTFNiT1/gmyrrcgQnV7FE13
+	 Ui+Hwm/WFN85QOg0m7h+b5LIyYeyYN0dJM+WkQ21Nh3pSOthRftCoFXEkUmp4kD8AnZLn
+	 DOrB80QSa7VPmV/ZRhERrUHfyxZf8V/0fvTd6VFNxivLhn1VCL4xJY9ZFZZhAu8P2dnHW
+	 3RKFCo3ncH1XrYOYLKj6byqWTRow8RAi2IIIvweXt0BzKQ+DnAO7b1a+IRwzSEz0ZDh+l
+	 sDnHApvy4ctTzPfGi87C+Qi4POzK6tzPBBNpm9ogkCex6EezT5I2HBHZBynbD52iT8A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082527;
+	c=relaxed/relaxed; t=1798082528;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VWRnOXOtFirYa0MeUMaCiLtX3a9woxoBFsUIBHWYnKs=;
-	b=WOcyerZqCep7Nexm5dtNv8jUJ5qQBco971r6n7sLQ2kW9aHVL71g0+f+dn06cipfwGe2
-	 /KSHSMfw87cJ5YBN1aKP/eJJ/ImAnWP4sKrH+2oGuzXhnZLNtK4uCKqaBuo7FOxpgHddR
-	 c2E9CXTkYW42rIXzMC2NxnyX8XOQp+fqEFnlw7X+FSNApKd1VGOSGLBza/hU/QirUlwZx
-	 QEWyiPRS3HANOzRCn3zbDDNpawBrShghatna+h4tphfCdfbrbaWTCJPPiKsp3u070Rk2e
-	 rq26DenvMa8T1ha5CHXwXTJL4r2ydLGCuWfQbV1tLAWDQQv32TCqvARsmNJ1WxvvIzg==
+	bh=0V0P6OAhaTGSfvDoXgC2N8O0solw3RfQ9Ndb3RXrAp4=;
+	b=aLZaRKfXlUH4epcb5T9dCKfGS2OH098W807S1teHWlMzYMAr+Sv2U3FjjXp3f5VZMHu6
+	 x8q+JW0ryYgTKDOABHtjf2Xbwvih6k2/ieAOQN/46nU/davDpeEpCoGYbRVmIii5+ab8A
+	 YA7twed5mH1gbicHMR3OfV1t+9pJPzZPJCmR29XnaPneiZNxsOsARgUF5GsUb+mduOFo4
+	 x255jcShcK7Qgq71U0CgWrM0poYR21MXZlUcBlmnxHbhBxR/OUk/YomApzXsc98nSbuo/
+	 BbOwN+rJTku7NX2yqA+FVcZ+Dw430FYJlsq3h0bRmiAtKERQxFJXG4bNtxI7AUF1d1Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 504161F008B4;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8D4F51F008B5;
 	Thu, 24 Dec 2026 03:22:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082527;
-	bh=VWRnOXOtFirYa0MeUMaCiLtX3a9woxoBFsUIBHWYnKs=;
+	s=k20260515; t=1798082528;
+	bh=0V0P6OAhaTGSfvDoXgC2N8O0solw3RfQ9Ndb3RXrAp4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BrrjF35EQs9uHmP9fFE9Ts6sBLl0w+0+P2WVlZN0C99kl4R26qEMayS4114nRMSaJ
-	 hm9gMrfZU348Fss5pdN6akih4GPoIXEyfPP3VKENl/wqsC5KmfAYuKsQaHY9wX2kVa
-	 Q+QjGEQXCDg6NADc++74+RFtp+d+QtmT2Q1rJM7XkBldmQkjNw2QgLwwDiWUiq12Cg
-	 B0kgTAC2pEXEwQUofqXBJcdf6BTqCWrzE2y652sErE7di55VUqUmb7ckjMHn9Ubqm7
-	 ddUzLVrAwbqiTmf4OWQGrIKlABgTI3yN2e1z54k7LbUFtqMWWUmksJerj41hBqluOJ
-	 ajUF1V2BujPgg==
+	b=JG5W6zuKqI7UB9rGpU1D8G9jwnOaSmeQ396SguSd4LXzPTuGGKRAw9mlzz4Y3c/tZ
+	 TKtv1mwuHIBuEAyXjaQxwQ2X1+qT94YR5wD4ygEUK3E0Dw6jVhyQVvk8RAxCZT91eM
+	 dz7onma4xq2/KUL133D04TQnQawH8h6pjEKHfvXl5y5/2CLIaAonjYMGLqmGpssO/W
+	 GfUuDN+AYfqZL1qN/xtIeywLJfpnEbWyuV+u0TylN/coYpa37t8GToosbXOj++LXrK
+	 wUEc9zgkoN4QKOc4NvqZMlhsA1yz1e56/6cx/wFDe319+vZgZciU4HYXhb0J6KvGuc
+	 tFNiv90OoQz8Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D172C572E5;
-	Thu, 24 Dec 2026 03:22:06 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1A237572E9;
+	Thu, 24 Dec 2026 03:22:07 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:22:06 +0000
-Subject: [PATCH v2 2/3] media: qcom: camss: Vote interconnect bandwidth on
- SDM845
+Date: Thu, 24 Dec 2026 03:22:07 +0000
+Subject: [PATCH v2 3/3] arm64: dts: qcom: sdm845: Add CAMSS interconnects
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-camss-sdm845-icc-v2-2-eecdfc9d4822@enser.io>
+Message-Id: <20261224-b4-camss-sdm845-icc-v2-3-eecdfc9d4822@enser.io>
 References: <20261224-b4-camss-sdm845-icc-v2-0-eecdfc9d4822@enser.io>
 In-Reply-To: <20261224-b4-camss-sdm845-icc-v2-0-eecdfc9d4822@enser.io>
 To: Bryan O'Donoghue <bod@kernel.org>, 
@@ -99,11 +98,11 @@ Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082525; l=2095;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082525; l=1349;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=w1cLEiUCuaToOVcIgNeXC8pwmHx24d/HcWjGWGQeado=;
- b=KtGqNPhQLI8lyuD0FJThfhNvlHz+jaoL4GW9Ixj8+jXGUxfOwBe3KA1FXr5ppydqQA7EXOF66
- V5McLpy78A6DzzDvI8YvqqhsZdKM9J0OLxeiIrMx5XpDpI6UyWIhvU2
+ bh=Ke0a0j3yi05aXBWj8VP5sAtjuWnPKgx8lndtGnp1CbI=;
+ b=qBez9hnjxRziC8/0EbR014vu7LM8QBsGb463B13xqi1VG7w91dTfyOEdgjSL62r3HU09rkFwC
+ AlqFHQUXil/A77BrQgClliPz5244JKj/gJTJHk5dmu1GqSDvKquWxkj
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
@@ -113,61 +112,39 @@ Content-Transfer-Encoding: 7bit
 
 From: Erik Peterson <emcp@enser.io>
 
-sdm845_resources has no icc_res, so CAMSS on SDM845 never votes for
-memory bandwidth. Its camnoc masters get whatever other clients of the
-mmss_noc to mem_noc path hold, in practice the display, and with the
-display off capture stalls. On a OnePlus 6T (IMX519, 1920x1080 RAW10),
-ten 100-frame captures each:
-
-  display on:   10 of 10 complete
-  display off:   2 of 10 complete, 8 stall after 0-1 frames
-
-Vote on the AHB path and the first HF port, with the values sm6150 and
-sc7280 use. Like sm6150, the binding also describes the second HF port
-and the SF port, but capture through VFE0 and VFE1 completes without a
-vote on either, and voting them too doubles the DDR bandwidth CAMSS
-asks for while streaming. As on the other SoCs, the votes are applied at
-runtime resume and dropped at runtime suspend, and a device tree
-without interconnects gets no votes, as before.
+The CAMSS node has no interconnects, so CAMSS cannot vote for the
+bandwidth it uses and capture stalls when the display is off. Add the
+config path, and the two camnoc HF ports and the SF port into DDR.
 
 Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
- drivers/media/platform/qcom/camss/camss.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ arch/arm64/boot/dts/qcom/sdm845.dtsi | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-index 189f4bada15a..0009ff6e5bd8 100644
---- a/drivers/media/platform/qcom/camss/camss.c
-+++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -1758,6 +1758,19 @@ static const struct camss_subdev_resources vfe_res_845[] = {
- 	}
- };
+diff --git a/arch/arm64/boot/dts/qcom/sdm845.dtsi b/arch/arm64/boot/dts/qcom/sdm845.dtsi
+index c69fe753fabe..9f583bdddada 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm845.dtsi
+@@ -4526,6 +4526,19 @@ camss: camss@acb3000 {
+ 				"vfe_lite_cphy_rx",
+ 				"vfe_lite_src";
  
-+static const struct resources_icc icc_res_845[] = {
-+	{
-+		.name = "ahb",
-+		.icc_bw_tbl.avg = 38400,
-+		.icc_bw_tbl.peak = 76800,
-+	},
-+	{
-+		.name = "hf_0",
-+		.icc_bw_tbl.avg = 2097152,
-+		.icc_bw_tbl.peak = 2097152,
-+	},
-+};
++			interconnects = <&gladiator_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &config_noc SLAVE_CAMERA_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
++					<&mmss_noc MASTER_CAMNOC_HF0 QCOM_ICC_TAG_ALWAYS
++					 &mem_noc SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
++					<&mmss_noc MASTER_CAMNOC_HF1 QCOM_ICC_TAG_ALWAYS
++					 &mem_noc SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
++					<&mmss_noc MASTER_CAMNOC_SF QCOM_ICC_TAG_ALWAYS
++					 &mem_noc SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++			interconnect-names = "ahb",
++					     "hf_0",
++					     "hf_1",
++					     "sf_mnoc";
 +
- static const struct camss_subdev_resources csiphy_res_sm6150[] = {
- 	/* CSIPHY0 */
- 	{
-@@ -6323,6 +6336,8 @@ static const struct camss_resources sdm845_resources = {
- 	.csiphy_res = csiphy_res_845,
- 	.csid_res = csid_res_845,
- 	.vfe_res = vfe_res_845,
-+	.icc_res = icc_res_845,
-+	.icc_path_num = ARRAY_SIZE(icc_res_845),
- 	.csiphy_num = ARRAY_SIZE(csiphy_res_845),
- 	.csid_num = ARRAY_SIZE(csid_res_845),
- 	.vfe_num = ARRAY_SIZE(vfe_res_845),
+ 			iommus = <&apps_smmu 0x0808 0x0>,
+ 				 <&apps_smmu 0x0810 0x8>,
+ 				 <&apps_smmu 0x0c08 0x0>,
 
 -- 
 2.56.1
