@@ -1,112 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798092116;
-	b=eTgpPy68zLO6TA4iOvCpWVBu1YYb4J4bUFni2/H9NpCKiWJ1y1+OJILUObumMXHpm5ok
-	 KmWoWXWA1+yLIL2eN2YtncJgJuM4Xjgp+5qASELeQTrluRgy7EOZSQzNaUpwpsSVRaWac
-	 pkIcSJi5YW47prBQj0jcV2RmQue8oNrthmtqOQLH0GQSCsXVg6J9w13JJwZs+p708Fh4o
-	 IgaarHpS7xBLBzsWLOXjrXi5SC9A6P4HObXK9tFuP7zK0K/ltip70yeTeGs9YFGL0Htbi
-	 B81h0d+lPRpwUIwAUSyExKD4mFgsNewYXfsGPJWOQgmYwmgBwGy/Dj1q4A5iE7sZJSQ==
+	t=1798096356;
+	b=oY3rwcdfIOFo+VTTPML2oclT0OyG+mRrcOeQ7PxCzfvr6hEicPDixjvZr+c826IPxbUi
+	 K5E/E4kQ2KqHcf3cNhUWpWFEq0d1ELf9WTRZfcciVBCAmoSYvtgEiM6UaAhNj4tyKBAhR
+	 vW53SgQBOwPNoSyjrDaEdA0grkSl4g1L8zLHFgH5C1X9+bDOyGhy9QFozVHnJli7t/Qt7
+	 eGWL2xaK7jS7uk4vESZSo1citK+dot7EhF9LaP+T7sWtdi5pQPMRYG18IEfbuGXjRKIP3
+	 NCcBrl/b9M8zLr5+8MH3fL97z5YakliiEBvFWfsCvc6QxKyF0RACKf9WLkbUDUbqvxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092116;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=aDvMAGsSM6aLeCll/CpU4XyDf9FIQNhmUslwULGvgKI=;
-	b=JFp/hNGiI+bRU1DzY8oz5fYEmLXj+6DY4N/kZGWaPYVtoW/S/puFMyuyDngOUm/abrac
-	 UibaPfsAbcxXmo/Eynn0a11QLjDq61Y8IQSrmr5twKKy5XNvC3XzsTPCaBuWWJHxnMoKz
-	 mj7izPU9eF4Ki22EZ3fiDSiXxRqFvuCw2NjK4thNKG0dw8gvbTypAcQEtT99M2Bcn3dWN
-	 wOnLYMPk9P3vjRcn5nLWsyWbfy7gKrJubnCTHfJYpT4jcLLoXlOYFUrbsK7Joxe/QInuY
-	 aWmwoABEQu3FFJerTIg1ygOCOn77C3agfNjuC6cW4mwFBKr64uJmlXA3IFRl9KoB1vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798096356;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yS9raY+Y01qhwG5V4YRQwktGL+CO8BuAxaCbEK9F4IU=;
+	b=YvOs2Y6jxk0f1WEmqj7/CZ6tZpYsS92SLu4RYsFBPqroQA7JH36OnK/tmX2VlW065bF9
+	 l62FRRjLN2btneCbKwgF/pjHPPk52EfzlM4eouJozrTYOAdZ+spS73uacUBGrC37385hJ
+	 VhdsOitXbZlVIw8JVmgSTQRtbc+e95ihfEkM1hCUUnKvI/Tg8KSYi4bTcm7YH4vfGIcxS
+	 ZdSb7IBD/PhYwuW6vCFkzIlRsjFceMK4wdlRRJvKnEmk92CR8dBiudqHrwUYkki3YiQQG
+	 cUIAIFkI79A6KezicNMZ+sb5OJU+Rr/ScpmdAhQdiQg0XcomA9ScYrKhp7dALo5A7bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="ip2bp/gx";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eJnuEIaE;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jdah47Kh;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FED9606A336
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 06:01:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FED9606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520CB606A31F
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 07:12:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 520CB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ip2bp/gx;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eJnuEIaE
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SMTp3721818
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 06:01:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	aDvMAGsSM6aLeCll/CpU4XyDf9FIQNhmUslwULGvgKI=; b=ip2bp/gxa2df+iNf
-	06LSlad3TCQbaVRX0ykPCaAnKf05AEBeUctGQMu1Gpn3BycClMC9AthvJ7VaZv1j
-	4qb5FpZZ8LNSkGs2opfiuHNhWTf8xo7uxzF1v3ezpxz2O/PVSID3FvfiXGO4k0fN
-	0TtUS1FhbvKz7AMoUQH0rqzheRSpIuuuvqVHI6YtmGHqEd09N0ZYCiIXTg1CCyey
-	bOXHvjrg8Qc/WmFKOd+Cl46dNBvm0mVm0YtLG7Y3IKPMQGiOUeHrzAP/OzlyVR2+
-	IsjayXF0CcP3FFl+UqYsVFWpM1hdISmOY0iP6REm4ixKSw8TtnRgCengmXEVmxO/
-	+bCs9g==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfbcth5f-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 06:01:54 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8f246e6eeceso2023919b3a.1
-        for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 22:01:54 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jdah47Kh
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso1764900f8f.0
+        for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 23:12:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798092113; x=1798696913; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aDvMAGsSM6aLeCll/CpU4XyDf9FIQNhmUslwULGvgKI=;
-        b=eJnuEIaEIpw1jnKc+hFDiUdB3kZuJiRmHjI61+S4N7jJl/vqffositXI8GvKpm3rKR
-         Mk8yaZ0IxvWV9I54eWn2TQtKaDEI3atBo71zt5/JKNcchFj4EDfmVe9jVeQO9KVWpXxS
-         5aFN2MEa5/D5cmKTXR8HJGdPQdal/XMsZpV9Js+5ABZ7TF0akHxwM7+L8o4pI8f0qvJv
-         38H9kwBgkwOLiLxNIYsOde+tXSQ/yw77AO+B3zwBqj++mIPSuI66j1oY7gqnh+WdL4ET
-         YlB0hUOv1lUVTIH/FazTR+zQJRBxsDusD2KnM0yzVJd0EqfZ3m2Izs6oprgvsZSAt6GJ
-         Grew==
+        d=gmail.com; s=20260707; t=1798096354; x=1798701154; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yS9raY+Y01qhwG5V4YRQwktGL+CO8BuAxaCbEK9F4IU=;
+        b=jdah47KhHikcVbAlYxPm6nfO5iC3Ql26HAvEJL8hR53xF1UgYvXOqhS8rPhX6hI/5r
+         /bqRCrAHmZS2ksUVcTo6t1FLtSxWhIaEKi0iPLkW8FqjCESjOgg8BvhZHnWq4YmYy7Wq
+         G5I2a4na6qz/iif7otdC4XPUNMguAC8TTdKVPSoN/BkoaDkgwKfflWZFzUedQYqS/Osh
+         9Wp5NyEHWk/sDOJ+vDvSzl7XGqXEDP9yo75yChD2d5CZ3Jl3kt0SgArBEraBBL63rc1v
+         6Ccx1o0V1kfN4T8vsCaXQugMAXI34c9qXw4GfsrhCda3w0E/xi8m78XYYIzLBDy0w/rW
+         vFUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798092113; x=1798696913;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aDvMAGsSM6aLeCll/CpU4XyDf9FIQNhmUslwULGvgKI=;
-        b=iwFMaTvlUoYro1RmDOfINXKqCSLcjTOjmE0RY1ElOUYHLjntKPWWJmQaohhE68ijzY
-         SrOgE92Yc6UYPSX9zyzAWOZYO5ujoEaoZBFvN0FVASbu+L1Pg1xIrlLB5C/ArAykG4bW
-         MscE0N4C0VSYsCbzpEhR+eciCa+A3cgOJOmQZEzW8WvTKMe+Y4i2zc0PM51Lhvv2oVaA
-         Gfl826AU5Pyim3NYsJkgiHuDcIyJrd6dozhc8J2cehN2fWiAqU0Nfzdau0e7TEFNJCyA
-         Lr/f8bGBfncXvAaW7x0ZTPCZ02vAyIHcjVpZPN3zSH2wyeJaYh6EzIQH4OifoLdwEca8
-         33YA==
-X-Forwarded-Encrypted: i=1; AL+hErEfseqPpmrfadC+KnhijfDZ0862PGNx8kXSFsPNanortV5mKT0LdIwThYD6+7ZGF+CbspyvuIR1wAANyA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6QgO+viX1BnHO33kP8F75/Dsn8ECJ7UngbJ53sxwyT4FIHw14
-	tCiJCgx39HaDl/NpLXmwXHoJjGer3GoXLGevRRpUzz0yLlynB/GOghvD9J8BhIr5FpINqzWNijP
-	70Dyw0Zj1NxpqOsOPRFglp5Umy9haeNy6qTdb9Ga9lDLWegJcWxe8uDgmxGhXptJouA==
-X-Gm-Gg: AZFdTZcVUtjE9bRACvcwijo1WNGqRP4/9io2OJmaHEBdEWZLpj4jE2eHyqwEiBRf59c
-	SuU8wysSre6/OfxPDAwOJIEtUPU8LNF80uTdGUF6qjrC5YUFCQUzlGDR3pYYmwvBa4qpF8TTsfk
-	tRIWFpSUsN4+iqckY0XkrUSSTAKYZape8pn0X2hdEx53jApWV6UoNbiVChYjRUzDkDVUvGYoB1r
-	thPE+Ssjl3kr5TWPTO8vzHGWpcmXSygrJXShhRhqY27mzrodC4wXgzPt1hbOCqoyIQEZHFfkQ/z
-	dhYa1qQlW2vAf5Yn7T7AiC9ptQezoBvKPTHQSWPetdGT2EfNqGD9IpgfPn45+WczA/YF3Djb2kS
-	QXJ1kVJcCWqNxabzhHBVVQTvS2h8K2QEg2ubQewna3XVWmS//6H/3tLIcfAPrbLYxnV0CaSknca
-	XYeHJAdDL3Wd9fk1Uj97c=
-X-Received: by 2002:a05:6a00:1f0f:b0:8f2:380a:6bec with SMTP id d2e1a72fcca58-8f274d98567mr4123362b3a.10.1798092113515;
-        Wed, 23 Dec 2026 22:01:53 -0800 (PST)
-X-Received: by 2002:a05:6a00:1f0f:b0:8f2:380a:6bec with SMTP id d2e1a72fcca58-8f274d98567mr4123344b3a.10.1798092113010;
-        Wed, 23 Dec 2026 22:01:53 -0800 (PST)
-Received: from hu-jshekhar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm12490778b3a.21.2026.12.23.22.01.42
+        d=1e100.net; s=20260707; t=1798096354; x=1798701154;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yS9raY+Y01qhwG5V4YRQwktGL+CO8BuAxaCbEK9F4IU=;
+        b=Z3j0IifCYPm+MybiYEjLSEqk9EpG/ef3sILrdrIR3OLVaY7iDTD8kfa/xSVa+ED6M7
+         ZlDj/tXnVpi17pl03HEkC7QVhUr21bPED7yg7mqCXfD6yWktnRc2eTJdRMUTd+Fx4YyO
+         ZUG63uOfEbDNq8Hzhgh2YrmJoqzN9zD4qHrN7oGn63v9tvNhp4tBZ/v/ZjewSrqJHOzf
+         ul6Cz/6GstOWpv1sn2zlXb/gQW7hWdlcOlMVMoVowJzf0DMVrojwPl1F3JbI5js6YbAE
+         SgzPlHBIn/qO0n9xoROzt1hHi6xpBmBJzpEhuNGyrUNrHpcGF+N22+1BNwhV6rbq2kw7
+         9D+Q==
+X-Forwarded-Encrypted: i=1; AL+hErEj3N/Q/1V4vpgGp/gPVxNUAW8AOhuj1Pk7nCInztvRKsineB2uFzrf3TJhZEKw46yjscZTEb17RrLKsA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1CgEpgmas21SixqRq9i1vi7qIsnnZPWkpU3Rv/SL9SmotVNsf
+	wheRZWLOVF8iAj5veBdSAyMdpzPi/FceJOtPoms1Pux4vP99ztrPRvUn
+X-Gm-Gg: AZFdTZeKqXtv0Bygvbd0sdVYxE+45MqRiwSJh3OLWH3yiO56W6YRHJeLpATKjymFRPU
+	Ls92DQ+Ah0dMMyeBvSXbaSqPU8XS4v8Q9eAvuvL9PH+QsfO9f7Sh+RsCkI+NFbw0GhvpywN7obM
+	sVqywdSBNLmLUVn/vz7X6Dz4BRWyWJondgpC9AVuLNnAdeDyI/zf5t4FbdklMK04WaqskVkswcP
+	yBudFYuU61S7SqTFC5pgl+PowI+PDHgPV3xzjM4mCXcJVFdxFGxXpDaV8ljNe1YCKSAQw6Ao6c9
+	jKY4KdavuCemIyUaRJZ9bzF2z1Vhf9AdcUfoSnRBnOB35Cu8H+vW8WgfdZg0Rv/J2xuqJbyvpGo
+	7MRGVIOrqU4CRPYvXlx4TbTF3EPScEtL/nYhJxogHuYi4YhxVw8umHpEV7BTLgwS29m/iBknHwj
+	Qcc+invzBol0dmLpSk6Ud4cdJMM/aEATBdW6KsQXUCgXc8KxsFsNyMT57icbfK8IB2gQZ3Llg6/
+	coyykRaEYABXdfCtX3ROoOsYFuMh3hjJgNZQ+IkoXsB8+qp/OKkiXCPwMfAuJa4AE3cvuFAvnxX
+	+3P4eXBdbZ7G6dSqJOHYMT0KACxjfGzZMZQcJ/xNf7SsXBaReY1VA5CHRKo5I4ocfzFg90vLlQI
+	fK9SYDtAAPhHlWVO30XW96Sd/tiQiOrjwVnbjGFHCgA==
+X-Received: by 2002:a05:600c:4e91:b0:4bd:b6b5:6a33 with SMTP id 5b1f17b1804b1-4bdcf8bd5f0mr137985775e9.7.1798096353250;
+        Wed, 23 Dec 2026 23:12:33 -0800 (PST)
+Received: from laptop.internal (p4feedfe1.dip0.t-ipconnect.de. [79.238.223.225])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm446979575e9.3.2026.12.23.23.12.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:01:52 -0800 (PST)
-From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 11:27:25 +0530
-Subject: [PATCH v4 25/25] arm64: dts: qcom: hawi: Add DCP support
+        Wed, 23 Dec 2026 23:12:32 -0800 (PST)
+From: Fabian Lippold <fabianlippold1184@gmail.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jason Chen <jason.z.chen@intel.com>,
+	Shawn Tu <shawnx.tu@intel.com>,
+	Fabian Lippold <fabianlippold1184@gmail.com>
+Subject: [PATCH] media: i2c: Add OmniVision OV08A10 camera sensor driver
+Date: Thu, 24 Dec 2026 08:12:17 +0100
+Message-ID: <20261224071222.29042-1-fabianlippold1184@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -116,283 +99,1044 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-jshekhar-dcp-v4-v4-25-cc623f1deaa0@oss.qualcomm.com>
-References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
-In-Reply-To: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
-        =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Jean-Philippe Brucker <jpb@kernel.org>,
-        Sumit Semwal <sumits@kernel.org>,
-        =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
-        Philipp Stanner <phasta@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>,
-        Saravana Kannan <saravanak@kernel.org>,
-        Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
-        virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
-        iommu@lists.linux.dev
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798091829; l=5383;
- i=jayant.shekhar@oss.qualcomm.com; s=20260925; h=from:subject:message-id;
- bh=kpPeEJipB8stotueqFlUJFAVJTNiwO2PhIB7ehuYNYo=;
- b=JPWFOfybB2WXqo3Jz0B7KjtXSGYP7fdttrPa9O+heRCOsrXcTdYMawY9aErCMYSHXzT3AFDlZ
- csoW47gyZ6HAtDtpwQynFrn5aRDTCHdrBv1hEla7Pzjcd9907wNPleM
-X-Developer-Key: i=jayant.shekhar@oss.qualcomm.com; a=ed25519;
- pk=saYTwtCCpug4b0Hz0jHFoATgDtdhFVicwMzDJo2z5ZE=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX6cG8rSSqB2XB
- oGJMItapIqfufGsfxlO66ETcJ03pQegkWkgwK+IF8HWN5EtfUHjdolRnnCMEFwhFGJAK2c5QxIy
- AWTUK73/ZzUTYqkqgSX0a8Y2vS5CC5k=
-X-Proofpoint-ORIG-GUID: MXAfwzFnDMtmXmmHXvlwyK6lfBSFqGMe
-X-Proofpoint-GUID: MXAfwzFnDMtmXmmHXvlwyK6lfBSFqGMe
-X-Authority-Analysis: v=2.4 cv=fp9J914f c=1 sm=1 tr=0 ts=6b2cb552 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=cp69EZODLtjo7xmYzNYA:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX85p2pMXx/ZI0
- lY8bX2Kzp2IFLs8YTfgjbQkCrOzipvQddEE00cW99Ov2++ssuR1P7/Dq2lEyCsvvefhwRE6qoqE
- sk+Q17LoQ2gFxiA58Ys+loDVDpa1Rhg8woR9fECBmOIN4CakzP9KAP43fAjzXWemj6kx6wXYdpH
- FLiHDU70aX9gAPVBVTA/qIv91hUm6ienpMESExQQR8VLaslvzh9uX/y/A4+uOAbxySUSFL5d4uk
- 3eK/MQC27j24sZtypTaFNpeVufbwD8vzbc79b979z8mDQyFS6W2ihO6+oRbAsSa9rcwmuN05O8Y
- f/fCq5f7OWV8OnSLmQzDw392/XMMQ5gTuN8liU1gR2REPvJ1xMrIXpKSgaQwoO3lIFEj2w0Mwgw
- LSgQH1JOebpQMkIzxIJhOwnXDdrO2LLlZIamVIU9812RaaaQcpRTQUqQt0IFSTBCqlHjz59reFb
- qfbQdIh9j1XtFp2eGQA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 malwarescore=0 lowpriorityscore=0
- priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612240023
+Content-Transfer-Encoding: 8bit
 
-Hawi display hardware is owned by DCP firmware, so the platform device tree
-must describe the Qualcomm transport wrapper, firmware display subsystem,
-power-notify channel, IOMMU contexts, and display graph used by the MSM DRM
-driver.
+Add a driver for the OmniVision OV08A10 8 megapixel camera sensor, found
+behind an Intel IPU6 in the HP Dragonfly Folio 13.5 inch G3 2-in-1. The
+sensor is enumerated through ACPI as OVTI08A1, which the IPU bridge
+already knows about.
 
-Describe the Qualcomm DCP transport and its VirtIO-MMIO child,
-the IPCC power-notify channel, IOMMU assignments, firmware-visible IOVA
-range, and DSI display endpoints on Hawi. Enable the DCP display device on
-the Hawi MTP platform.
+A single mode is supported: 3264x2448 RAW10 at 30 fps over four CSI-2
+lanes.
 
-Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+The driver is based on the out-of-tree driver from Intel's ipu6-drivers
+repository. Compared to that version:
+
+- Use the CCI register helpers, the subdev active state and the
+  enable_streams()/disable_streams() operations.
+- Correct the line length. The original derived it from a 120 MHz sensor
+  clock, which gave a negative horizontal blanking. Measured frame
+  intervals match 160 MHz.
+- Handle exposure and frame length in rows. The sensor registers count
+  half rows.
+- Propagate clock, regulator and reset GPIO errors.
+- Drop the mode register list, which repeated values already written by
+  the global list.
+
+The sensor register settings and the overall structure come from Intel's
+driver. This patch was prepared with an AI coding assistant, Claude Code
+(models Claude Opus 5.6 and Claude Fable 5.2): it did the rework listed
+above and the timing analysis, and ran the tests on my laptop under my
+direction. I have reviewed the result and take responsibility for it.
+
+Tested on an HP Dragonfly Folio G3: raw capture, capture through
+libcamera, system suspend and resume, and v4l2-compliance.
+
+Note for testers of this laptop: register reads occasionally hang the
+I2C bus there. This is unrelated to the sensor driver. The firmware does
+not provide timing parameters for this I2C controller, so i2c-designware
+uses an SDA hold time of 6 clock ticks (45 ns); with 12 ticks or more
+(the firmware's own, unexposed value is 30) reads are reliable. This is
+a separate issue and will be reported to the linux-i2c list.
+
+Signed-off-by: Fabian Lippold <fabianlippold1184@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/hawi-mtp.dts | 108 ++++++++++++++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/hawi.dtsi    |  54 +++++++++++++++++
- 2 files changed, 162 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/hawi-mtp.dts b/arch/arm64/boot/dts/qcom/hawi-mtp.dts
-index c38e5fab7a2c..50484d006db6 100644
---- a/arch/arm64/boot/dts/qcom/hawi-mtp.dts
-+++ b/arch/arm64/boot/dts/qcom/hawi-mtp.dts
-@@ -34,6 +34,18 @@ chosen {
- 		stdout-path = "serial0:115200n8";
- 	};
+Jason, Shawn: this is based on your driver in intel/ipu6-drivers. I kept
+your authorship and Intel's copyright. I listed myself in MAINTAINERS
+because I have the hardware and can test, but I would be glad to hand
+that over to, or share it with, someone at Intel.
+
+I do not have a datasheet. The timing values that differ from the
+out-of-tree driver come from measured frame intervals, as described in
+the commit message. Corrections from anyone who has the documentation
+are very welcome.
+
+Testing was done on 7.3.10, where .set_fmt() and .get_selection() do not
+have the client info argument yet, so the tested build has that argument
+removed and is otherwise identical. This version is compile-tested on
+media next (W=1, sparse, smatch, checkpatch --strict: all clean).
+
+v4l2-compliance 1.32.0 -u on the sensor subdev: 46 tests, 46 passed, no
+warnings.
+
+ MAINTAINERS                 |   7 +
+ drivers/media/i2c/Kconfig   |  11 +
+ drivers/media/i2c/Makefile  |   1 +
+ drivers/media/i2c/ov08a10.c | 910 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 929 insertions(+)
+ create mode 100644 drivers/media/i2c/ov08a10.c
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ba4249428..207a845d9 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -20673,6 +20673,13 @@ L:	linux-media@vger.kernel.org
+ S:	Maintained
+ F:	drivers/media/i2c/ov05c10.c
  
-+	display_panel_vdd: regulator-display-panel-vdd {
-+		compatible = "regulator-fixed";
-+		regulator-name = "display-panel-vdd";
-+		regulator-min-microvolt = <1100000>;
-+		regulator-max-microvolt = <1100000>;
-+		gpio = <&pmd8028_e1_gpios 2 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		regulator-boot-on;
-+		pinctrl-0 = <&sde_disp0_vdd_active>;
-+		pinctrl-names = "default";
-+	};
++OMNIVISION OV08A10 SENSOR DRIVER
++M:	Fabian Lippold <fabianlippold1184@gmail.com>
++L:	linux-media@vger.kernel.org
++S:	Maintained
++T:	git git://linuxtv.org/media.git
++F:	drivers/media/i2c/ov08a10.c
 +
- 	clocks {
- 		bi_tcxo_ao_div2: bi-tcxo-ao-div2-clk {
- 			compatible = "fixed-factor-clock";
-@@ -995,3 +1007,99 @@ &usb_dp_qmpphy {
- &usb_dp_qmpphy_out {
- 	remote-endpoint = <&pmic_glink_ss_in>;
- };
+ OMNIVISION OV08D10 SENSOR DRIVER
+ M:	Jimmy Su <jimmy.su@intel.com>
+ R:	Matthias Fend <matthias.fend@emfend.at>
+diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
+index 25fca08fc..2ddcf0072 100644
+--- a/drivers/media/i2c/Kconfig
++++ b/drivers/media/i2c/Kconfig
+@@ -520,6 +520,17 @@ config VIDEO_OV05C10
+ 	  To compile this driver as a module, choose M here: the
+ 	  module will be called ov05c10.
+ 
++config VIDEO_OV08A10
++	tristate "OmniVision OV08A10 sensor support"
++	depends on ACPI || COMPILE_TEST
++	select V4L2_CCI_I2C
++	help
++	  This is a Video4Linux2 sensor driver for the OmniVision
++	  OV08A10 camera sensor.
 +
-+&dcp_dsi0 {
-+	panel@0 {
-+		compatible = "novatek,nt37801";
-+		reg = <0>;
++	  To compile this driver as a module, choose M here: the
++	  module will be called ov08a10.
 +
-+		pinctrl-0 = <&sde_te_active &sde_esync0_suspend
-+			     &sde_mdp_vsync_p_1p2_active &sde_mdp_vsync_p_1p8_active
-+			     &sde_disp0_rst_1p2_active &sde_disp0_rst_1p8_active>;
-+		pinctrl-1 = <&sde_te_active &sde_esync0_suspend
-+			     &sde_mdp_vsync_p_1p2_active &sde_mdp_vsync_p_1p8_active
-+			     &sde_disp0_rst_1p2_active &sde_disp0_rst_1p8_active>;
-+		pinctrl-names = "default", "sleep";
+ config VIDEO_OV08D10
+         tristate "OmniVision OV08D10 sensor support"
+         help
+diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
+index 338b67feb..4be112ffb 100644
+--- a/drivers/media/i2c/Makefile
++++ b/drivers/media/i2c/Makefile
+@@ -98,6 +98,7 @@ obj-$(CONFIG_VIDEO_OV02A10) += ov02a10.o
+ obj-$(CONFIG_VIDEO_OV02C10) += ov02c10.o
+ obj-$(CONFIG_VIDEO_OV02E10) += ov02e10.o
+ obj-$(CONFIG_VIDEO_OV05C10) += ov05c10.o
++obj-$(CONFIG_VIDEO_OV08A10) += ov08a10.o
+ obj-$(CONFIG_VIDEO_OV08D10) += ov08d10.o
+ obj-$(CONFIG_VIDEO_OV08X40) += ov08x40.o
+ obj-$(CONFIG_VIDEO_OV13858) += ov13858.o
+diff --git a/drivers/media/i2c/ov08a10.c b/drivers/media/i2c/ov08a10.c
+new file mode 100644
+index 000000000..f3e3f3421
+--- /dev/null
++++ b/drivers/media/i2c/ov08a10.c
+@@ -0,0 +1,910 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * OmniVision OV08A10 camera sensor driver
++ *
++ * Copyright (c) 2022-2023 Intel Corporation.
++ */
 +
-+		vddio-supply = <&vreg_l12b_1p8>;
-+		vci-supply = <&vreg_l13b_3p0>;
-+		vdd-supply = <&display_panel_vdd>;
++#include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/pm_runtime.h>
++#include <linux/regmap.h>
++#include <linux/regulator/consumer.h>
++#include <media/v4l2-cci.h>
++#include <media/v4l2-ctrls.h>
++#include <media/v4l2-device.h>
++#include <media/v4l2-fwnode.h>
 +
-+		reset-gpios = <&tlmm 210 GPIO_ACTIVE_LOW>;
++#define OV08A10_MCLK			19200000
++#define OV08A10_DATA_LANES		4
++#define OV08A10_LINK_FREQ_500MHZ	500000000ULL
++/* link frequency * 2 (DDR) * 4 lanes / 10 bits per pixel */
++#define OV08A10_PIXEL_RATE		400000000ULL
 +
-+		port {
-+			panel_dcp_in: endpoint {
-+				remote-endpoint = <&dcp_intf1_out>;
-+			};
-+		};
-+	};
++#define OV08A10_REG_MODE_SELECT		CCI_REG8(0x0100)
++#define OV08A10_MODE_STANDBY		0x00
++#define OV08A10_MODE_STREAMING		0x01
++
++#define OV08A10_REG_CHIP_ID		CCI_REG24(0x300a)
++#define OV08A10_CHIP_ID			0x560841
++
++/*
++ * The sensor counts exposure and frame length in units of half a row, while
++ * the V4L2 controls use full rows.
++ */
++#define OV08A10_UNITS_PER_ROW		2
++
++#define OV08A10_REG_EXPOSURE		CCI_REG16(0x3501)
++#define OV08A10_EXPOSURE_MIN		4
++#define OV08A10_EXPOSURE_MARGIN		14
++#define OV08A10_EXPOSURE_STEP		1
++
++#define OV08A10_REG_ANALOG_GAIN		CCI_REG16(0x3508)
++#define OV08A10_ANALOG_GAIN_SHIFT	1
++#define OV08A10_ANALOG_GAIN_MIN		128	/* 1x */
++#define OV08A10_ANALOG_GAIN_MAX		2047
++#define OV08A10_ANALOG_GAIN_STEP	1
++
++#define OV08A10_REG_DIGITAL_GAIN	CCI_REG24(0x350a)
++#define OV08A10_DIGITAL_GAIN_SHIFT	6
++#define OV08A10_DIGITAL_GAIN_MIN	1024	/* 1x */
++#define OV08A10_DIGITAL_GAIN_MAX	16383
++#define OV08A10_DIGITAL_GAIN_STEP	1
++
++#define OV08A10_REG_VTS			CCI_REG16(0x380e)
++
++#define OV08A10_REG_TEST_PATTERN	CCI_REG8(0x5081)
++#define OV08A10_TEST_PATTERN_ENABLE	BIT(0)
++#define OV08A10_TEST_PATTERN_BAR_SHIFT	4
++
++/*
++ * Pixel array size and position of the output window in it, derived from the
++ * readout window and offset registers (0x3800 - 0x3813).
++ */
++#define OV08A10_NATIVE_WIDTH		3296
++#define OV08A10_NATIVE_HEIGHT		2480
++#define OV08A10_CROP_LEFT		17
++#define OV08A10_CROP_TOP		17
++
++/* The only supported mode: 3264x2448, 30 fps */
++#define OV08A10_WIDTH			3264
++#define OV08A10_HEIGHT			2448
++#define OV08A10_MBUS_CODE		MEDIA_BUS_FMT_SGRBG10_1X10
++/* Row time in pixels at OV08A10_PIXEL_RATE */
++#define OV08A10_PIXELS_PER_LINE		4510
++/* Frame length in rows */
++#define OV08A10_VTS_DEF			2957
++#define OV08A10_VTS_MIN			OV08A10_VTS_DEF
++#define OV08A10_VTS_MAX			(0x7fff / OV08A10_UNITS_PER_ROW)
++
++static const char * const ov08a10_supply_names[] = {
++	"dovdd",	/* Digital I/O power */
++	"avdd",		/* Analog power */
++	"dvdd",		/* Digital core power */
 +};
 +
-+&dcp_intf1_out {
-+	remote-endpoint = <&panel_dcp_in>;
++static const s64 ov08a10_link_freq_menu[] = {
++	OV08A10_LINK_FREQ_500MHZ,
 +};
 +
-+&pmd8028_e1_gpios {
-+	sde_disp0_vdd_active: sde_disp0_vdd_active {
-+		pins = "gpio2";
-+		function = "normal";
-+		input-disable;
-+		output-enable;
-+		bias-disable;
-+		power-source = <2>;
-+		qcom,drive-strength = <2>;
-+	};
++static const char * const ov08a10_test_pattern_menu[] = {
++	"Disabled",
++	"Standard Color Bar",
++	"Top-Bottom Darker Color Bar",
++	"Right-Left Darker Color Bar",
++	"Bottom-Top Darker Color Bar",
 +};
 +
-+&pmh0110_d_e0_gpios {
-+	sde_mdp_vsync_p_1p2_active: sde-mdp-vsync-p-1p2-active-state {
-+		pins = "gpio9";
-+		function = "paired";
-+		input-disable;
-+		output-enable;
-+		power-source = <2>; /* 1.2v */
-+	};
-+
-+	sde_mdp_vsync_p_1p8_active: sde-mdp-vsync-p-1p8-active-state {
-+		pins = "gpio10";
-+		function = "paired";
-+		input-enable;
-+		output-disable;
-+		power-source = <1>; /* 1.8v */
-+	};
++/* 3264x2448, 4 lanes, RAW10, 19.2 MHz external clock */
++static const struct cci_reg_sequence ov08a10_3264x2448_regs[] = {
++	{ CCI_REG8(0x0102), 0x01 },
++	{ CCI_REG8(0x0304), 0x01 },
++	{ CCI_REG8(0x0305), 0xe0 },
++	{ CCI_REG8(0x0306), 0x01 },
++	{ CCI_REG8(0x0307), 0x00 },
++	{ CCI_REG8(0x0323), 0x04 },
++	{ CCI_REG8(0x0324), 0x01 },
++	{ CCI_REG8(0x0325), 0x90 },
++	{ CCI_REG8(0x4837), 0x15 },
++	{ CCI_REG8(0x3009), 0x06 },
++	{ CCI_REG8(0x3012), 0x41 },
++	{ CCI_REG8(0x301e), 0x98 },
++	{ CCI_REG8(0x3026), 0x10 },
++	{ CCI_REG8(0x3027), 0x08 },
++	{ CCI_REG8(0x3106), 0x00 },
++	{ CCI_REG8(0x3216), 0x01 },
++	{ CCI_REG8(0x3217), 0x00 },
++	{ CCI_REG8(0x3218), 0x00 },
++	{ CCI_REG8(0x3219), 0x55 },
++	{ CCI_REG8(0x3400), 0x00 },
++	{ CCI_REG8(0x3408), 0x02 },
++	{ CCI_REG8(0x340c), 0x20 },
++	{ CCI_REG8(0x340d), 0x00 },
++	{ CCI_REG8(0x3410), 0x00 },
++	{ CCI_REG8(0x3412), 0x00 },
++	{ CCI_REG8(0x3413), 0x00 },
++	{ CCI_REG8(0x3414), 0x00 },
++	{ CCI_REG8(0x3415), 0x00 },
++	{ CCI_REG8(0x3501), 0x16 },
++	{ CCI_REG8(0x3502), 0xfa },
++	{ CCI_REG8(0x3504), 0x08 },
++	{ CCI_REG8(0x3508), 0x04 },
++	{ CCI_REG8(0x3509), 0x00 },
++	{ CCI_REG8(0x353c), 0x04 },
++	{ CCI_REG8(0x353d), 0x00 },
++	{ CCI_REG8(0x3600), 0x20 },
++	{ CCI_REG8(0x3608), 0x87 },
++	{ CCI_REG8(0x3609), 0xe0 },
++	{ CCI_REG8(0x360a), 0x66 },
++	{ CCI_REG8(0x360c), 0x20 },
++	{ CCI_REG8(0x361a), 0x80 },
++	{ CCI_REG8(0x361b), 0xd0 },
++	{ CCI_REG8(0x361c), 0x11 },
++	{ CCI_REG8(0x361d), 0x63 },
++	{ CCI_REG8(0x361e), 0x76 },
++	{ CCI_REG8(0x3620), 0x50 },
++	{ CCI_REG8(0x3621), 0x0a },
++	{ CCI_REG8(0x3622), 0x8a },
++	{ CCI_REG8(0x3625), 0x88 },
++	{ CCI_REG8(0x3626), 0x49 },
++	{ CCI_REG8(0x362a), 0x80 },
++	{ CCI_REG8(0x3632), 0x00 },
++	{ CCI_REG8(0x3633), 0x10 },
++	{ CCI_REG8(0x3634), 0x10 },
++	{ CCI_REG8(0x3635), 0x10 },
++	{ CCI_REG8(0x3636), 0x0e },
++	{ CCI_REG8(0x3659), 0x11 },
++	{ CCI_REG8(0x365a), 0x23 },
++	{ CCI_REG8(0x365b), 0x38 },
++	{ CCI_REG8(0x365c), 0x80 },
++	{ CCI_REG8(0x3661), 0x0c },
++	{ CCI_REG8(0x3663), 0x40 },
++	{ CCI_REG8(0x3665), 0x12 },
++	{ CCI_REG8(0x3668), 0xf0 },
++	{ CCI_REG8(0x3669), 0x0a },
++	{ CCI_REG8(0x366a), 0x10 },
++	{ CCI_REG8(0x366b), 0x43 },
++	{ CCI_REG8(0x366c), 0x02 },
++	{ CCI_REG8(0x3674), 0x00 },
++	{ CCI_REG8(0x3706), 0x1b },
++	{ CCI_REG8(0x3709), 0x25 },
++	{ CCI_REG8(0x370b), 0x3f },
++	{ CCI_REG8(0x370c), 0x03 },
++	{ CCI_REG8(0x3713), 0x02 },
++	{ CCI_REG8(0x3714), 0x63 },
++	{ CCI_REG8(0x3726), 0x20 },
++	{ CCI_REG8(0x373b), 0x06 },
++	{ CCI_REG8(0x373d), 0x0a },
++	{ CCI_REG8(0x3752), 0x00 },
++	{ CCI_REG8(0x3753), 0x00 },
++	{ CCI_REG8(0x3754), 0xee },
++	{ CCI_REG8(0x3767), 0x08 },
++	{ CCI_REG8(0x3768), 0x0e },
++	{ CCI_REG8(0x3769), 0x02 },
++	{ CCI_REG8(0x376a), 0x00 },
++	{ CCI_REG8(0x376b), 0x00 },
++	{ CCI_REG8(0x37d9), 0x08 },
++	{ CCI_REG8(0x37dc), 0x00 },
++	{ CCI_REG8(0x3800), 0x00 },
++	{ CCI_REG8(0x3801), 0x00 },
++	{ CCI_REG8(0x3802), 0x00 },
++	{ CCI_REG8(0x3803), 0x08 },
++	{ CCI_REG8(0x3804), 0x0c },
++	{ CCI_REG8(0x3805), 0xdf },
++	{ CCI_REG8(0x3806), 0x09 },
++	{ CCI_REG8(0x3807), 0xa7 },
++	{ CCI_REG8(0x3808), 0x0c },
++	{ CCI_REG8(0x3809), 0xc0 },
++	{ CCI_REG8(0x380a), 0x09 },
++	{ CCI_REG8(0x380b), 0x90 },
++	{ CCI_REG8(0x380c), 0x03 },
++	{ CCI_REG8(0x380d), 0x86 },
++	{ CCI_REG8(0x380e), 0x17 },
++	{ CCI_REG8(0x380f), 0x1a },
++	{ CCI_REG8(0x3810), 0x00 },
++	{ CCI_REG8(0x3811), 0x11 },
++	{ CCI_REG8(0x3812), 0x00 },
++	{ CCI_REG8(0x3813), 0x09 },
++	{ CCI_REG8(0x3814), 0x11 },
++	{ CCI_REG8(0x3815), 0x11 },
++	{ CCI_REG8(0x3820), 0x80 },
++	{ CCI_REG8(0x3821), 0x04 },
++	{ CCI_REG8(0x3823), 0x00 },
++	{ CCI_REG8(0x3824), 0x00 },
++	{ CCI_REG8(0x3825), 0x00 },
++	{ CCI_REG8(0x3826), 0x00 },
++	{ CCI_REG8(0x3827), 0x00 },
++	{ CCI_REG8(0x382b), 0x08 },
++	{ CCI_REG8(0x3834), 0xf4 },
++	{ CCI_REG8(0x3836), 0x14 },
++	{ CCI_REG8(0x3837), 0x04 },
++	{ CCI_REG8(0x3898), 0x00 },
++	{ CCI_REG8(0x38a0), 0x02 },
++	{ CCI_REG8(0x38a1), 0x02 },
++	{ CCI_REG8(0x38a2), 0x02 },
++	{ CCI_REG8(0x38a3), 0x04 },
++	{ CCI_REG8(0x38c3), 0x00 },
++	{ CCI_REG8(0x38c4), 0x00 },
++	{ CCI_REG8(0x38c5), 0x00 },
++	{ CCI_REG8(0x38c6), 0x00 },
++	{ CCI_REG8(0x38c7), 0x00 },
++	{ CCI_REG8(0x38c8), 0x00 },
++	{ CCI_REG8(0x3d8c), 0x60 },
++	{ CCI_REG8(0x3d8d), 0x30 },
++	{ CCI_REG8(0x3f00), 0x8b },
++	{ CCI_REG8(0x4000), 0xf7 },
++	{ CCI_REG8(0x4001), 0x60 },
++	{ CCI_REG8(0x4002), 0x00 },
++	{ CCI_REG8(0x4003), 0x40 },
++	{ CCI_REG8(0x4008), 0x02 },
++	{ CCI_REG8(0x4009), 0x11 },
++	{ CCI_REG8(0x400a), 0x01 },
++	{ CCI_REG8(0x400b), 0x00 },
++	{ CCI_REG8(0x4020), 0x00 },
++	{ CCI_REG8(0x4021), 0x00 },
++	{ CCI_REG8(0x4022), 0x00 },
++	{ CCI_REG8(0x4023), 0x00 },
++	{ CCI_REG8(0x4024), 0x00 },
++	{ CCI_REG8(0x4025), 0x00 },
++	{ CCI_REG8(0x4026), 0x00 },
++	{ CCI_REG8(0x4027), 0x00 },
++	{ CCI_REG8(0x4030), 0x00 },
++	{ CCI_REG8(0x4031), 0x00 },
++	{ CCI_REG8(0x4032), 0x00 },
++	{ CCI_REG8(0x4033), 0x00 },
++	{ CCI_REG8(0x4034), 0x00 },
++	{ CCI_REG8(0x4035), 0x00 },
++	{ CCI_REG8(0x4036), 0x00 },
++	{ CCI_REG8(0x4037), 0x00 },
++	{ CCI_REG8(0x4040), 0x00 },
++	{ CCI_REG8(0x4041), 0x07 },
++	{ CCI_REG8(0x4201), 0x00 },
++	{ CCI_REG8(0x4202), 0x00 },
++	{ CCI_REG8(0x4204), 0x09 },
++	{ CCI_REG8(0x4205), 0x00 },
++	{ CCI_REG8(0x4300), 0xff },
++	{ CCI_REG8(0x4301), 0x00 },
++	{ CCI_REG8(0x4302), 0x0f },
++	{ CCI_REG8(0x4500), 0x08 },
++	{ CCI_REG8(0x4501), 0x00 },
++	{ CCI_REG8(0x450b), 0x00 },
++	{ CCI_REG8(0x4640), 0x01 },
++	{ CCI_REG8(0x4641), 0x04 },
++	{ CCI_REG8(0x4645), 0x03 },
++	{ CCI_REG8(0x4800), 0x00 },
++	{ CCI_REG8(0x4803), 0x18 },
++	{ CCI_REG8(0x4809), 0x2b },
++	{ CCI_REG8(0x480e), 0x02 },
++	{ CCI_REG8(0x4813), 0x90 },
++	{ CCI_REG8(0x481b), 0x3c },
++	{ CCI_REG8(0x4847), 0x01 },
++	{ CCI_REG8(0x4856), 0x58 },
++	{ CCI_REG8(0x4888), 0x90 },
++	{ CCI_REG8(0x4901), 0x00 },
++	{ CCI_REG8(0x4902), 0x00 },
++	{ CCI_REG8(0x4904), 0x09 },
++	{ CCI_REG8(0x4905), 0x00 },
++	{ CCI_REG8(0x5000), 0x89 },
++	{ CCI_REG8(0x5001), 0x5a },
++	{ CCI_REG8(0x5002), 0x51 },
++	{ CCI_REG8(0x5005), 0xd0 },
++	{ CCI_REG8(0x5007), 0xa0 },
++	{ CCI_REG8(0x500a), 0x02 },
++	{ CCI_REG8(0x500b), 0x02 },
++	{ CCI_REG8(0x500c), 0x0a },
++	{ CCI_REG8(0x500d), 0x0a },
++	{ CCI_REG8(0x500e), 0x02 },
++	{ CCI_REG8(0x500f), 0x06 },
++	{ CCI_REG8(0x5010), 0x0a },
++	{ CCI_REG8(0x5011), 0x0e },
++	{ CCI_REG8(0x5013), 0x00 },
++	{ CCI_REG8(0x5015), 0x00 },
++	{ CCI_REG8(0x5017), 0x10 },
++	{ CCI_REG8(0x5019), 0x00 },
++	{ CCI_REG8(0x501b), 0xc0 },
++	{ CCI_REG8(0x501d), 0xa0 },
++	{ CCI_REG8(0x501e), 0x00 },
++	{ CCI_REG8(0x501f), 0x40 },
++	{ CCI_REG8(0x5058), 0x00 },
++	{ CCI_REG8(0x5081), 0x00 },
++	{ CCI_REG8(0x5180), 0x00 },
++	{ CCI_REG8(0x5181), 0x3c },
++	{ CCI_REG8(0x5182), 0x01 },
++	{ CCI_REG8(0x5183), 0xfc },
++	{ CCI_REG8(0x5200), 0x4f },
++	{ CCI_REG8(0x5203), 0x07 },
++	{ CCI_REG8(0x5208), 0xff },
++	{ CCI_REG8(0x520a), 0x3f },
++	{ CCI_REG8(0x520b), 0xc0 },
++	{ CCI_REG8(0x520c), 0x05 },
++	{ CCI_REG8(0x520d), 0xc8 },
++	{ CCI_REG8(0x520e), 0x3f },
++	{ CCI_REG8(0x520f), 0x0f },
++	{ CCI_REG8(0x5210), 0x0a },
++	{ CCI_REG8(0x5218), 0x02 },
++	{ CCI_REG8(0x5219), 0x01 },
++	{ CCI_REG8(0x521b), 0x02 },
++	{ CCI_REG8(0x521c), 0x01 },
++	{ CCI_REG8(0x58cb), 0x03 },
 +};
 +
-+&pmh0110_f_e0_gpios {
-+	sde_disp0_rst_1p2_active: sde-disp0-rst-1p2-active-state {
-+		pins = "gpio9";
-+		function = "paired";
-+		input-enable;
-+		output-disable;
-+		power-source = <2>; /* 1.2v */
-+	};
++struct ov08a10 {
++	struct device *dev;
++	struct regmap *regmap;
 +
-+	sde_disp0_rst_1p8_active: sde-disp0-rst-1p8-active-state {
-+		pins = "gpio10";
-+		function = "paired";
-+		input-disable;
-+		output-enable;
-+		power-source = <1>; /* 1.8v */
-+	};
++	struct v4l2_subdev sd;
++	struct media_pad pad;
++	struct v4l2_ctrl_handler ctrl_handler;
++	struct v4l2_ctrl *exposure;
++
++	struct clk *img_clk;
++	struct gpio_desc *reset;
++	struct regulator_bulk_data supplies[ARRAY_SIZE(ov08a10_supply_names)];
 +};
 +
-+&tlmm {
-+	sde_te_active: sde-te-active-state {
-+		pins = "gpio86";
-+		function = "mdp_vsync";
-+		drive-strength = <2>;
-+		bias-pull-down;
-+	};
++static inline struct ov08a10 *to_ov08a10(struct v4l2_subdev *sd)
++{
++	return container_of(sd, struct ov08a10, sd);
++}
 +
-+	sde_esync0_suspend: sde-esync0-suspend-state {
-+		pins = "gpio88";
-+		function = "mdp_esync0";
-+		drive-strength = <2>;
-+		bias-pull-down;
-+	};
++static int ov08a10_set_test_pattern(struct ov08a10 *ov08a10, u32 pattern)
++{
++	u32 val = 0;
 +
++	if (pattern)
++		val = (pattern - 1) << OV08A10_TEST_PATTERN_BAR_SHIFT |
++		      OV08A10_TEST_PATTERN_ENABLE;
++
++	return cci_write(ov08a10->regmap, OV08A10_REG_TEST_PATTERN, val, NULL);
++}
++
++static int ov08a10_set_ctrl(struct v4l2_ctrl *ctrl)
++{
++	struct ov08a10 *ov08a10 = container_of(ctrl->handler, struct ov08a10,
++					       ctrl_handler);
++	int ret;
++
++	if (ctrl->id == V4L2_CID_VBLANK) {
++		s64 exposure_max = OV08A10_HEIGHT + ctrl->val -
++				   OV08A10_EXPOSURE_MARGIN;
++
++		ret = __v4l2_ctrl_modify_range(ov08a10->exposure,
++					       OV08A10_EXPOSURE_MIN,
++					       exposure_max,
++					       OV08A10_EXPOSURE_STEP,
++					       exposure_max);
++		if (ret)
++			return ret;
++	}
++
++	/* Controls are applied when streaming starts if the sensor is off */
++	if (!pm_runtime_get_if_in_use(ov08a10->dev))
++		return 0;
++
++	switch (ctrl->id) {
++	case V4L2_CID_ANALOGUE_GAIN:
++		ret = cci_write(ov08a10->regmap, OV08A10_REG_ANALOG_GAIN,
++				ctrl->val << OV08A10_ANALOG_GAIN_SHIFT, NULL);
++		break;
++	case V4L2_CID_DIGITAL_GAIN:
++		ret = cci_write(ov08a10->regmap, OV08A10_REG_DIGITAL_GAIN,
++				ctrl->val << OV08A10_DIGITAL_GAIN_SHIFT, NULL);
++		break;
++	case V4L2_CID_EXPOSURE:
++		ret = cci_write(ov08a10->regmap, OV08A10_REG_EXPOSURE,
++				ctrl->val * OV08A10_UNITS_PER_ROW, NULL);
++		break;
++	case V4L2_CID_VBLANK:
++		ret = cci_write(ov08a10->regmap, OV08A10_REG_VTS,
++				(OV08A10_HEIGHT + ctrl->val) *
++				OV08A10_UNITS_PER_ROW, NULL);
++		break;
++	case V4L2_CID_TEST_PATTERN:
++		ret = ov08a10_set_test_pattern(ov08a10, ctrl->val);
++		break;
++	default:
++		ret = -EINVAL;
++		break;
++	}
++
++	pm_runtime_put(ov08a10->dev);
++
++	return ret;
++}
++
++static const struct v4l2_ctrl_ops ov08a10_ctrl_ops = {
++	.s_ctrl = ov08a10_set_ctrl,
 +};
-diff --git a/arch/arm64/boot/dts/qcom/hawi.dtsi b/arch/arm64/boot/dts/qcom/hawi.dtsi
-index 77d704fa6cf7..ca4effff845c 100644
---- a/arch/arm64/boot/dts/qcom/hawi.dtsi
-+++ b/arch/arm64/boot/dts/qcom/hawi.dtsi
-@@ -6854,4 +6854,58 @@ timer {
- 			     <GIC_PPI 11 IRQ_TYPE_LEVEL_LOW>,
- 			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW>;
- 	};
 +
-+	dcp: dcp-power {
-+		compatible = "qcom,dcp-power";
-+		#power-domain-cells = <0>;
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
++static int ov08a10_init_controls(struct ov08a10 *ov08a10)
++{
++	struct v4l2_ctrl_handler *hdl = &ov08a10->ctrl_handler;
++	struct v4l2_fwnode_device_properties props;
++	struct v4l2_ctrl *ctrl;
++	s64 exposure_max, hblank;
++	int ret;
 +
-+		mboxes = <&ipcc 13 5>;
-+		mbox-names = "dcp-power-tx";
-+		interrupts-extended = <&ipcc 13 5 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "dcp-power-rx";
++	ret = v4l2_fwnode_device_parse(ov08a10->dev, &props);
++	if (ret)
++		return ret;
 +
-+		dcp_virtio: virtio@9be8000 {
-+			compatible = "virtio,mmio";
-+			reg = <0x0 0x09be8000 0x0 0x1000>;
-+			interrupts = <GIC_ESPI 956 IRQ_TYPE_LEVEL_HIGH>;
-+			power-domains = <&dcp>;
-+			iommus = <&apps_smmu 0x15a3 0x0>;
-+			iommu-ranges = <0x0 0x84000000 0x0 0x04000000>;
-+			dma-coherent;
++	v4l2_ctrl_handler_init(hdl, 10);
 +
-+			display-subsystem {
-+				compatible = "virtio,device34";
-+				iommus = <&apps_smmu 0x400 0x2>;
++	ctrl = v4l2_ctrl_new_int_menu(hdl, &ov08a10_ctrl_ops,
++				      V4L2_CID_LINK_FREQ,
++				      ARRAY_SIZE(ov08a10_link_freq_menu) - 1,
++				      0, ov08a10_link_freq_menu);
++	if (ctrl)
++		ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 +
-+				#address-cells = <1>;
-+				#size-cells = <0>;
++	v4l2_ctrl_new_std(hdl, &ov08a10_ctrl_ops, V4L2_CID_PIXEL_RATE,
++			  OV08A10_PIXEL_RATE, OV08A10_PIXEL_RATE, 1,
++			  OV08A10_PIXEL_RATE);
 +
-+				ports {
-+					#address-cells = <1>;
-+					#size-cells = <0>;
++	hblank = OV08A10_PIXELS_PER_LINE - OV08A10_WIDTH;
++	ctrl = v4l2_ctrl_new_std(hdl, &ov08a10_ctrl_ops, V4L2_CID_HBLANK,
++				 hblank, hblank, 1, hblank);
++	if (ctrl)
++		ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 +
-+					port@1 {
-+						reg = <1>;
-+						dcp_intf1_out: endpoint {
-+						};
-+					};
-+				};
++	v4l2_ctrl_new_std(hdl, &ov08a10_ctrl_ops, V4L2_CID_VBLANK,
++			  OV08A10_VTS_MIN - OV08A10_HEIGHT,
++			  OV08A10_VTS_MAX - OV08A10_HEIGHT, 1,
++			  OV08A10_VTS_DEF - OV08A10_HEIGHT);
 +
-+				interface@1 {
-+					reg = <1>;
-+					#address-cells = <1>;
-+					#size-cells = <0>;
++	exposure_max = OV08A10_VTS_DEF - OV08A10_EXPOSURE_MARGIN;
++	ov08a10->exposure = v4l2_ctrl_new_std(hdl, &ov08a10_ctrl_ops,
++					      V4L2_CID_EXPOSURE,
++					      OV08A10_EXPOSURE_MIN,
++					      exposure_max,
++					      OV08A10_EXPOSURE_STEP,
++					      exposure_max);
 +
-+					dcp_dsi0: dsi@0 {
-+						reg = <0>;
-+						#address-cells = <1>;
-+						#size-cells = <0>;
-+					};
-+				};
-+			};
-+		};
++	v4l2_ctrl_new_std(hdl, &ov08a10_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
++			  OV08A10_ANALOG_GAIN_MIN, OV08A10_ANALOG_GAIN_MAX,
++			  OV08A10_ANALOG_GAIN_STEP, OV08A10_ANALOG_GAIN_MIN);
++
++	v4l2_ctrl_new_std(hdl, &ov08a10_ctrl_ops, V4L2_CID_DIGITAL_GAIN,
++			  OV08A10_DIGITAL_GAIN_MIN, OV08A10_DIGITAL_GAIN_MAX,
++			  OV08A10_DIGITAL_GAIN_STEP, OV08A10_DIGITAL_GAIN_MIN);
++
++	v4l2_ctrl_new_std_menu_items(hdl, &ov08a10_ctrl_ops,
++				     V4L2_CID_TEST_PATTERN,
++				     ARRAY_SIZE(ov08a10_test_pattern_menu) - 1,
++				     0, 0, ov08a10_test_pattern_menu);
++
++	v4l2_ctrl_new_fwnode_properties(hdl, &ov08a10_ctrl_ops, &props);
++
++	if (hdl->error) {
++		ret = hdl->error;
++		v4l2_ctrl_handler_free(hdl);
++		return ret;
++	}
++
++	ov08a10->sd.ctrl_handler = hdl;
++
++	return 0;
++}
++
++static int ov08a10_enable_streams(struct v4l2_subdev *sd,
++				  struct v4l2_subdev_state *state,
++				  u32 pad, u64 streams_mask)
++{
++	struct ov08a10 *ov08a10 = to_ov08a10(sd);
++	int ret;
++
++	ret = pm_runtime_resume_and_get(ov08a10->dev);
++	if (ret)
++		return ret;
++
++	ret = cci_multi_reg_write(ov08a10->regmap, ov08a10_3264x2448_regs,
++				  ARRAY_SIZE(ov08a10_3264x2448_regs), NULL);
++	if (ret) {
++		dev_err(ov08a10->dev, "failed to set mode: %d\n", ret);
++		goto err_rpm_put;
++	}
++
++	ret = __v4l2_ctrl_handler_setup(ov08a10->sd.ctrl_handler);
++	if (ret)
++		goto err_rpm_put;
++
++	ret = cci_write(ov08a10->regmap, OV08A10_REG_MODE_SELECT,
++			OV08A10_MODE_STREAMING, NULL);
++	if (ret) {
++		dev_err(ov08a10->dev, "failed to start streaming: %d\n", ret);
++		goto err_rpm_put;
++	}
++
++	return 0;
++
++err_rpm_put:
++	pm_runtime_put(ov08a10->dev);
++
++	return ret;
++}
++
++static int ov08a10_disable_streams(struct v4l2_subdev *sd,
++				   struct v4l2_subdev_state *state,
++				   u32 pad, u64 streams_mask)
++{
++	struct ov08a10 *ov08a10 = to_ov08a10(sd);
++	int ret;
++
++	ret = cci_write(ov08a10->regmap, OV08A10_REG_MODE_SELECT,
++			OV08A10_MODE_STANDBY, NULL);
++	if (ret)
++		dev_err(ov08a10->dev, "failed to stop streaming: %d\n", ret);
++
++	pm_runtime_put(ov08a10->dev);
++
++	return ret;
++}
++
++static int ov08a10_set_format(struct v4l2_subdev *sd,
++			      const struct v4l2_subdev_client_info *ci,
++			      struct v4l2_subdev_state *state,
++			      struct v4l2_subdev_format *fmt)
++{
++	/* There is a single mode, so the format is fixed */
++	return v4l2_subdev_get_fmt(sd, state, fmt);
++}
++
++static int ov08a10_enum_mbus_code(struct v4l2_subdev *sd,
++				  struct v4l2_subdev_state *state,
++				  struct v4l2_subdev_mbus_code_enum *code)
++{
++	if (code->index)
++		return -EINVAL;
++
++	code->code = OV08A10_MBUS_CODE;
++
++	return 0;
++}
++
++static int ov08a10_enum_frame_size(struct v4l2_subdev *sd,
++				   struct v4l2_subdev_state *state,
++				   struct v4l2_subdev_frame_size_enum *fse)
++{
++	if (fse->index || fse->code != OV08A10_MBUS_CODE)
++		return -EINVAL;
++
++	fse->min_width = OV08A10_WIDTH;
++	fse->max_width = OV08A10_WIDTH;
++	fse->min_height = OV08A10_HEIGHT;
++	fse->max_height = OV08A10_HEIGHT;
++
++	return 0;
++}
++
++static int ov08a10_get_selection(struct v4l2_subdev *sd,
++				 const struct v4l2_subdev_client_info *ci,
++				 struct v4l2_subdev_state *state,
++				 struct v4l2_subdev_selection *sel)
++{
++	switch (sel->target) {
++	case V4L2_SEL_TGT_CROP:
++	case V4L2_SEL_TGT_CROP_DEFAULT:
++	case V4L2_SEL_TGT_CROP_BOUNDS:
++		sel->r.left = OV08A10_CROP_LEFT;
++		sel->r.top = OV08A10_CROP_TOP;
++		sel->r.width = OV08A10_WIDTH;
++		sel->r.height = OV08A10_HEIGHT;
++		return 0;
++	case V4L2_SEL_TGT_NATIVE_SIZE:
++		sel->r.left = 0;
++		sel->r.top = 0;
++		sel->r.width = OV08A10_NATIVE_WIDTH;
++		sel->r.height = OV08A10_NATIVE_HEIGHT;
++		return 0;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int ov08a10_init_state(struct v4l2_subdev *sd,
++			      struct v4l2_subdev_state *state)
++{
++	struct v4l2_mbus_framefmt *fmt = v4l2_subdev_state_get_format(state, 0);
++
++	fmt->width = OV08A10_WIDTH;
++	fmt->height = OV08A10_HEIGHT;
++	fmt->code = OV08A10_MBUS_CODE;
++	fmt->field = V4L2_FIELD_NONE;
++	fmt->colorspace = V4L2_COLORSPACE_RAW;
++
++	return 0;
++}
++
++static const struct v4l2_subdev_video_ops ov08a10_video_ops = {
++	.s_stream = v4l2_subdev_s_stream_helper,
++};
++
++static const struct v4l2_subdev_pad_ops ov08a10_pad_ops = {
++	.set_fmt = ov08a10_set_format,
++	.get_fmt = v4l2_subdev_get_fmt,
++	.enum_mbus_code = ov08a10_enum_mbus_code,
++	.enum_frame_size = ov08a10_enum_frame_size,
++	.get_selection = ov08a10_get_selection,
++	.enable_streams = ov08a10_enable_streams,
++	.disable_streams = ov08a10_disable_streams,
++};
++
++static const struct v4l2_subdev_ops ov08a10_subdev_ops = {
++	.video = &ov08a10_video_ops,
++	.pad = &ov08a10_pad_ops,
++};
++
++static const struct media_entity_operations ov08a10_subdev_entity_ops = {
++	.link_validate = v4l2_subdev_link_validate,
++};
++
++static const struct v4l2_subdev_internal_ops ov08a10_internal_ops = {
++	.init_state = ov08a10_init_state,
++};
++
++static int ov08a10_power_on(struct device *dev)
++{
++	struct v4l2_subdev *sd = dev_get_drvdata(dev);
++	struct ov08a10 *ov08a10 = to_ov08a10(sd);
++	int ret;
++
++	ret = clk_prepare_enable(ov08a10->img_clk);
++	if (ret) {
++		dev_err(dev, "failed to enable imaging clock: %d\n", ret);
++		return ret;
++	}
++
++	ret = regulator_bulk_enable(ARRAY_SIZE(ov08a10->supplies),
++				    ov08a10->supplies);
++	if (ret) {
++		dev_err(dev, "failed to enable regulators: %d\n", ret);
++		clk_disable_unprepare(ov08a10->img_clk);
++		return ret;
++	}
++
++	gpiod_set_value_cansleep(ov08a10->reset, 0);
++	fsleep(50 * USEC_PER_MSEC);
++
++	return 0;
++}
++
++static int ov08a10_power_off(struct device *dev)
++{
++	struct v4l2_subdev *sd = dev_get_drvdata(dev);
++	struct ov08a10 *ov08a10 = to_ov08a10(sd);
++
++	gpiod_set_value_cansleep(ov08a10->reset, 1);
++	regulator_bulk_disable(ARRAY_SIZE(ov08a10->supplies),
++			       ov08a10->supplies);
++	clk_disable_unprepare(ov08a10->img_clk);
++
++	return 0;
++}
++
++static int ov08a10_get_pm_resources(struct ov08a10 *ov08a10)
++{
++	struct device *dev = ov08a10->dev;
++	unsigned long freq;
++	unsigned int i;
++	int ret;
++
++	ov08a10->img_clk = devm_v4l2_sensor_clk_get(dev, NULL);
++	if (IS_ERR(ov08a10->img_clk))
++		return dev_err_probe(dev, PTR_ERR(ov08a10->img_clk),
++				     "failed to get imaging clock\n");
++
++	freq = clk_get_rate(ov08a10->img_clk);
++	if (freq != OV08A10_MCLK)
++		return dev_err_probe(dev, -EINVAL,
++				     "external clock %lu is not supported\n",
++				     freq);
++
++	ov08a10->reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(ov08a10->reset))
++		return dev_err_probe(dev, PTR_ERR(ov08a10->reset),
++				     "failed to get reset GPIO\n");
++
++	for (i = 0; i < ARRAY_SIZE(ov08a10_supply_names); i++)
++		ov08a10->supplies[i].supply = ov08a10_supply_names[i];
++
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(ov08a10->supplies),
++				      ov08a10->supplies);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to get regulators\n");
++
++	return 0;
++}
++
++static int ov08a10_check_hwcfg(struct ov08a10 *ov08a10)
++{
++	struct v4l2_fwnode_endpoint bus_cfg = {
++		.bus_type = V4L2_MBUS_CSI2_DPHY,
 +	};
- };
++	struct device *dev = ov08a10->dev;
++	unsigned long link_freq_bitmap;
++	struct fwnode_handle *ep;
++	int ret;
++
++	/* On ACPI systems the endpoint is created by the IPU bridge code */
++	ep = fwnode_graph_get_next_endpoint(dev_fwnode(dev), NULL);
++	if (!ep)
++		return dev_err_probe(dev, -EPROBE_DEFER,
++				     "waiting for fwnode graph endpoint\n");
++
++	ret = v4l2_fwnode_endpoint_alloc_parse(ep, &bus_cfg);
++	fwnode_handle_put(ep);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to parse endpoint\n");
++
++	if (bus_cfg.bus.mipi_csi2.num_data_lanes != OV08A10_DATA_LANES) {
++		ret = dev_err_probe(dev, -EINVAL,
++				    "%u CSI-2 data lanes are not supported\n",
++				    bus_cfg.bus.mipi_csi2.num_data_lanes);
++		goto out_free;
++	}
++
++	ret = v4l2_link_freq_to_bitmap(dev, bus_cfg.link_frequencies,
++				       bus_cfg.nr_of_link_frequencies,
++				       ov08a10_link_freq_menu,
++				       ARRAY_SIZE(ov08a10_link_freq_menu),
++				       &link_freq_bitmap);
++
++out_free:
++	v4l2_fwnode_endpoint_free(&bus_cfg);
++
++	return ret;
++}
++
++static int ov08a10_identify_module(struct ov08a10 *ov08a10)
++{
++	u64 val;
++	int ret;
++
++	ret = cci_read(ov08a10->regmap, OV08A10_REG_CHIP_ID, &val, NULL);
++	if (ret)
++		return dev_err_probe(ov08a10->dev, ret,
++				     "failed to read chip id\n");
++
++	if (val != OV08A10_CHIP_ID)
++		return dev_err_probe(ov08a10->dev, -ENXIO,
++				     "chip id mismatch: %x != %llx\n",
++				     OV08A10_CHIP_ID, val);
++
++	return 0;
++}
++
++static int ov08a10_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct ov08a10 *ov08a10;
++	int ret;
++
++	ov08a10 = devm_kzalloc(dev, sizeof(*ov08a10), GFP_KERNEL);
++	if (!ov08a10)
++		return -ENOMEM;
++
++	ov08a10->dev = dev;
++
++	ret = ov08a10_check_hwcfg(ov08a10);
++	if (ret)
++		return ret;
++
++	ret = ov08a10_get_pm_resources(ov08a10);
++	if (ret)
++		return ret;
++
++	ov08a10->regmap = devm_cci_regmap_init_i2c(client, 16);
++	if (IS_ERR(ov08a10->regmap))
++		return dev_err_probe(dev, PTR_ERR(ov08a10->regmap),
++				     "failed to init regmap\n");
++
++	v4l2_i2c_subdev_init(&ov08a10->sd, client, &ov08a10_subdev_ops);
++
++	ret = ov08a10_power_on(dev);
++	if (ret)
++		return ret;
++
++	ret = ov08a10_identify_module(ov08a10);
++	if (ret)
++		goto err_power_off;
++
++	ret = ov08a10_init_controls(ov08a10);
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to init controls\n");
++		goto err_power_off;
++	}
++
++	ov08a10->sd.internal_ops = &ov08a10_internal_ops;
++	ov08a10->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
++	ov08a10->sd.entity.ops = &ov08a10_subdev_entity_ops;
++	ov08a10->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
++	ov08a10->pad.flags = MEDIA_PAD_FL_SOURCE;
++
++	ret = media_entity_pads_init(&ov08a10->sd.entity, 1, &ov08a10->pad);
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to init entity pads\n");
++		goto err_ctrl_handler_free;
++	}
++
++	ov08a10->sd.state_lock = ov08a10->ctrl_handler.lock;
++	ret = v4l2_subdev_init_finalize(&ov08a10->sd);
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to init subdev\n");
++		goto err_entity_cleanup;
++	}
++
++	pm_runtime_set_active(dev);
++	pm_runtime_enable(dev);
++
++	ret = v4l2_async_register_subdev_sensor(&ov08a10->sd);
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to register subdev\n");
++		goto err_pm_disable;
++	}
++
++	pm_runtime_idle(dev);
++
++	return 0;
++
++err_pm_disable:
++	pm_runtime_disable(dev);
++	pm_runtime_set_suspended(dev);
++	v4l2_subdev_cleanup(&ov08a10->sd);
++
++err_entity_cleanup:
++	media_entity_cleanup(&ov08a10->sd.entity);
++
++err_ctrl_handler_free:
++	v4l2_ctrl_handler_free(&ov08a10->ctrl_handler);
++
++err_power_off:
++	ov08a10_power_off(dev);
++
++	return ret;
++}
++
++static void ov08a10_remove(struct i2c_client *client)
++{
++	struct v4l2_subdev *sd = i2c_get_clientdata(client);
++	struct ov08a10 *ov08a10 = to_ov08a10(sd);
++
++	v4l2_async_unregister_subdev(sd);
++	v4l2_subdev_cleanup(sd);
++	media_entity_cleanup(&sd->entity);
++	v4l2_ctrl_handler_free(&ov08a10->ctrl_handler);
++
++	pm_runtime_disable(ov08a10->dev);
++	if (!pm_runtime_status_suspended(ov08a10->dev)) {
++		ov08a10_power_off(ov08a10->dev);
++		pm_runtime_set_suspended(ov08a10->dev);
++	}
++}
++
++static DEFINE_RUNTIME_DEV_PM_OPS(ov08a10_pm_ops, ov08a10_power_off,
++				 ov08a10_power_on, NULL);
++
++static const struct acpi_device_id ov08a10_acpi_ids[] = {
++	{ .id = "OVTI08A1" },
++	{ }
++};
++MODULE_DEVICE_TABLE(acpi, ov08a10_acpi_ids);
++
++static struct i2c_driver ov08a10_i2c_driver = {
++	.driver = {
++		.name = "ov08a10",
++		.pm = pm_ptr(&ov08a10_pm_ops),
++		.acpi_match_table = ov08a10_acpi_ids,
++	},
++	.probe = ov08a10_probe,
++	.remove = ov08a10_remove,
++};
++module_i2c_driver(ov08a10_i2c_driver);
++
++MODULE_AUTHOR("Jason Chen <jason.z.chen@intel.com>");
++MODULE_AUTHOR("Shawn Tu <shawnx.tu@intel.com>");
++MODULE_DESCRIPTION("OmniVision OV08A10 sensor driver");
++MODULE_LICENSE("GPL");
 
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
-2.43.0
+2.98.0
 
