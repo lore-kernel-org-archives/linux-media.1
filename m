@@ -1,110 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798099928;
-	b=yJ+NZf+6x3Gz0bh/BgmM13vSox8QZonwnK70smVyGgDwDF1ld9FcRQzeMLWs1UGBjnX8
-	 HM5orGFOklMJRyUApv8IBTYcYA8Gm7LdM3NqUtf93ANcpciDKebKHScsEHVSAmTyJuU8F
-	 L5gvliZ1cip9jGp2LOTWoeVXJkL4eAjUviJcrmjaGIRKHvF11rDEZDuJTellI1qGk3Ijt
-	 /GDwwWRytA4xq2VS+v5CYRI8NvsxkVdhMinfPK+901XGOqKiUsZZLgNNck6qXSZoNrAQq
-	 BtDxs1n0Ny3hve9V8GOc/gzEj+BllgdwrAoKriF8Cu8QWvR9CTawro7l21ggDeTwxWg==
+	t=1798099970;
+	b=ptwlay0M3vTjapcUsGNACifqrNl7KVfS0B5sVqWA0bs/O/GC2ZnvrVIkxO0nD5dDe4ci
+	 dp3BDX324DRYLTrxu6yg1X5jnBh9qHqPySuoW3ymhhz+z7X3kWQZKMHRPtthSx96l++Vr
+	 KRRAYs1cQq4wLsYukRJ80KHn4cQjMeHKLfghI6OBPNOZve11+o1D1qlH0B6UjFADnMV7R
+	 8tspmzTod/oGcE6ZzPVManfqN7Dp36met9b8Krke/2NszzJtRTe6E1aloACfBRrHxyhhW
+	 DYmKusKRu+T6UqHUD81f0kVmKDvW8U7piTfhJLep5IqXgEMcuYS1UverixnhY2xpqJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798099928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798099970;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=PfAPS1RqOb5xWYUReqzGG3BwZHRviF5u28Pd215x8p8=;
-	b=hQyahE+99xWj3XrUgzHfavmLGi+Ps/iVyA0SJO5h6/dl/+CejnO8SvIkTGXCbKQtlU4e
-	 fp7japTw1D4ACNpSPsWvil08h57ZW6siiivY92ZOAG5H6r644HIIyqvsc7Cm1ZMwOduIK
-	 0VbGIuSH41+SQAOSxZTOWo1Pw5s9U4Ni4Xpxl2giZQl062Dex2+dnLH/SgbKvcSboxIsJ
-	 DKrcB6jnz0RJ87XhYspmO11/d8NbgPLBAVM6we9yD7oLyFkhb9A3HHbC0Ttxflktc6SQ3
-	 aBrsEXhS9+TCPpsIMQRQcN6LEHzIa6KtNx5/JRdxK14UmHkDtSm8AHFBJs/snstTzyA==
+	bh=i9DiErJn1RyeHwoufkMQ/nTIApgGbZ9QkEf4KrFPgGA=;
+	b=Qs7KDlUuBI94v3kgWeuAW12KGc8IDPKUMulL3gSws9rvUN7UlXCyKTIEUlBK0QX6HVzU
+	 HHgiNiRq72+ZE0xx7TW0RzhB8pfycwy0aBEwY6QgRuGFBl3KWHo/Xoe+Ulvd+DCpzyY+3
+	 goV5av7DGhQKXMnBX5yYDAoukIdx2XVSu8p9PGJGn39n7jIyopCV8NYStmoJkXWVMcLm1
+	 pPur/9Yc+KUrgV+PEbZ0pbw2NRdMCv5v7I/d1fSuW6Zw6hKPLgv+g3TVcoCzLlYUT6ecA
+	 EvoDkZMoFsjq62jf4WJXIMDp5Axp9MKdzvReV7sz1BumGJwU43MrJeE9HUToFG+i+RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fFEroQ6l;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A1nO4Q35;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c2GA7ffY;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JN7XVGu2;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FDE606A324
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:12:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0FDE606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05688606A31F
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:12:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05688606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fFEroQ6l;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A1nO4Q35
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SUQ53722000
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:12:06 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c2GA7ffY;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JN7XVGu2
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SUKY274541
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:12:49 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	PfAPS1RqOb5xWYUReqzGG3BwZHRviF5u28Pd215x8p8=; b=fFEroQ6lVjjndqrC
-	3nmcycBtSbCt7r1henrxKevHHBBhxSlPSQ+TlA+d3LuKkXrqoNqipw+dJS9mcJ88
-	d8IYuhhLhue3pJP6JDzwoGE6dCxlVQTmwsIS3E7mJVch/BPVZACX74qOPJwQkJiD
-	01UfkIKJes6B/N+Zz2uGqIcnD5T9rdv8EUnHLprLuzE+T5hfkE8ovX8h5KMCIqxL
-	qc/x5KuVFwfMaK/psrMOuP9XVqYVlbuaStURaryBsZA2kXZK19EEpL6R7sRG5/Dv
-	eqgcFJuQBHkJ6iOw8tsR/FWT3tOnl7BnIN5s7G7dMBR7Ly50qb5xHS3/6ei1CID8
-	Oh7HoQ==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfbctxkc-1
+	i9DiErJn1RyeHwoufkMQ/nTIApgGbZ9QkEf4KrFPgGA=; b=c2GA7ffYPL1DWR2O
+	5NSfdWRc4TPQ8I7kPB1mY/CdKV2GNagvf7NogC6y9Nywg8d0LmoVvRAq+ijkDK/M
+	ajxMPA0mO7qxW77ooyLCibZTKTsOLXmhOOJf9vg1t0tCxNQIngod0PihR9AtOthK
+	QCt5jx+sQXJEK8ccW+ZOPuZSqXN8D3HknUTDKd8Lm0yIJVs6SaZlItdg07kluU+o
+	AKvQoxj67eTAXhM/mm2mTMuMcRIaxBgGL3zJrl+OBb0QnYyAlsCAVqJXhUus3W8h
+	k3MGV5YbO6KMxfyBx4opDoBR0qopLmwVOKxVXgGtUpLLx/QLqLj3VoxNE1Fkryld
+	aJVz2g==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrbaxbtba-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:12:06 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b933ce3f96so2281957a91.0
-        for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 00:12:06 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:12:48 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f59742e5d1so26281445ad.0
+        for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 00:12:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798099925; x=1798704725; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798099968; x=1798704768; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PfAPS1RqOb5xWYUReqzGG3BwZHRviF5u28Pd215x8p8=;
-        b=A1nO4Q35fA1M9kyX4mHF5YXCwY5cWAb7G/h7ABsx+Za8vivfei+nuT62Uym0E58Q+T
-         /7Dv0xRYyxTiTndN4ETX6fqodUV4muaQI55rfX2SPTssrkW10PtbBI/IjiXPvfjiEMdg
-         Fz1pIXUehnYXtbdc2GEvF0zlywNl6NIDczCvQvL1v4tVl9qiN8SzCSJCWvB8LiwyItNo
-         36NvOHxS/8cDfTnLrSGS90XgIln2EuzDWwiHqbbdVcV0r9t6OVMzBRHHM4fizhN/7Uwu
-         X/EHNo5iOQZzFdI1ElRYxKZme0kd1L61CX81QphZOla5U1IIz4wEEVyvcklXgIcl21zR
-         UEkw==
+        bh=i9DiErJn1RyeHwoufkMQ/nTIApgGbZ9QkEf4KrFPgGA=;
+        b=JN7XVGu2anzC2/3HX6NqpEwHMgKISteQWvHeW0JQ/kfe1DkXFoijLQRCLrQdTqYk2I
+         XqfLBNGFAmt8LB+P/0FQKH1m53rwQcn4eijLP1BibdzWpPDqg2lTHqLh1GrbrBYkM+6z
+         kRypl25CBwE6Nf7Ua7kxN4rHbou1eoucOo8NtRxQZlMLISgrhPRl9Qea4osUdI5kwOiO
+         G5Ax9dIPhfra1o5AQpiLSkG++1fTJYBYxW9QanueLlDw1HJr0s2aN6P2EfYPdFYRTyVd
+         D9886VT01MRLo/hJZF1Yus381exsBafb+zCl7aJBy72dTuHrWobTXdA/cI1/F/d2ANsB
+         jw0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798099925; x=1798704725;
+        d=1e100.net; s=20260707; t=1798099968; x=1798704768;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PfAPS1RqOb5xWYUReqzGG3BwZHRviF5u28Pd215x8p8=;
-        b=ikk1mMH1jLPvXxSFL+O9iq6iwTI/CmpMP1QMssLUtfcNvAS0LyGYwTUz0bkibg4jo0
-         Uw5496jqfIXu522IaushbrlV13cm+RQ8ZcOzVowOLs1DrebTMru7xrocbftAB7QRc6rJ
-         45lCZDFR2H9F6FtmdyzbbNBwYvjXjk5LK4hoJB2+7QIULXhzas0TaQnrfC9ozqoV2Igz
-         thTgcb1fMan5MpVXwBEX/eJV0CMCvneYAYl5We3gdyLCpc5Bi/gnKlXTOsT/ZFMCRP2Z
-         93soNipBzcqjsyVDsd8og5xLny+NIYHVfS9SPD9S15L51fho+SGMDiFwr1oxGWsRoFZF
-         kr5Q==
-X-Gm-Message-State: AB4q+uGMKbLwcVjAxoeVpM65VQeSWxdp8BK4ouE/l13NV9c9InkErU4t
-	ZR9qm8G2i+ER084GeNJDNvqE1bXrTwZavuLFZx+ukvV8PaOpx7BYxZo/0h3J4BkYfmOtwUG87D8
-	a8WTxinspneRxcBxtazppHcJVlhBDSrkGp/ZrFo/F32Jc5SwPq8nyrXOD/xRo0/Xu+g==
-X-Gm-Gg: AZFdTZe3qFlwgyEUGInJ3T/gYFeFyEkwRdNmB1PrnFt9xlIawLT78pT4eKBl2c4IHR/
-	0eSE+QEycxbccOQ9uV08bFG4MPbUzwZsiKPB62sraU+lmq7xyoBEib0ORu2j7ESCD/EwxA+IUd9
-	a0+WvsVPGI8MUQ954wDOQzPmeuYRGnh62/9PT1Kz/HF/wKpO5mqz4uvSz3lm5hOWAIVplr1J6U+
-	JHUh8wDdEe3UBcEWVvbDIl9/1TuQ8uhNTZoAKPgG8ybLp1tfKitnb5oYhn8i/4Df0zJ3bJ3b0Jb
-	109jDX90xxwiBvjfgs+F2EDsibWVgDZp1Q1oe//4s0enNWHD2DN8vX+CNYEWKl0bRNIeaFQbomp
-	FX1ST2q8u7rDeN+b8o+HW8O80tMuottRRAzPfm6QIfWfDEZ78l61b7cY80G9ErcuUueMiKbcEIP
-	dpjIYl5mrYDysm
-X-Received: by 2002:a17:90b:4c48:b0:3bb:2cd2:8ca8 with SMTP id 98e67ed59e1d1-3bbbb436914mr5912411a91.28.1798099925409;
-        Thu, 24 Dec 2026 00:12:05 -0800 (PST)
-X-Received: by 2002:a17:90b:4c48:b0:3bb:2cd2:8ca8 with SMTP id 98e67ed59e1d1-3bbbb436914mr5912369a91.28.1798099924773;
-        Thu, 24 Dec 2026 00:12:04 -0800 (PST)
+        bh=i9DiErJn1RyeHwoufkMQ/nTIApgGbZ9QkEf4KrFPgGA=;
+        b=NZiCIQnQq1cBbt8PqQx9JJwpmmxRr8RSEWKGC+OAinGEwzBQSw8FoE8YtID1PZiv+d
+         w3eR6NajggBcG+XVD8k3xw+x02GQ+Zta6RiC8uLmqT/UgFZkjYtqWDtyBSxvF1DPSBYz
+         bVdOBD4NUxH2yWcF4pSIjAr2JFj9Eb2pt8VPC8feiGnM26rZwFracOhZ6x98ZgQy1mZx
+         /xzx/csXy8PO0igoW2lzxZNiYyZcNet0xC8zUz3zwgk4Q7f+KoKyGbd9HcLhQQ7nh345
+         QjhKScHB0YyRLqsOPnDCufpS9zSWcmB85wfPTmdPuTBlZ3XDyE+qGCTEVzpkf/CsAXcc
+         8kMw==
+X-Gm-Message-State: AB4q+uFj/XcqbpTyiqJ0sOXlj25cHYZVbVA/thGr7lhWb8TSajJeMdAY
+	qiREaEmVsYp//2QDaU5zSz80QyaWGVu+PyVZs06zEpAQVkvWZYfovL7Og8vFTE/5A1AoKlZSeXT
+	m3tugFXefRe8CWicye9M9+Lie6m4uChi4euKXupQFGCAaMNAsH7u1zo5+nTdMaLkQ0g==
+X-Gm-Gg: AZFdTZf5n2mDW5pGg946WEq5+BwzrCSdmm3IBq+V0pR3wYV7yKHDljSxSu2CauQ01P7
+	tyuoEIU9Yi2hko1QlAHUcjLsKcbGOTkNNZYE755whzNwNs+apmlwKIS9iKmR9PLQ9buHNMBsVJo
+	9Cx38YQ+U1tqjx7ZMBrF1i5jnjbsGh/Q4s7hZkVqc2wa0UEJHv17BrH76qVU8gBbNwZyOajdl4e
+	/b67DY6ebbMlJT48Holmk+3N+ddYjzWq2NpWkI2W+tjJo1DfqQvw1xhm1IevRJfnj6jQXg6ZO3X
+	jrDdex5eNPDI6ZeYBo71akLcPyCIqKAZAT2FRxzjoMgGI1SaSwoTCvTPdxY3DqEG/jzHYLHfaCd
+	UqTJ7OFZ/41/85CzXzug0+6oCR2+c+wSzsKB8IyVomQ7MZXfsgCjBGbAbKYOHOPSIrT60JmI3+c
+	RKEdxI8hdN9nM2
+X-Received: by 2002:a17:903:948:b0:2f7:6f9b:7522 with SMTP id d9443c01a7336-2f772300486mr65711965ad.52.1798099967770;
+        Thu, 24 Dec 2026 00:12:47 -0800 (PST)
+X-Received: by 2002:a17:903:948:b0:2f7:6f9b:7522 with SMTP id d9443c01a7336-2f772300486mr65711645ad.52.1798099967264;
+        Thu, 24 Dec 2026 00:12:47 -0800 (PST)
 Received: from [192.168.0.6] ([183.82.187.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c27e43c6sm25550342a91.12.2026.12.24.00.11.59
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212744sm110868885ad.22.2026.12.24.00.12.41
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 00:12:04 -0800 (PST)
-Message-ID: <6ef6fa97-b6bf-4859-a13c-a192f4f5e8a4@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 13:41:57 +0530
+        Thu, 24 Dec 2026 00:12:46 -0800 (PST)
+Message-ID: <053bf508-9791-4e22-a5d4-2a556cb29866@oss.qualcomm.com>
+Date: Thu, 24 Dec 2026 13:42:40 +0530
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -115,8 +115,7 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/3] media: iris: Skip redundant decoder input config
- params
+Subject: Re: [PATCH v4 2/3] media: iris: Skip redundant HFI_PROP_TIER updates
 To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
         Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
         Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
@@ -133,103 +132,130 @@ Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         Bryan O'Donoghue <bryan.odonoghue@linaro.org>, stable@vger.kernel.org,
         Shigeaki Asai <asai.6265@gmail.com>
 References: <20261218-fix_dec_seek-v4-0-e05542fc5440@oss.qualcomm.com>
- <20261218-fix_dec_seek-v4-1-e05542fc5440@oss.qualcomm.com>
+ <20261218-fix_dec_seek-v4-2-e05542fc5440@oss.qualcomm.com>
 Content-Language: en-US
 From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-In-Reply-To: <20261218-fix_dec_seek-v4-1-e05542fc5440@oss.qualcomm.com>
+In-Reply-To: <20261218-fix_dec_seek-v4-2-e05542fc5440@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzMiBTYWx0ZWRfX/9XntDSMfdgV
- 7z/JZ7wFGdCbpNcOptdDmF6kp2ZC47FxCBzbV0/oQ4wyiliBEWmfhnZRHEw/GZxB22lhVOTOELz
- 3lQ9FPTtnNbgVXRQtwFMMvMOjxVb6EM=
-X-Proofpoint-ORIG-GUID: IwXi2YLWGCKE3Y4C2cfISJzxtQ4Q6bkc
-X-Proofpoint-GUID: IwXi2YLWGCKE3Y4C2cfISJzxtQ4Q6bkc
-X-Authority-Analysis: v=2.4 cv=fp9J914f c=1 sm=1 tr=0 ts=6b2cd3d6 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=Kw8OHdQ2vmpEK0yXMDyT3g==:17
+X-Proofpoint-GUID: ty6AFAF9sOHfXduwPWoUzHr0J4vywVAP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzMiBTYWx0ZWRfXxJi69+tqlgqZ
+ lYeuYiRzJkHnoR/vcp1J1accz4oYx37YrOiAzS5Np6Lp8x6kF5kEgOa8aKvJelLYqcSmU7Kf5G7
+ Lj2Iu/Ro5NuabR99TDLupzU25t+474Q=
+X-Authority-Analysis: v=2.4 cv=Q+NHcI2a c=1 sm=1 tr=0 ts=6b2cd400 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=Kw8OHdQ2vmpEK0yXMDyT3g==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
  a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8
- a=GBgq5WZLQ0m--CLJaDkA:9 a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
+ a=TdMb-4CGHAFORaJU8_IA:9 a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22
  a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzMiBTYWx0ZWRfX1+Av8lQHzYdk
- Twb/Y1ZFCnYWkHTKPXg9jKaBsoe54WIc3JeJ6R1h/MxC0zIk+QwNcsZEnJmCjnDXCPN4lJizMzt
- TeewAAnmP1P1Mg7FYmtxwBs39TmVDIeKL3hxNvVH8iOM861TNABVo44qPqsbq9o+tG/XcpPd++Z
- Ywd7iWHjbIF2jMhrM9JYritbByjSwG0FnNohLYM9UDY/11nF+snFHwBNxyw0TSA5+pzkZSAaWcG
- Jc4f17pQjEp27YPzVJZvGmUaGtAp3iSUot9gChaR21Qpa1oWLqgiUz6F9ILM1GRIrTU+xuMPhT9
- Qc36nAZRupvDL8zLnuAVScAh2tVp1M54m4FMkHoceU7+lywuMh4PCxDnYMBV+KgdkOWJJ3sxwEr
- 7YM1Ps6Zsoqvzs9Ong3oIdAUloEuONgbLd+ttbgPYnHAqy37hjo8spMj5oxX7g6ASsAEozp0d+T
- 4Lgv5nwH0K2nQFpbwBQ==
+X-Proofpoint-ORIG-GUID: ty6AFAF9sOHfXduwPWoUzHr0J4vywVAP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzMiBTYWx0ZWRfXw/w7XSEdobp9
+ +2PvEMDvyeNNIgHpSB1UIzeqf/iNhTkN8jWdYZ+qG3VMxk7iHjNgMf3AiP0Fodi25t2FoEncNEI
+ JoDM9jOjCYmIhapzhHdAeNgh3F5skQYMnZ1dd8K6klXh4x71CyuhJteCCSDJbQZrN1Bm8MgMUZu
+ DK+Lb6SL4fEhmm/7Bea8GY2UedyzZ6UYPZyTxMUO6IcOPRcCg0A4t5FldnTOrow41Y0Ajre9kBh
+ MG7k9Adg1jPhl7xG81TCZg4w6RieJSvHnhfjxvpy+LxRESby9p3542IGsuZ7drYw+q2nVEfbV+7
+ KK1UidsIxrX4ciriWuzLK8SzxTqrZeNh19ab45MDSXwOzjPV+NG/JQlqGDFZTQXv5yqLUUKPsCL
+ 3NEkGIMp+rjqO0WoEoE/j1HKNDcXzAqOnnopRddRU1FTh066Vm4LUYN1WUxhDcabpVivubjKobd
+ 75sm1zOcMT0BGn7K7Hg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 malwarescore=0 lowpriorityscore=0
- priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612240032
+ malwarescore=0 lowpriorityscore=0 clxscore=1015 spamscore=0 adultscore=0
+ priorityscore=1501 phishscore=0 bulkscore=0 impostorscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240032
 
 On 12/18/2026 3:27 PM, Vishnu Reddy wrote:
-> When a decoder session starts, the driver sends the input configuration
-> to the firmware on streamon of the output plane. This includes the
-> aligned frame size and the default property settings. The firmware
-> parses the frames and raises an input port settings change (IPSC) event
-> if the stream properties differ from the programmed values. The capture
-> port is not started at this stage. The driver forwards the event to the
-> client as V4L2_EVENT_SOURCE_CHANGE. When the client then streams on the
-> capture port, the driver resumes the input port, starts the capture port
-> and decoding begins.
+> V4L2_CID_MPEG_VIDEO_HEVC_TIER is stored in fw_caps[TIER].value. The
+> TIER cap has hfi_id HFI_PROP_TIER, so the tier reaches the firmware as
+> HFI_PROP_TIER. The TIER_AV1 cap also has hfi_id HFI_PROP_TIER.
 > 
-> On a seek, the client stops and restarts the output plane. The driver
-> sends the same aligned input configuration and the other input
-> properties again on the same session, and the firmware raises another
-> IPSC event. No PSC last flag is sent after this, as the stream
-> properties are the same as the ones already running. The client keeps
-> waiting for the last flag and hangs.
+> For HEVC decode, HFI_PROP_TIER is sent three times during session
+> setup:
 > 
-> As per the firmware, the input configuration parameters must be set only
-> once per session, and not on every stop and start of the input port. Skip
-> sending the decoder input configuration once the input port properties
-> have been programmed, reusing the existing ipsc_properties_set state.
+> - iris_hfi_gen2_set_tier() sends fw_caps[TIER].value on
+>   HFI_PORT_BITSTREAM.
+> - iris_set_properties() then calls .set of every cap in cap id order.
+>   TIER_AV1 comes before TIER, so TIER_AV1.set sends its default of 0
+>   on HFI_PORT_BITSTREAM, which overwrites the value set by
+>   iris_hfi_gen2_set_tier().
+> - TIER.set then sends fw_caps[TIER].value on HFI_PORT_RAW.
 > 
-> Fixes: 025398e9121c ("media: iris: subscribe parameters and properties to firmware for hfi_gen2")
+> The firmware is left with tier 0 on HFI_PORT_BITSTREAM.
+> 
+> AV1 has no tier. Drop the TIER_AV1 cap, read the tier from TIER in
+> iris_hfi_gen2_set_tier(), and remove HFI_PROP_TIER from the AV1 input
+> config params.
+> 
+> Fixes: 2af481a459a4 ("media: iris: Define AV1-specific platform capabilities and properties")
 > Cc: stable@vger.kernel.org
 > Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 > Reviewed-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
 > Tested-by: Shigeaki Asai <asai.6265@gmail.com>
 > Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
 > ---
->  drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c | 5 +++++
->  1 file changed, 5 insertions(+)
+>  drivers/media/platform/qcom/iris/iris_hfi_gen2.c         | 11 -----------
+>  drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c |  3 +--
+>  drivers/media/platform/qcom/iris/iris_platform_common.h  |  1 -
+>  3 files changed, 1 insertion(+), 14 deletions(-)
 > 
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
+> index 79bbd06ef8d2..3990e6562617 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
+> @@ -999,16 +999,6 @@ static const struct platform_inst_fw_cap inst_fw_cap_sm8550_dec[] = {
+>  		.flags = CAP_FLAG_OUTPUT_PORT | CAP_FLAG_MENU,
+>  		.set = iris_set_u32_enum,
+>  	},
+> -	{
+> -		.cap_id = TIER_AV1,
+> -		.min = 0,
+> -		.max = 1,
+> -		.step_or_mask = 1,
+> -		.value = 0,
+> -		.hfi_id = HFI_PROP_TIER,
+> -		.flags = CAP_FLAG_INPUT_PORT,
+> -		.set = iris_set_u32,
+> -	},
+>  	{
+>  		.cap_id = DRAP,
+>  		.min = 0,
+> @@ -1856,7 +1846,6 @@ static const u32 sm8550_vdec_input_config_param_av1[] = {
+>  	HFI_PROP_BUFFER_FW_MIN_OUTPUT_COUNT,
+>  	HFI_PROP_PROFILE,
+>  	HFI_PROP_LEVEL,
+> -	HFI_PROP_TIER,
+>  	HFI_PROP_AV1_FILM_GRAIN_PRESENT,
+>  	HFI_PROP_AV1_SUPER_BLOCK_ENABLED,
+>  	HFI_PROP_SIGNAL_COLOR_INFO,
 > diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
-> index a43a9d7687ad..638324f5fc8a 100644
+> index 638324f5fc8a..90d198764d75 100644
 > --- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
 > +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
-> @@ -668,6 +668,7 @@ static int iris_hfi_gen2_set_super_block(struct iris_inst *inst, u32 plane)
->  static int iris_hfi_gen2_session_set_config_params(struct iris_inst *inst, u32 plane)
+> @@ -603,8 +603,7 @@ static int iris_hfi_gen2_set_tier(struct iris_inst *inst, u32 plane)
 >  {
->  	const struct iris_firmware_data *fdata = inst->core->iris_firmware_data;
-> +	struct iris_inst_hfi_gen2 *inst_hfi_gen2 = to_iris_inst_hfi_gen2(inst);
->  	u32 config_params_size = 0, i, j;
->  	const u32 *config_params = NULL;
->  	int ret;
-> @@ -693,6 +694,10 @@ static int iris_hfi_gen2_session_set_config_params(struct iris_inst *inst, u32 p
->  		{HFI_PROP_AV1_SUPER_BLOCK_ENABLED,    iris_hfi_gen2_set_super_block            },
->  	};
+>  	u32 port = iris_hfi_gen2_get_port(inst, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+>  	struct iris_inst_hfi_gen2 *inst_hfi_gen2 = to_iris_inst_hfi_gen2(inst);
+> -	u32 tier_cap = (inst->codec == V4L2_PIX_FMT_AV1) ? TIER_AV1 : TIER;
+> -	u32 tier = inst->fw_caps[tier_cap].value;
+> +	u32 tier = inst->fw_caps[TIER].value;
 >  
-> +	if (inst->domain == DECODER && V4L2_TYPE_IS_OUTPUT(plane) &&
-> +	    inst_hfi_gen2->ipsc_properties_set)
-> +		return 0;
-
-After this return, a new OUTPUT format (size,crop,colour) set by client
-between two GOPs is not sent to firmware anymore. For a seek in same
-stream that is fine, but relying on firmware to find new values from
-stream is not enough for rewind-seek case. Driver should retain new values.
-
-> +
->  	if (inst->domain == DECODER) {
->  		if (V4L2_TYPE_IS_OUTPUT(plane)) {
->  			if (inst->codec == V4L2_PIX_FMT_H264) {
+>  	inst_hfi_gen2->src_subcr_params.tier = tier;
+>  
+> diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
+> index cddab9a9c375..973a6f91a49b 100644
+> --- a/drivers/media/platform/qcom/iris/iris_platform_common.h
+> +++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
+> @@ -135,7 +135,6 @@ enum platform_inst_fw_cap_type {
+>  	LEVEL_VP9,
+>  	PROFILE_AV1,
+>  	LEVEL_AV1,
+> -	TIER_AV1,
+>  	DRAP,
+>  	FILM_GRAIN,
+>  	SUPER_BLOCK,
 > 
 
+Reviewed-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
