@@ -1,75 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.76.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798224449;
-	b=ClIL3FgE5LqdfY1Mxag0YSwNCwaH0cU9N1H06qUJI2m4f87uo5y7p0wpOfpiErWTknc0
-	 FcwVN+5eq/tV8e5OBHj6HSLstdnSIOoU1j/Hb61cCislqh7fFHYvvw8ls7AdgFVxYgaqS
-	 8FnQJLihb9y0CDzwciY3kg16UYsuI5CXloOb7TPXOqfQTWWi3PPvFEMtSeDssX17WuLGy
-	 0loGFM0QTY466csgy1o5M29RBCf4nSRLLI1J7Ndgih80DaMuGMZLzEJ/FRny8DFl1PbEV
-	 0wHHMg79321LFGlHj5CRJtWBP2OpJX0EvB2Fwe6dEJi1sqp1EtgCeQroka61s0T/Mjg==
+	t=1798229501;
+	b=WjbJwjk2xSjdgueUs0F5QQuzcleXA9XNNnbORHAGNhKN+a3cQDSlntwhW+SRInRZE1is
+	 /7rQl4k476bBmq6BQ0uq7ZZMJUvfFbbzTGjc2J3HyWaHR0HZz2djafXh6Ico5bGxDl3xI
+	 WrPKjS01vl9U8nvyeCvwQ+jIXzXLoEnEMclSkBAEq5eEwEypJW5EgEp2qzOlOeutxVehB
+	 lGp1Y+UP/8iXmyL/ZPXuEEmGRajQzIettx8t0tGsCPGgjFb5fxVruihd72e614ldbjISM
+	 URRVQTJXq0mNbR6ImmfQh/MIWH0+tjafIgNmzcmUgPL7i1FNu1hTwL7GSgtqD+ZvPIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798224449;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=V2lllWP4hzJhchtmdjpLBS6Y4nBmj4mtv3GNZfsA/qw=;
-	b=S/Wf/9ktt1DrtzWJ0Qdsqa7DRNauMb8nYfa+P4Bfy8XH/HlsjR98+0fwbSqW1edmpYX9
-	 n9Ac0L5Z8V0XZsGf6W/B9q0NnbP3wYYpfy87CIod0nU0cVEixkZDMnj+g+RkioglJu3dP
-	 t85sOkoWi29ooVsfHDw6uKScvZ/jJfhUH3q92/C8wqixdipS8p6+SURBP9RruQaM21ugg
-	 fQEjUA53rfWi2z3Ng9Pr/5ZVLKmsoGtHCYmqAahbBqaJCB9cPUsLQDHVLbIkJ2+R+BY8A
-	 Opi7t9Gv2/oI7XUs8rjAiIOf3Qqy6M99wITMsbsnJbVaOYhmIz8rjMCiC1mwCDOh78w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798229501;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mHCp2imTbOK8euvwV+LBpaGD5UAcg3w2EZC+LcTE7ZU=;
+	b=kP0BDZTLUXSRCoTEb0mxwm+3dwmGCgrnYqP3ADLzxSDa+kkYf+jv8jgrwk/ZhabVVLGg
+	 5a7AW7lhFup34Y+4JNjStfrPq9Va/4Z9R1iKVopw4ZuBJhV3REPwFrzC6cYLYhdjCXpWr
+	 xDwlluhNQfOIhWrdNMYg324RGj4ZX8eAecOiBm7Y+x4ujHZAPKaQN6UsaVrpGqe2QctLc
+	 /hmWctlpExhDCZzJ5sJtqbbdRdZwk7aL46y2AG+09uxbNPGP2cJH6EClhpmwDWQwUf20p
+	 /i1QjaFGO9PUboEe7ctO7eyei7CRv59hubuaaPC37VqPr8un1i5baXM6VTdTIuxSDIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b="veJYqD8/";
-	arc=none smtp.remote-ip=212.227.17.11
-Received: from mout.web.de (mout.web.de [212.227.17.11])
+	dmarc=pass header.from=seznam.cz;
+	spf=pass smtp.mailfrom=seznam.cz;
+	dkim=pass header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=kCPY3qp0;
+	arc=none smtp.remote-ip=77.75.76.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.76.210])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C57E8606A324
-	for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 18:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C57E8606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC55606A31A
+	for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 20:11:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CC55606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=veJYqD8/
-DKIM2-Signature:  i=1; m=1; t=1798224446;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
- d=web.de;
- s=s29768273:rsa-sha256:q9M7Q1lxOJVVGpweXrliZ41Rhk0D
-   HCgYGf2wjXa+nnwDWYIto49QG+4KZzwnt2JB3wuaZNf3ZD+4+wfhKefmM7bkabiFHTGyM7/9F7g
-   NjzFtdn3xRkBDo8o+ygoEgWwKMTYJPBN4oT90nTOMYy2rCprD05wuiEbgujK0upvWk0NEcTC0XG
-   +gQ/AJRMEbZILchdnriU2lZpRukq4nAkRZieqwcWbnaR68q4x4NKwQYVtJPN+dZSqsTdKBo1Qcu
-   VEXcmtrKb+GGlguQmMKV1/lDGFkuTIeN6JfkQsw90dMHsG4/mUGv5anDrFttZp0sjWTOeI/4ixd
-   LwALY+1UvH5ItQ==;
-Message-Instance:  m=1;
- h=sha256:
-   yhLaPcJlNYA92bj9aZLZjZUf15BD02bUihji3TJrHpo=:
-   ICSqk3isw2+A5U64gcpPiWoiv3dXyJG2eDUGZwfmm+M=,
-  sha512:
-   lD4DPaE5kircQz6RryNLTofd5deKtFWX6hxHB1z76IEIz+Djst9pxGkgVzeoR2meHeLPx5NcNbajgyNN9r9d7A==:
-   K/iS/TAcenLq6Iq/SY0pqwsx8H8cdaXaIh/PX3pR9SmUu0TMQZttBjzzfOoIcS6pSXHpCNSyYnCvQwz5nnyn4w==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798224443; x=1798829243; i=markus.elfring@web.de;
-	bh=V2lllWP4hzJhchtmdjpLBS6Y4nBmj4mtv3GNZfsA/qw=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=veJYqD8/jiL9d287H+rm9odgFqRq56N2CC15k69Ao4RIwAlKlH5sgYvBw6tMSfEH
-	 p/1KVg7uNKUxJ5WkgZVabbnCmdndR4EkQn+qqdZ+tLp+xE4aN+Zm4XkfkRl18SyGj
-	 ZFy7x501a6eD2lO3LsZEySNcSJJc8T7CT/qDw2SAjaSldl/kcoHhktDKKYEVykMWh
-	 sSZrL30vSR0cijKayo8Kau6TWPX9Bi0GuBTwWXPX6LIbMpx0xoOGrWLOHt8rr9zr0
-	 G+H3XRjELWlh0h4kGIBYaTPMSF9t+ohGk7mtc6XZxuL9Q1pIuap0GJMrg7dEWcH0w
-	 ktd6Ji1SofGFtKlOog==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb105
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1MIc7b-1xbtWB3rYz-00CUo1; Fri, 25
- Dec 2026 19:47:22 +0100
-Message-ID: <fd86f2ad-9a50-42c0-ae88-b9e292111a43@web.de>
-Date: Fri, 25 Dec 2026 19:47:21 +0100
+	dkim=pass (2048-bit key) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=kCPY3qp0
+Received: from email.seznam.cz
+	by smtpc-mxd-6d8fb8bb44-lmf29
+	(smtpc-mxd-6d8fb8bb44-lmf29 [2a02:598:96:8a00::1200:713])
+	id 2a929baf92fdb620286c0133;
+	Fri, 25 Dec 2026 21:11:21 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
+	t=1798229481; bh=mHCp2imTbOK8euvwV+LBpaGD5UAcg3w2EZC+LcTE7ZU=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	b=kCPY3qp00Z5cylVulVnTyPGIjmQ70zIF/WUWVIqYbICQ5X7I6wLh95L2Y/r4PwvaF
+	 SNnm71UhfW27ppYZEfV02eePSstLGch355QO7cyRl9ptR8u0/r0ZoN3TOT1YHkKVwg
+	 XQjx52vcrT2Vu9FF9jCooLQv9P7RVn6sW1hux0qiaVvxOheOl4MEP4bqKz9h4G7Usl
+	 ct8zrgLbDl7Lf9s+SVM89HJ3hA24qCg1WpAisVwz/HoC55kV2WooSD0Oa3xk5Ej+x6
+	 cU8Kkmdb2nPFrrceIX/rRz5B3HJ7xRzZjdrgpHA3RDvWB8qPZNEllpwEGeI/m7Jwex
+	 wog3oSI2sgY6w==
+Received: from archlinux.localdomain ([88.146.244.229])
+	by smtpd-relay-5dfd47847-4q7c5 (szn-email-smtpd/2.1.9) with ESMTPSA
+	id 737d0908-bedf-441a-a5c4-e0ae692d6e5d;
+	Fri, 25 Dec 2026 21:11:19 +0100
+From: =?UTF-8?q?Vojt=C4=9Bch=20Kr=C3=A1tk=C3=BD?= <vo.kratky@seznam.cz>
+To: gregkh@linuxfoundation.org,
+	sakari.ailus@linux.intel.com
+Cc: mchehab@kernel.org,
+	linux-staging@lists.linux.dev,
+	linux-media@vger.kernel.org,
+	=?UTF-8?q?Vojt=C4=9Bch=20Kr=C3=A1tk=C3=BD?= <vo.kratky@seznam.cz>
+Subject: [PATCH] staging: media: ipu3: Use dev_err_probe() in imgu_pci_probe()
+Date: Fri, 25 Dec 2026 21:11:12 +0100
+Message-ID: <20261225201112.12795-1-vo.kratky@seznam.cz>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -79,151 +72,122 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Bin Luo <luob87709@gmail.com>, linux-media@vger.kernel.org,
- "Daniel W. S. Almeida" <dwlsalmeida@gmail.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: stable@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-References: <20261225041113.392-1-luob87709@gmail.com>
-Subject: Re: [PATCH] media: vidtv: fix teardown order and feed_lock lifecycle
- in vidtv_bridge_remove()
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261225041113.392-1-luob87709@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:l9hyMqrdJoFY8Wyo0b5oQ9QsVWiqiSV2H4sF5SWLyQaOqccY1Nn
- nXEJIhQ3qIXgly0V5DdcE/xd3qF3iju8Bq/qHBo/YWs9G+j4ixmGOOUqIleTyyEfYstTR0L
- Tppx8Z5Ldd+gz6XE73l+MFW2F6KGSZcSU1GwhKMp4c8ClUXLHIhZH0G0O0Q8chSaKvnY5uS
- 5g6tyTHkUQ401BXzSOgyA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:30Pq8o7K15g=;EQv9RLl/y/C+GDBKi8Nr69kq4VL
- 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
- NsRAe2XBSk6WN9p
+Content-Transfer-Encoding: 8bit
 
-=E2=80=A6
-> +++ b/drivers/media/test-drivers/vidtv/vidtv_bridge.c
-=E2=80=A6
-> @@ -613,14 +614,14 @@ static void vidtv_bridge_remove(struct platform_de=
-vice *pdev)
-=E2=80=A6
-> -	mutex_destroy(&dvb->feed_lock);
-> +	mutex_lock(&dvb->feed_lock);
-> +	if (dvb->streaming)
-> +		vidtv_stop_streaming(dvb);
-> +	mutex_unlock(&dvb->feed_lock);
-> =20
-> -	vidtv_stop_streaming(dvb);
-> +	dvb_dmx_release(&dvb->demux);
-=E2=80=A6
+Use dev_err_probe() instead of dev_err() for error reporting in
+imgu_pci_probe() to simplify the error paths and standardize output.
 
-Would you become interested to apply a macro call like =E2=80=9Cscoped_gua=
-rd(mutex, &dvb->feed_lock)=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
+In the dma_coerce_mask_and_coherent() failure path, preserve the
+returned error code instead of overriding it with -ENODEV.
 
-https://elixir.bootlin.com/linux/v7.4/source/drivers/media/test-drivers/vi=
-dtv/vidtv_bridge.c#L609-L636
+Signed-off-by: Vojtěch Krátký <vo.kratky@seznam.cz>
+---
+ drivers/staging/media/ipu3/ipu3.c | 41 ++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 22 deletions(-)
 
-Regards,
-Markus
+diff --git a/drivers/staging/media/ipu3/ipu3.c b/drivers/staging/media/ipu3/ipu3.c
+index 8f8817c83f15..f8ad1dfabbbe 100644
+--- a/drivers/staging/media/ipu3/ipu3.c
++++ b/drivers/staging/media/ipu3/ipu3.c
+@@ -629,10 +629,9 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
+ 	imgu->pci_dev = pci_dev;
+ 
+ 	r = pcim_enable_device(pci_dev);
+-	if (r) {
+-		dev_err(&pci_dev->dev, "failed to enable device (%d)\n", r);
+-		return r;
+-	}
++	if (r)
++		return dev_err_probe(&pci_dev->dev, r,
++				     "failed to enable device");
+ 
+ 	dev_info(&pci_dev->dev, "device 0x%x (rev: 0x%x)\n",
+ 		 pci_dev->device, pci_dev->revision);
+@@ -641,10 +640,10 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
+ 	phys_len = pci_resource_len(pci_dev, IMGU_PCI_BAR);
+ 
+ 	r = pcim_iomap_regions(pci_dev, 1 << IMGU_PCI_BAR, pci_name(pci_dev));
+-	if (r) {
+-		dev_err(&pci_dev->dev, "failed to remap I/O memory (%d)\n", r);
+-		return r;
+-	}
++	if (r)
++		return dev_err_probe(&pci_dev->dev, r,
++				     "failed to remap I/O memory");
++
+ 	dev_info(&pci_dev->dev, "physical base address %pap, %lu bytes\n",
+ 		 &phys, phys_len);
+ 
+@@ -661,10 +660,9 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
+ 	pci_set_master(pci_dev);
+ 
+ 	r = dma_coerce_mask_and_coherent(&pci_dev->dev, IMGU_DMA_MASK);
+-	if (r) {
+-		dev_err(&pci_dev->dev, "failed to set DMA mask (%d)\n", r);
+-		return -ENODEV;
+-	}
++	if (r)
++		return dev_err_probe(&pci_dev->dev, r,
++				     "failed to set DMA mask");
+ 
+ 	r = imgu_pci_config_setup(pci_dev);
+ 	if (r)
+@@ -677,37 +675,36 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
+ 
+ 	r = imgu_css_set_powerup(&pci_dev->dev, imgu->base, 200);
+ 	if (r) {
+-		dev_err(&pci_dev->dev,
+-			"failed to power up CSS (%d)\n", r);
++		dev_err_probe(&pci_dev->dev, r,
++			      "failed to power up CSS");
+ 		goto out_mutex_destroy;
+ 	}
+ 
+ 	imgu->mmu = imgu_mmu_init(&pci_dev->dev, imgu->base);
+ 	if (IS_ERR(imgu->mmu)) {
+-		r = PTR_ERR(imgu->mmu);
+-		dev_err(&pci_dev->dev, "failed to initialize MMU (%d)\n", r);
++		r = dev_err_probe(&pci_dev->dev, PTR_ERR(imgu->mmu),
++				  "failed to initialize MMU");
+ 		goto out_css_powerdown;
+ 	}
+ 
+ 	r = imgu_dmamap_init(imgu);
+ 	if (r) {
+-		dev_err(&pci_dev->dev,
+-			"failed to initialize DMA mapping (%d)\n", r);
++		dev_err_probe(&pci_dev->dev, r,
++			      "failed to initialize DMA mapping");
+ 		goto out_mmu_exit;
+ 	}
+ 
+ 	/* ISP programming */
+ 	r = imgu_css_init(&pci_dev->dev, &imgu->css, imgu->base, phys_len);
+ 	if (r) {
+-		dev_err(&pci_dev->dev, "failed to initialize CSS (%d)\n", r);
++		dev_err_probe(&pci_dev->dev, r, "failed to initialize CSS");
+ 		goto out_dmamap_exit;
+ 	}
+ 
+ 	/* v4l2 sub-device registration */
+ 	r = imgu_video_nodes_init(imgu);
+ 	if (r) {
+-		dev_err(&pci_dev->dev, "failed to create V4L2 devices (%d)\n",
+-			r);
++		dev_err_probe(&pci_dev->dev, r, "failed to create V4L2 devices");
+ 		goto out_css_cleanup;
+ 	}
+ 
+@@ -715,7 +712,7 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
+ 				      imgu_isr, imgu_isr_threaded,
+ 				      IRQF_SHARED, IMGU_NAME, imgu);
+ 	if (r) {
+-		dev_err(&pci_dev->dev, "failed to request IRQ (%d)\n", r);
++		dev_err_probe(&pci_dev->dev, r, "failed to request IRQ");
+ 		goto out_video_exit;
+ 	}
+ 
+-- 
+2.56.1
+
