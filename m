@@ -1,124 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798218317;
-	b=pNJMimiicQMkDIYqIuo28HvK8APUxyeWoi0bUIkW1w6CUF0uPQEthMeAd9XNs9zLKdbB
-	 Xvu1s9XKg7ImE4aWrTMyLSfWj3UmbwFbu3nJtixcXQUp17iQcIUEEIP0GlX3YCRGiYl4J
-	 PdjczSP6RzmgGtpSdL4QdTg08RXAd0ze43e+d+JdQfBCJx5t4fYZwg/66Psoed+HYMXFi
-	 2P0UH3UxilRe/TxESBzO7rGiunNil/Dto8LenH6QTBjSBDhXERrGIixetOwZYQh1z8s7E
-	 EkYz4uWBnxQ0I9gyCurP9e4LCK0SyRAOOtMstpDbZ+GjWDIxTNTUaJXwd4biqg3nl1Q==
+	t=1798224449;
+	b=ClIL3FgE5LqdfY1Mxag0YSwNCwaH0cU9N1H06qUJI2m4f87uo5y7p0wpOfpiErWTknc0
+	 FcwVN+5eq/tV8e5OBHj6HSLstdnSIOoU1j/Hb61cCislqh7fFHYvvw8ls7AdgFVxYgaqS
+	 8FnQJLihb9y0CDzwciY3kg16UYsuI5CXloOb7TPXOqfQTWWi3PPvFEMtSeDssX17WuLGy
+	 0loGFM0QTY466csgy1o5M29RBCf4nSRLLI1J7Ndgih80DaMuGMZLzEJ/FRny8DFl1PbEV
+	 0wHHMg79321LFGlHj5CRJtWBP2OpJX0EvB2Fwe6dEJi1sqp1EtgCeQroka61s0T/Mjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798218317;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SdPlotF10tdAyqZ7C4vZfXWxmHJW+fwWrfoEmXQz+kY=;
-	b=V35p+NkHjdIis/CeVGs1s/vSzd7us+eUU2EIYzH1+i4TvAYLaqM16yJKNWJb6fs7Os0k
-	 ynf5Wkx0oCY3fnba1i8rtUIvjbtGluaUWhm7sbBrAtDsyynYdpdwdgz75tEdK1imEbGpG
-	 K29/2gzTxabZ9RoT3rwjPJJNE0LX13F38dWYljj918mFI65ymqMC9RTA+fciDQr1DHuBR
-	 9B4jLyvh8b/04LxPpE7+1M05m0HDQOQFfJZA1ILguI5oyY4Byfu2Xk2la9wdTjBxdRm62
-	 OCiPJANYChfmwK9MUS1D2Tc8fDy3ZseGB9s1q0WQZnYsPIME75jqrA05WkpgWEOjBKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798224449;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=V2lllWP4hzJhchtmdjpLBS6Y4nBmj4mtv3GNZfsA/qw=;
+	b=S/Wf/9ktt1DrtzWJ0Qdsqa7DRNauMb8nYfa+P4Bfy8XH/HlsjR98+0fwbSqW1edmpYX9
+	 n9Ac0L5Z8V0XZsGf6W/B9q0NnbP3wYYpfy87CIod0nU0cVEixkZDMnj+g+RkioglJu3dP
+	 t85sOkoWi29ooVsfHDw6uKScvZ/jJfhUH3q92/C8wqixdipS8p6+SURBP9RruQaM21ugg
+	 fQEjUA53rfWi2z3Ng9Pr/5ZVLKmsoGtHCYmqAahbBqaJCB9cPUsLQDHVLbIkJ2+R+BY8A
+	 Opi7t9Gv2/oI7XUs8rjAiIOf3Qqy6M99wITMsbsnJbVaOYhmIz8rjMCiC1mwCDOh78w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fH2aAxx+;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b="veJYqD8/";
+	arc=none smtp.remote-ip=212.227.17.11
+Received: from mout.web.de (mout.web.de [212.227.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3F8606A31F
-	for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 17:05:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF3F8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C57E8606A324
+	for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 18:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C57E8606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fH2aAxx+
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f723cd65f8so17117285ad.0
-        for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 09:05:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798218316; x=1798823116; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SdPlotF10tdAyqZ7C4vZfXWxmHJW+fwWrfoEmXQz+kY=;
-        b=fH2aAxx+65AITw/XgChOU6B177MagKX3RcXbv0ZkT2CmMwYgp28avXVNTePsw9XxiT
-         i+3sA/g/5rjt6pxcosdd+0mbueszDEcDt/83JmNS+am8uwuWmsyDR7mTrWUr6ceDJrcj
-         SZ05EHB7C2ZfZaKCbcyCJ/m1aMu5bqSn+xW1ScTbSa1G4u+axTP567cUFEKaidiC8ZsE
-         w2UDGirk8ReHRzkJ2YAkaBW9otbGiYSAV0BvVnFg8L3K1GVacE8A6AYFAIzc0Wd+NbKe
-         tOOpRTVClmypU+4oD+pOIZ8zxa3+WthztcBA2fFBBMdth+qdcFO63ms/4VcDlDHoHDwQ
-         A0vA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798218316; x=1798823116;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SdPlotF10tdAyqZ7C4vZfXWxmHJW+fwWrfoEmXQz+kY=;
-        b=JGXAFf3SGSN0qQ4UFVSZyjhmSBOH5nnHwPtxFdvJIMH/J843hACSVQrFb9+fncOO8J
-         IAg2V+DiIzChSxn4Odp0pkree4TVYpQKDtlkqMkVgPcW7zlGwoEx6Edjor+MAktPiv5h
-         YygLA6pdwdDXdb2v8+TTHNj/uhloOZq20jrY68SqdUaZAOp3/GRZzMdxNsfVLXYigEMR
-         4edvIdwYvEK7kVd+UJAIT3BNaTELG6VsynMAHyy2HOvHTJqC/0OcmF368zEbpZc1JCtg
-         L4Ifx66Tots7CUxvUc6+9poheNYTEMPd7gpeKyK3OIllgU456gLd4LUTG3CtGv9S7HAJ
-         MUaA==
-X-Forwarded-Encrypted: i=1; AL+hErHh9PoH4mXbqxggMTalILy6AJVvY1EIbbkIvTYh+M6N+pH/hsY/pD5mnRWWjIPS2phS3eVjCgW8jmDkwQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGp7xM7kt16d2V+GNSJ/I2HxAf5DphQwTTLpFyjmSfTHvPQhB9K
-	0uJnKXqh/fAWW/81TSDPTE7eOWGVRC7VO2jCE+xyMy2gm28yO5m3fkkc
-X-Gm-Gg: AZFdTZcEbELdnW8hbsIKxviDm4fq4TfduwRXGvF+p3M2nbIis3OmhCqACFec/E0WV7N
-	+S034ZutbE/hMF6Srjls+YWlH/70uT3zNYUl5qZHEmYR/jCb/y88CNBsszCkHdzt2W6g7SRX9/c
-	csYiv6ooaVDe7Mh/tcEBRzxoATVOY8npPRMkeHiP1UFp+cLufU/YoMKEpex5KyoxvzdhK4sxXuW
-	HVR5577wN3rlliw1LpwMdXyRU7KkEmTcdHUvlp5sivMaAm+wFZST9TbCx981n81ZPWGMmuw/gvN
-	DApHaLRrRfG2OJSgPCe+KtOGpgau4MKhH+JGfNnwETJCQGqQYJhCEmp7mglOxslpZqRmsOcSQV0
-	ApznGCWar/8XpkSUrshIgxDbnKCEgn6WMBLEO30SA74Lc1vBPRiLi3jpbzb3C8VyKLshmSw7XYU
-	0dY/5RDnmCBjtqjYH+Uko+81phSA7vP8hYO/TPeYfD388FnWZV9GkHBpOSBa3B1WLR7bD3fdhel
-	eqX9eKU9xEzvVYTRYiSEmUybU9QPbSydkLsGqWEsdJLtmkbGpHhYkTzA5+EOiflV/43vwRZx/SG
-	3qfCSJP2yu6qMyzd6HwSzGU2Vw+iczQgZvFvjMLVcZGmGWYNZMWzP4JPEEiaswfwTVO3SgRqHxX
-	/cXOe
-X-Received: by 2002:a17:902:e74d:b0:2f5:a1a0:2b42 with SMTP id d9443c01a7336-2f76588b4a2mr91109865ad.11.1798218316192;
-        Fri, 25 Dec 2026 09:05:16 -0800 (PST)
-Received: from [127.0.1.1] ([2400:9fc0:2:2a2:1510:9536:41fd:7da6])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72aa4b2aesm113069465ad.36.2026.12.25.09.04.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 09:05:15 -0800 (PST)
-From: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
-To: Miguel Ojeda <ojeda@kernel.org>
-Cc: rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	boqun@kernel.org,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	a.hindborg@kernel.org,
-	aliceryhl@google.com,
-	tmgross@umich.edu,
-	dakr@kernel.org,
-	daniel.almeida@collabora.com,
-	tamird@kernel.org,
-	acourbot@nvidia.com,
-	work@onurozkan.dev,
-	lyude.paul@maintainer.cc,
-	gregkh@linuxfoundation.org,
-	abdiel.janulgue@gmail.com,
-	christian.koenig@amd.com,
-	igor.korotin@linux.dev,
-	johan@kernel.org,
-	liam@infradead.org,
-	phasta@kernel.org,
-	rafael@kernel.org,
-	robin.murphy@arm.com,
-	sumits@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	driver-core@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-block@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-mm@kvack.org,
-	Mubashir Ahmed <mubashirrindbaloch@gmail.com>
-Subject: [PATCH v2 2/2] rust: docs: pluralize rustdoc section headers
-Date: Fri, 25 Dec 2026 22:04:25 +0500
-Message-ID: <20261225170425.89314-2-mubashirrindbaloch@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261225170425.89314-1-mubashirrindbaloch@gmail.com>
-References: <20261225170425.89314-1-mubashirrindbaloch@gmail.com>
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=veJYqD8/
+DKIM2-Signature:  i=1; m=1; t=1798224446;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
+ d=web.de;
+ s=s29768273:rsa-sha256:q9M7Q1lxOJVVGpweXrliZ41Rhk0D
+   HCgYGf2wjXa+nnwDWYIto49QG+4KZzwnt2JB3wuaZNf3ZD+4+wfhKefmM7bkabiFHTGyM7/9F7g
+   NjzFtdn3xRkBDo8o+ygoEgWwKMTYJPBN4oT90nTOMYy2rCprD05wuiEbgujK0upvWk0NEcTC0XG
+   +gQ/AJRMEbZILchdnriU2lZpRukq4nAkRZieqwcWbnaR68q4x4NKwQYVtJPN+dZSqsTdKBo1Qcu
+   VEXcmtrKb+GGlguQmMKV1/lDGFkuTIeN6JfkQsw90dMHsG4/mUGv5anDrFttZp0sjWTOeI/4ixd
+   LwALY+1UvH5ItQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   yhLaPcJlNYA92bj9aZLZjZUf15BD02bUihji3TJrHpo=:
+   ICSqk3isw2+A5U64gcpPiWoiv3dXyJG2eDUGZwfmm+M=,
+  sha512:
+   lD4DPaE5kircQz6RryNLTofd5deKtFWX6hxHB1z76IEIz+Djst9pxGkgVzeoR2meHeLPx5NcNbajgyNN9r9d7A==:
+   K/iS/TAcenLq6Iq/SY0pqwsx8H8cdaXaIh/PX3pR9SmUu0TMQZttBjzzfOoIcS6pSXHpCNSyYnCvQwz5nnyn4w==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798224443; x=1798829243; i=markus.elfring@web.de;
+	bh=V2lllWP4hzJhchtmdjpLBS6Y4nBmj4mtv3GNZfsA/qw=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=veJYqD8/jiL9d287H+rm9odgFqRq56N2CC15k69Ao4RIwAlKlH5sgYvBw6tMSfEH
+	 p/1KVg7uNKUxJ5WkgZVabbnCmdndR4EkQn+qqdZ+tLp+xE4aN+Zm4XkfkRl18SyGj
+	 ZFy7x501a6eD2lO3LsZEySNcSJJc8T7CT/qDw2SAjaSldl/kcoHhktDKKYEVykMWh
+	 sSZrL30vSR0cijKayo8Kau6TWPX9Bi0GuBTwWXPX6LIbMpx0xoOGrWLOHt8rr9zr0
+	 G+H3XRjELWlh0h4kGIBYaTPMSF9t+ohGk7mtc6XZxuL9Q1pIuap0GJMrg7dEWcH0w
+	 ktd6Ji1SofGFtKlOog==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1MIc7b-1xbtWB3rYz-00CUo1; Fri, 25
+ Dec 2026 19:47:22 +0100
+Message-ID: <fd86f2ad-9a50-42c0-ae88-b9e292111a43@web.de>
+Date: Fri, 25 Dec 2026 19:47:21 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -128,115 +79,151 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+To: Bin Luo <luob87709@gmail.com>, linux-media@vger.kernel.org,
+ "Daniel W. S. Almeida" <dwlsalmeida@gmail.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: stable@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+References: <20261225041113.392-1-luob87709@gmail.com>
+Subject: Re: [PATCH] media: vidtv: fix teardown order and feed_lock lifecycle
+ in vidtv_bridge_remove()
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261225041113.392-1-luob87709@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:l9hyMqrdJoFY8Wyo0b5oQ9QsVWiqiSV2H4sF5SWLyQaOqccY1Nn
+ nXEJIhQ3qIXgly0V5DdcE/xd3qF3iju8Bq/qHBo/YWs9G+j4ixmGOOUqIleTyyEfYstTR0L
+ Tppx8Z5Ldd+gz6XE73l+MFW2F6KGSZcSU1GwhKMp4c8ClUXLHIhZH0G0O0Q8chSaKvnY5uS
+ 5g6tyTHkUQ401BXzSOgyA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:30Pq8o7K15g=;EQv9RLl/y/C+GDBKi8Nr69kq4VL
+ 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
+ NsRAe2XBSk6WN9p
 
-Use the preferred plural section names `# Examples` and `# Invariants` in
-Rust kernel documentation.
+=E2=80=A6
+> +++ b/drivers/media/test-drivers/vidtv/vidtv_bridge.c
+=E2=80=A6
+> @@ -613,14 +614,14 @@ static void vidtv_bridge_remove(struct platform_de=
+vice *pdev)
+=E2=80=A6
+> -	mutex_destroy(&dvb->feed_lock);
+> +	mutex_lock(&dvb->feed_lock);
+> +	if (dvb->streaming)
+> +		vidtv_stop_streaming(dvb);
+> +	mutex_unlock(&dvb->feed_lock);
+> =20
+> -	vidtv_stop_streaming(dvb);
+> +	dvb_dmx_release(&dvb->demux);
+=E2=80=A6
 
-Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-Link: https://github.com/Rust-for-Linux/linux/issues/1110
-Signed-off-by: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
----
- rust/kernel/debugfs/file_ops.rs  | 2 +-
- rust/kernel/dma_buf/dma_fence.rs | 2 +-
- rust/kernel/i2c.rs               | 2 +-
- rust/kernel/io.rs                | 2 +-
- rust/kernel/page.rs              | 2 +-
- rust/kernel/sync/set_once.rs     | 2 +-
- rust/kernel/uaccess.rs           | 2 +-
- 7 files changed, 7 insertions(+), 7 deletions(-)
+Would you become interested to apply a macro call like =E2=80=9Cscoped_gua=
+rd(mutex, &dvb->feed_lock)=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
 
-diff --git a/rust/kernel/debugfs/file_ops.rs b/rust/kernel/debugfs/file_ops.rs
-index 47acc48..7a863aa 100644
---- a/rust/kernel/debugfs/file_ops.rs
-+++ b/rust/kernel/debugfs/file_ops.rs
-@@ -20,7 +20,7 @@ use crate::{
- 
- use core::marker::PhantomData;
- 
--/// # Invariant
-+/// # Invariants
- ///
- /// `FileOps<T>` will always contain an `operations` which is safe to use for a file backed
- /// off an inode which has a pointer to a `T` in its private data that is safe to convert
-diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
-index d396355..9c1b6b2 100644
---- a/rust/kernel/dma_buf/dma_fence.rs
-+++ b/rust/kernel/dma_buf/dma_fence.rs
-@@ -275,7 +275,7 @@ impl<T> From<AllocError> for CallbackError<T> {
- ///
- /// When the fence signals, the callback will be invoked.
- ///
--/// # Example
-+/// # Examples
- ///
- /// ```rust
- /// use kernel::dma_buf::FenceCallback;
-diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
-index b15e73b..047a98b 100644
---- a/rust/kernel/i2c.rs
-+++ b/rust/kernel/i2c.rs
-@@ -237,7 +237,7 @@ macro_rules! module_i2c_driver {
- ///
- /// Drivers must implement this trait in order to get a i2c driver registered.
- ///
--/// # Example
-+/// # Examples
- ///
- ///```
- /// # use kernel::{acpi, bindings, device::Core, i2c, of};
-diff --git a/rust/kernel/io.rs b/rust/kernel/io.rs
-index 1dae2dc..fbf17e8 100644
---- a/rust/kernel/io.rs
-+++ b/rust/kernel/io.rs
-@@ -1232,7 +1232,7 @@ impl<'a, T: IoBase<'a>> Io<'a> for T {}
- 
- /// A view of memory-mapped I/O region.
- ///
--/// # Invariant
-+/// # Invariants
- ///
- /// `ptr` points to a valid and aligned memory-mapped I/O region for the duration lifetime `'a`.
- pub struct Mmio<'a, T: ?Sized> {
-diff --git a/rust/kernel/page.rs b/rust/kernel/page.rs
-index 1c0796e..ab1562c 100644
---- a/rust/kernel/page.rs
-+++ b/rust/kernel/page.rs
-@@ -70,7 +70,7 @@ pub const fn page_align(addr: usize) -> Option<usize> {
- /// This type provides a borrowed version of a [`Page`] that is owned by some other entity, e.g. a
- /// [`Vmalloc`] allocation such as [`VBox`].
- ///
--/// # Example
-+/// # Examples
- ///
- /// ```
- /// # use kernel::{bindings, prelude::*};
-diff --git a/rust/kernel/sync/set_once.rs b/rust/kernel/sync/set_once.rs
-index 139cef0..7bb6796 100644
---- a/rust/kernel/sync/set_once.rs
-+++ b/rust/kernel/sync/set_once.rs
-@@ -23,7 +23,7 @@ use core::{cell::UnsafeCell, mem::MaybeUninit};
- /// - `init == 2` if and only if `value` is initialized and valid for shared
- ///   access.
- ///
--/// # Example
-+/// # Examples
- ///
- /// ```
- /// # use kernel::sync::SetOnce;
-diff --git a/rust/kernel/uaccess.rs b/rust/kernel/uaccess.rs
-index 9c79309..e4b8267 100644
---- a/rust/kernel/uaccess.rs
-+++ b/rust/kernel/uaccess.rs
-@@ -559,7 +559,7 @@ impl UserSliceWriter {
-     /// Note: The memory may be concurrently modified by hardware (e.g., DMA). In such cases,
-     /// the copied data may be inconsistent, but this does not cause undefined behavior.
-     ///
--    /// # Example
-+    /// # Examples
-     ///
-     /// Copy the first 256 bytes of a DMA coherent allocation into a userspace buffer:
-     ///
--- 
-2.98.0
+https://elixir.bootlin.com/linux/v7.4/source/drivers/media/test-drivers/vi=
+dtv/vidtv_bridge.c#L609-L636
 
+Regards,
+Markus
