@@ -1,61 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798200708;
-	b=sv1Th9NoEW9KQoLJcTBnoDVR8sQ63OY2pr0Coi/hau1fZuBmvz8vritQLEtFZC8/HJF2
-	 HQkpIfQKXbl1URDmrTI/9MUJNfFQuaW1+BbN+Y9/7ssArh3GQdxfRXcyuu5mbLiZyeZte
-	 aLiWo9a3HgkuZvi8DatqeGqNWTmhrFBsacz65VFkzDghTA9SKLwLy54S95x7viWWS8QYW
-	 +oXLgI5fy7QwoedpR05SyWKKkaivMf49StXlZq7bKpc/Cw43YCP7KknG9T3/a+lquzL7e
-	 ap8NBnVpq4NS8WVekICU2BPBZlKuhYMmxKqMl1n62xArgs0wNWr/hk+RAT5HyIJrVpw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798200708;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=sG6W3gfI9ueA8LgRpxaKeMoq+Suc4EwM8d5Bbjh8h6Q=;
-	b=4LwUaYyzqchPB4PGbG4zNe0LqyKqwm0hH2EtjL0TvxYTyJYrDSDfHIQMQVVYn0i5GJvi
-	 uV1RJDcG3EtdArDGxCBAhL2yWvYpAzgojhgbg5++FxKhxQzxKiil5GEaKemAdkyP8Cnl3
-	 JBwRoo+sJ1RePWmHrfO2QVYzx3V50gwWLUkQ6zyQCnbokr1SUnVUm99ppZM23Y9SXOrNt
-	 xbEr7ON7ikKERFxLakqth0sKRa717FHI+epqU4NDeuYR1juViUK37XIHVG63bUkULO6Hk
-	 O5FXDFYuSJbTms3tgaCKS6DSXioc+K5jnT0iHrV/eJlCIE69yXMCbOW5FJ4c+HWMqQg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=R1P0wxoe;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798201628;
+	b=YaGiaywhbETuPIv+P3Cq69pJNIFD4OWvNV7N2eybBoSdEMbWzRS1v/URvmHgpV3IjuQv
+	 s960u8ndOgdtDAO3EmvU1qAROa0eAX0Cd20kVOT74y0Ay32vFQBDKMMH0bfhN4/simWTb
+	 1LeWZcbg+fQNaxMJmPJ9VB1h014NFbdXDUcrprJcczByr2NusTgHmowIe9bhAkja7R+15
+	 eDJS0rOtymfzBb3tMSU+nZd/WorDyFzcILRM0wX7IHhQRk7btKV4xBLS3D/+Z3lOi+SZh
+	 q4W+5q3zWZS1j4fMZEhoxCuu3SpEjPc9xkl47V1kItwV8azF8DC+6DiHU8fM3Gu05Fw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201628;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:
+	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=YYAoPfdwEmrHdpjwCayGj0VTcDXQp+udrJlpHBZOUzo=;
+	b=n0e9xbye7/OSGVYNQJzTlfPTWgWPpx5leI4GVlfDWrMC5ZSSrBEa9C8fe0qoxbcrO1wJ
+	 SRwWoajh773wzIFZj3KPPkmCFwUuXFy4sX1i4JyOW8CWtczGzNLIwTQm+G+0+Oi99sqyA
+	 q6Cnq3mPA0UndTQ3UB/9+OEd10QPJefTBMRnIflryY5rpOSuAd2jRx1CUTVagA1FNinP8
+	 vKPN2Bkli6JZwdJeM/UCrV9btX1dBohtWKfcF3Dz3o+HySk5yI5Z2QBg7ga49hFRkGA2C
+	 so1RJ9LbhK7DhuuSuTIuSOk0Wj0obxcfzRHH5w/+p8Kg/FkT/EMnAnYzhKYC6M+viKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkYZRefP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86A85606A31F;
+	Fri, 25 Dec 2026 12:27:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkYZRefP
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798201628;
+	b=BSJHHoa34+WKFP30gcxmV6arteTnD33bdZPEyuuuwVoT6ED07E0tENaB6G+X9nSwMvgj
+	 3dthkBBU6JoWxCbIZ5JaZBfBTEOsT8LfKefatlzJ8YH2w5Gn4SEfCh6ACaqyKoJl0G1sV
+	 HU321Rp+7HnBTd+hHDvmqKxGPp90J/74O9JyrzrI0WrE1GinALhTfrwoGHQrfWx5etMWP
+	 q9OB/aisNhn8k+RtAf9LOClU6AlkOqf1as275Zc0jaw9V3cees+nxkuFJVJCLlwMTqJ3P
+	 QiU3fvtohEtoGNDrXPuJR8j3cV3mSAYkkbjHOOhwg20frYnhehJ7emRQ/eUo5SNYFjw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798201628;
+	h=DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:X-Mailer:
+	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=YYAoPfdwEmrHdpjwCayGj0VTcDXQp+udrJlpHBZOUzo=;
+	b=LXOVcDChMMPb90XoMhgoQy/frVJArAQnbSsNmXZNBKqmYZg1ERmHtycCBduEu1EK+AY3
+	 sLg2kYMHChe1Dl6NQPC5Zhti//NBJW0IjAx6zP0TxCGp+8+SRKFfsc+GSon7cQCP7CPC/
+	 NFzFWYa3/bIFcOO98hKoFMaPO9OlKmdRM1+QnpHdOXHs9lIkULQW8RSh13rOfvujZp0NJ
+	 bhmqXMDmSZfXNJMna9HEQflltLcpBqaKvYo4admKREv4gsyiyDfy+57UoQr2jYAWymU13
+	 swStARN9UySiDsRfYJEPtYYhPXHT5gv1gWN7AhQMw0HiD2syqBc1qFfZuTwwIOBIflA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5362B606A320;
-	Fri, 25 Dec 2026 12:11:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5362B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=R1P0wxoe
-Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:82ab:1a1c:8231:1d83])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72415a472;
-	Fri, 25 Dec 2026 20:11:38 +0800 (GMT+08:00)
-From: Guanxin Li <202635561@mail.sdu.edu.cn>
-To: andriy.shevchenko@intel.com
-Cc: Guanxin Li <202635561@mail.sdu.edu.cn>,
-	Dan Carpenter <error27@gmail.com>,
-	Dawei Feng <dawei.feng@seu.edu.cn>,
-	Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	andy@kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: Re: [PATCH v3 2/2] media: atomisp: Name the remaining ERR labels in sh_css.c
-Date: Fri, 25 Dec 2026 20:11:34 +0800
-Message-ID: <20261225121135.2499008-1-202635561@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <ayp8Bl2GmiG3FLcS@ashevche-desk.local>
-References: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn> <20261222014728.2002253-2-202635561@mail.sdu.edu.cn> <ayp8Bl2GmiG3FLcS@ashevche-desk.local>
+	by smtp.kernel.org (Postfix) with ESMTPS id AFB421F000DA;
+	Fri, 25 Dec 2026 12:27:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798201628;
+	bh=YYAoPfdwEmrHdpjwCayGj0VTcDXQp+udrJlpHBZOUzo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=bkYZRefPenOTTboQ8zNMoGXb2JHW5lUTuYN/kk3oG1K/5Bz1cA1U0myMsaKYiH1np
+	 A2fTKEyRg0w5JHct2Bv75dRI07rHz5SRwMbs5MsnOXj9tTjbLF5xGI03hCXD1vuF5f
+	 ajDcSRSlmR5zBiQpA2lJvZEK0dP759N4y8lClyt/UaD9mMD+baoICsRaSBOwyasUYs
+	 cfDNg7pClV45hbbg90ZdODgpKqoKbb5W9mTSu5hHaCpExMt1dxhXgQc+chaXGwGArI
+	 e/a/RhTixLyMNC6uyklSJmrLmcc26w0Gf8NvSyUN6+scN1wik2xgzQo4Kyed0iaJpj
+	 QWG5hZBVbjEhw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4452757940;
+	Fri, 25 Dec 2026 12:27:07 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+Subject: [PATCH] media: visl: release m2m context before freeing resources
+Date: Fri, 25 Dec 2026 20:27:06 +0800
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <20261225122706.352-1-luob87709@gmail.com>
+X-Mailer: b4 0.16.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -65,45 +88,70 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2ad1d272103a1kunm5bebfcd3212ebc
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUkaVhpLH0oeGU9KHxpKGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQUNJGhlBShpKGEFDSUhKQUofQ0
-	hZV1kWGg8SFR0UWUFZT0tIVUJCSU5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=R1P0wxoeP1c+iR0l1pqoKwTD7h8O3PEb+xqHq+b1J6QpR1sl4kChBvJ4Z5uQJlKN1fy8bdVHMVFw1ecJDbb4zzHXNC4/Ft7Y5OxsZGlyGzlkB+hprYqRYQlV1hA11OdIEQFYDUfGWkwfRAYboIvUjwZo2Cp6WKz5D4+lZ1xwG90=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=sG6W3gfI9ueA8LgRpxaKeMoq+Suc4EwM8d5Bbjh8h6Q=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798201626; l=1981;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=EGvlc4+WFbJpgoHivIVday3VeZbnyKozTtCXVqsMXNE=;
+ b=sXGkW/iGlWPgGLlPOyzlji3RSJMyPHJaKYtm92pRYWMSPy//EUYSlL1loVEjsDbWhCn4wrUgy
+ KtuhtiQGj//DabgtaZmUo5FG/RiilhTZ1d8E+n5q/f78M1BjJUue959
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Andy,
+From: Bin Luo <luob87709@gmail.com>
 
-Sorry, we missed the cover letter in v3.
+visl_release() frees ctx->tpg, removes and exits ctx->fh, and calls
+v4l2_ctrl_handler_free(&ctx->hdl) before calling
+v4l2_m2m_ctx_release(ctx->fh.m2m_ctx).
 
-For v4, I plan to send a complete series based on the original
-baseline, retaining the v3 leak fixes and adding the following changes:
+v4l2_m2m_ctx_release() waits for any running visl_device_run() job
+(which uses ctx->tpg and ctx->hdl) and stops streaming via
+visl_stop_streaming() -> visl_queue_cleanup() ->
+v4l2_ctrl_request_complete(..., &ctx->hdl). Calling
+v4l2_ctrl_handler_free(&ctx->hdl) beforehand destroys ctx->hdl._lock
+and causes v4l2_ctrl_request_complete() to lock the destroyed mutex
+and re-bind the request to &ctx->hdl right before kfree(ctx). Closing
+the media request fd afterwards triggers a slab-use-after-free in
+v4l2_ctrl_request_unbind().
 
-* Move the single-output constructor's trace and return before the
-  error-unwind labels. The success path will fall through to the trace,
-  while each allocation failure will unwind through the appropriate
-  label and then jump to the trace.
+Release ctx->fh.m2m_ctx first so all jobs and pending requests finish
+while ctx->tpg and ctx->hdl are still valid, then tear down tpg, fh,
+and the control handler, matching the unwind order used in visl_open()
+and other stateless mem2mem decoders.
 
-* Split load_yuvpp_binaries() into a scaler-descriptor cleanup label
-  and a trace-only label. Failures during scaler setup will destroy a
-  partial descriptor. Paths after the normal descriptor release will
-  only trace and return.
+Fixes: 0c078e310b6d ("media: visl: add virtual stateless decoder driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ drivers/media/test-drivers/visl/visl-core.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-* Split ia_css_stream_create() into an error cleanup path and a
-  successful stream-registration path. Initialization failures will
-  destroy curr_stream, while the existing non-working-mode teardown
-  remains unchanged.
+diff --git a/drivers/media/test-drivers/visl/visl-core.c b/drivers/media/test-drivers/visl/visl-core.c
+index 5e9bdd425d4a..f05896a8a579 100644
+--- a/drivers/media/test-drivers/visl/visl-core.c
++++ b/drivers/media/test-drivers/visl/visl-core.c
+@@ -392,13 +392,13 @@ static int visl_release(struct file *file)
+ 
+ 	dprintk(dev, "Releasing instance %p\n", ctx);
+ 
++	mutex_lock(&dev->dev_mutex);
++	v4l2_m2m_ctx_release(ctx->fh.m2m_ctx);
++	mutex_unlock(&dev->dev_mutex);
+ 	tpg_free(&ctx->tpg);
+ 	v4l2_fh_del(&ctx->fh, file);
+ 	v4l2_fh_exit(&ctx->fh);
+ 	v4l2_ctrl_handler_free(&ctx->hdl);
+-	mutex_lock(&dev->dev_mutex);
+-	v4l2_m2m_ctx_release(ctx->fh.m2m_ctx);
+-	mutex_unlock(&dev->dev_mutex);
+ 
+ 	kfree(ctx->tpg_str_buf);
+ 	kfree(ctx);
+-- 
+2.43.0
 
-I will also include a cover letter describing the series and the
-changes since v3.
 
-Does this approach look correct? If so, I will prepare and send v4.
-
-Thanks,
-Guanxin
