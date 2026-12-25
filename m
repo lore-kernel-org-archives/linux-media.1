@@ -1,84 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798171875;
-	b=maFjh97fR5qpBIaQUezsa+wKIyxkCm2LJrIcoi3036K0XrUCFf9EQ75f6iEoplww4pDz
-	 il922jT15g2jTIUbpIcaYWgpcidV4eaSRzgEQUce45g9WMoe/lN9pd8LX3AqPLjb4SW+K
-	 /f7EzFimU4fOjTpdJ0WRFdm5gq8oTyEl7Dsk8T+1OL+WTSktntq7UN+HlM2qX3nQShUk3
-	 b+5o7gKuZK71jLUlcUgXh/oVJCIjm93l9cJuIRc/FmQ8Da9wYSp8pG1QqyRgxbZD1ORqM
-	 Ss2KFvpte5huIh+Xyn64pbzonF+x/oJaU8yObuExroIvItgntNx9wW/sjyG7EvkcgQw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798171875;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:
-	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798184878;
+	b=xYKdrgClxt0K72qKKUAulHJS24zlRIvSOKifARts7FBcgEN1QLmEcudllUq4WqMAEljF
+	 ykjvOyPfITig92pyrRyGFMpOxdiQB/YA1HrzHbaIyBt+Og+E7Q29mszHZK6oEeW6OkSma
+	 dZhKUXJoH+IpDacAXeuao3aaPDCj33hi+FA5LHvtal+64Dn73q3i0QzR8uMpHaEJmskXk
+	 3V0d2PzKNy6NA1wd4yaT9HqJeHKUpq3qqEgetOl00+wimliW3meSkTOCFtM7VRwZ5IKfA
+	 9h+8x0fLGQD3C/g9B4szKcyqmJT56bJ9H0V5i3s3sTOlTV4yf5s3mHA/GhMSIPa+iMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798184878;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=A1eesDm616U4uWGtPzRSzpCBbsrIxKwgSGwDd7r7npQ=;
-	b=Rcq/a08hRVDh6vWvAURuyR2wbvDXCyOCrGz8I5WRX/GMXIQZfMMOz4ais4wQRjmHCa+Q
-	 ggjuMR+8wGdQrL582koSbZ8T/CearT/vYmdlGRa1lM/HH2os3yAbaFa87C2Ysru6TdNLx
-	 MzoDfBXKfB9MAerB1l8hWykg9afZTyET2m9z2OjsFMLzR6EMp3scEcDKTo2B27Sp3aOlH
-	 6dKXFbRdbgmcZxB/RipHK6xxhW/rxloX5+tOvxBn2ZT/GKTuRhGqplt80CnEpJnoPUnZm
-	 yXZTdUSAJIzVLhJWYl0Vc792pN4oE9ex9W0HLP2AiYXrFL1RM2j8qg9mweStCsNTXQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRqHhw01;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6867606A31A;
-	Fri, 25 Dec 2026 04:11:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRqHhw01
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798171875;
-	b=OoGU6Hu05dxqy9I5h85/tgsPWKtqaJlGXl4MMDxvB0Y8L8+me+1c+dsi2YcBDGA2WEqE
-	 IbEXIVAa35J8fnmqn+jry4dR9H9TdZMjdPmD0SkHaA3Mv5wkpeloKp6q2wtEioL+i70V3
-	 Lg1rSXcu3Arhdy5IKEnbkbd9ePw7bULE5gIAfuDzE7LbGyopj4dhxiSLCSQdJ3FPBxae/
-	 vQ8XShghlwqC6cwTfpmH9W0lHCUPOW+q9AuG93BU5GiUHZNmWJpF7FClH4GnBl5IhKPjg
-	 G7+wtNbYppsaT+jjdd1HqAKrAAhEnUQMtYpIWazi7juSxHFDyiThuGZIZZfREb9Krrw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798171875;
-	h=DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:X-Mailer:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=A1eesDm616U4uWGtPzRSzpCBbsrIxKwgSGwDd7r7npQ=;
-	b=v7J/CseaUT8A3GnGthe9kjtKkrhxMDLbWNByc16CxP5Q9V/XWJWE4Z2z02IkcX1Xddia
-	 INhtoKcn7EoQT+1nFnLEvIreBWCwkxE5Q8CHUdxJ8pG1zagKD9ClgBqocx10YKYBoaUuv
-	 K6vi1Z8qY5RHYJdywzXFaOPXVmLR24AS1z/VHPSe1/P5jZcbaUNBtp2Eo8nKjoPIGzHl6
-	 +P5xkk/zXF/o2g2ztei7BUoqsnvjK9AhAB/5uWjByJU4WYROl4aWEmDU4t4w1nbJSrAam
-	 7fLnUJwJAvvHZBjIBikqi+r5oWW/XrvzxiCwyq6MV/q1UtdrTA8NJ3BGacMOIDwameQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	bh=xH5E4V42gW7T83w5AsVUUvUg1uh9ENceqkUqOtl9DgU=;
+	b=LBfiWeSS0vMMnXyn331Vg/FJG1VBRfr11gYqWuZXzqTEJCKmJiiN8zqW8zh8xeGU8we3
+	 +AA4h76l+56cAHB6yOtUZx7JMXaeSmv3oI3zoF2GpPw+TXjCP7W0spwe7KklKnyVGeeNQ
+	 0CFULJYEkUwEeP1Coyjk0EjSnoFeCb+cTMBJogooFJcH5I8EurtsIEJBgyDW2kh13eFGc
+	 2tY+5dSh1DeLNPDhM8W0y9eJ9+h3PQ7fUcUHFn1Sbmjc2FteK17DuvW5f6ibCemsdSGOw
+	 panimws9utkaVq+BnNePpLzP9pI42O+SjxyBiGK54CrWvq/pguqCbPk1awd2beb0T9w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xBajK9sP;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E27D61F000D9;
-	Fri, 25 Dec 2026 04:11:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798171875;
-	bh=A1eesDm616U4uWGtPzRSzpCBbsrIxKwgSGwDd7r7npQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=LRqHhw01NBIKAyViBD449I+qyMbK/SG8eH8SPPyn6H6pmYBT3wHxGR9DwQpe26EU5
-	 vHC27X125HMypAJpnfJKraLQDBikW+XVizXkR07g0ZpxsNcEckUWYmJUGsg0gtxPq0
-	 r38WrWKn5dBYuYXs2aE4USbT4WG/DOlO74ZPZ0FVlunUJ8eu1BHGwSshXtMINxJGgd
-	 u6e3XrPUz6zdIt1kV/ouJbAA8tYnLsAaYkBrwlYHgZBsn5d2/GeISQKEyv3hfmbRM/
-	 pQvhjxMjVwWfp8/LLeI8/uwTPHN9wt1argqT/wNJc4ZK7cbSbSkwMi8F1+1REJhgaM
-	 KoZer1727PlAw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 40826577DC;
-	Fri, 25 Dec 2026 04:11:14 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Subject: [PATCH] media: vidtv: fix teardown order and feed_lock lifecycle
- in vidtv_bridge_remove()
-Date: Fri, 25 Dec 2026 12:11:13 +0800
-To: "Daniel W. S. Almeida" <dwlsalmeida@gmail.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <20261225041113.392-1-luob87709@gmail.com>
-X-Mailer: b4 0.16.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63591606A31F
+	for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 07:47:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63591606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xBajK9sP
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38d01d7e090so2641612eec.1
+        for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 23:47:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798184877; x=1798789677; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xH5E4V42gW7T83w5AsVUUvUg1uh9ENceqkUqOtl9DgU=;
+        b=xBajK9sP4t1/YJVtJVDZG0mzJe7NbB9Lr5WGHYkAKT+vzm7SP3K+Nxt3vfLLtOvRmX
+         800DZ7jyfn0G+Gg5h9paXLKaMjuHSL4rhWMEMtL5ynwHPmbyVBgLYRZs5CUmzOfCkM8Z
+         cwB/IwXyT1lUwRcjPDtul2y6TeCvDadJ+5XVefZ4yq2eBDcfe27mPy2co24X5EU7FVeI
+         /yH6uppQ66UwKwz2RZlmGajvnIcvMdEQEf3FDwHADPzI4l1M0CcoJR5tuiaPEQYbujeB
+         Q3bVoOHL3e4yDMIUN30dtdGW+k6ZS06wfUgVM6sGPKhXNuor5Am4TVCkzTFUKbPY3ysT
+         sS9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798184877; x=1798789677;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xH5E4V42gW7T83w5AsVUUvUg1uh9ENceqkUqOtl9DgU=;
+        b=YZZjIuWHaexyd1QGoC9lewT+3YDQxz5sRIhFbSMScZ+JQALawRp1wixsF6/JWAuWxE
+         nQzyhJCF8zeVej7aAQKFKB8cdhYYionjtGSYYtHACOucP0v5uqizK1JNW6RehJXIfi2l
+         jSQjNHylJVezQ51fiAaeMYysJTCx9W1A6+jnirD85AvEr6exhvqwuc5mYsdh3ScnAQoS
+         wG5NgH/mqRsPCxjoFsm6HVDecRZMAhGn0mfRD4A1Jf/Si+bk4djWgxkZBhR45CtLtAbj
+         pdxYr9vl6vDace5c9fSdJgzOZUerkdAmjKc2BJnZLXvrCNE7WqkLY62u/vCijrkuvTst
+         Uq5Q==
+X-Forwarded-Encrypted: i=1; AL+hErEbVlggWGpH8MEBxxckioZl/5QqCsP0cZqswwvN4dOtZqUgk33ruI736QDxpBWGRIJiENDLT1yPCZRvYQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHlTAtzY+/GJER0+WvLnz56afi8dc3hv3irvXAicg64ekVmD/TI
+	iyOuP9FERnpwrWG5mmBfqysRTP6xVjVKG1zjhtULGIgC/R7tlAJ7a2AZ
+X-Gm-Gg: AZFdTZfpeda9mvNY+B+ywOHwhhfC4n42r0dXKmWSIFja+7//4zUAQoSs3qHJACNl1+g
+	j7fjBAGwLQi+I2DtercBHFiyjlNAlmFnutrMDhLIODCpWxGJRfHEHCqUVmrH7h5378Pw+6332FM
+	qTc5WF6ie6FXg0kOLma3GlzO764CC/C2hDSzO59sM0urNd5wNMkoDB4WHqeqBsKWe31CKmh3OtT
+	hcl7EpJEaznvKpBAFhxTyUWliBRMYHBiUAjZrt6t600xiiSr2P9OLDeuKYcNukvnCjpaeVZAm0V
+	/Ea4/Te0gJ7AZhUpHYE68SrJlYnlSKzgrF0b8jcwNszyVYuStsYFzHvXDPGtVtpcN8U+N0BWcnl
+	JqsZel04Zj+qktE0bCseETMaboSY+6UKsgzrDAyWBJhHzGxheQyvs++PgPl4ejjPVmDiWTpkX58
+	42UFUmR8Ni+faOeKhaCKNw1LJAiRZA2KYaHsBq1aY5ltOw5/Yae2v2nm2VtkPP7mWameIBakyWz
+	xKQsC7SnolRfsZBBM9w89LVfwcM5zXRT7ZcxuzXAzK3ED3xLOQizTvCdPJOJleMR9u5jXrb3IXM
+	bPeMrSiTRB0oRJuFfjsVLz95831pv2Bhqo4WT1maHBlcT9M=
+X-Received: by 2002:a05:693c:41cb:20b0:38d:2bad:2267 with SMTP id 5a478bee46e88-38d2bad262bmr2301126eec.9.1798184877349;
+        Thu, 24 Dec 2026 23:47:57 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm71766450eec.24.2026.12.24.23.47.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 23:47:57 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Hans Verkuil <hverkuil@xs4all.nl>
+Cc: Alain Volmat <alain.volmat@foss.st.com>,
+	Paul Kocialkowski <paulk@sys-base.io>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/7] media: platform: power off CSI controllers on remove
+Date: Fri, 25 Dec 2026 14:47:42 +0700
+Message-Id: <20261225074749.299670-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -88,115 +104,39 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798171873; l=3302;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=HpkGuNMH11MYoERbxfeTAL/vjNSpOTXm3y5vPjhjg0s=;
- b=QySr393SGlngWgpC58ttTiZVucKvYwWnTA8k0oJAPuQg0SEJFIqLSyj4LjaKZTzKG+ipIHgQz
- +Zut4Bg0OBACZx64Jb/2K/v6rETbS2SoWEWRItKEyI3PDiqqk1lM9py
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+These five media platform CSI drivers call pm_runtime_disable() on
+remove without powering the controller off if it is still runtime
+active. Because pm_runtime_disable() does not invoke the runtime suspend
+callback, clocks, resets, or regulators enabled in runtime resume can
+remain enabled after driver removal.
 
-vidtv_bridge_remove() destroys dvb->feed_lock, calls
-vidtv_stop_streaming() without holding it, and tears down the frontend,
-tuner, and demodulator before dvb_dmxdev_release() stops userspace
-demux access.
+For each driver, if the device is not already runtime suspended, call
+its runtime suspend callback and mark it suspended with
+pm_runtime_set_suspended(). For stm32-csi and cdns-csi2rx, moving
+remove() below the PM callbacks is split into its own patch. For
+stm32-csi (which does not depend on CONFIG_PM), guard the call with
+IS_ENABLED(CONFIG_PM).
 
-While a demux file descriptor is still open during unbind, closing it
-invokes vidtv_stop_feed() and locks the already destroyed feed_lock
-(triggering DEBUG_LOCKS_WARN_ON(lock->magic != lock)).  Starting a feed
-on the open demux descriptor after the demodulator has been released
-restarts the mux worker against the freed dvb->fe[0] and causes a
-slab-use-after-free in vidtv_bridge_on_new_pkts_avail().
+Compile-tested only (x86_64 COMPILE_TEST, W=1).
 
-Release dmx_dev first, stop any remaining stream under dvb->feed_lock,
-then tear down the demux, frontends, media device, DVB adapter, and I2C
-adapter before destroying dvb->feed_lock.  Also initialize feed_lock
-before vidtv_bridge_dvb_init() exposes the demux device in
-vidtv_bridge_probe() and destroy it on the error path.
+Cong Nguyen (7):
+  media: stm32: csi: move remove() after the PM callbacks
+  media: stm32: csi: power off on remove
+  media: sun6i-mipi-csi2: power off on remove
+  media: sun8i-a83t-mipi-csi2: power off on remove
+  media: sun6i-csi: power off on remove
+  media: cadence: csi2rx: move remove() after the PM callbacks
+  media: cadence: csi2rx: power off on remove
 
-Fixes: f90cf6079bf6 ("media: vidtv: add a bridge driver")
-Fixes: 2af02ccd048b ("media: vidtv: fix uaf in vidtv_bridge_on_new_pkts_avail")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- .../media/test-drivers/vidtv/vidtv_bridge.c   | 26 ++++++++++++-------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ drivers/media/platform/cadence/cdns-csi2rx.c  | 32 +++++++++++--------
+ drivers/media/platform/st/stm32/stm32-csi.c   | 27 +++++++++-------
+ .../platform/sunxi/sun6i-csi/sun6i_csi.c      |  6 ++++
+ .../sunxi/sun6i-mipi-csi2/sun6i_mipi_csi2.c   |  6 ++++
+ .../sun8i_a83t_mipi_csi2.c                    |  6 ++++
+ 5 files changed, 53 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/media/test-drivers/vidtv/vidtv_bridge.c b/drivers/media/test-drivers/vidtv/vidtv_bridge.c
-index 4c98dfb..138995f 100644
---- a/drivers/media/test-drivers/vidtv/vidtv_bridge.c
-+++ b/drivers/media/test-drivers/vidtv/vidtv_bridge.c
-@@ -577,12 +577,12 @@ static int vidtv_bridge_probe(struct platform_device *pdev)
- 	media_device_init(&dvb->mdev);
- #endif
- 
-+	mutex_init(&dvb->feed_lock);
-+
- 	ret = vidtv_bridge_dvb_init(dvb);
- 	if (ret < 0)
- 		goto err_dvb;
- 
--	mutex_init(&dvb->feed_lock);
--
- 	platform_set_drvdata(pdev, dvb);
- 
- #ifdef CONFIG_MEDIA_CONTROLLER_DVB
-@@ -602,6 +602,7 @@ err_media_device_register:
- 	media_device_cleanup(&dvb->mdev);
- #endif /* CONFIG_MEDIA_CONTROLLER_DVB */
- err_dvb:
-+	mutex_destroy(&dvb->feed_lock);
- 	kfree(dvb);
- 	return ret;
- }
-@@ -613,14 +614,14 @@ static void vidtv_bridge_remove(struct platform_device *pdev)
- 
- 	dvb = platform_get_drvdata(pdev);
- 
--#ifdef CONFIG_MEDIA_CONTROLLER_DVB
--	media_device_unregister(&dvb->mdev);
--	media_device_cleanup(&dvb->mdev);
--#endif /* CONFIG_MEDIA_CONTROLLER_DVB */
-+	dvb_dmxdev_release(&dvb->dmx_dev);
- 
--	mutex_destroy(&dvb->feed_lock);
-+	mutex_lock(&dvb->feed_lock);
-+	if (dvb->streaming)
-+		vidtv_stop_streaming(dvb);
-+	mutex_unlock(&dvb->feed_lock);
- 
--	vidtv_stop_streaming(dvb);
-+	dvb_dmx_release(&dvb->demux);
- 
- 	for (i = 0; i < NUM_FE; ++i) {
- 		dvb_unregister_frontend(dvb->fe[i]);
-@@ -629,9 +630,14 @@ static void vidtv_bridge_remove(struct platform_device *pdev)
- 		dvb_module_release(dvb->i2c_client_demod[i]);
- 	}
- 
--	dvb_dmxdev_release(&dvb->dmx_dev);
--	dvb_dmx_release(&dvb->demux);
-+#ifdef CONFIG_MEDIA_CONTROLLER_DVB
-+	media_device_unregister(&dvb->mdev);
-+	media_device_cleanup(&dvb->mdev);
-+#endif /* CONFIG_MEDIA_CONTROLLER_DVB */
-+
- 	dvb_unregister_adapter(&dvb->adapter);
-+	i2c_del_adapter(&dvb->i2c_adapter);
-+	mutex_destroy(&dvb->feed_lock);
- 	dev_info(&pdev->dev, "Successfully removed vidtv\n");
- }
- 
 -- 
-2.43.0
-
-
+2.25.1
 
