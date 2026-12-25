@@ -1,84 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798201628;
-	b=YaGiaywhbETuPIv+P3Cq69pJNIFD4OWvNV7N2eybBoSdEMbWzRS1v/URvmHgpV3IjuQv
-	 s960u8ndOgdtDAO3EmvU1qAROa0eAX0Cd20kVOT74y0Ay32vFQBDKMMH0bfhN4/simWTb
-	 1LeWZcbg+fQNaxMJmPJ9VB1h014NFbdXDUcrprJcczByr2NusTgHmowIe9bhAkja7R+15
-	 eDJS0rOtymfzBb3tMSU+nZd/WorDyFzcILRM0wX7IHhQRk7btKV4xBLS3D/+Z3lOi+SZh
-	 q4W+5q3zWZS1j4fMZEhoxCuu3SpEjPc9xkl47V1kItwV8azF8DC+6DiHU8fM3Gu05Fw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798201628;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:
-	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=YYAoPfdwEmrHdpjwCayGj0VTcDXQp+udrJlpHBZOUzo=;
-	b=n0e9xbye7/OSGVYNQJzTlfPTWgWPpx5leI4GVlfDWrMC5ZSSrBEa9C8fe0qoxbcrO1wJ
-	 SRwWoajh773wzIFZj3KPPkmCFwUuXFy4sX1i4JyOW8CWtczGzNLIwTQm+G+0+Oi99sqyA
-	 q6Cnq3mPA0UndTQ3UB/9+OEd10QPJefTBMRnIflryY5rpOSuAd2jRx1CUTVagA1FNinP8
-	 vKPN2Bkli6JZwdJeM/UCrV9btX1dBohtWKfcF3Dz3o+HySk5yI5Z2QBg7ga49hFRkGA2C
-	 so1RJ9LbhK7DhuuSuTIuSOk0Wj0obxcfzRHH5w/+p8Kg/FkT/EMnAnYzhKYC6M+viKg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkYZRefP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86A85606A31F;
-	Fri, 25 Dec 2026 12:27:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkYZRefP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798201628;
-	b=BSJHHoa34+WKFP30gcxmV6arteTnD33bdZPEyuuuwVoT6ED07E0tENaB6G+X9nSwMvgj
-	 3dthkBBU6JoWxCbIZ5JaZBfBTEOsT8LfKefatlzJ8YH2w5Gn4SEfCh6ACaqyKoJl0G1sV
-	 HU321Rp+7HnBTd+hHDvmqKxGPp90J/74O9JyrzrI0WrE1GinALhTfrwoGHQrfWx5etMWP
-	 q9OB/aisNhn8k+RtAf9LOClU6AlkOqf1as275Zc0jaw9V3cees+nxkuFJVJCLlwMTqJ3P
-	 QiU3fvtohEtoGNDrXPuJR8j3cV3mSAYkkbjHOOhwg20frYnhehJ7emRQ/eUo5SNYFjw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798201628;
-	h=DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:X-Mailer:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=YYAoPfdwEmrHdpjwCayGj0VTcDXQp+udrJlpHBZOUzo=;
-	b=LXOVcDChMMPb90XoMhgoQy/frVJArAQnbSsNmXZNBKqmYZg1ERmHtycCBduEu1EK+AY3
-	 sLg2kYMHChe1Dl6NQPC5Zhti//NBJW0IjAx6zP0TxCGp+8+SRKFfsc+GSon7cQCP7CPC/
-	 NFzFWYa3/bIFcOO98hKoFMaPO9OlKmdRM1+QnpHdOXHs9lIkULQW8RSh13rOfvujZp0NJ
-	 bhmqXMDmSZfXNJMna9HEQflltLcpBqaKvYo4admKREv4gsyiyDfy+57UoQr2jYAWymU13
-	 swStARN9UySiDsRfYJEPtYYhPXHT5gv1gWN7AhQMw0HiD2syqBc1qFfZuTwwIOBIflA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798213045;
+	b=xptP+gVPkJGSU/84lg4rdG5hY1UcyGhnir/QerR23yClF9Tj2KGNS1xvCipKuV7lH6S1
+	 88YolRTzS2S0L5kqS/JwUFb5s6tC4sm4IYC4Qw+/V3+SnJ80uY309l5N1Co6okKpGUtyI
+	 Be39GJq9rS+O9WpkAke7z3AUZQFKO+YdmSz8LzEryWVZEz4k5YggujL7nQdjpgLrMa6si
+	 Ex1cESa1aIy1g2rx9p0+0qPq18z6W+taQJ03V5CCz/OCBnhg5QlkO6HBM9fXzZIUZ7vmB
+	 VIRXjOEr1xfYopvm+QTvZgZ/9QTgeMn/TNfxdRkOWFPzZhx8jB2Y798PuvD72/iTK/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798213045;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=fwdAkLejEqTT0fycxYECHVJlseqdIkRBh2tgo3tJEV0=;
+	b=ZXyzt164XwSXx3hz2nn6omCzSYfHnAPhIdECvkg9spM/Z24GTKdK8DWTSPL9naHreZ/F
+	 mJtctdge9KzYJ4grWkBssPS4353FkOVn3ijGjXf7WUciwsGM3iwFeuxaeVURDh3UQ/z3y
+	 LlZEYJ8C+YqiasJTfWFzURc3K6kE+7rgUpMRAQA8rnCT0/bvOF0c9zTOEZcp5xrb8zkkr
+	 Gp1ZBkHPAacSyqPw/vBMAJATG1SAwPMlQ02BLL2v7r9u5RSt4BMtXH4W1aLFrYe1GsokN
+	 1/4dReBGq4NxKdQRm+OiX0oTEM5SmZGwkX5LraENn2GaBsZtL7wQChTABq4tfYBgzsw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--eagleshaw.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UqND+7I+;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AFB421F000DA;
-	Fri, 25 Dec 2026 12:27:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798201628;
-	bh=YYAoPfdwEmrHdpjwCayGj0VTcDXQp+udrJlpHBZOUzo=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=bkYZRefPenOTTboQ8zNMoGXb2JHW5lUTuYN/kk3oG1K/5Bz1cA1U0myMsaKYiH1np
-	 A2fTKEyRg0w5JHct2Bv75dRI07rHz5SRwMbs5MsnOXj9tTjbLF5xGI03hCXD1vuF5f
-	 ajDcSRSlmR5zBiQpA2lJvZEK0dP759N4y8lClyt/UaD9mMD+baoICsRaSBOwyasUYs
-	 cfDNg7pClV45hbbg90ZdODgpKqoKbb5W9mTSu5hHaCpExMt1dxhXgQc+chaXGwGArI
-	 e/a/RhTixLyMNC6uyklSJmrLmcc26w0Gf8NvSyUN6+scN1wik2xgzQo4Kyed0iaJpj
-	 QWG5hZBVbjEhw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4452757940;
-	Fri, 25 Dec 2026 12:27:07 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Subject: [PATCH] media: visl: release m2m context before freeing resources
-Date: Fri, 25 Dec 2026 20:27:06 +0800
-To: Daniel Almeida <daniel.almeida@collabora.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <20261225122706.352-1-luob87709@gmail.com>
-X-Mailer: b4 0.16.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B2A606A31F
+	for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 15:37:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36B2A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--eagleshaw.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UqND+7I+
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9528b562a8eso322291285a.3
+        for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 07:37:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798213043; x=1798817843; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fwdAkLejEqTT0fycxYECHVJlseqdIkRBh2tgo3tJEV0=;
+        b=UqND+7I+O140PecyOco7L9vP9mScLHNWPT3oqUPb+hG+R+/ZEfTJM/JeXWxXteQvy9
+         dHfU77OCCNlZ3Y/vvBd/bY1C7CJrSB0DrSd1XQEb5U+Zk/f84TflTsB0aVLT2ggiStsX
+         SlXUQ968NmPgtn1t4kqBqHDDhLC5vhLgHoTZKAyH9bUBAx5ngImfkZv+jLpfzb0yotbh
+         sOE+/x0M2gLOtA/5BRARJ2Wc/kijnyVoVVnaQgtm9ZlCLFKfkSuQarlfinGixhO9M2Pm
+         Sur+9uiZ6kcYnVRsTxBdkFQYX+Gcsjnma+j59l+XzIu8keXRsNvFkkUsWan0x4Y1+jFV
+         M7PQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798213043; x=1798817843;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fwdAkLejEqTT0fycxYECHVJlseqdIkRBh2tgo3tJEV0=;
+        b=eLlMz5T0LUZA0Q1p1pdTjYPxJWJGoq6hfOPGfbYX9F2Pu2nbGhhQVpaFFTaIk8g6eX
+         N6u5IkraY7CA8lyqr8T8gKb/3mMoOtqs1Kgx4c/LbztKvHkXvF//zhZjaZdEBEkyNQU6
+         7tx0Gfi+ZzyC7CA0m6s9H9VEGhNaK/h8bvt3URaSNdnPDA7zg4xRVy1jfdDvOsJOpFdk
+         3NrMPR2q+HRlAY5S3e9hQlv3LGFOk3nMYW5YCREiQp8o64Rl8lvC2nPem0MANJnzUJhy
+         pMkxdheQLX0DAyyhvuvD/i7fOXpFE90zsNWjX9nkRLBJqHlL5ztIUa13GoaIdpjuh584
+         yqMQ==
+X-Forwarded-Encrypted: i=1; AL+hErEbrWvz0TTOpRWhWR1s+JKbQ5iFW4I/cFyFduMeDv9/yUe/6/2LUpcJ+a4KDnnHA+YwiSZ7AEQm+Ok0iw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEh9+oI+O+bH/iLeyLIWxWB0YWCKkmVvegmtWo3cRN5Ksdg8iDy
+	pGQ3qgiHSjhtRWxxk+CVJFGdyPFLMxqCIL4+5YeDzx8dq5NgMwfErPSpv+yJ6QCN/UMN390L0/P
+	XDestgWLOfMaXoiGO9g==
+X-Received: from qkkd28.prod.google.com ([2002:a05:620a:159c:b0:94c:9602:f48b])
+ (user=eagleshaw job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:258f:b0:94c:9f1b:829e with SMTP id af79cd13be357-9562983dfbemr2072197685a.4.1798213042965;
+ Fri, 25 Dec 2026 07:37:22 -0800 (PST)
+Date: Fri, 25 Dec 2026 15:37:21 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -87,71 +75,101 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798201626; l=1981;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=EGvlc4+WFbJpgoHivIVday3VeZbnyKozTtCXVqsMXNE=;
- b=sXGkW/iGlWPgGLlPOyzlji3RSJMyPHJaKYtm92pRYWMSPy//EUYSlL1loVEjsDbWhCn4wrUgy
- KtuhtiQGj//DabgtaZmUo5FG/RiilhTZ1d8E+n5q/f78M1BjJUue959
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261225153721.3142512-1-eagleshaw@google.com>
+Subject: [PATCH v3] dma-buf: heaps: system: zero pages after set_memory_decrypted()
+From: Ying Xiao <eagleshaw@google.com>
+To: Sumit Semwal <sumit.semwal@linaro.org>, 
+	"=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-mm@kvack.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	linux-kernel@vger.kernel.org, "T . J . Mercier" <tjmercier@google.com>, 
+	John Stultz <jstultz@google.com>, Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+	Brian Starkey <Brian.Starkey@arm.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	Jiri Pirko <jiri@nvidia.com>, Jason Gunthorpe <jgg@nvidia.com>, Jacob Moroni <jmoroni@google.com>, 
+	Xuehao Hu <xuehaohu@google.com>, Ying Xiao <eagleshaw@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Bin Luo <luob87709@gmail.com>
+system_heap_allocate() allocates pages via order_flags[] with __GFP_ZERO
+while the direct map still has the memory encryption bit set. For the
+system_cc_shared heap, set_memory_decrypted() subsequently clears the
+encryption bit without re-zeroing, leaving ciphertext in DRAM on
+confidential computing (CoCo) guests instead of plaintext zeros.
 
-visl_release() frees ctx->tpg, removes and exits ctx->fh, and calls
-v4l2_ctrl_handler_free(&ctx->hdl) before calling
-v4l2_m2m_ctx_release(ctx->fh.m2m_ctx).
+Keep __GFP_ZERO during alloc_pages() so private guest memory is zeroed
+before becoming visible to the host on platforms whose
+set_memory_decrypted() preserves page contents (e.g. arm64 pKVM and
+s390), and zero the pages in system_heap_set_page_decrypted() after
+set_memory_decrypted() succeeds. Call cond_resched() in the decryption
+and zeroing loop to avoid soft lockups or RCU stalls on large
+allocations.
 
-v4l2_m2m_ctx_release() waits for any running visl_device_run() job
-(which uses ctx->tpg and ctx->hdl) and stops streaming via
-visl_stop_streaming() -> visl_queue_cleanup() ->
-v4l2_ctrl_request_complete(..., &ctx->hdl). Calling
-v4l2_ctrl_handler_free(&ctx->hdl) beforehand destroys ctx->hdl._lock
-and causes v4l2_ctrl_request_complete() to lock the destroyed mutex
-and re-bind the request to &ctx->hdl right before kfree(ctx). Closing
-the media request fd afterwards triggers a slab-use-after-free in
-v4l2_ctrl_request_unbind().
-
-Release ctx->fh.m2m_ctx first so all jobs and pending requests finish
-while ctx->tpg and ctx->hdl are still valid, then tear down tpg, fh,
-and the control handler, matching the unwind order used in visl_open()
-and other stateless mem2mem decoders.
-
-Fixes: 0c078e310b6d ("media: visl: add virtual stateless decoder driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+Fixes: 78b30c50a7ac ("dma-buf: heaps: system: add system_cc_shared heap for explicitly shared memory")
+Signed-off-by: Ying Xiao <eagleshaw@google.com>
 ---
- drivers/media/test-drivers/visl/visl-core.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes in v3:
+- Call cond_resched() in the system_heap_allocate() decryption/zeroing loop
+  to avoid soft lockups or RCU stalls on large allocations under cooperative
+  preemption (reported by Sashiko AI review on v2).
+- Link to v2: https://lore.kernel.org/all/20261223163412.2131173-1-eagleshaw@google.com/
 
-diff --git a/drivers/media/test-drivers/visl/visl-core.c b/drivers/media/test-drivers/visl/visl-core.c
-index 5e9bdd425d4a..f05896a8a579 100644
---- a/drivers/media/test-drivers/visl/visl-core.c
-+++ b/drivers/media/test-drivers/visl/visl-core.c
-@@ -392,13 +392,13 @@ static int visl_release(struct file *file)
+Changes in v2:
+- Drop the `flags &= ~__GFP_ZERO` optimization in alloc_largest_available()
+  that skipped encrypted-side zeroing for cc_shared pages; on platforms
+  whose set_memory_decrypted() preserves page contents without pre-zeroing
+  (arm64 pKVM and s390), skipping __GFP_ZERO exposes unzeroed private guest
+  pages to the host between set_memory_decrypted() and memset().
+- Drop v1 Reviewed-by/Acked-by tags due to the allocation change.
+- Link to v1: https://lore.kernel.org/all/20261117155431.1654298-1-eagleshaw@google.com/
+
+ drivers/dma-buf/heaps/system_heap.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
+index c8959eadc71d..611d00ae5361 100644
+--- a/drivers/dma-buf/heaps/system_heap.c
++++ b/drivers/dma-buf/heaps/system_heap.c
+@@ -22,6 +22,7 @@
+ #include <linux/module.h>
+ #include <linux/pgtable.h>
+ #include <linux/scatterlist.h>
++#include <linux/sched.h>
+ #include <linux/slab.h>
+ #include <linux/vmalloc.h>
  
- 	dprintk(dev, "Releasing instance %p\n", ctx);
+@@ -72,11 +73,19 @@ static int system_heap_set_page_decrypted(struct page *page)
+ 	int ret;
  
-+	mutex_lock(&dev->dev_mutex);
-+	v4l2_m2m_ctx_release(ctx->fh.m2m_ctx);
-+	mutex_unlock(&dev->dev_mutex);
- 	tpg_free(&ctx->tpg);
- 	v4l2_fh_del(&ctx->fh, file);
- 	v4l2_fh_exit(&ctx->fh);
- 	v4l2_ctrl_handler_free(&ctx->hdl);
--	mutex_lock(&dev->dev_mutex);
--	v4l2_m2m_ctx_release(ctx->fh.m2m_ctx);
--	mutex_unlock(&dev->dev_mutex);
+ 	ret = set_memory_decrypted(addr, nr_pages);
+-	if (ret)
++	if (ret) {
+ 		pr_warn_ratelimited("dma-buf system heap: failed to decrypt page at %p\n",
+ 				    page_address(page));
++		return ret;
++	}
  
- 	kfree(ctx->tpg_str_buf);
- 	kfree(ctx);
+-	return ret;
++	/*
++	 * Clearing the encryption bit does not clear DRAM, leaving ciphertext
++	 * from when the page was encrypted. Zero it now that it is decrypted.
++	 */
++	memset((void *)addr, 0, (size_t)nr_pages << PAGE_SHIFT);
++
++	return 0;
+ }
+ 
+ static int system_heap_set_page_encrypted(struct page *page)
+@@ -464,6 +473,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ 			ret = system_heap_set_page_decrypted(sg_page(sg));
+ 			if (ret)
+ 				goto free_pages;
++			cond_resched();
+ 		}
+ 	}
+ 
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
 -- 
-2.43.0
-
+2.98.0.rc2.307.g244b56dba8-goog
 
