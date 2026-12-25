@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798236429;
-	b=VEK+qevgbQCL2sZdrMbLTV/f0JuAPS3+2cILWPurnvkgj1/m3h4NRcGaJ6odcMZgBVMa
-	 EhGFl0+Y6trIStg7aVJn7Wb9HeNIqFJrgdNzsJUrfjTSsv1zCzt/8dKHYMs2ummugnSwG
-	 iJpyDS5wIql8ZXLzXqOIsnlJTHiTP92BpBdTD8bql0PKiaPGyBmM23shQ1tgZ77UfI1BY
-	 BXW+eW/Npz1xkjQsClL5sme2blVjTEgClhrHBXGKkU2xXwgA88gXKM1ZHX9SzglHTlK/6
-	 udGJ2n8xFhqVGvrafPW7eXMaYL1mnFzKbpxGy9leU7lRetnwIDN5ZvdSxMD6ejww3gQ==
+	t=1798237564;
+	b=KaRn01dr/cOxmM8Ig/jXB4vwItrQChrZM3w1ulnBN0oBKWeHh8xWQu0c7mMy8dqBdhMP
+	 PRbtzOhyRVJWkKb1QmlYNSSQz35yqutm+Y0ph+U+sK04M/BccnNX30Py0XFAti1TXNtvN
+	 /IephloTTyQEELyhF4MWiooaRKqYd7Q8LxUa56ALrI7eDFiQrZIVRiDNSljKRvmgCpY3R
+	 kC32cRXOdyDQhLShvwAri2H7sV3NHlBqSbjAQ9c1aceOxoTOpwlKZ1lS43jpvhALlh/q+
+	 zqUHzHIXusvBPH4dRvPix8f3O6FGTPDpR4AL/llQElMFhGoe50LTeeFNg7XXAooDiTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798236429;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=POCypkGynRwRCkTs4VYpkXYqQfUb+YLdCokogMO6u74=;
-	b=KI6s/P9akhLJBBrAIkSL2j29OnUVTbjTzS6wY16Mw00Ij44QKpA6vCz0aSVcKB30FgON
-	 tpA6/JMzgLYqH3nrlgqnoFLrtmwwb9aSJLiknLoUjdjatffTv9UYn0YKSMJA/3Fkd07gN
-	 I/qbJ0NOBlxPgUvOFrQ93kSGucygyaRzutVtQ2GS1u17sWTYE0vjOgZiFKK5XbEfksGYx
-	 7EOqnkdFh7BJ38S8+pt3gWmV3F+oBi9j/bHR+kefac4AqW7NHWDaQ9m0sk9lUVXZLv017
-	 r+yu+rVvwsgeaTJo6Wrt5uV0rrpfVHjfnRwWud46+HPHAOw4IT03w1OnrM3uOIu2hJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798237564;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Lb8dWB7/mIvSXh4zINIv+13GtKD5s6uJmcRf1GqvpVI=;
+	b=g02MuzS2GFnYyVKFzFWD87CpvBRpGQu3S1QnsqgnOqLAXHpqIbRLooMDyD0xQuPL8+jI
+	 HSJQXYvoeE54wJl3R67zi+j+2f1U3qf/MGVxShUzsscWlvuIcnBGl2HUM9sybdKNp9GM7
+	 CjHApv1nc17zw3uZfbdxRkrOo1JD1NPLynCyWmauM04P7byNpwkOpvSAGRqoCxXUGujrg
+	 6lryhvSBQJyQ/bJzPqsrbdHQCjHR3FD4c757T16ezmsLAaRhF0G4ze1u5XVybSQBZ5twP
+	 7wm303pQFAicvTSIU2T+Gg0bzdV3SodqZOIzapiTtmfK30yeDTXPJgOy1TW+QTKgVrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9siYDAs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8Kt2AmN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFAF606A31A;
-	Fri, 25 Dec 2026 22:07:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 030F9606A31A;
+	Fri, 25 Dec 2026 22:26:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9siYDAs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD76A1F000D9;
-	Fri, 25 Dec 2026 22:07:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8Kt2AmN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 848C41F000DA;
+	Fri, 25 Dec 2026 22:26:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798236429;
-	bh=POCypkGynRwRCkTs4VYpkXYqQfUb+YLdCokogMO6u74=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U9siYDAse476d2tDlxA3ivAdsb7+DAwc2pjirOQL8bjWtkmLfhTeN1yBD672L/qxs
-	 U9k3KvT44pdJRKKg3rdEXrSTiOjZ50ApVVJCOM49wua6sfIs4ySsV1pQXIp+jaL9QR
-	 4+3cVZvBUXU6/A4lnR3ZsviOAWZK2iy0/HDIebozjvvEpxTkrX5c9xWvYd9Nbip2Rh
-	 ueJh/L8LlfISfRvZJRV4UkPRM6jhg5eaU9zfeVsSv1Zmgq6O0dobnCuzGvmqOldwxl
-	 Psm16PrTe3i7p51lhcBsiRGcHlKH8feO9XCv/XJpybJZMyReMTA0UBjnApHSpGSqcm
-	 1CdGT3CBFfIqQ==
-Date: Fri, 25 Dec 2026 23:07:05 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
-	Loic Poulain <loic.poulain@oss.qualcomm.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
-	Robert Foss <rfoss@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
-	linux-phy@lists.infradead.org, linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v8 05/23] dt-bindings: i2c: qcom-cci: Document Eliza
- compatible
-Message-ID: <ay7o8l5j6OMycqSV@zenone.zhora.eu>
-References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
- <20261202-add-support-for-camss-on-sm8750-v8-5-a07210023c55@oss.qualcomm.com>
+	s=k20260515; t=1798237563;
+	bh=Lb8dWB7/mIvSXh4zINIv+13GtKD5s6uJmcRf1GqvpVI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=G8Kt2AmN0KEvIrGzuYSW2Hezjg5wdApg2t49iDbTkzrfPpoB0AoFNkH37aCH/7QjU
+	 94h4BpwvP3AaLc74EcvsmwwHerqXDrF4Jw09HI2LxEHJQAiFtWrlhNXihtsG52KiL9
+	 uxQnlEmk/BQyB11cq51jZt/+KXJMMPmlEaufpaFBidP0qk1rkT/PpHhmOu3PJ9FMTb
+	 oDPReHCqNTuf++9D/eL8+GUN4sq4do7ePBQjFOl3myZIRuT0yHvvgJOZss+b88237X
+	 yThgU6zkKRdMH/mseqavzZCnG3ANQu7KVFKNkmDZvO0Bwbbzl09Pz3vOgOPDucJdeh
+	 TChszkJ5ACfYg==
+From: Sasha Levin <sashal@kernel.org>
+To: Suryansh Sijwali <suryanshss1011@gmail.com>,
+	stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	regressions@lists.linux.dev,
+	linux-media@vger.kernel.org,
+	gregkh@linuxfoundation.org,
+	niklas.soderlund+renesas@ragnatech.se,
+	hverkuil+cisco@kernel.org,
+	laurent.pinchart+renesas@ideasonboard.com,
+	lars@metafoo.de,
+	mchehab@kernel.org
+Subject: Re: [REGRESSION] media: adv7180: progressive mode no longer programmed in 6.1.y, 6.6.y and 6.12.y
+Date: Fri, 25 Dec 2026 17:25:51 -0500
+Message-ID: <2026-12-25-1-daily-reply-r2-0004@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CADM8ODZZZErUQZ1E2f6zawOxaAr-qkEs0rpCqeqUH0Q6_ytjew@mail.gmail.com>
+References: <CADM8ODZZZErUQZ1E2f6zawOxaAr-qkEs0rpCqeqUH0Q6_ytjew@mail.gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -67,19 +66,16 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-5-a07210023c55@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Wenmeng,
+On Thu, Dec 24, 2026 at 11:04:36PM -0500, Suryansh Sijwali wrote:
+> Reverting both commits, querystd first, is clean on all three releases
+> and builds without warnings. The alternative is to backport the
+> patches that 46c1e7814d1c relies on, which is a larger change. I can
+> send the reverts or the test setup if that helps.
 
-On Wed, Dec 02, 2026 at 05:59:37PM +0800, Wenmeng Liu wrote:
-> Add Eliza compatible consistent with CAMSS CCI interfaces, falling back
-> to "qcom,msm8996-cci".
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+Queued the reverts of both for 6.12, 6.6 and 6.1, thanks.
 
-Acked-by: Andi Shyti <andi.shyti@kernel.org>
-
-Andi
+-- 
+Thanks,
+Sasha
