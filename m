@@ -1,99 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798196033;
-	b=3v+xI1QBJVgNJr40vL0hjTJX6QXCDVcFS7ESYbBdGcsHME2twQ6ZazD4p3ux4WKI/aai
-	 ZCI5wnn7jCEXGarB7eTe1Ysf7654i002LCpq6bB02Vr+LTMjvvvwlJxZ72PfrVedekH0n
-	 tLCxZU0vzLbAbmq/ZKv8hO6WPBwGfhYl9lNafR1q6GDKW15j7Kge3EIIYB1coly4YcxhV
-	 rZ/+vDdunMVMTa4mQVQFmc9XjWyOAMVm/PpPmc5FCFXzV7P+y7E7U6W5upq9t0uBehkEl
-	 4QvhurDyQm6VIuBbQ6GvidnvzNrH9EOFnBk1ZzLGen7yyHK9FLlsiHuQW8yA0pIHYHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798196033;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=28c4KoaGBA00t6pjjIGjSBzFMVqLsSrhB4mwrmayqIQ=;
-	b=ZE73b+8qMxNe1Q4QQvyCSFFbu2c1Z2d0vRSiqp3R23wxtJiyol4E+MvWBgPtqRiQH3TC
-	 qUabOQcGvqha9SpYor+GTtiKVYUlcIPpx6wGCi5NB/1Szy/riuBTnGA+O0YJiuBNJKiV6
-	 3JEMO2GnxnPSxDMgdFjWxl+kEIULr1mo6zH9KHvg8ZkmiSjB3ls8UvGvUNc62SlJqIF4E
-	 uRJOWE5E+ZUu+DaRb0ihOE9wlow5/nRfPtaPZx9MnDUC4ZoIsJPBvlMubbP6Uig5g5ifd
-	 66f9gxY7SBp+Cj2fn36ysJ6axBq+ByD95htPLtZWQ6R93Q9JXWpzkLRjD6nObHtKleA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zPL4cX7V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798200047;
+	b=FIdMUxha1P8Yxf3PKl1vUVclgVdn0Yr4VgsnHIyuKCMqMZ9v+2W0PRkMDvpOalsSgk5e
+	 U5YQLzr+2hF1dD2622dF0JIVMbODCIDJZOVkSC6Tgr+yb4koYAJH6pAL40bvXt8yKE53F
+	 dPYXA6ACjHh2gvrvy1yqhjxQMUZtvOQqnyekyGZHQE9jf7tA5czDqhbtTQmPB9A3EwJ2j
+	 /AgQ04rcLKlZia4jaQFmejAOdz4Qe+/vNVf25TE4HsEWRkQbRGNWqZTOzpVmy4xYHnJ5z
+	 fv70HyCnPVF4kwQfoUQcXJ3Pyzfw15xMm6+gKgdj90we0nqgR8ulkAN1sCfLJWr34Jw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798200047;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=MeWt4kQywX9vZ1nadItAy0AxplqiQTad9fCkb6Xow58=;
+	b=TN9v/zqyM+aaWA3UYem10f/c1K/SZrNnUzdtX1efi0YOqcDFqJQv91sp//XNQ8B5Pl3Q
+	 7gFaVijyasjUVyfx804HHuw3xbNnGGp3omxjSjEj0WJ6FrnpkCWuwyrhY7SEJ/0Q45uLU
+	 OsL+Zq2qObWY7kVq5mtQBLx8QXQJtbGR4EQLGzxJI3VCETISUf8zmMrARWp00vfaYoxMa
+	 UwMjOaQ8DRhaV5Sp8hw1A7UU5+9xo1h0CYsT0qYo/YlU1I8vnOVQk+FxXDhVDcTuOtGVf
+	 87Nyvs1dr7CAmgLEqlHmtR+cFOH8y/ByFYQ5RxfwILKZN3lxQD56T6zK9yROX0TdepA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="EBWoR9/h";
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA83606A31A
-	for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 10:53:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EA83606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81217606A31A;
+	Fri, 25 Dec 2026 12:00:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81217606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zPL4cX7V
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-681ed1a6cf0so3209445d50.0
-        for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 02:53:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798196032; cv=none;
-        d=google.com; s=arc-20260327;
-        b=i/jsczmaNjRL2vehvdpun0qvP8XoWSqNFy+5KYD+HevQhMyfGXBhYEaEYKQeHXavVH
-         DmWdaJKXSdGsl0rPod3jbmA2N9S6PeqIyrF2R/BEhfuxN7sBwhzdBa93x0M9aro00aVc
-         s9B9o0sthI4hUgJ7OgY/tW2MomFS37FEt3RV1Dej5t1PznPbJ78KsmQOGsXkK8/Vf1xS
-         geVxMhOzY0W880nal7us50Y64VeEjDdZV6Tet71iOruYuJ9sxZmPJ1/MWq44Y0UrcqUv
-         8446UMhgNIxA33d043S8Bqe3GsKFFsDt4WUF4RUeGpEdTBxliJtd/LBy3Ms+t6gsfpzo
-         uNeA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=28c4KoaGBA00t6pjjIGjSBzFMVqLsSrhB4mwrmayqIQ=;
-        fh=Vojyfc11m+nkHXf2+wsjaiT+NOf02jcVZTr8SgbcsS0=;
-        b=J+fPnm11DANa7zG67Yda/HKe9Y82NiYmSVVlZpoiSmuANKFs9wy967zwpd6RA7tlbc
-         gTrfOFuRq1o+Z87bmuWMeDwR2yR3Zui8SxGbJmqyxR8Y2ZlFmuTiA7ltjg6D6CXugcJi
-         XmWO2YxYKIfi/qSVfRkudjHBdDQHtKxaQIz7R6Ih/2iS37it7qkRhPi+LDPkiDTw+yIz
-         TQhmvFO3rfjvU1JhiHn91qbuFJYT8mTgosGZ6Fw4G5pSH8JoAFNpJGzQSTxHvaEpCDf7
-         bzoVZS4hmTrOkyi70vDbgsxAQ5EXrJVQcS8mC1iCdXg4OOcEMpCwVNaWPfnPUxoy98yO
-         E7dQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798196032; x=1798800832; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=28c4KoaGBA00t6pjjIGjSBzFMVqLsSrhB4mwrmayqIQ=;
-        b=zPL4cX7VIz0uz8lQC3We6pG4K8xzb1Y9VQL6mImebJLXqZht9ka7CPauT6MhzQQVLz
-         X00htKsw5a/9oShG5v/HnkroYm0xrYmbYmCvHz2GrnKtnns1j7vLplq81ZnaKu7/yrky
-         xuFK768WKqQEwQteRSW9yBcO6TMprJe9QOGjN3kKDoQUMhi478gteb5ndQd92uCA1/hc
-         iNa5Jh5k7AGUrt5NHscRDuGa34a6+DVxJ9o50grRToCj6jm6bvQiyrN8ikB6Ht8QR3b4
-         Pig4EdKa9tvPnpGK5n0NtHri5Zt5/uaumTRX3hqE8cA/wcaQfxfOlDT2ENin5MppEkhI
-         IBrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798196032; x=1798800832;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=28c4KoaGBA00t6pjjIGjSBzFMVqLsSrhB4mwrmayqIQ=;
-        b=guTa2j5Q7Ita+O3LVdBmuQ0bRORo2SGwUdhE9CdvOxMOeU/T7X6KtzjiSRVMBomF5Z
-         isyw0EkFA4f/4/X1wtXbnmhUWnFlHWzxnmQMFYTpGPyAlBZD1KcI9WizzmrOjOztebZG
-         1uN6/ixSkCzqHsgW1oKFJ03EHD4ZgtIUPC8C7vJjFxuj5I9D5bXJ69s4hBJEN0vgZKvK
-         X//hSa76yXO6yMWXH1HMEtEw2Wm1j+ss1QiHGt0S13r6VhId2YtbNfE56a0S4UCoPaZs
-         pWfyaMUS6DnHYsle5PriKdrQzwd64DHMzRhcGUo4k5t4K8GEnSt3F/ZH+Lp7NUYE8Hqw
-         aJbA==
-X-Forwarded-Encrypted: i=1; AL+hErEbtf4Ws2zoHanNJs+PFdnJ0B0jExJr+KXsPzDLVNnGVh2YnbgU8MMSpC1a9B8vY2APzts5Zvbk7YZ9pg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHikoeHTPaejR3cR+WW96nTor0nmPON8YdA1NAaR5zkbWWpfRx0
-	dVJSMI3wikBMD8DWsoEXPvN1VqFV6H5QGZN0SbUsD8Zc6Kh4j20E6aWUQNnTGTheNSdvVq1Afp8
-	tA7jPF5MJHvhjjnB6XI2AnW/tcCsbfDg=
-X-Gm-Gg: AZFdTZdr4lUp8v6g9HJcqfxt/dzahxIjMfAstQACJ42fyCllOT2wgel8kA1Oqog43bq
-	MuXxaDOZZjN6U5Y/3fjO+uIPapYYCRfe+qOeqXsLgvJv+tfwJsYEGxVxtNqlhaOpjQHW5+LobVr
-	46QhQlQgXy9AkV3LPIBT/SI0GYY+7ByWk1Upau0VcDd7saqHLvZBCqnEx6WR9Gr3mx+aQdjaxU1
-	bjsr3db1Y408KK8y1u9vN7CvY+IZBSILoVZMh6i7ZTGh6hDoN8iBJ+93BEpkBmFMqg+RPj8SadT
-	VwCB8MDKcryUSl9lAKLs2VTDlpZZRQC9NcQbCCANnmdk8SSi7vOPO1IKouju5y/mrHT9KduKrr0
-	+aPVl88tvMq3medzkhXRWBmIezv+jJ/+69U5f6s0dXv+Mfz4w8u2qjRMnXWaR
-X-Received: by 2002:a05:690e:130d:b0:682:2f98:ebd8 with SMTP id
- 956f58d0204a3-6822f98f248mr1077927d50.18.1798196032136; Fri, 25 Dec 2026
- 02:53:52 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=EBWoR9/h
+Received: from killaraus.ideasonboard.com (81-175-209-152.bb.dnainternet.fi [81.175.209.152])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E766E34;
+	Fri, 25 Dec 2026 12:57:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1798199857;
+	bh=rqDh9bUZIIX29tsA3qst6aix7N+xUKh5K4FsyVYsgLU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=EBWoR9/hnBmdcTVt4piKZcdHmIHBF8aj7VEStRe5hzVApW32+1YPo8SEIbheoHXAd
+	 wPUDRO6KHW0mJEjrE5BC1Wa3pLd8D/j+KDzyDG8h1mWuWM57zUMbhtdYxv73sTwCVP
+	 8h0j88jI8LOnO62C3BDNO+AhDXBhDviBQNyeWDQs=
+Date: Fri, 25 Dec 2026 14:00:33 +0200
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Suryansh Sijwali <suryanshss1011@gmail.com>
+Cc: stable@vger.kernel.org, regressions@lists.linux.dev,
+	linux-media@vger.kernel.org, sashal@kernel.org,
+	gregkh@linuxfoundation.org, niklas.soderlund+renesas@ragnatech.se,
+	hverkuil+cisco@kernel.org, lars@metafoo.de, mchehab@kernel.org
+Subject: Re: [REGRESSION] media: adv7180: progressive mode no longer
+ programmed in 6.1.y, 6.6.y and 6.12.y
+Message-ID: <20261225120033.GB70098@killaraus.ideasonboard.com>
+References: <CADM8ODZZZErUQZ1E2f6zawOxaAr-qkEs0rpCqeqUH0Q6_ytjew@mail.gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -103,45 +63,69 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com> <067fff96-63b5-4d70-bb57-a721281bc645@gmail.com>
-In-Reply-To: <067fff96-63b5-4d70-bb57-a721281bc645@gmail.com>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Fri, 25 Dec 2026 19:53:41 +0900
-X-Gm-Features: Aa3M54p-G4JlzWoCs5wwGWn7X_eFEmGhXAr0sLnWovt0jP56LGe8cogjOIA6rsw
-Message-ID: <CAKbEznuM0kyM_f8q9zArxZGY2FOyt7O+oqwCecFB=gFDAMrR_w@mail.gmail.com>
-Subject: Re: [PATCH 0/7] drm/imagination: Fix and consolidate the VM bind paths
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Brendan.King@imgtec.com, airlied@gmail.com, alessio.belle@imgtec.com, 
-	arpe1618@gmail.com, christian.koenig@amd.com, donald.robson@imgtec.com, 
-	dri-devel@lists.freedesktop.org, imagination@lists.freedesktop.org, 
-	linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, luigi.santivetti@imgtec.com, 
-	maarten.lankhorst@linux.intel.com, mripard@kernel.org, 
-	opensource@mtcoster.net, phasta@kernel.org, sarah.walker@imgtec.com, 
-	sashiko-bot@kernel.org, simona@ffwll.ch, sumits@kernel.org, 
-	tzimmermann@suse.de
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CADM8ODZZZErUQZ1E2f6zawOxaAr-qkEs0rpCqeqUH0Q6_ytjew@mail.gmail.com>
 
-Hi Ryan,
-Thanks for testing.
+On Thu, Dec 24, 2026 at 11:04:36PM -0500, Suryansh Sijwali wrote:
+> Hi,
+> 
+> In 6.1.y, 6.6.y and 6.12.y, setting the adv7180 subdev field to
+> V4L2_FIELD_NONE no longer switches an I2P-capable chip (ADV7280,
+> ADV7282 and their -M variants) to progressive output. The driver
+> reports progressive, but the chip keeps sending interlaced video until
+> the next suspend/resume. Mainline and 6.18.y are not affected.
+> 
+> Cause: the backport of 46c1e7814d1c ("media: adv7180: Do not write
+> format to device in set_fmt"). It removes the register write from
+> .set_fmt because ".s_stream callback already calls
+> adv7180_set_field_mode()". That is true in mainline, where
+> f55cd3798af8 ("media: adv7180: Power down decoder when configuring the
+> device") and the patches around it come first. They were not
+> backported, so in these branches .s_stream only sets a flag.
+> 
+> 91c5d7c84927 ("media: adv7180: Only validate format in querystd") has
+> the same problem: after VIDIOC_SUBDEV_QUERYSTD the chip stays in
+> autodetect, because nothing programs the selected standard again at
+> stream start.
+> 
+>               set_fmt     querystd    first release
+>   6.1.y    b24f9769693d  a19feb139702  v6.1.159
+>   6.6.y    20e3fe278b2f  98dfcb4c287b  v6.6.117
+>   6.12.y   115a068cd28c  f6405d5ea261  v6.12.58
+> 
+> I do not have the hardware. I reproduced this in QEMU with the real
+> driver bound to i2c-stub, reading back the registers it wrote. So this
+> shows what the driver writes, not what a real chip outputs. ADV7282-M,
+> VPP registers 0x55/0x5b/0xa3 after S_FMT with field=none, then stream
+> on:
+> 
+>   v6.1.196, v6.6.166, v6.12.123        00 80 70  (interlaced)
+>   the same with both commits reverted  80 00 00  (progressive)
+>   mainline a79543c10b20                80 00 00  (progressive)
+> 
+> VID_SEL (0x02) after QUERYSTD, then stream on: 0x04 (autodetect) on
+> the three releases, 0x54 (NTSC, as selected) with the reverts and on
+> mainline.
+> 
+> Reverting both commits, querystd first, is clean on all three releases
+> and builds without warnings. The alternative is to backport the
+> patches that 46c1e7814d1c relies on, which is a larger change. I can
+> send the reverts or the test setup if that helps.
+> 
+> #regzbot introduced: 20e3fe278b2f
+> 
+> I found this while working on a tool that merges stable updates into
+> vendor kernels. Claude Opus 5.6 (an AI model) assisted with finding
+> and testing it.
+> 
+> If this leads to a fix, I would appreciate being credited in the commit:
+> 
+> Reported-by: Suryansh Sijwali <suryanshss1011@gmail.com>
 
-> One small thing, VM_UNMAP on a range with no mapping went from about
-> 27 us to 81 us here. That's a debug kernel and one run, so take it as a
-> hint only, but it matches Sashiko's note about the flush on -ENOENT.
-
-Yes, I see two reasons for the slowdown.
-
-One is the unnecessary flush that Sashiko noted: v1 flushes even when
-the unmap removed nothing. I'll fix it in v2 to flush only when needed.
-
-The other is allocation. Previously, an unmap with no mapping returned
-early, before allocating anything. Now everything is allocated up front,
-since run_job() of the upcoming async VM_BIND cannot allocate.
-
-This is an intentional trade-off. Only an unmap that fails anyway pays
-extra, so normal use is not affected.
-
+I don't credit AI models.
 
 -- 
-Thanks,
-Gyeyoung
+Regards,
+
+Laurent Pinchart
