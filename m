@@ -1,98 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798214321;
-	b=wcRshUN5gHCue4HMnae2JdDTQESIVuqMLxHHHNO97rmKvh3Bgs558yfqIB1PE8wR7R9O
-	 ZFdsawG1K5q48WuKduEy1r1ubApnMxJHcbuiEeNM4RHcRVic/tzen29TmWWcLUDT9t/MW
-	 KvNCQRXOGerI+4IdjA2NEzSAiu5qoIpZvRtVinfmMfpmYqqRk83BpUd1RRR9HjVR1Vk1A
-	 uqPBOHfnGGolzA/e+2nLPvNSx74LyQb6vaN2Y35gcIAz7XXBonLlK2DmIC+wiFYsEqOdI
-	 mZILqtatGXQqT636qWEdeoQTPeuSBYC1UWtjeDIqrH8/sK1FokLWV9yQnQIriyf8oeQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798214321;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798218292;
+	b=kuWPmPExyTuGHMDybZx9xu3ZZrE7kdIWn3k8LiCfLjAIb2j21lsU3Chm2uZFSzyJOPWz
+	 1bHIEkRek9n+mZltcTjeFEaAeaMOAiVb21zxB4aJ6V8r2qrgMFHNHVmWpClfQU05ILaue
+	 Sq79MWNkclUFqsrKHDQHgFp2HhrpVaokwm/xts/SlSzOUrDgthUNDm2GAZO3zGhjSB4Uf
+	 LSeXn8eIRzl/6paAvx8R76XXoyGQd/D690sRFDjhgSzRIqAHoROe9RLGsOY5ID9ZXHshf
+	 FUix7iJOaYZxHGiSUOvjFMqSYA5uNBtqWzWt3qtrf6NJjyVRfvUa/yb8RpxO1Fpht2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798218292;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Content-Type;
-	bh=df8wEfCc2qnimFIaPPe/dLghXsXRDuSeQz1SeIwA+cc=;
-	b=Om4I+InDsZSZ4+TfXBWkJtPLorzkkw3Cx8iMGwt+QWhAYk51aQiywYK1iI7ctdymVQ10
-	 aoJBwjO1Ox2vvtIe6a/JtH0wHtDeCGfIW92O7UI3ioOw9YoHk5eYMzLN05Bb52/f30fi6
-	 iqdEur/5eE+CglbM70J9MFGBAfU6LN8hfKEttOEwCAnY4aOwEZkYXI5b93RIbCGRCGcsh
-	 4dzDVRCxoS4Itsp0zfHouEdiA8dh3+w7hpv6vWiqY4crpbiPCoB1kOrs1ZTCuFrGl/9qS
-	 MQWTBDrgnSz6QivXwdCx9m7KS2Fxuy+iMhF9IYYLM00QQjkIyFp2MKo9pwV5BNHt1IQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8CxyS6FcjYdnHeFJjnvXwBCgHB9CaFs41bG4PlG6RVc=;
+	b=M1ypv8nfIlE5YiKdPzCF8z0wrn4W5UNks01/choJiBUlzdQMt/KqNGXksFkCGVeC+u83
+	 flr33YYEtu+1XdxkWcPZnlt3MPz0O1sOj2OOilXT7JjOW/oZNrvr3ZfwpucyIHbKUOguu
+	 qhjjoEz2T2qNTq1yFoKuU7XtONz4fPem/2wT/+iyytrPfGXcdceFiMMINDE3UG0mCTQvr
+	 Z+RdY3Pzj66l3VaA5Hif+Ao75aTVyYqGlUTXR3rrnYGMXxUeW0DsaYwEN5CQ8BNGUjFDS
+	 yWTFr8/6CpDwxyU17KchjSMscFdBBMde1ouVy1KT2RPwIL3DpcKwFCesuGHVT8eHlaA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IpgCOa21;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZGW5TDAt;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C35D1606A321
-	for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 15:58:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C35D1606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338AF606A31A
+	for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 17:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 338AF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IpgCOa21
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-6820cdfc952so3277853d50.0
-        for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 07:58:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798214320; cv=none;
-        d=google.com; s=arc-20260327;
-        b=n5/R/6R2rkq2tWclg8ZlNx49UuwzBNb7PVuHm6QAKh0/oysZTaF+0Q1j7pmwSlZ7A2
-         ZeaYhznJgl6CDfhGikMFZ/tlAqPGSuiErhE0IZ5FqhfWOjmghhPdlT9vbQewdYOrh8Yq
-         AT7tdXEw7MLlHJACY96DqryolTZ11DU7yNEd1yzyUOTPBjXPSAnUx7RWNtECJQmhGaLJ
-         R06OEKfU5dWObMkSuQgH/hWgKyiFAEowpPROkIlfDxsPZ1HMtJyXpn3+8KYLJBp5FpFU
-         tCg/M/busOENC3mOnYxhM60VYY1AodG+JAI3R0E0XaOaIHLr4QdPZbg2cvLOPwvnEjuv
-         Inxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=df8wEfCc2qnimFIaPPe/dLghXsXRDuSeQz1SeIwA+cc=;
-        fh=YV6VhRzpHRoCPR/RiatllTrKKpURjtKBB5nZmPX1M2M=;
-        b=VxEscKTl30PkUZNCEBOEvrmi9sJWfBXwlqNPnvH081cNxT6I14Wrch+Tn2qO14hbdF
-         CgtmBYStfoJ3HFVYZobxmz57NsB0UOM1DcK+Z2UjLUzLx7LYyk4QV6fifZrcV0Y7QuBp
-         C2WFb+rhnu3MriJVbv9YDKxZHJGx01v4eQV6LdvYi1WBLfb9+QmEa3xufnA1yqp/uZzQ
-         CHv06uiO4hk7wQ4KWIjezherwakW1Vp2es+kmLuh/dsXSkKlT1cdf7uUTctKnyMwqF/a
-         A1gkWC7GpWl3LiXF8dAphiEdWaQ7CGldke658zElophBKuuyKa/pHkf+4fiyfw6dqww7
-         g/9A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZGW5TDAt
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b9b4c43f12so1576041a91.1
+        for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 09:04:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798214320; x=1798819120; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=df8wEfCc2qnimFIaPPe/dLghXsXRDuSeQz1SeIwA+cc=;
-        b=IpgCOa21KfBph6M4tYbrmlMYlOFu7i3xOF4ZPqkZWL3K1gpekNOY53UgBG0HoWJnLC
-         oAPx8abxQKmtzDe9zEv9evCt9a3Q+woDXq9XFlEIDW/4YKUNf1WFxWJztVFbx9lSXQa/
-         JKInn/VRXNIvOvKFk681K7GGCexrYaFymZdx17+NBbP7vcUxOYvxT0pnqdjiUwqGOmq+
-         dORv0NZkZTcrll1KDfXLHbqPA0LWlpFnnqSroL5Fyb52WqPdA9RVsS6HYUDRcm19s27F
-         meR97UjEKspuOS5OTPfDxJzzcL8G+3sVKdYBHM905sQzS8D3K+KI39CWq78qDBPa3b/M
-         fxTA==
+        d=gmail.com; s=20260707; t=1798218290; x=1798823090; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8CxyS6FcjYdnHeFJjnvXwBCgHB9CaFs41bG4PlG6RVc=;
+        b=ZGW5TDAtVBRP8l/S0V5oqn2CgV+0+Njq710OG7pIV60hUqsJUs1LRhjcUQq2zLdPFt
+         DYo5YRovVYNyezdCPyTl8sjFS6xJUsuZv78kMlktZCRvmtjggf0AETCo0fOqQs5OFt1l
+         1Cyn2+5hGR3Kz86FCT3lvFrHmp4WtQjPLKzrie3tcxpcpuu/5i1D/MB4UYhJsu1IUoK+
+         8lQQ9W3l8VI02Phu1InPnqbLrHrPvL2OVy0C4fdnrMChZx+5mw2uTdkGHCy6AMtPH8AU
+         86xcE+8WvpChX/9HbG+Tm1nahvK5ZbOEmNyxYedJPdo5fp0Bw2t3SxQfmrSmisEzMDZC
+         YL8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798214320; x=1798819120;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=df8wEfCc2qnimFIaPPe/dLghXsXRDuSeQz1SeIwA+cc=;
-        b=uLKWSa3hkhk+mkQdg+b9R8yUyrO0OUvPBZicUqUM8x02xve+iPPour3acJti3jtDQN
-         RM2/WGvxhqsY1xsD+4RuAkRr39izhQFqF2Yq4lYAU5ey6+9CXFbKuyHzG2Hrv/ONEatB
-         ltrAGIZtJGlATilXtuB8L24lET2pNxhW2c92LmJaVenEqwNsVcfRS4l92G0Pp1wA63TS
-         gWGdMOHhuB+fifLjO88EaTtiXX742l9/hvXVU85rQERspTkeVMMlKhTOetmPQSup0CFh
-         o613Yerv140TzsdpAYYMOQIJaQsO4StjLxr9JnUCtWtKCPDHItJjQbM3N46DpIJ7GkIv
-         Rvcw==
-X-Forwarded-Encrypted: i=1; AL+hErGRjjZSnvXs+8mjWQZgifx/skWELkOLvw3AGGf5SedLByx5l8ENrCPuP69lnNx/xEG73L/Buo5XnxupPA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOt15h//TNzqMCOzsFDUNcC7CZpefCrsWaIBWYB8g6UPR1AO+l
-	unECGh5W+Mb2aX47gfBugdfC1S52YX8hIfLMzRdUd32D7Wz+uhtyCYSP58K74NeU4VTgiWvDE2U
-	3ikFPvkhG0/ilmWiPfORGm7c9SgcA2SoUqgelvQM=
-X-Gm-Gg: AZFdTZcRAPoA0TW9k4fLt5mGiAYwKOH/rBpSNUpcMGFpypeKmrC3OTBj645L69MA5f3
-	IRBkxc+IHNXzHhw/zBFNck7wko/g/14PEtBPfHbSc7WsGTTJiIBvrezBdCjAdd5s4QdZODnhJho
-	TivIT/LZZXv7LXaa1GMigoFVylL7XtKdB5ui1q27bWqJNhFUsmug5pg++jRtaGSBY+EQAGRdQOA
-	VPjML4WK/DVuO6d+L4nUETBg+9oXsGjr/RJDsjvEf4cZu4uLg4Fjyllf1rC5xIqsWLG3xJ/Lz+9
-	+c0f3xJ/oiP7s9QCNnWgOgnm970Xjnp1eU9VsQk+O0K9S5sQ13BLZ5cU9L7kdHH09KDTsdV4DRV
-	kfNbERIoM68hKxxUjIWVI79RomtXYtNEyMHqH1QC9Ku3CYwpkpaw69XL4eCSe8uJHk1ccXA/dBs
-	QmPMA=
-X-Received: by 2002:a05:690e:b4c:b0:682:8de:51b9 with SMTP id
- 956f58d0204a3-6820eb2f759mr3840891d50.32.1798214319789; Fri, 25 Dec 2026
- 07:58:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798218290; x=1798823090;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8CxyS6FcjYdnHeFJjnvXwBCgHB9CaFs41bG4PlG6RVc=;
+        b=eB7ERb2UA5Pjl45Gl0miNESfRIde+cTj3d0FNfqmT8wQ/jrX2qIjDmJMtwPsDmNEuG
+         UjTpd41YZ4zlQ1Vm9bkw+WnS9/+XvUSpIKT8ZRLd2K35WnYp3T3wqY2+q5gl+ounjH7z
+         Hvy3HfBgVVCLVVGsAZAeqvF4jWT2wcnCNIg6hnA976NF4zpWP+r5/6bMwTOS+KVEGWfz
+         yyRTNRxQuBOImkKcMws2LqGrPruGxlLVHbaetlRULI6QSv6UvPOSUFdTULDg9NFtFNtd
+         svxDtRTXlepRu5XgwcwnIJMe8CNY/Li5koxMsscpyUTfT2FL+qUv/Jsoi8jHwTk1sD0H
+         92cw==
+X-Forwarded-Encrypted: i=1; AL+hErHEHpHdcEcoJIQplVYfmowJE+eU2sx2Y93Y+ixJLn44comY8BrjxjMbxIYoMaJo0rwZQazOfQq9g9COWg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOtQzV7+xqzUMTpRoCjWeIMKfkYpB0grS1ln2xcrtFM7zp/mDl
+	Wwfl7qvSAWtGcuKy3WZBCme7MUw5q3+m1rzm5oFXXVxp4mgUCqgQK+t0
+X-Gm-Gg: AZFdTZc5v1L25n5wAiA7dMqrUaexZCI9LYtljqpyQVPo175iOK+pDmSmyn0ZkRlIQ1V
+	InJossFCf6GqjI/DmOr6xx2vdHXFoqKQmarBCf9XRMMIkYFVziP6fgdDAA2oDH7ThNkJW+LrqAj
+	YHiAIF2+tyfKUE3gJj1iWaf3WLMdKLEY6qMdiANhpgF/Mt3NAeHraDnhN30n9dUyGXhVweKRe4F
+	OdFE4xikpjzm35k1DbSIxuHzWGkwtqBBNsmQoICTmm0R2wLSHrkGyVngKZ8uelUjjGda3NmC/RB
+	EYDtpPUYbcIhXRmVfdG3msft/fiLFgmw+/7SR5xGtb9T6jZCRoCVq4dxIXD8rFrmtMXcPAq+P9j
+	/rqhqTjsHB4E2dHvQXr7CyUUzbv2tb9fx8ZsdiznC/Jb4KQRX3eBDObUq2UN0UgQ5Jo0ZM+XNyN
+	TZdXioO7JIjgXzH+pQ9efArMphHoXnQLTR5T0+NplSrupXHzd9O/Y0tchJWY1uClhdf01RVo4Sh
+	KQDfVwOv4MyqtJp4GEivywslcP7AGVPkGrQLwfm6a9V/ZlP/PNKqcgh+YOVawIAciZkGtF7v3xH
+	3a9L2UvW9dVdGosb6+WkMv3psIi5KdtBLbmNdmRa98Qkl6fco4mTvJmWU/5EffE/EjaFk8ZI6Ek
+	yx0R2
+X-Received: by 2002:a17:90b:4c92:b0:3bb:ad97:4c25 with SMTP id 98e67ed59e1d1-3bbbbbd0e86mr10148435a91.67.1798218290591;
+        Fri, 25 Dec 2026 09:04:50 -0800 (PST)
+Received: from [127.0.1.1] ([2400:9fc0:2:2a2:1510:9536:41fd:7da6])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cbb5sm15394068b3a.38.2026.12.25.09.04.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 09:04:50 -0800 (PST)
+From: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
+To: Miguel Ojeda <ojeda@kernel.org>
+Cc: rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	aliceryhl@google.com,
+	tmgross@umich.edu,
+	dakr@kernel.org,
+	daniel.almeida@collabora.com,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev,
+	lyude.paul@maintainer.cc,
+	gregkh@linuxfoundation.org,
+	abdiel.janulgue@gmail.com,
+	christian.koenig@amd.com,
+	igor.korotin@linux.dev,
+	johan@kernel.org,
+	liam@infradead.org,
+	phasta@kernel.org,
+	rafael@kernel.org,
+	robin.murphy@arm.com,
+	sumits@kernel.org,
+	dri-devel@lists.freedesktop.org,
+	driver-core@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-block@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linux-mm@kvack.org,
+	Mubashir Ahmed <mubashirrindbaloch@gmail.com>
+Subject: [PATCH v2 1/2] rust: docs: remove consecutive empty rustdoc lines
+Date: Fri, 25 Dec 2026 22:04:24 +0500
+Message-ID: <20261225170425.89314-1-mubashirrindbaloch@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -102,36 +125,81 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Suryansh Sijwali <suryanshss1011@gmail.com>
-Date: Fri, 25 Dec 2026 10:58:27 -0500
-X-Gm-Features: Aa3M54qQc-EPOMBq-Y1_6Ro2GO-shBR2EoM4RV_sVa6zIFeIfkCYJ0ERBbigyk4
-Message-ID: <CADM8ODaABWDSUXcu4n_=d=qGXhm6U51SB37jJZyAp4tOVnd7Lw@mail.gmail.com>
-Subject: Re: [REGRESSION] media: adv7180: progressive mode no longer
- programmed in 6.1.y, 6.6.y and 6.12.y
-To: stable@vger.kernel.org, regressions@lists.linux.dev, 
-	linux-media@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Laurent,
+Remove duplicate empty `///` lines in Rust kernel documentation.
 
-Thanks for the reply, and sorry for any confusion. I only mentioned
-Claude to be open about using it, not to ask for credit for it. I have
-found the bug and verified the report independently and I included the
-Reported-by line for myself, as I do in my other bug reports, so it's
-easier for maintainers to credit me if they want to.
+Suggested-by: Miguel Ojeda <ojeda@kernel.org>
+Link: https://github.com/Rust-for-Linux/linux/issues/1109
+Signed-off-by: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
+---
+ rust/kernel/block/mq/request.rs  | 1 -
+ rust/kernel/debugfs.rs           | 1 -
+ rust/kernel/dma.rs               | 1 -
+ rust/kernel/dma_buf/dma_fence.rs | 1 -
+ rust/kernel/rbtree.rs            | 1 -
+ 5 files changed, 5 deletions(-)
 
-This is also not a bot sending out reports on its own. I'm researching
-a tool that merges stable updates into vendor kernels, and I came
-across this bug while testing it on the Raspberry Pi kernel. I use AI
-models to assist with a lot of my work, as is common in software
-engineering now, and here Claude helped with the analysis and testing.
-I decided to report the bug, and I'll answer any questions about it. I
-also understand if there are any reservations about using AI at any
-stage.
+diff --git a/rust/kernel/block/mq/request.rs b/rust/kernel/block/mq/request.rs
+index 6115f9a..3d5c528 100644
+--- a/rust/kernel/block/mq/request.rs
++++ b/rust/kernel/block/mq/request.rs
+@@ -37,7 +37,6 @@ use core::{
+ /// 4. Request is owned by driver with more than one [`ARef`] in existence
+ ///    (refcount > 2).
+ ///
+-///
+ /// We need to track 1 and 2 to ensure we fail tag to request conversions for
+ /// requests that are not owned by the driver.
+ ///
+diff --git a/rust/kernel/debugfs.rs b/rust/kernel/debugfs.rs
+index 2beb55d..8cf4833 100644
+--- a/rust/kernel/debugfs.rs
++++ b/rust/kernel/debugfs.rs
+@@ -568,7 +568,6 @@ impl<'data, 'dir> ScopedDir<'data, 'dir> {
+     ///
+     /// The file contents are generated by calling `f` with `data`.
+     ///
+-    ///
+     /// `f` must be a function item or a non-capturing closure.
+     /// This is statically asserted and not a safety requirement.
+     ///
+diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
+index 580e1c3..3cd8982 100644
+--- a/rust/kernel/dma.rs
++++ b/rust/kernel/dma.rs
+@@ -398,7 +398,6 @@ impl From<DataDirection> for bindings::dma_data_direction {
+ ///
+ /// `CoherentBox<[T]>`:
+ ///
+-///
+ /// ```
+ /// # use kernel::device::{
+ /// #     Bound,
+diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
+index 40be89d..d396355 100644
+--- a/rust/kernel/dma_buf/dma_fence.rs
++++ b/rust/kernel/dma_buf/dma_fence.rs
+@@ -683,7 +683,6 @@ struct DriverFenceData<'a, T: Send + Sync + FenceContextOps> {
+ ///
+ /// let fctx_data = FenceContextData::new();
+ ///
+-///
+ /// let mut fctx = KBox::pin_init(
+ ///     FenceContext::new(0, c"dummy_driver", c"dummy_timeline", fctx_data),
+ ///     GFP_KERNEL
+diff --git a/rust/kernel/rbtree.rs b/rust/kernel/rbtree.rs
+index 938c1ae..75f1fc5 100644
+--- a/rust/kernel/rbtree.rs
++++ b/rust/kernel/rbtree.rs
+@@ -1176,7 +1176,6 @@ impl<K, V> Iterator for IterRaw<K, V> {
+ 
+ /// A memory reservation for a red-black tree node.
+ ///
+-///
+ /// It contains the memory needed to hold a node that can be inserted into a red-black tree. One
+ /// can be obtained by directly allocating it ([`RBTreeNodeReservation::new`]).
+ pub struct RBTreeNodeReservation<K, V> {
+-- 
+2.98.0
 
-When you have time to look at the bug itself, I'd like to know if my
-explanation of the cause looks right to you. I can send the test setup
-if that would help.
-
-Best,
-Suryansh
