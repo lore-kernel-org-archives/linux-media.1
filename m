@@ -1,111 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798294332;
-	b=KEhVqb3PYgA5BGOoIqijUOjC9nwuOnXf1IqmUtojot/BuDHYYvp49vg2To3yrZl3oVUm
-	 y+SEj9g3RGQx0U58q6AvB7UEmR5IKG3hfDtaxcniYdwMNR/LC8ZM/Lrf2dL0LQ8IRMjxH
-	 KlaLF6VJG/8R2dwJKmSIcKBAb6nAtjgl9VX2fSe5284ddskuZMsTFfg4dAqHcqhiju6OW
-	 RETsi09DiE3IgMEOiXf5gJ7+uIfy3uxJz8Vu5LCJtCeIKudRlz3D/k7OPb+np3L9JO1FU
-	 PzYPcoWa9j9NBKYr/wk8ZS6D1Ny7UvdRXEo+yaGfYbm3yP49Hxi5r9rUkLO2Hh+tJlg==
+	t=1798297974;
+	b=qxDavO2os5Qbhusw8VUx43QgEnWOESf0M5Nzq3Hft2CT62pozn1PkBLE167pIuo2W6o0
+	 uxwgOTjc2va/sEnCamtvS13UxsTsVnvtp8MkZMPkBvMy/GOHjpRP2XUzzP2WirYV322uD
+	 Z0V6tINrj7iZIXKW3aomJo+azRO1O32HK68g0MuWQjjszDb3H7T4gKo0iceSyfnLEMnCT
+	 66e/wltmNKkEO9pjXaEArTjJl3xwCCQrT7uY4ulIckJAzIs5LmP8jULFjVPcicQ4HLKT9
+	 fRhFS2YO1PvSWxhKp+FYd6xyA6ZfY+GEKq3nfx10ldBmfpvU9cskTTrCNMweIlxmsOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798294332;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=3PK6GoaknyugpwFVtPB/Le0Rr+OQ6SBJNCMZrNz/fhw=;
-	b=h5JmkDthH6ftYEevXcW4U5pIlEk4zbImZZQao6O7RPd1zp6oOrYu96CsNy2XYzqauJMU
-	 lJBFmBSvOPxMm2oSt7PAGsDM+tfw3x5WbVtmdJh3j2Cds4pZzfsZroLWujyIvp35o3yMi
-	 /ssjfdTA+Nlxidx/TTW8PaEt0t6LF9nzRqMfsSaAmPJRfPlS58Z8hx6R6wjLDnMj8Ip70
-	 TfeEXuySJAsutZjypkpUPoHVq828bUhegmNjRpybaVTVuJ2XaVTyTvYnYJ4sC/HESrxHx
-	 MkjonWw5TB31p7IZLtmsK9Tink/ocMI5VjML7cYEoRdncxFQXKsxx3u0y79TmlXSSVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798297974;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5+kPKDYxBFlnKLziDVe3IqqioBzXP0Fpno9BMvKu2j0=;
+	b=KVQEvSYZ7sf7ULfjeNJjrgURN4HkP7SR/+YLi48LSrdao0N3NUkhsxCBuXpp8F0cG1ih
+	 1mfMU96bWCt3tz+GZy2e1hHXUGPb5gAJaPij7yYCaMj2AXbTnLoS/69G5vbZQSUaYDsOl
+	 xB53CqcwlwosnxT6UpEu6LLQH8njdiOCnRZNe9Fe5efH75v0MtZOzOqoHLvzxigssIni2
+	 7xbSKnzTcAanPXw2WpfwxmfAHaG6lcAFMnRt0xacv7tfv0ffcAbRms3X53Iawi8uZhh4D
+	 7RNPXfsbJPJJhef6TrCIiHMyGs4IEnN0SSvjD6ieXueC6Csj+hf+A61Mi4joFkJUgcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UOfV+3RL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gtDpnYDq;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRkXlGo+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD954606A31F
-	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 14:12:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD954606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F6D606A31A;
+	Sat, 26 Dec 2026 15:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UOfV+3RL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gtDpnYDq
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQD6I631448006
-	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 14:12:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	3PK6GoaknyugpwFVtPB/Le0Rr+OQ6SBJNCMZrNz/fhw=; b=UOfV+3RLe7w8VAiX
-	GB4zXoyoARC5weq5YWKe57h6P5m4bTdEJeoAOwS0QMe1JyB2G9bqj7ZmVZZtQK9X
-	V+MshFejeA0eOnUD1BYqbpS3n0RAb2YPmdnpl7E8bTUKKYE2LSbogWJJEdf89Z+4
-	cdfhDAsAubPK4U1dynjmU5zztnL2Lf5OLbLxOjOdMyknDfISAioFb46cxlAd2cgo
-	31BX4C9igLLLfkRkgpVVkm37ihISBL7uDkwb4vnWnh3G1OtJAT0bv4esxiWgqj3e
-	h9ync6fxGoLV2ghpDtBmfJg1bkafJIJPzsf/kkMJrSy1WbG5TjRb/Yrebrrx1wFu
-	KmgfRQ==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5t0rsd0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 14:12:10 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9538d0fc59aso851933685a.1
-        for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 06:12:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798294330; x=1798899130; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3PK6GoaknyugpwFVtPB/Le0Rr+OQ6SBJNCMZrNz/fhw=;
-        b=gtDpnYDqDGabNBga1WDrsD4g5BwH1nFelnyAcoQjzgHFk/orDKaYA5M2jed4WkSTWY
-         /5sjFWR13N0M3so4x42OQjsG0U9FwzlhEHbri8X/vIVZLRCMQDNoSuElIKMEh3AhRRtG
-         zavfnzsgT++5IC7fvSsG/z8BjdMwAI0Qff0TJKINxgPsVAbk6KzJ+2qNa74f0xLiCwom
-         KTE9M8j8GrLDZF58nkAeJI1MxPcUiSsB2a4yv73l4bWlRruKwxhyJZ/KNtk8Vklx6dpQ
-         ZCBaI2rlZXbkmWML0hBDS5f9B4NqVHqziAG+lyZjRioXADdNuashZcaHKMOl0d1ww9Do
-         yfQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798294330; x=1798899130;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3PK6GoaknyugpwFVtPB/Le0Rr+OQ6SBJNCMZrNz/fhw=;
-        b=B14dPHNnNfw6CnsXpoMKaFez32DA3t2zE9jKQomfNQnZBa6JM9LCznQjVvbieCpO3f
-         PU5JMMNTJ/P+FU+E01lMJJETjdkab7eXHrxMR+Ud6xmK5yIbTlW7PwReDmlI/Kgx+tXu
-         +B8T/pYy4XSQccZUjKKepF/FyCwwOP60wv6ItKwFPxT9kL/Dc5rMPICepQbLOBNw+ymu
-         u/N/SH7lztYTsdfNbZxKKDRFnuQUonFe79aTdBKrj0DC8N+DuAqaWjsyEP7NwvSWMmT+
-         pqsfEhX393n5SrJYfK2gbQXYKH9C80VacH8ftY+KA1hXiMqbQ6QswUFLvcod2gF+6r7f
-         o6CQ==
-X-Forwarded-Encrypted: i=1; AL+hErHb8Cawmk2Q6czuQ1m1PsoPwbrYolnHhSMv6GlO+yOoqfSxSUIADmdz+SNZfSZec+xq5RyyyNDND80MLg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJ8EKKFdZHJ19wjN3oypJkV3qTPkD2vEQ8LINln3JReQDcguOY
-	QwrPZBPOVPqijVVK5ti/2C2GekLOszV+Y1Jkuc7QLRdCZAYGXb+CFz1YYjj6C4htv877PDHV0P8
-	E7SrnTuhNJgBu8EEcY79+4jRBoxHfiOSFMORXge+e5M200jD7lS8I5q+j1w8wCWDACQ==
-X-Gm-Gg: AZFdTZehsCKhkFIDIliQR9BmzFtLZW8n3/9QiWYmVshZEcKQIY4izEV1/fvBgR5Wtn/
-	9jGna9IVcBxZ+2IaSfpjS/+80POB2OdSFX3tnY/Hk4/0dQVabSSxE+jvnEN0WBAgmik//LRdkLw
-	OXRkA1PhuNzD7VxwSh1/dt/t9VfoyLmyHWr2W1DOYJGRWIhR1OP8/kALh1gruUSeC0elhdWS5SA
-	l1+JPAVNJaOkKIdlPwx9iei/v7SFAld3vks3aY/kWKb2vAUwJBJS50fNYE/NJZ8FE4bjb333C5k
-	3ozRHJ5UP7WnAqPUHC544qo253HBVnCul719YvEJANSrLQbHFGxDl8cz5gamkOekUU+u/UWzQcj
-	0Akfa1mkt9g6418tVnCcYo9zJPFbjxwgCUhUI5/ZGbEKZJ5MQuhKPIj2Z63b3SHQ48Y4K4pX/s+
-	hhHHtLDzTWozC7uHvI9xQC9ECESZp0jvFVuxsQtGPqcWKmoYL/1agcaib7Qzc8fy6LMM6aVrjkX
-	9NEyVY7cbCeWj855Ml3GZS1zsfPlWgwe27T3f10rFJGBvMUvZDnygI=
-X-Received: by 2002:a05:620a:440f:b0:94c:226b:ad60 with SMTP id af79cd13be357-95627842318mr2445374685a.2.1798294329427;
-        Sat, 26 Dec 2026 06:12:09 -0800 (PST)
-X-Received: by 2002:a05:620a:440f:b0:94c:226b:ad60 with SMTP id af79cd13be357-95627842318mr2445364885a.2.1798294328642;
-        Sat, 26 Dec 2026 06:12:08 -0800 (PST)
-Received: from ?IPV6:2001:1c00:c1f:2c00:fa97:33f5:8404:56d6? (2001-1c00-0c1f-2c00-fa97-33f5-8404-56d6.cable.dynamic.v6.ziggo.nl. [2001:1c00:c1f:2c00:fa97:33f5:8404:56d6])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce43f60cd2sm6150957a12.11.2026.12.26.06.12.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 26 Dec 2026 06:12:06 -0800 (PST)
-Message-ID: <4c44ef5f-28da-4659-af61-fdbf8ac64386@oss.qualcomm.com>
-Date: Sat, 26 Dec 2026 15:12:04 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRkXlGo+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 466A21F000D9;
+	Sat, 26 Dec 2026 15:12:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798297974;
+	bh=5+kPKDYxBFlnKLziDVe3IqqioBzXP0Fpno9BMvKu2j0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FRkXlGo+u6EAigDQcXIOW4dCnW7dRDldPLCu0ry9m4oz193S1hMYtku8h5+xh3Eja
+	 q9/O7tKqJY1AKdwfTwWIXWJKoYfoC2m9ctgJalovxVeg/kY2vk3i/Y294ct6b7lc56
+	 /PAwc26rL0AmhA6ux+pTSuhQRnGHCmEhN10xwWVpWNDglbvpvcaSB9mLeTt/DnEQ6w
+	 gh0n4b6LGAMR/vKmyUtSll4trn3k3OdK88WmYzzYgxEKQAfiTS/J1HoxDCl1JRDioy
+	 dgutBrhCtlFAtMPybyxkintYqqtVWQqesNCGhXj8KxqsAJAwuUs9LE8ZNATL9mfFKb
+	 YVc4+8omJKymA==
+Message-ID: <bcce53fb-36f3-4185-b928-55c63a98e8d3@kernel.org>
+Date: Sat, 26 Dec 2026 16:12:50 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -116,102 +52,66 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: johannes.goede@oss.qualcomm.com
-Subject: Re: [PATCH v3] media: i2c: Add Himax HM2051 camera sensor driver
-To: Kennedy Cheskaki <kkituyi@hotmail.com>,
-        Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>,
-        linux-media@vger.kernel.org
-Cc: Tarang Raval <tarang.raval@siliconsignals.io>,
-        platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Sakari Ailus <sakari.ailus@linux.intel.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>
-References: <20261215210842.11582-1-kkituyi@hotmail.com>
- <PA1P192MB3260A2262B25B0DF7CFF5C41B75F2@PA1P192MB3260.EURP192.PROD.OUTLOOK.COM>
+Subject: Re: [PATCH 1/3] media: i2c: Add Sony IMX175 sensor driver
+To: Volodymyr Chapman <volodymyrchapman@gmail.com>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Dan Scally <dan.scally@ideasonboard.com>,
+ Andy Shevchenko <andy@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261116175151.20150-1-volodymyrchapman@gmail.com>
+ <20261116175151.20150-2-volodymyrchapman@gmail.com>
+From: Hans de Goede <hansg@kernel.org>
 Content-Language: en-US, nl
-In-Reply-To: <PA1P192MB3260A2262B25B0DF7CFF5C41B75F2@PA1P192MB3260.EURP192.PROD.OUTLOOK.COM>
+In-Reply-To: <20261116175151.20150-2-volodymyrchapman@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=T/8Z3PKQ c=1 sm=1 tr=0 ts=6b2fcb3a cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=QyXUC8HyAAAA:8 a=69EAbJreAAAA:8 a=9FzR8kkhzRL6YWS2kPMA:9
- a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA1NiBTYWx0ZWRfXzjYNbLwxnyi0
- qOUsbZqctEythYWqUM+gB1KYG8CDfsqLjyM05blHjs1Ef9vjqrPGoPaj5LOIV3IMmRxIGYGv3aQ
- Fj5VyRwJliS4KJJVbZkHNzW5b/LF2MUf2JKUmTlOTGFLXUAqZQ+UMAvsM0Wq4TvERakx9ysji/S
- Vi76bAekUybaqGc/2gFV1D+cu/sC/kN2hgcMuzjNtx+bQCELturm9xqencK5K/pML/N47iyTNQr
- w68pOggS3yHLHkECKJvF43JPDPBoX/PdT2+1aw7LSKSxu5YaGktmh8JSiXT1HywfVMN8XVxvfto
- uSKqg5MAWWTLbmUPzzmMspNsE63YryP4NQKSoO00RjmDxT8ZlDcMOK2jmplZafrSPsok4JC51mF
- UkaVKr8yAKMQ7Y2slN9/xBTeFUMy6HEdD7RSH8aEMtrcSBDYhlyiA6teVIsaC5gVMmSQrJHYJ0/
- ove7yIsKvLQNb0FRQkg==
-X-Proofpoint-GUID: HetzbNoqkZI2Uvb66XRzuBwcdZPewEE6
-X-Proofpoint-ORIG-GUID: HetzbNoqkZI2Uvb66XRzuBwcdZPewEE6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA1NiBTYWx0ZWRfXzG0p8ijH7IL6
- n22c55IEAqfKwbLDTKhL8dIR43ODjmi6MRFF6ZN0UunAjd+HZMX7baEJmZ+G0SP8pFJqjaQRhV7
- 612T3QRrPnBzAt9K8vkToykiAtFf+xI=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-26_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 adultscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 malwarescore=0 phishscore=0 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260056
 
-Hi Kennedy,
+Hi Volodymyr,
 
-On 15-Dec-26 22:52, Kennedy Cheskaki wrote:
-> Add V4L2 subdevice driver for the Himax HM2051 2MP CMOS image sensor
-> (ACPI HID HIMX2051), supporting 1616x1216 and 1296x736 at 30 fps.
+On 16-Nov-26 18:51, Volodymyr Chapman wrote:
+> Add a V4L2 sub-device driver for the Sony IMX175, an 8 Mpixel raw Bayer
+> image sensor with a 4-lane MIPI CSI-2 interface. It is used for example
+> as the rear camera of the Lenovo ThinkPad 10 (20C1/20C3), where ACPI
+> describes it as INTCF1A.
 > 
-> Signed-off-by: Kennedy Cheskaki <kkituyi@hotmail.com>
+> The driver supports a 3280x2464 mode and a 2x2 binned 1640x1232 mode,
+> both at about 30 fps, with a 19.2 MHz external clock and a 320 MHz link
+> frequency on 4 data lanes (RAW10). It implements exposure, analogue and
+> digital gain, vertical blanking, horizontal and vertical flip (which
+> change the Bayer order), the SMIA test patterns and runtime PM.
+> 
+> The register settings are derived from the IMX175 support in Intel's
+> atomisp imx driver (drivers/staging/media/atomisp/i2c/imx/imx175.h),
+> which was added in commit a49d25364dfb ("staging/atomisp: Add support for
+> the Intel IPU v2") and removed in commit 3a81c7660f80 ("media: staging:
+> atomisp: Remove IMX sensor support").
+> 
+> The voice coil motor and the LM3554 flash on the ThinkPad 10 camera
+> module are not supported.
+> 
+> Tested on a Lenovo ThinkPad 10 (20C3, Atom Z3795) with atomisp, on a
+> media.git next kernel with the other two patches of this series:
+> - the binned mode streams; the colour bar test pattern comes out in the
+>   correct colour order, and real scenes have plausible colours;
+> - v4l2-compliance 1.32.0 on the sensor sub-device: 46 tests, 0 failures,
+>   0 warnings;
+> - horizontal and vertical flip mirror the image with correct colours
+>   through atomisp, and VIDIOC_SUBDEV_G_FMT reports the same Bayer order
+>   as VIDIOC_SUBDEV_ENUM_MBUS_CODE for all four flip combinations (the
+>   test pattern itself is not affected by the flips);
+> - the 3280x2464 mode was tested as a single still capture, as atomisp
+>   limits continuous capture to 1920 pixels wide.
+> 
+> This driver was written with the help of an AI coding assistant (Claude),
+> based on the register tables mentioned above and on existing sensor
+> drivers; it was tested on the hardware by the submitter.
+> 
+> Signed-off-by: Volodymyr Chapman <volodymyrchapman@gmail.com>
 
 Thank you for your work on this.
-
-First of all I think that rather than the special reg_block struct
-you've invented to allow a delay between certain register writes,
-you should look into adding a CCI_DELAY macro + handling to
-the generic v4l2-cci code. E.g. extend include/media/v4l2-cci.h
-with:
-
-/* Flag to indicate a delay rather than a reg-write in a cci_reg_sequence */
-#define CCI_REG_DELAY			BIT(21)
-
-/* This indicates a delay rather than a reg-write in a cci_reg_sequence */
-#define CCI_DELAY_US(us)		(CCI_REG_DELAY | (us))
-
-Combined with adding support for delays with fsleep(),
-rather than reg-writes to cci_multi_reg_write().
-
-and then in your reg sequences do something like:
-
-	CCI_REG8(12, 5678),
-	CCI_REG8(13, 5678),
-	CCI_DELAY(50 * USEC_PER_MSEC), /* Delay 50 ms */
-	CCI_REG8(14, 5678),
-	CCI_REG8(15, 5678),
-
-And the same for "Use separate CCI_REG8() accesses for chip ID
-(0x0001/0x0002) and exposure (0x0015/0x0016)"
-
-I think this too needs a special CCI flag, rather then DIY code, e.g.
-add:
-
-#define CCI_REG_NO_AUTU_ADDR_INC	BIT(22)
-
-and
-
-/* 16 bit value in 2 separate I2C byte accesses */
-#define CCI_REG2X8(x) 
-	(CCI_REG_NO_AUTU_ADDR_IN | (2 << CCI_REG_WIDTH_SHIFT) | (x))
-
-+ handling for this in cci_read() + cci_write()
-
-This will both make your code cleaner as well as add some nice infra
-to make things easier for other sensor drivers.
-
-Talking about making things easier:
 
 Recently we have been seeing a lot of new sensor driver submissions
 from the community (which is good) but there is a lot of boiler-plate
@@ -263,45 +163,90 @@ driver and I'm not claiming there are actually any issues there.
 
 
 
-
- 
-
 > ---
-> Changes in v3:
-> - Use devm_v4l2_sensor_clk_get() to obtain xvclk on ACPI/ipu-bridge platforms
-> - Use separate CCI_REG8() accesses for chip ID (0x0001/0x0002) and exposure
->   (0x0015/0x0016), as HM2051 does not support 16-bit auto-increment reads/writes
+>  MAINTAINERS                |   7 +
+>  drivers/media/i2c/Kconfig  |  10 +
+>  drivers/media/i2c/Makefile |   1 +
+>  drivers/media/i2c/imx175.c | 797 +++++++++++++++++++++++++++++++++++++
+>  4 files changed, 815 insertions(+)
+>  create mode 100644 drivers/media/i2c/imx175.c
 > 
-> Changes in v2:
-> - Keep register tables inside drivers/media/i2c/hm2051.c (drop hm2051_tables.h)
-> - Use container_of_const() in to_hm2051()
-> - Convert register read/write operations to the V4L2 CCI interface
-> - Use enable_streams and disable_streams pad ops (with v4l2_subdev_s_stream_helper)
-> 
->  drivers/media/i2c/hm2051.c | 896 ++++++++++++++++++++++++++++++
->  1 file changed, 896 insertions(+)
->  create mode 100644 drivers/media/i2c/hm2051.c
-> 
-> diff --git a/drivers/media/i2c/hm2051.c b/drivers/media/i2c/hm2051.c
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index af302622c..286926a01 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -26061,6 +26061,13 @@ S:	Maintained
+>  F:	drivers/ssb/
+>  F:	include/linux/ssb/
+>  
+> +SONY IMX175 SENSOR DRIVER
+> +M:	Volodymyr Chapman <volodymyrchapman@gmail.com>
+> +L:	linux-media@vger.kernel.org
+> +S:	Maintained
+> +T:	git git://linuxtv.org/media.git
+> +F:	drivers/media/i2c/imx175.c
+> +
+>  SONY IMX208 SENSOR DRIVER
+>  M:	Sakari Ailus <sakari.ailus@linux.intel.com>
+>  L:	linux-media@vger.kernel.org
+> diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
+> index 11c302525..8047a12e2 100644
+> --- a/drivers/media/i2c/Kconfig
+> +++ b/drivers/media/i2c/Kconfig
+> @@ -158,6 +158,16 @@ config VIDEO_IMX111
+>  	  To compile this driver as a module, choose M here: the
+>  	  module will be called imx111.
+>  
+> +config VIDEO_IMX175
+> +	tristate "Sony IMX175 sensor support"
+> +	select V4L2_CCI_I2C
+> +	help
+> +	  This is a Video4Linux2 sensor driver for the Sony
+> +	  IMX175 camera.
+> +
+> +	  To compile this driver as a module, choose M here: the
+> +	  module will be called imx175.
+> +
+>  config VIDEO_IMX208
+>  	tristate "Sony IMX208 sensor support"
+>  	help
+> diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
+> index 59e31af45..af107440c 100644
+> --- a/drivers/media/i2c/Makefile
+> +++ b/drivers/media/i2c/Makefile
+> @@ -48,6 +48,7 @@ obj-$(CONFIG_VIDEO_HI847) += hi847.o
+>  obj-$(CONFIG_VIDEO_HM1246) += hm1246.o
+>  obj-$(CONFIG_VIDEO_I2C) += video-i2c.o
+>  obj-$(CONFIG_VIDEO_IMX111) += imx111.o
+> +obj-$(CONFIG_VIDEO_IMX175) += imx175.o
+>  obj-$(CONFIG_VIDEO_IMX208) += imx208.o
+>  obj-$(CONFIG_VIDEO_IMX214) += imx214.o
+>  obj-$(CONFIG_VIDEO_IMX219) += imx219.o
+> diff --git a/drivers/media/i2c/imx175.c b/drivers/media/i2c/imx175.c
 > new file mode 100644
-> index 0000000..1111111
+> index 000000000..b0b80ddeb
 > --- /dev/null
-> +++ b/drivers/media/i2c/hm2051.c
-> @@ -0,0 +1,896 @@
+> +++ b/drivers/media/i2c/imx175.c
+> @@ -0,0 +1,797 @@
 > +// SPDX-License-Identifier: GPL-2.0
 > +/*
-> + * Himax HM2051 CMOS image sensor V4L2 subdevice driver
-> + * Register tables and mode parameters extracted from Intel Unicam Windows driver.
+> + * Sony IMX175 8MP raw image sensor driver
+> + *
+> + * Register settings derived from the Intel atomisp imx driver
+> + * (drivers/staging/media/atomisp/i2c/imx/imx175.h in Linux v4.14),
+> + * Copyright (c) 2010-2014 Intel Corporation.
 > + */
 > +
-> +#include <linux/acpi.h>
 > +#include <linux/clk.h>
-> +#include <linux/container_of.h>
 > +#include <linux/delay.h>
 > +#include <linux/gpio/consumer.h>
 > +#include <linux/i2c.h>
+> +#include <linux/mod_devicetable.h>
 > +#include <linux/module.h>
 > +#include <linux/pm_runtime.h>
+> +#include <linux/regulator/consumer.h>
+> +#include <linux/units.h>
+> +
 > +#include <media/v4l2-cci.h>
 > +#include <media/v4l2-common.h>
 > +#include <media/v4l2-ctrls.h>
@@ -309,556 +254,354 @@ driver and I'm not claiming there are actually any issues there.
 > +#include <media/v4l2-fwnode.h>
 > +#include <media/v4l2-subdev.h>
 > +
-> +#define HM2051_REG_CHIP_ID_H		CCI_REG8(0x0001)
-> +#define HM2051_REG_CHIP_ID_L		CCI_REG8(0x0002)
-> +#define HM2051_CHIP_ID			0x2051
+> +#define IMX175_REG_MODEL_ID		CCI_REG16(0x0000)
+> +#define IMX175_MODEL_ID			0x0175
+> +#define IMX175_REG_MODE_SELECT		CCI_REG8(0x0100)
+> +#define IMX175_MODE_STANDBY		0x00
+> +#define IMX175_MODE_STREAMING		0x01
+> +#define IMX175_REG_ORIENTATION		CCI_REG8(0x0101)
+> +#define IMX175_HFLIP			BIT(0)
+> +#define IMX175_VFLIP			BIT(1)
+> +#define IMX175_REG_SW_RESET		CCI_REG8(0x0103)
+> +#define IMX175_REG_GROUP_HOLD		CCI_REG8(0x0104)
+> +#define IMX175_REG_EXPOSURE		CCI_REG16(0x0202)
+> +#define IMX175_EXPOSURE_MIN		1
+> +#define IMX175_EXPOSURE_MARGIN		4
+> +#define IMX175_REG_ANALOG_GAIN		CCI_REG8(0x0205)
+> +#define IMX175_ANA_GAIN_MIN		0
+> +#define IMX175_ANA_GAIN_MAX		224	/* 256 / (256 - 224) = 8x */
+> +#define IMX175_ANA_GAIN_DEFAULT		0
+> +#define IMX175_REG_DGAIN_GR		CCI_REG16(0x020e)
+> +#define IMX175_REG_DGAIN_R		CCI_REG16(0x0210)
+> +#define IMX175_REG_DGAIN_B		CCI_REG16(0x0212)
+> +#define IMX175_REG_DGAIN_GB		CCI_REG16(0x0214)
+> +#define IMX175_DGAIN_MIN		0x0100
+> +#define IMX175_DGAIN_MAX		0x0fff
+> +#define IMX175_DGAIN_DEFAULT		0x0100
+> +#define IMX175_REG_FRAME_LENGTH		CCI_REG16(0x0340)
+> +#define IMX175_FLL_MAX			0xffff
+> +#define IMX175_REG_LINE_LENGTH		CCI_REG16(0x0342)
+> +#define IMX175_REG_X_OUTPUT_SIZE	CCI_REG16(0x034c)
+> +#define IMX175_REG_Y_OUTPUT_SIZE	CCI_REG16(0x034e)
+> +#define IMX175_REG_BINNING_MODE		CCI_REG8(0x0390)
+> +#define IMX175_REG_TEST_PATTERN		CCI_REG16(0x0600)
 > +
-> +#define HM2051_REG_CMU_UPDATE		CCI_REG8(0x0000)
-> +#define HM2051_REG_EXPOSURE_H		CCI_REG8(0x0015)
-> +#define HM2051_REG_EXPOSURE_L		CCI_REG8(0x0016)
-> +#define HM2051_REG_GAIN			CCI_REG8(0x0018)
+> +#define IMX175_XCLK_FREQ		(19200 * HZ_PER_KHZ)
+> +#define IMX175_LINK_FREQ		(320 * HZ_PER_MHZ)
+> +#define IMX175_DATA_LANES		4
+> +#define IMX175_BPP			10
+> +/* pixel rate = link freq * 2 (DDR) * lanes / bpp */
+> +#define IMX175_PIXEL_RATE		(IMX175_LINK_FREQ * 2 * IMX175_DATA_LANES / IMX175_BPP)
 > +
-> +#define HM2051_EXPOSURE_MIN		1
-> +#define HM2051_EXPOSURE_MAX		0x1fff
-> +#define HM2051_EXPOSURE_DEFAULT		4000
+> +#define IMX175_NATIVE_WIDTH		3280
+> +#define IMX175_NATIVE_HEIGHT		2464
+> +#define IMX175_LLP			3430
+> +#define IMX175_FLL_DEFAULT		2500
 > +
-> +#define HM2051_GAIN_MIN			0
-> +#define HM2051_GAIN_MAX			0xff
-> +#define HM2051_GAIN_DEFAULT		200
-> +
-> +#define HM2051_PIXEL_RATE		48000000ULL
-> +#define HM2051_LINK_FREQ		240000000ULL
-> +
-> +#define HM2051_NATIVE_WIDTH		1616
-> +#define HM2051_NATIVE_HEIGHT		1216
-> +
-> +struct hm2051_reg_block {
-> +	const struct cci_reg_sequence *regs;
-> +	unsigned int num_regs;
-> +	unsigned int delay_ms;
+> +static const char * const imx175_supply_names[] = {
+> +	"avdd",		/* Analog power */
+> +	"dovdd",	/* Digital I/O power */
+> +	"dvdd",		/* Digital core power */
 > +};
 > +
-> +struct hm2051_mode {
+> +struct imx175_mode {
 > +	u32 width;
 > +	u32 height;
-> +	u32 fps;
-> +	u32 hts;
-> +	u32 vts;
-> +	const struct hm2051_reg_block *blocks;
-> +	unsigned int num_blocks;
+> +	bool binning;
+> +	u32 fll_default;
 > +};
 > +
-> +static const struct cci_reg_sequence hm2051_init_regs_part0[] = {
-> +	{ CCI_REG8(0x0022), 0x00 },
-> +	{ CCI_REG8(0x0000), 0x00 },
-> +	{ CCI_REG8(0x0100), 0x00 },
-> +	{ CCI_REG8(0x0101), 0x00 },
-> +	{ CCI_REG8(0x0005), 0x02 },
-> +};
-> +
-> +static const struct cci_reg_sequence hm2051_init_regs_part1[] = {
-> +	{ CCI_REG8(0x0026), 0x08 },
-> +	{ CCI_REG8(0x002a), 0x52 },
-> +	{ CCI_REG8(0x0006), 0x00 },
-> +	{ CCI_REG8(0x000f), 0x00 },
-> +	{ CCI_REG8(0x0024), 0x40 },
-> +	{ CCI_REG8(0x0027), 0x23 },
-> +	{ CCI_REG8(0x0065), 0x01 },
-> +	{ CCI_REG8(0x0074), 0x13 },
-> +	{ CCI_REG8(0x002b), 0x00 },
-> +	{ CCI_REG8(0x002c), 0x06 },
-> +	{ CCI_REG8(0x0040), 0x00 },
-> +	{ CCI_REG8(0x0044), 0x03 },
-> +	{ CCI_REG8(0x0045), 0x63 },
-> +	{ CCI_REG8(0x0046), 0x5f },
-> +	{ CCI_REG8(0x0049), 0xc0 },
-> +	{ CCI_REG8(0x004b), 0x03 },
-> +	{ CCI_REG8(0x0070), 0x2f },
-> +	{ CCI_REG8(0x0072), 0xfb },
-> +	{ CCI_REG8(0x0073), 0x77 },
-> +	{ CCI_REG8(0x0075), 0x40 },
-> +	{ CCI_REG8(0x0078), 0x65 },
-> +	{ CCI_REG8(0x0080), 0x98 },
-> +	{ CCI_REG8(0x0082), 0x09 },
-> +	{ CCI_REG8(0x0083), 0x3c },
-> +	{ CCI_REG8(0x0087), 0x41 },
-> +	{ CCI_REG8(0x008d), 0x20 },
-> +	{ CCI_REG8(0x008e), 0x30 },
-> +	{ CCI_REG8(0x009d), 0x11 },
-> +	{ CCI_REG8(0x009e), 0x12 },
-> +	{ CCI_REG8(0x0090), 0x00 },
-> +	{ CCI_REG8(0x0091), 0x01 },
-> +	{ CCI_REG8(0x0092), 0x02 },
-> +	{ CCI_REG8(0x0093), 0x03 },
-> +	{ CCI_REG8(0x00c0), 0x64 },
-> +	{ CCI_REG8(0x00c1), 0x15 },
-> +	{ CCI_REG8(0x00c2), 0x00 },
-> +	{ CCI_REG8(0x00c3), 0x02 },
-> +	{ CCI_REG8(0x00c4), 0x0b },
-> +	{ CCI_REG8(0x00c6), 0x83 },
-> +	{ CCI_REG8(0x00c7), 0x02 },
-> +	{ CCI_REG8(0x00cc), 0x00 },
-> +	{ CCI_REG8(0x4b3b), 0x12 },
-> +	{ CCI_REG8(0x4b41), 0x10 },
-> +	{ CCI_REG8(0x0165), 0x03 },
-> +	{ CCI_REG8(0x018c), 0x00 },
-> +	{ CCI_REG8(0x0195), 0x06 },
-> +	{ CCI_REG8(0x0196), 0x4f },
-> +	{ CCI_REG8(0x0197), 0x04 },
-> +	{ CCI_REG8(0x0198), 0xbf },
-> +	{ CCI_REG8(0x0144), 0x12 },
-> +	{ CCI_REG8(0x0140), 0x20 },
-> +	{ CCI_REG8(0x015a), 0x80 },
-> +	{ CCI_REG8(0x015d), 0x20 },
-> +	{ CCI_REG8(0x0160), 0x65 },
-> +	{ CCI_REG8(0x001d), 0x40 },
-> +	{ CCI_REG8(0x0006), 0x00 },
-> +	{ CCI_REG8(0x000d), 0x00 },
-> +	{ CCI_REG8(0x000e), 0x00 },
-> +	{ CCI_REG8(0x000f), 0x00 },
-> +	{ CCI_REG8(0x0024), 0x40 },
-> +	{ CCI_REG8(0x0027), 0x23 },
-> +	{ CCI_REG8(0x0065), 0x01 },
-> +	{ CCI_REG8(0x0074), 0x13 },
-> +	{ CCI_REG8(0x0160), 0x65 },
-> +	{ CCI_REG8(0x0183), 0x00 },
-> +	{ CCI_REG8(0x0123), 0xc5 },
-> +	{ CCI_REG8(0x4b50), 0x08 },
-> +	{ CCI_REG8(0x4b51), 0xe2 },
-> +	{ CCI_REG8(0x4b0a), 0x06 },
-> +	{ CCI_REG8(0x4b0b), 0x50 },
-> +	{ CCI_REG8(0x4b20), 0x9e },
-> +	{ CCI_REG8(0x4b07), 0xbd },
-> +	{ CCI_REG8(0x4b30), 0x0e },
-> +	{ CCI_REG8(0x4b30), 0x0f },
-> +};
-> +
-> +static const struct hm2051_reg_block hm2051_init_regs_blocks[] = {
-> +	{ hm2051_init_regs_part0, ARRAY_SIZE(hm2051_init_regs_part0), 100 },
-> +	{ hm2051_init_regs_part1, ARRAY_SIZE(hm2051_init_regs_part1), 0 },
-> +};
-> +
-> +static const struct cci_reg_sequence hm2051_1616x1216_regs_part0[] = {
-> +	{ CCI_REG8(0x0022), 0x00 },
-> +	{ CCI_REG8(0x0000), 0x00 },
-> +	{ CCI_REG8(0x0100), 0x00 },
-> +	{ CCI_REG8(0x0101), 0x00 },
-> +	{ CCI_REG8(0x0005), 0x02 },
-> +};
-> +
-> +static const struct cci_reg_sequence hm2051_1616x1216_regs_part1[] = {
-> +	{ CCI_REG8(0x0026), 0x07 },
-> +	{ CCI_REG8(0x002a), 0x43 },
-> +	{ CCI_REG8(0x0006), 0x00 },
-> +	{ CCI_REG8(0x000f), 0x00 },
-> +	{ CCI_REG8(0x0024), 0x40 },
-> +	{ CCI_REG8(0x0027), 0x23 },
-> +	{ CCI_REG8(0x0065), 0x01 },
-> +	{ CCI_REG8(0x0074), 0x13 },
-> +	{ CCI_REG8(0x002b), 0x00 },
-> +	{ CCI_REG8(0x002c), 0x06 },
-> +	{ CCI_REG8(0x0040), 0x00 },
-> +	{ CCI_REG8(0x0044), 0x03 },
-> +	{ CCI_REG8(0x0045), 0x63 },
-> +	{ CCI_REG8(0x0046), 0x5f },
-> +	{ CCI_REG8(0x0049), 0xc0 },
-> +	{ CCI_REG8(0x004b), 0x03 },
-> +	{ CCI_REG8(0x0070), 0x2f },
-> +	{ CCI_REG8(0x0072), 0xfb },
-> +	{ CCI_REG8(0x0073), 0x77 },
-> +	{ CCI_REG8(0x0075), 0x40 },
-> +	{ CCI_REG8(0x0078), 0x65 },
-> +	{ CCI_REG8(0x0080), 0x98 },
-> +	{ CCI_REG8(0x0082), 0x09 },
-> +	{ CCI_REG8(0x0083), 0x3c },
-> +	{ CCI_REG8(0x0087), 0x41 },
-> +	{ CCI_REG8(0x008d), 0x20 },
-> +	{ CCI_REG8(0x008e), 0x30 },
-> +	{ CCI_REG8(0x009d), 0x11 },
-> +	{ CCI_REG8(0x009e), 0x12 },
-> +	{ CCI_REG8(0x0090), 0x00 },
-> +	{ CCI_REG8(0x0091), 0x01 },
-> +	{ CCI_REG8(0x0092), 0x02 },
-> +	{ CCI_REG8(0x0093), 0x03 },
-> +	{ CCI_REG8(0x00c0), 0x64 },
-> +	{ CCI_REG8(0x00c1), 0x15 },
-> +	{ CCI_REG8(0x00c2), 0x00 },
-> +	{ CCI_REG8(0x00c3), 0x02 },
-> +	{ CCI_REG8(0x00c4), 0x0b },
-> +	{ CCI_REG8(0x00c6), 0x83 },
-> +	{ CCI_REG8(0x00c7), 0x02 },
-> +	{ CCI_REG8(0x00cc), 0x00 },
-> +	{ CCI_REG8(0x4b3b), 0x12 },
-> +	{ CCI_REG8(0x4b41), 0x10 },
-> +	{ CCI_REG8(0x0165), 0x03 },
-> +	{ CCI_REG8(0x018c), 0x00 },
-> +	{ CCI_REG8(0x0195), 0x06 },
-> +	{ CCI_REG8(0x0196), 0x4f },
-> +	{ CCI_REG8(0x0197), 0x04 },
-> +	{ CCI_REG8(0x0198), 0xbf },
-> +	{ CCI_REG8(0x0144), 0x12 },
-> +	{ CCI_REG8(0x0140), 0x20 },
-> +	{ CCI_REG8(0x015a), 0x80 },
-> +	{ CCI_REG8(0x015d), 0x20 },
-> +	{ CCI_REG8(0x0160), 0x65 },
-> +	{ CCI_REG8(0x001d), 0x40 },
-> +	{ CCI_REG8(0x0006), 0x00 },
-> +	{ CCI_REG8(0x000d), 0x00 },
-> +	{ CCI_REG8(0x000e), 0x00 },
-> +	{ CCI_REG8(0x000f), 0x00 },
-> +	{ CCI_REG8(0x0024), 0x40 },
-> +	{ CCI_REG8(0x0027), 0x23 },
-> +	{ CCI_REG8(0x0065), 0x01 },
-> +	{ CCI_REG8(0x0074), 0x13 },
-> +	{ CCI_REG8(0x0160), 0x65 },
-> +	{ CCI_REG8(0x0183), 0x00 },
-> +	{ CCI_REG8(0x0123), 0xc5 },
-> +	{ CCI_REG8(0x4b50), 0x08 },
-> +	{ CCI_REG8(0x4b51), 0xe2 },
-> +	{ CCI_REG8(0x4b0a), 0x06 },
-> +	{ CCI_REG8(0x4b0b), 0x50 },
-> +	{ CCI_REG8(0x4b20), 0x9e },
-> +	{ CCI_REG8(0x4b07), 0xbd },
-> +	{ CCI_REG8(0x4b30), 0x0e },
-> +	{ CCI_REG8(0x4b30), 0x0f },
-> +	{ CCI_REG8(0x0000), 0x00 },
-> +	{ CCI_REG8(0x0100), 0x00 },
-> +	{ CCI_REG8(0x0101), 0x00 },
-> +	{ CCI_REG8(0x0005), 0x02 },
-> +	{ CCI_REG8(0x0025), 0x00 },
-> +	{ CCI_REG8(0x0100), 0x01 },
-> +	{ CCI_REG8(0x0165), 0x03 },
-> +	{ CCI_REG8(0x018c), 0x00 },
-> +	{ CCI_REG8(0x0195), 0x06 },
-> +	{ CCI_REG8(0x0196), 0x4f },
-> +	{ CCI_REG8(0x0197), 0x04 },
-> +	{ CCI_REG8(0x0198), 0xbf },
-> +	{ CCI_REG8(0x0144), 0x10 },
-> +	{ CCI_REG8(0x0140), 0x20 },
-> +	{ CCI_REG8(0x015a), 0x30 },
-> +	{ CCI_REG8(0x015d), 0xff },
-> +	{ CCI_REG8(0x0160), 0x61 },
-> +};
-> +
-> +static const struct hm2051_reg_block hm2051_1616x1216_regs_blocks[] = {
-> +	{ hm2051_1616x1216_regs_part0, ARRAY_SIZE(hm2051_1616x1216_regs_part0), 150 },
-> +	{ hm2051_1616x1216_regs_part1, ARRAY_SIZE(hm2051_1616x1216_regs_part1), 0 },
-> +};
-> +
-> +static const struct cci_reg_sequence hm2051_1296x736_regs_part0[] = {
-> +	{ CCI_REG8(0x0022), 0x00 },
-> +};
-> +
-> +static const struct cci_reg_sequence hm2051_1296x736_regs_part1[] = {
-> +	{ CCI_REG8(0x0000), 0x00 },
-> +	{ CCI_REG8(0x0100), 0x00 },
-> +	{ CCI_REG8(0x0101), 0x00 },
-> +};
-> +
-> +static const struct cci_reg_sequence hm2051_1296x736_regs_part2[] = {
-> +	{ CCI_REG8(0x0005), 0x02 },
-> +};
-> +
-> +static const struct cci_reg_sequence hm2051_1296x736_regs_part3[] = {
-> +	{ CCI_REG8(0x0026), 0x07 },
-> +	{ CCI_REG8(0x002a), 0x43 },
-> +	{ CCI_REG8(0x0006), 0x04 },
-> +	{ CCI_REG8(0x000f), 0x00 },
-> +	{ CCI_REG8(0x0024), 0x40 },
-> +	{ CCI_REG8(0x0027), 0x23 },
-> +	{ CCI_REG8(0x0065), 0x01 },
-> +	{ CCI_REG8(0x0074), 0x1b },
-> +	{ CCI_REG8(0x002b), 0x00 },
-> +	{ CCI_REG8(0x002c), 0x06 },
-> +	{ CCI_REG8(0x0040), 0x00 },
-> +	{ CCI_REG8(0x0044), 0x03 },
-> +	{ CCI_REG8(0x0045), 0x63 },
-> +	{ CCI_REG8(0x0046), 0x5f },
-> +	{ CCI_REG8(0x0049), 0xc0 },
-> +	{ CCI_REG8(0x004b), 0x03 },
-> +	{ CCI_REG8(0x0070), 0x2f },
-> +	{ CCI_REG8(0x0072), 0xfb },
-> +	{ CCI_REG8(0x0073), 0x77 },
-> +	{ CCI_REG8(0x0075), 0x40 },
-> +	{ CCI_REG8(0x0078), 0x65 },
-> +	{ CCI_REG8(0x0080), 0x98 },
-> +	{ CCI_REG8(0x0082), 0x09 },
-> +	{ CCI_REG8(0x0083), 0x3c },
-> +	{ CCI_REG8(0x0087), 0x41 },
-> +	{ CCI_REG8(0x008d), 0x20 },
-> +	{ CCI_REG8(0x008e), 0x30 },
-> +	{ CCI_REG8(0x009d), 0x11 },
-> +	{ CCI_REG8(0x009e), 0x12 },
-> +	{ CCI_REG8(0x0090), 0x00 },
-> +	{ CCI_REG8(0x0091), 0x01 },
-> +	{ CCI_REG8(0x0092), 0x02 },
-> +	{ CCI_REG8(0x0093), 0x03 },
-> +	{ CCI_REG8(0x00c0), 0x64 },
-> +	{ CCI_REG8(0x00c1), 0x15 },
-> +	{ CCI_REG8(0x00c2), 0x00 },
-> +	{ CCI_REG8(0x00c3), 0x02 },
-> +	{ CCI_REG8(0x00c4), 0x0b },
-> +	{ CCI_REG8(0x00c6), 0x83 },
-> +	{ CCI_REG8(0x00c7), 0x02 },
-> +	{ CCI_REG8(0x00cc), 0x00 },
-> +	{ CCI_REG8(0x4b3b), 0x12 },
-> +	{ CCI_REG8(0x4b41), 0x10 },
-> +	{ CCI_REG8(0x0165), 0x03 },
-> +	{ CCI_REG8(0x018c), 0x00 },
-> +	{ CCI_REG8(0x0195), 0x06 },
-> +	{ CCI_REG8(0x0196), 0x4f },
-> +	{ CCI_REG8(0x0197), 0x04 },
-> +	{ CCI_REG8(0x0198), 0xbf },
-> +	{ CCI_REG8(0x0144), 0x12 },
-> +	{ CCI_REG8(0x0140), 0x20 },
-> +	{ CCI_REG8(0x015a), 0x80 },
-> +	{ CCI_REG8(0x015d), 0x20 },
-> +	{ CCI_REG8(0x0160), 0x65 },
-> +	{ CCI_REG8(0x0123), 0xd5 },
-> +	{ CCI_REG8(0x0660), 0x00 },
-> +	{ CCI_REG8(0x0661), 0xa0 },
-> +	{ CCI_REG8(0x0662), 0x05 },
-> +	{ CCI_REG8(0x0663), 0xaf },
-> +	{ CCI_REG8(0x0664), 0x00 },
-> +	{ CCI_REG8(0x0665), 0x2e },
-> +	{ CCI_REG8(0x0666), 0x03 },
-> +	{ CCI_REG8(0x0667), 0x0d },
-> +	{ CCI_REG8(0x4b50), 0x00 },
-> +	{ CCI_REG8(0x4b51), 0xcd },
-> +	{ CCI_REG8(0x4b0a), 0x05 },
-> +	{ CCI_REG8(0x4b0b), 0x10 },
-> +	{ CCI_REG8(0x4b20), 0xde },
-> +	{ CCI_REG8(0x4b07), 0xbd },
-> +	{ CCI_REG8(0x0000), 0x00 },
-> +	{ CCI_REG8(0x0100), 0x00 },
-> +	{ CCI_REG8(0x0101), 0x00 },
-> +	{ CCI_REG8(0x0005), 0x03 },
-> +	{ CCI_REG8(0x0025), 0x00 },
-> +	{ CCI_REG8(0x0100), 0x01 },
-> +	{ CCI_REG8(0x0165), 0x03 },
-> +	{ CCI_REG8(0x018c), 0x00 },
-> +	{ CCI_REG8(0x0195), 0x06 },
-> +	{ CCI_REG8(0x0196), 0x4f },
-> +	{ CCI_REG8(0x0197), 0x04 },
-> +	{ CCI_REG8(0x0198), 0xbf },
-> +	{ CCI_REG8(0x0144), 0x10 },
-> +	{ CCI_REG8(0x0140), 0x20 },
-> +	{ CCI_REG8(0x015a), 0x30 },
-> +	{ CCI_REG8(0x015d), 0xff },
-> +	{ CCI_REG8(0x0160), 0x61 },
-> +};
-> +
-> +static const struct hm2051_reg_block hm2051_1296x736_regs_blocks[] = {
-> +	{ hm2051_1296x736_regs_part0, ARRAY_SIZE(hm2051_1296x736_regs_part0), 40 },
-> +	{ hm2051_1296x736_regs_part1, ARRAY_SIZE(hm2051_1296x736_regs_part1), 50 },
-> +	{ hm2051_1296x736_regs_part2, ARRAY_SIZE(hm2051_1296x736_regs_part2), 100 },
-> +	{ hm2051_1296x736_regs_part3, ARRAY_SIZE(hm2051_1296x736_regs_part3), 0 },
-> +};
-> +
-> +static const struct cci_reg_sequence hm2051_stream_on_regs[] = {
-> +	{ CCI_REG8(0x0100), 0x01 },
-> +	{ CCI_REG8(0x0101), 0x01 },
-> +	{ CCI_REG8(0x0005), 0x01 },
-> +};
-> +
-> +static const struct cci_reg_sequence hm2051_stream_off_regs[] = {
-> +	{ CCI_REG8(0x0005), 0x00 },
-> +};
-> +
-> +static const struct hm2051_mode supported_modes[] = {
+> +static const struct imx175_mode imx175_modes[] = {
 > +	{
-> +		.width = 1616,
-> +		.height = 1216,
-> +		.fps = 30,
-> +		.hts = 1800,
-> +		.vts = 1260,
-> +		.blocks = hm2051_1616x1216_regs_blocks,
-> +		.num_blocks = ARRAY_SIZE(hm2051_1616x1216_regs_blocks),
+> +		.width = 3280,
+> +		.height = 2464,
+> +		.binning = false,
+> +		.fll_default = IMX175_FLL_DEFAULT,
 > +	},
 > +	{
-> +		.width = 1296,
-> +		.height = 736,
-> +		.fps = 30,
-> +		.hts = 1800,
-> +		.vts = 800,
-> +		.blocks = hm2051_1296x736_regs_blocks,
-> +		.num_blocks = ARRAY_SIZE(hm2051_1296x736_regs_blocks),
+> +		.width = 1640,
+> +		.height = 1232,
+> +		.binning = true,
+> +		.fll_default = IMX175_FLL_DEFAULT,
 > +	},
 > +};
 > +
-> +static const s64 link_freq_menu_items[] = {
-> +	HM2051_LINK_FREQ,
+> +/* Static settings, applied after a software reset */
+> +static const struct cci_reg_sequence imx175_init_regs[] = {
+> +	/* misc control */
+> +	{ CCI_REG8(0x3020), 0x10 },
+> +	{ CCI_REG8(0x302d), 0x02 },
+> +	{ CCI_REG8(0x302f), 0x80 },
+> +	{ CCI_REG8(0x3032), 0xa3 },
+> +	{ CCI_REG8(0x3033), 0x20 },
+> +	{ CCI_REG8(0x3034), 0x24 },
+> +	{ CCI_REG8(0x3041), 0x15 },
+> +	{ CCI_REG8(0x3042), 0x87 },
+> +	{ CCI_REG8(0x3050), 0x35 },
+> +	{ CCI_REG8(0x3056), 0x57 },
+> +	{ CCI_REG8(0x305d), 0x41 },
+> +	{ CCI_REG8(0x3097), 0x69 },
+> +	{ CCI_REG8(0x3109), 0x41 },
+> +	{ CCI_REG8(0x3148), 0x3f },
+> +	{ CCI_REG8(0x330f), 0x07 },
+> +	/* CSI-2 and INCK */
+> +	{ CCI_REG8(0x3364), 0x00 },
+> +	{ CCI_REG8(0x3368), 0x13 },
+> +	{ CCI_REG8(0x3369), 0x33 },
+> +	/* ZNR */
+> +	{ CCI_REG8(0x4100), 0x0e },
+> +	{ CCI_REG8(0x4104), 0x32 },
+> +	{ CCI_REG8(0x4105), 0x32 },
+> +	{ CCI_REG8(0x4108), 0x01 },
+> +	{ CCI_REG8(0x4109), 0x7c },
+> +	{ CCI_REG8(0x410a), 0x00 },
+> +	{ CCI_REG8(0x410b), 0x00 },
+> +	/*
+> +	 * PLL for a 19.2 MHz INCK: pre_pll_clk_div 9, pll multiplier 300,
+> +	 * vt_pix_clk_div 5, vt_sys_clk_div 1, op_pix_clk_div 5,
+> +	 * op_sys_clk_div 1 -> 640 Mbps/lane, 4 lanes.
+> +	 */
+> +	{ CCI_REG8(0x0301), 0x05 },
+> +	{ CCI_REG8(0x0303), 0x01 },
+> +	{ CCI_REG8(0x0305), 0x09 },
+> +	{ CCI_REG8(0x0309), 0x05 },
+> +	{ CCI_REG8(0x030b), 0x01 },
+> +	{ CCI_REG16(0x030c), 0x012c },
+> +	{ CCI_REG8(0x030e), 0x01 },
+> +	{ CCI_REG16(0x0342), IMX175_LLP },
+> +	/* analog crop: full 3280x2464 array */
+> +	{ CCI_REG16(0x0344), 0 },
+> +	{ CCI_REG16(0x0346), 0 },
+> +	{ CCI_REG16(0x0348), IMX175_NATIVE_WIDTH - 1 },
+> +	{ CCI_REG16(0x034a), IMX175_NATIVE_HEIGHT - 1 },
+> +	/* no scaling */
+> +	{ CCI_REG8(0x0401), 0x00 },
+> +	{ CCI_REG8(0x0405), 0x10 },
+> +	/* timer */
+> +	{ CCI_REG8(0x3344), 0x57 },
+> +	{ CCI_REG8(0x3345), 0x1f },
+> +	/* timing */
+> +	{ CCI_REG8(0x3370), 0x77 },
+> +	{ CCI_REG8(0x3371), 0x2f },
+> +	{ CCI_REG8(0x3372), 0x4f },
+> +	{ CCI_REG8(0x3373), 0x2f },
+> +	{ CCI_REG8(0x3374), 0x2f },
+> +	{ CCI_REG8(0x3375), 0x37 },
+> +	{ CCI_REG8(0x3376), 0x9f },
+> +	{ CCI_REG8(0x3377), 0x37 },
+> +	{ CCI_REG8(0x33c8), 0x01 },
+> +	{ CCI_REG16(0x33d4), IMX175_NATIVE_WIDTH },
+> +	{ CCI_REG16(0x33d6), IMX175_NATIVE_HEIGHT },
+> +	{ CCI_REG8(0x41c0), 0x01 },
 > +};
 > +
-> +struct hm2051 {
+> +static const s64 imx175_link_freqs[] = {
+> +	IMX175_LINK_FREQ,
+> +};
+> +
+> +static const char * const imx175_test_pattern_menu[] = {
+> +	"Disabled",
+> +	"Solid Colour",
+> +	"Colour Bars",
+> +	"Fade to Grey Colour Bars",
+> +	"PN9",
+> +};
+> +
+> +/* RGGB is the native order; flips shift the pattern */
+> +static const u32 imx175_mbus_codes[] = {
+> +	MEDIA_BUS_FMT_SRGGB10_1X10,	/* no flip */
+> +	MEDIA_BUS_FMT_SGRBG10_1X10,	/* hflip */
+> +	MEDIA_BUS_FMT_SGBRG10_1X10,	/* vflip */
+> +	MEDIA_BUS_FMT_SBGGR10_1X10,	/* hflip + vflip */
+> +};
+> +
+> +struct imx175 {
+> +	struct device *dev;
+> +	struct regmap *regmap;
+> +	struct clk *xclk;
+> +	struct gpio_desc *reset;
+> +	struct regulator_bulk_data supplies[ARRAY_SIZE(imx175_supply_names)];
+> +
 > +	struct v4l2_subdev sd;
 > +	struct media_pad pad;
-> +	struct v4l2_ctrl_handler ctrl_handler;
-> +	struct regmap *regmap;
-> +	struct clk *xvclk;
-> +	struct gpio_desc *reset_gpio;
-> +	struct gpio_desc *powerdown_gpio;
-> +	struct v4l2_ctrl *pixel_rate;
+> +
+> +	struct v4l2_ctrl_handler ctrls;
 > +	struct v4l2_ctrl *link_freq;
-> +	struct v4l2_ctrl *hblank;
-> +	struct v4l2_ctrl *vblank;
+> +	struct v4l2_ctrl *pixel_rate;
 > +	struct v4l2_ctrl *exposure;
-> +	struct v4l2_ctrl *gain;
-> +	const struct hm2051_mode *cur_mode;
+> +	struct v4l2_ctrl *vblank;
+> +	struct v4l2_ctrl *hblank;
+> +	struct v4l2_ctrl *hflip;
+> +	struct v4l2_ctrl *vflip;
+> +
+> +	const struct imx175_mode *mode;
 > +};
 > +
-> +static inline struct hm2051 *to_hm2051(struct v4l2_subdev *sd)
+> +static inline struct imx175 *to_imx175(struct v4l2_subdev *sd)
 > +{
-> +	return container_of_const(sd, struct hm2051, sd);
+> +	return container_of(sd, struct imx175, sd);
 > +}
 > +
-> +static int hm2051_write_reg_blocks(struct regmap *regmap,
-> +				   const struct hm2051_reg_block *blocks,
-> +				   unsigned int num_blocks)
+> +static u32 imx175_mbus_code(struct imx175 *imx175)
 > +{
-> +	unsigned int i;
+> +	unsigned int idx = 0;
+> +
+> +	if (imx175->hflip && imx175->hflip->val)
+> +		idx |= 1;
+> +	if (imx175->vflip && imx175->vflip->val)
+> +		idx |= 2;
+> +
+> +	return imx175_mbus_codes[idx];
+> +}
+> +
+> +static void imx175_update_pad_format(struct imx175 *imx175,
+> +				     const struct imx175_mode *mode,
+> +				     struct v4l2_mbus_framefmt *fmt)
+> +{
+> +	fmt->width = mode->width;
+> +	fmt->height = mode->height;
+> +	fmt->code = imx175_mbus_code(imx175);
+> +	fmt->field = V4L2_FIELD_NONE;
+> +	fmt->colorspace = V4L2_COLORSPACE_RAW;
+> +	fmt->ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
+> +	fmt->quantization = V4L2_QUANTIZATION_FULL_RANGE;
+> +	fmt->xfer_func = V4L2_XFER_FUNC_NONE;
+> +}
+> +
+> +static int imx175_set_ctrl(struct v4l2_ctrl *ctrl)
+> +{
+> +	struct imx175 *imx175 = container_of(ctrl->handler, struct imx175, ctrls);
 > +	int ret = 0;
 > +
-> +	for (i = 0; i < num_blocks; i++) {
-> +		ret = cci_multi_reg_write(regmap, blocks[i].regs,
-> +					  blocks[i].num_regs, NULL);
+> +	if (ctrl->id == V4L2_CID_VBLANK) {
+> +		s64 max = imx175->mode->height + ctrl->val - IMX175_EXPOSURE_MARGIN;
+> +
+> +		ret = __v4l2_ctrl_modify_range(imx175->exposure,
+> +					       imx175->exposure->minimum, max,
+> +					       imx175->exposure->step,
+> +					       min(imx175->exposure->default_value, max));
 > +		if (ret)
 > +			return ret;
-> +
-> +		if (blocks[i].delay_ms)
-> +			msleep(blocks[i].delay_ms);
 > +	}
 > +
-> +	return 0;
-> +}
+> +	/* Flips change the Bayer order, keep the active format in sync */
+> +	if (ctrl->id == V4L2_CID_HFLIP || ctrl->id == V4L2_CID_VFLIP) {
+> +		struct v4l2_subdev_state *state =
+> +			v4l2_subdev_get_locked_active_state(&imx175->sd);
 > +
-> +static int hm2051_power_on(struct hm2051 *hm2051)
-> +{
-> +	int ret;
-> +
-> +	ret = clk_prepare_enable(hm2051->xvclk);
-> +	if (ret)
-> +		return ret;
-> +
-> +	gpiod_set_value_cansleep(hm2051->powerdown_gpio, 0);
-> +	gpiod_set_value_cansleep(hm2051->reset_gpio, 0);
-> +	usleep_range(5000, 10000);
-> +	return 0;
-> +}
-> +
-> +static void hm2051_power_off(struct hm2051 *hm2051)
-> +{
-> +	gpiod_set_value_cansleep(hm2051->reset_gpio, 1);
-> +	gpiod_set_value_cansleep(hm2051->powerdown_gpio, 1);
-> +	clk_disable_unprepare(hm2051->xvclk);
-> +}
-> +
-> +static int hm2051_identify(struct hm2051 *hm2051)
-> +{
-> +	struct i2c_client *client = v4l2_get_subdevdata(&hm2051->sd);
-> +	u64 id_h = 0, id_l = 0;
-> +	u16 id;
-> +	int ret = 0;
-> +
-> +	cci_read(hm2051->regmap, HM2051_REG_CHIP_ID_H, &id_h, &ret);
-> +	cci_read(hm2051->regmap, HM2051_REG_CHIP_ID_L, &id_l, &ret);
-> +	if (ret)
-> +		return ret;
-> +
-> +	id = ((u16)id_h << 8) | id_l;
-> +
-> +	if (id != HM2051_CHIP_ID) {
-> +		dev_err(&client->dev, "chip id mismatch: 0x%04x (expected 0x%04x)\n",
-> +			id, HM2051_CHIP_ID);
-> +		return -ENODEV;
+> +		v4l2_subdev_state_get_format(state, 0)->code =
+> +			imx175_mbus_code(imx175);
 > +	}
 > +
-> +	dev_info(&client->dev, "found HM2051 sensor (chip id 0x%04x)\n", id);
-> +	return 0;
-> +}
-> +
-> +static int hm2051_set_ctrl(struct v4l2_ctrl *ctrl)
-> +{
-> +	struct hm2051 *hm2051 = container_of(ctrl->handler, struct hm2051,
-> +					     ctrl_handler);
-> +	struct i2c_client *client = v4l2_get_subdevdata(&hm2051->sd);
-> +	int ret = 0;
-> +
-> +	if (pm_runtime_get_if_in_use(&client->dev) <= 0)
+> +	if (!pm_runtime_get_if_in_use(imx175->dev))
 > +		return 0;
 > +
 > +	switch (ctrl->id) {
 > +	case V4L2_CID_EXPOSURE:
-> +		cci_write(hm2051->regmap, HM2051_REG_EXPOSURE_H, (ctrl->val >> 8) & 0xff, &ret);
-> +		cci_write(hm2051->regmap, HM2051_REG_EXPOSURE_L, ctrl->val & 0xff, &ret);
-> +		cci_write(hm2051->regmap, HM2051_REG_CMU_UPDATE, 0x01, &ret);
+> +		cci_write(imx175->regmap, IMX175_REG_EXPOSURE, ctrl->val, &ret);
 > +		break;
 > +	case V4L2_CID_ANALOGUE_GAIN:
-> +		cci_write(hm2051->regmap, HM2051_REG_GAIN, ctrl->val & 0xff,
-> +			  &ret);
-> +		cci_write(hm2051->regmap, HM2051_REG_CMU_UPDATE, 0x01, &ret);
+> +		cci_write(imx175->regmap, IMX175_REG_ANALOG_GAIN, ctrl->val, &ret);
+> +		break;
+> +	case V4L2_CID_DIGITAL_GAIN:
+> +		cci_write(imx175->regmap, IMX175_REG_DGAIN_GR, ctrl->val, &ret);
+> +		cci_write(imx175->regmap, IMX175_REG_DGAIN_R, ctrl->val, &ret);
+> +		cci_write(imx175->regmap, IMX175_REG_DGAIN_B, ctrl->val, &ret);
+> +		cci_write(imx175->regmap, IMX175_REG_DGAIN_GB, ctrl->val, &ret);
+> +		break;
+> +	case V4L2_CID_VBLANK:
+> +		cci_write(imx175->regmap, IMX175_REG_FRAME_LENGTH,
+> +			  imx175->mode->height + ctrl->val, &ret);
+> +		break;
+> +	case V4L2_CID_HFLIP:
+> +	case V4L2_CID_VFLIP:
+> +		cci_write(imx175->regmap, IMX175_REG_ORIENTATION,
+> +			  (imx175->hflip->val ? IMX175_HFLIP : 0) |
+> +			  (imx175->vflip->val ? IMX175_VFLIP : 0), &ret);
+> +		break;
+> +	case V4L2_CID_TEST_PATTERN:
+> +		cci_write(imx175->regmap, IMX175_REG_TEST_PATTERN, ctrl->val, &ret);
 > +		break;
 > +	default:
 > +		ret = -EINVAL;
 > +		break;
 > +	}
 > +
-> +	pm_runtime_put(&client->dev);
+> +	pm_runtime_put(imx175->dev);
 > +	return ret;
 > +}
 > +
-> +static const struct v4l2_ctrl_ops hm2051_ctrl_ops = {
-> +	.s_ctrl = hm2051_set_ctrl,
+> +static const struct v4l2_ctrl_ops imx175_ctrl_ops = {
+> +	.s_ctrl = imx175_set_ctrl,
 > +};
 > +
-> +static int hm2051_init_controls(struct hm2051 *hm2051)
+> +static int imx175_init_controls(struct imx175 *imx175)
 > +{
-> +	struct v4l2_ctrl_handler *hdl = &hm2051->ctrl_handler;
-> +	const struct hm2051_mode *mode = hm2051->cur_mode;
-> +	s64 hblank, vblank;
+> +	const struct imx175_mode *mode = &imx175_modes[0];
+> +	struct v4l2_ctrl_handler *hdl = &imx175->ctrls;
+> +	struct v4l2_fwnode_device_properties props;
+> +	s64 vblank_def, hblank, exposure_max;
 > +	int ret;
 > +
-> +	ret = v4l2_ctrl_handler_init(hdl, 6);
+> +	ret = v4l2_fwnode_device_parse(imx175->dev, &props);
 > +	if (ret)
 > +		return ret;
 > +
-> +	hm2051->pixel_rate = v4l2_ctrl_new_std(hdl, &hm2051_ctrl_ops,
-> +					       V4L2_CID_PIXEL_RATE,
-> +					       HM2051_PIXEL_RATE,
-> +					       HM2051_PIXEL_RATE, 1,
-> +					       HM2051_PIXEL_RATE);
+> +	v4l2_ctrl_handler_init(hdl, 12);
 > +
-> +	hm2051->link_freq = v4l2_ctrl_new_int_menu(hdl, &hm2051_ctrl_ops,
+> +	imx175->link_freq = v4l2_ctrl_new_int_menu(hdl, &imx175_ctrl_ops,
 > +						   V4L2_CID_LINK_FREQ,
-> +						   ARRAY_SIZE(link_freq_menu_items) - 1,
-> +						   0, link_freq_menu_items);
-> +	if (hm2051->link_freq)
-> +		hm2051->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+> +						   ARRAY_SIZE(imx175_link_freqs) - 1,
+> +						   0, imx175_link_freqs);
+> +	if (imx175->link_freq)
+> +		imx175->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 > +
-> +	hblank = mode->hts - mode->width;
-> +	hm2051->hblank = v4l2_ctrl_new_std(hdl, &hm2051_ctrl_ops,
-> +					   V4L2_CID_HBLANK, hblank, hblank, 1,
-> +					   hblank);
-> +	if (hm2051->hblank)
-> +		hm2051->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+> +	imx175->pixel_rate = v4l2_ctrl_new_std(hdl, &imx175_ctrl_ops,
+> +					       V4L2_CID_PIXEL_RATE,
+> +					       IMX175_PIXEL_RATE, IMX175_PIXEL_RATE,
+> +					       1, IMX175_PIXEL_RATE);
 > +
-> +	vblank = mode->vts - mode->height;
-> +	hm2051->vblank = v4l2_ctrl_new_std(hdl, &hm2051_ctrl_ops,
-> +					   V4L2_CID_VBLANK, vblank, vblank, 1,
-> +					   vblank);
-> +	if (hm2051->vblank)
-> +		hm2051->vblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+> +	vblank_def = mode->fll_default - mode->height;
+> +	imx175->vblank = v4l2_ctrl_new_std(hdl, &imx175_ctrl_ops, V4L2_CID_VBLANK,
+> +					   IMX175_EXPOSURE_MARGIN,
+> +					   IMX175_FLL_MAX - mode->height, 1,
+> +					   vblank_def);
 > +
-> +	hm2051->exposure = v4l2_ctrl_new_std(hdl, &hm2051_ctrl_ops,
+> +	hblank = IMX175_LLP - mode->width;
+> +	imx175->hblank = v4l2_ctrl_new_std(hdl, &imx175_ctrl_ops, V4L2_CID_HBLANK,
+> +					   hblank, hblank, 1, hblank);
+> +	if (imx175->hblank)
+> +		imx175->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+> +
+> +	exposure_max = mode->fll_default - IMX175_EXPOSURE_MARGIN;
+> +	imx175->exposure = v4l2_ctrl_new_std(hdl, &imx175_ctrl_ops,
 > +					     V4L2_CID_EXPOSURE,
-> +					     HM2051_EXPOSURE_MIN,
-> +					     HM2051_EXPOSURE_MAX, 1,
-> +					     HM2051_EXPOSURE_DEFAULT);
+> +					     IMX175_EXPOSURE_MIN, exposure_max, 1,
+> +					     exposure_max);
 > +
-> +	hm2051->gain = v4l2_ctrl_new_std(hdl, &hm2051_ctrl_ops,
-> +					 V4L2_CID_ANALOGUE_GAIN,
-> +					 HM2051_GAIN_MIN, HM2051_GAIN_MAX, 1,
-> +					 HM2051_GAIN_DEFAULT);
+> +	v4l2_ctrl_new_std(hdl, &imx175_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
+> +			  IMX175_ANA_GAIN_MIN, IMX175_ANA_GAIN_MAX, 1,
+> +			  IMX175_ANA_GAIN_DEFAULT);
+> +
+> +	v4l2_ctrl_new_std(hdl, &imx175_ctrl_ops, V4L2_CID_DIGITAL_GAIN,
+> +			  IMX175_DGAIN_MIN, IMX175_DGAIN_MAX, 1,
+> +			  IMX175_DGAIN_DEFAULT);
+> +
+> +	imx175->hflip = v4l2_ctrl_new_std(hdl, &imx175_ctrl_ops, V4L2_CID_HFLIP,
+> +					  0, 1, 1, 0);
+> +	if (imx175->hflip)
+> +		imx175->hflip->flags |= V4L2_CTRL_FLAG_MODIFY_LAYOUT;
+> +
+> +	imx175->vflip = v4l2_ctrl_new_std(hdl, &imx175_ctrl_ops, V4L2_CID_VFLIP,
+> +					  0, 1, 1, 0);
+> +	if (imx175->vflip)
+> +		imx175->vflip->flags |= V4L2_CTRL_FLAG_MODIFY_LAYOUT;
+> +
+> +	v4l2_ctrl_new_std_menu_items(hdl, &imx175_ctrl_ops, V4L2_CID_TEST_PATTERN,
+> +				     ARRAY_SIZE(imx175_test_pattern_menu) - 1,
+> +				     0, 0, imx175_test_pattern_menu);
+> +
+> +	v4l2_ctrl_new_fwnode_properties(hdl, &imx175_ctrl_ops, &props);
 > +
 > +	if (hdl->error) {
 > +		ret = hdl->error;
@@ -866,322 +609,420 @@ driver and I'm not claiming there are actually any issues there.
 > +		return ret;
 > +	}
 > +
-> +	hm2051->sd.ctrl_handler = hdl;
+> +	imx175->sd.ctrl_handler = hdl;
 > +	return 0;
 > +}
 > +
-> +static int hm2051_enum_mbus_code(struct v4l2_subdev *sd,
-> +				 struct v4l2_subdev_state *sd_state,
+> +static int imx175_enable_streams(struct v4l2_subdev *sd,
+> +				 struct v4l2_subdev_state *state, u32 pad,
+> +				 u64 streams_mask)
+> +{
+> +	struct imx175 *imx175 = to_imx175(sd);
+> +	const struct imx175_mode *mode = imx175->mode;
+> +	int ret;
+> +
+> +	ret = pm_runtime_resume_and_get(imx175->dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = cci_write(imx175->regmap, IMX175_REG_SW_RESET, 0x01, NULL);
+> +	if (ret)
+> +		goto err_put;
+> +	usleep_range(5000, 6000);
+> +
+> +	ret = cci_multi_reg_write(imx175->regmap, imx175_init_regs,
+> +				  ARRAY_SIZE(imx175_init_regs), NULL);
+> +	cci_write(imx175->regmap, IMX175_REG_X_OUTPUT_SIZE, mode->width, &ret);
+> +	cci_write(imx175->regmap, IMX175_REG_Y_OUTPUT_SIZE, mode->height, &ret);
+> +	cci_write(imx175->regmap, IMX175_REG_BINNING_MODE, mode->binning ? 1 : 0,
+> +		  &ret);
+> +	if (ret)
+> +		goto err_put;
+> +
+> +	ret = __v4l2_ctrl_handler_setup(imx175->sd.ctrl_handler);
+> +	if (ret)
+> +		goto err_put;
+> +
+> +	ret = cci_write(imx175->regmap, IMX175_REG_MODE_SELECT,
+> +			IMX175_MODE_STREAMING, NULL);
+> +	if (ret)
+> +		goto err_put;
+> +
+> +	/* Flips change the Bayer order; don't allow them while streaming */
+> +	__v4l2_ctrl_grab(imx175->hflip, true);
+> +	__v4l2_ctrl_grab(imx175->vflip, true);
+> +	return 0;
+> +
+> +err_put:
+> +	pm_runtime_put(imx175->dev);
+> +	return ret;
+> +}
+> +
+> +static int imx175_disable_streams(struct v4l2_subdev *sd,
+> +				  struct v4l2_subdev_state *state, u32 pad,
+> +				  u64 streams_mask)
+> +{
+> +	struct imx175 *imx175 = to_imx175(sd);
+> +	int ret;
+> +
+> +	ret = cci_write(imx175->regmap, IMX175_REG_MODE_SELECT,
+> +			IMX175_MODE_STANDBY, NULL);
+> +
+> +	__v4l2_ctrl_grab(imx175->hflip, false);
+> +	__v4l2_ctrl_grab(imx175->vflip, false);
+> +
+> +	pm_runtime_put(imx175->dev);
+> +	return ret;
+> +}
+> +
+> +static int imx175_set_format(struct v4l2_subdev *sd,
+> +			     const struct v4l2_subdev_client_info *ci,
+> +			     struct v4l2_subdev_state *state,
+> +			     struct v4l2_subdev_format *fmt)
+> +{
+> +	struct imx175 *imx175 = to_imx175(sd);
+> +	const struct imx175_mode *mode;
+> +	struct v4l2_mbus_framefmt *format;
+> +	int ret;
+> +
+> +	mode = v4l2_find_nearest_size(imx175_modes, ARRAY_SIZE(imx175_modes),
+> +				      width, height,
+> +				      fmt->format.width, fmt->format.height);
+> +
+> +	imx175_update_pad_format(imx175, mode, &fmt->format);
+> +	format = v4l2_subdev_state_get_format(state, 0);
+> +	*format = fmt->format;
+> +
+> +	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
+> +		return 0;
+> +
+> +	imx175->mode = mode;
+> +
+> +	ret = __v4l2_ctrl_modify_range(imx175->vblank, IMX175_EXPOSURE_MARGIN,
+> +				       IMX175_FLL_MAX - mode->height, 1,
+> +				       mode->fll_default - mode->height);
+> +	if (ret)
+> +		return ret;
+> +	ret = __v4l2_ctrl_s_ctrl(imx175->vblank, mode->fll_default - mode->height);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return __v4l2_ctrl_modify_range(imx175->hblank,
+> +					 IMX175_LLP - mode->width,
+> +					 IMX175_LLP - mode->width, 1,
+> +					 IMX175_LLP - mode->width);
+> +}
+> +
+> +static int imx175_enum_mbus_code(struct v4l2_subdev *sd,
+> +				 struct v4l2_subdev_state *state,
 > +				 struct v4l2_subdev_mbus_code_enum *code)
 > +{
 > +	if (code->index > 0)
 > +		return -EINVAL;
 > +
-> +	code->code = MEDIA_BUS_FMT_SBGGR10_1X10;
+> +	code->code = imx175_mbus_code(to_imx175(sd));
 > +	return 0;
 > +}
 > +
-> +static int hm2051_enum_frame_size(struct v4l2_subdev *sd,
-> +				  struct v4l2_subdev_state *sd_state,
+> +static int imx175_enum_frame_size(struct v4l2_subdev *sd,
+> +				  struct v4l2_subdev_state *state,
 > +				  struct v4l2_subdev_frame_size_enum *fse)
 > +{
-> +	if (fse->index >= ARRAY_SIZE(supported_modes))
+> +	if (fse->index >= ARRAY_SIZE(imx175_modes))
 > +		return -EINVAL;
 > +
-> +	if (fse->code != MEDIA_BUS_FMT_SBGGR10_1X10)
+> +	if (fse->code != imx175_mbus_code(to_imx175(sd)))
 > +		return -EINVAL;
 > +
-> +	fse->min_width = supported_modes[fse->index].width;
+> +	fse->min_width = imx175_modes[fse->index].width;
 > +	fse->max_width = fse->min_width;
-> +	fse->min_height = supported_modes[fse->index].height;
+> +	fse->min_height = imx175_modes[fse->index].height;
 > +	fse->max_height = fse->min_height;
 > +	return 0;
 > +}
 > +
-> +static int hm2051_enum_frame_interval(struct v4l2_subdev *sd,
-> +				      struct v4l2_subdev_state *sd_state,
-> +				      struct v4l2_subdev_frame_interval_enum *fie)
+> +static int imx175_get_selection(struct v4l2_subdev *sd,
+> +				const struct v4l2_subdev_client_info *ci,
+> +				struct v4l2_subdev_state *state,
+> +				struct v4l2_subdev_selection *sel)
 > +{
-> +	unsigned int i;
-> +
-> +	if (fie->index > 0 || fie->code != MEDIA_BUS_FMT_SBGGR10_1X10)
-> +		return -EINVAL;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(supported_modes); i++) {
-> +		if (fie->width == supported_modes[i].width &&
-> +		    fie->height == supported_modes[i].height) {
-> +			fie->interval.numerator = 1;
-> +			fie->interval.denominator = supported_modes[i].fps;
-> +			return 0;
-> +		}
+> +	switch (sel->target) {
+> +	case V4L2_SEL_TGT_CROP:
+> +	case V4L2_SEL_TGT_CROP_DEFAULT:
+> +	case V4L2_SEL_TGT_CROP_BOUNDS:
+> +	case V4L2_SEL_TGT_NATIVE_SIZE:
+> +		sel->r.left = 0;
+> +		sel->r.top = 0;
+> +		sel->r.width = IMX175_NATIVE_WIDTH;
+> +		sel->r.height = IMX175_NATIVE_HEIGHT;
+> +		return 0;
 > +	}
 > +
 > +	return -EINVAL;
 > +}
 > +
-> +static void hm2051_fill_pad_format(const struct hm2051_mode *mode,
-> +				   struct v4l2_mbus_framefmt *fmt)
+> +static int imx175_init_state(struct v4l2_subdev *sd,
+> +			     struct v4l2_subdev_state *state)
 > +{
-> +	fmt->width = mode->width;
-> +	fmt->height = mode->height;
-> +	fmt->code = MEDIA_BUS_FMT_SBGGR10_1X10;
-> +	fmt->field = V4L2_FIELD_NONE;
-> +	fmt->colorspace = V4L2_COLORSPACE_RAW;
+> +	struct v4l2_subdev_format fmt = {
+> +		.which = V4L2_SUBDEV_FORMAT_TRY,
+> +		.pad = 0,
+> +		.format = {
+> +			.width = imx175_modes[0].width,
+> +			.height = imx175_modes[0].height,
+> +		},
+> +	};
+> +
+> +	return imx175_set_format(sd, NULL, state, &fmt);
 > +}
 > +
-> +static int hm2051_init_state(struct v4l2_subdev *sd,
-> +			     struct v4l2_subdev_state *sd_state)
-> +{
-> +	struct v4l2_mbus_framefmt *fmt =
-> +		v4l2_subdev_state_get_format(sd_state, 0);
-> +
-> +	hm2051_fill_pad_format(&supported_modes[0], fmt);
-> +	return 0;
-> +}
-> +
-> +static int hm2051_set_pad_format(struct v4l2_subdev *sd,
-> +				 struct v4l2_subdev_state *sd_state,
-> +				 struct v4l2_subdev_format *fmt)
-> +{
-> +	struct hm2051 *hm2051 = to_hm2051(sd);
-> +	const struct hm2051_mode *mode;
-> +	struct v4l2_mbus_framefmt *framefmt;
-> +
-> +	mode = v4l2_find_nearest_size(supported_modes,
-> +				      ARRAY_SIZE(supported_modes),
-> +				      width, height,
-> +				      fmt->format.width, fmt->format.height);
-> +
-> +	hm2051_fill_pad_format(mode, &fmt->format);
-> +
-> +	framefmt = v4l2_subdev_state_get_format(sd_state, 0);
-> +	*framefmt = fmt->format;
-> +
-> +	if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE)
-> +		hm2051->cur_mode = mode;
-> +
-> +	return 0;
-> +}
-> +
-> +static int hm2051_get_selection(struct v4l2_subdev *sd,
-> +				struct v4l2_subdev_state *sd_state,
-> +				struct v4l2_subdev_selection *sel)
-> +{
-> +	switch (sel->target) {
-> +	case V4L2_SEL_TGT_NATIVE_SIZE:
-> +	case V4L2_SEL_TGT_CROP_BOUNDS:
-> +	case V4L2_SEL_TGT_CROP_DEFAULT:
-> +		sel->r.left = 0;
-> +		sel->r.top = 0;
-> +		sel->r.width = HM2051_NATIVE_WIDTH;
-> +		sel->r.height = HM2051_NATIVE_HEIGHT;
-> +		return 0;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +}
-> +
-> +static int hm2051_enable_streams(struct v4l2_subdev *sd,
-> +				 struct v4l2_subdev_state *state, u32 pad,
-> +				 u64 streams_mask)
-> +{
-> +	struct hm2051 *hm2051 = to_hm2051(sd);
-> +	struct i2c_client *client = v4l2_get_subdevdata(sd);
-> +	const struct v4l2_mbus_framefmt *fmt;
-> +	const struct hm2051_mode *mode;
-> +	int ret;
-> +
-> +	ret = pm_runtime_resume_and_get(&client->dev);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	ret = hm2051_write_reg_blocks(hm2051->regmap, hm2051_init_regs_blocks,
-> +				      ARRAY_SIZE(hm2051_init_regs_blocks));
-> +	if (ret)
-> +		goto err_rpm;
-> +
-> +	fmt = v4l2_subdev_state_get_format(state, pad);
-> +	mode = v4l2_find_nearest_size(supported_modes,
-> +				      ARRAY_SIZE(supported_modes),
-> +				      width, height, fmt->width, fmt->height);
-> +
-> +	ret = hm2051_write_reg_blocks(hm2051->regmap, mode->blocks,
-> +				      mode->num_blocks);
-> +	if (ret)
-> +		goto err_rpm;
-> +
-> +	ret = __v4l2_ctrl_handler_setup(&hm2051->ctrl_handler);
-> +	if (ret)
-> +		goto err_rpm;
-> +
-> +	ret = cci_multi_reg_write(hm2051->regmap, hm2051_stream_on_regs,
-> +				  ARRAY_SIZE(hm2051_stream_on_regs), NULL);
-> +	if (ret)
-> +		goto err_rpm;
-> +
-> +	return 0;
-> +
-> +err_rpm:
-> +	pm_runtime_put(&client->dev);
-> +	return ret;
-> +}
-> +
-> +static int hm2051_disable_streams(struct v4l2_subdev *sd,
-> +				  struct v4l2_subdev_state *state, u32 pad,
-> +				  u64 streams_mask)
-> +{
-> +	struct hm2051 *hm2051 = to_hm2051(sd);
-> +	struct i2c_client *client = v4l2_get_subdevdata(sd);
-> +
-> +	cci_multi_reg_write(hm2051->regmap, hm2051_stream_off_regs,
-> +			    ARRAY_SIZE(hm2051_stream_off_regs), NULL);
-> +	pm_runtime_put(&client->dev);
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct v4l2_subdev_video_ops hm2051_video_ops = {
+> +static const struct v4l2_subdev_video_ops imx175_video_ops = {
 > +	.s_stream = v4l2_subdev_s_stream_helper,
 > +};
 > +
-> +static const struct v4l2_subdev_pad_ops hm2051_pad_ops = {
-> +	.enum_mbus_code = hm2051_enum_mbus_code,
-> +	.enum_frame_size = hm2051_enum_frame_size,
-> +	.enum_frame_interval = hm2051_enum_frame_interval,
+> +static const struct v4l2_subdev_pad_ops imx175_pad_ops = {
+> +	.enum_mbus_code = imx175_enum_mbus_code,
+> +	.enum_frame_size = imx175_enum_frame_size,
 > +	.get_fmt = v4l2_subdev_get_fmt,
-> +	.set_fmt = hm2051_set_pad_format,
-> +	.get_selection = hm2051_get_selection,
-> +	.enable_streams = hm2051_enable_streams,
-> +	.disable_streams = hm2051_disable_streams,
+> +	.set_fmt = imx175_set_format,
+> +	.get_selection = imx175_get_selection,
+> +	.enable_streams = imx175_enable_streams,
+> +	.disable_streams = imx175_disable_streams,
 > +};
 > +
-> +static const struct v4l2_subdev_ops hm2051_subdev_ops = {
-> +	.video = &hm2051_video_ops,
-> +	.pad = &hm2051_pad_ops,
+> +static const struct v4l2_subdev_ops imx175_subdev_ops = {
+> +	.video = &imx175_video_ops,
+> +	.pad = &imx175_pad_ops,
 > +};
 > +
-> +static const struct v4l2_subdev_internal_ops hm2051_internal_ops = {
-> +	.init_state = hm2051_init_state,
+> +static const struct v4l2_subdev_internal_ops imx175_internal_ops = {
+> +	.init_state = imx175_init_state,
 > +};
 > +
-> +static int hm2051_probe(struct i2c_client *client)
+> +static int imx175_power_on(struct device *dev)
 > +{
-> +	struct hm2051 *hm2051;
+> +	struct v4l2_subdev *sd = dev_get_drvdata(dev);
+> +	struct imx175 *imx175 = to_imx175(sd);
 > +	int ret;
 > +
-> +	hm2051 = devm_kzalloc(&client->dev, sizeof(*hm2051), GFP_KERNEL);
-> +	if (!hm2051)
-> +		return -ENOMEM;
-> +
-> +	hm2051->regmap = devm_cci_regmap_init_i2c(client, 16);
-> +	if (IS_ERR(hm2051->regmap))
-> +		return dev_err_probe(&client->dev, PTR_ERR(hm2051->regmap),
-> +				     "failed to init CCI regmap\n");
-> +
-> +	hm2051->cur_mode = &supported_modes[0];
-> +
-> +	hm2051->xvclk = devm_v4l2_sensor_clk_get(&client->dev, "xvclk");
-> +	if (IS_ERR(hm2051->xvclk))
-> +		return dev_err_probe(&client->dev, PTR_ERR(hm2051->xvclk),
-> +				     "failed to get xvclk\n");
-> +
-> +	hm2051->reset_gpio = devm_gpiod_get_optional(&client->dev, "reset",
-> +						     GPIOD_OUT_HIGH);
-> +	if (IS_ERR(hm2051->reset_gpio))
-> +		return PTR_ERR(hm2051->reset_gpio);
-> +
-> +	hm2051->powerdown_gpio = devm_gpiod_get_optional(&client->dev, "powerdown",
-> +							 GPIOD_OUT_HIGH);
-> +	if (IS_ERR(hm2051->powerdown_gpio))
-> +		return PTR_ERR(hm2051->powerdown_gpio);
-> +
-> +	v4l2_i2c_subdev_init(&hm2051->sd, client, &hm2051_subdev_ops);
-> +	hm2051->sd.internal_ops = &hm2051_internal_ops;
-> +	hm2051->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
-> +	hm2051->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
-> +
-> +	hm2051->pad.flags = MEDIA_PAD_FL_SOURCE;
-> +	ret = media_entity_pads_init(&hm2051->sd.entity, 1, &hm2051->pad);
+> +	ret = regulator_bulk_enable(ARRAY_SIZE(imx175->supplies),
+> +				    imx175->supplies);
 > +	if (ret)
 > +		return ret;
 > +
-> +	ret = hm2051_init_controls(hm2051);
-> +	if (ret)
-> +		goto err_media;
-> +
-> +	ret = hm2051_power_on(hm2051);
-> +	if (ret)
-> +		goto err_ctrl;
-> +
-> +	pm_runtime_set_active(&client->dev);
-> +	pm_runtime_enable(&client->dev);
-> +
-> +	ret = hm2051_identify(hm2051);
+> +	ret = clk_prepare_enable(imx175->xclk);
 > +	if (ret) {
-> +		hm2051_power_off(hm2051);
-> +		goto err_rpm;
+> +		regulator_bulk_disable(ARRAY_SIZE(imx175->supplies),
+> +				       imx175->supplies);
+> +		return ret;
 > +	}
 > +
-> +	hm2051->sd.state_lock = hm2051->ctrl_handler.lock;
-> +	ret = v4l2_subdev_init_finalize(&hm2051->sd);
-> +	if (ret)
-> +		goto err_rpm;
+> +	usleep_range(1000, 2000);
+> +	gpiod_set_value_cansleep(imx175->reset, 0);
+> +	/* Wait for the sensor to come out of reset before using I2C */
+> +	usleep_range(10000, 12000);
 > +
-> +	ret = v4l2_async_register_subdev_sensor(&hm2051->sd);
-> +	if (ret)
-> +		goto err_subdev_cleanup;
-> +
-> +	pm_runtime_idle(&client->dev);
 > +	return 0;
+> +}
 > +
-> +err_subdev_cleanup:
-> +	v4l2_subdev_cleanup(&hm2051->sd);
-> +err_rpm:
-> +	pm_runtime_disable(&client->dev);
-> +	pm_runtime_set_suspended(&client->dev);
-> +err_ctrl:
-> +	v4l2_ctrl_handler_free(&hm2051->ctrl_handler);
-> +err_media:
-> +	media_entity_cleanup(&hm2051->sd.entity);
+> +static int imx175_power_off(struct device *dev)
+> +{
+> +	struct v4l2_subdev *sd = dev_get_drvdata(dev);
+> +	struct imx175 *imx175 = to_imx175(sd);
+> +
+> +	gpiod_set_value_cansleep(imx175->reset, 1);
+> +	clk_disable_unprepare(imx175->xclk);
+> +	regulator_bulk_disable(ARRAY_SIZE(imx175->supplies), imx175->supplies);
+> +
+> +	return 0;
+> +}
+> +
+> +static int imx175_identify(struct imx175 *imx175)
+> +{
+> +	u64 id;
+> +	int ret;
+> +
+> +	ret = cci_read(imx175->regmap, IMX175_REG_MODEL_ID, &id, NULL);
+> +	if (ret)
+> +		return dev_err_probe(imx175->dev, ret, "failed to read model id\n");
+> +
+> +	if (id != IMX175_MODEL_ID)
+> +		return dev_err_probe(imx175->dev, -ENODEV,
+> +				     "unexpected model id 0x%04llx\n", id);
+> +
+> +	return 0;
+> +}
+> +
+> +static int imx175_check_hwcfg(struct imx175 *imx175)
+> +{
+> +	struct v4l2_fwnode_endpoint bus_cfg = {
+> +		.bus_type = V4L2_MBUS_CSI2_DPHY,
+> +	};
+> +	struct fwnode_handle *ep;
+> +	unsigned long link_freq_bitmap;
+> +	int ret;
+> +
+> +	/* The endpoint is created by ipu-bridge on ACPI systems */
+> +	ep = fwnode_graph_get_endpoint_by_id(dev_fwnode(imx175->dev), 0, 0, 0);
+> +	if (!ep)
+> +		return dev_err_probe(imx175->dev, -EPROBE_DEFER,
+> +				     "waiting for fwnode graph endpoint\n");
+> +
+> +	ret = v4l2_fwnode_endpoint_alloc_parse(ep, &bus_cfg);
+> +	fwnode_handle_put(ep);
+> +	if (ret)
+> +		return dev_err_probe(imx175->dev, ret, "parsing endpoint\n");
+> +
+> +	if (bus_cfg.bus.mipi_csi2.num_data_lanes != IMX175_DATA_LANES) {
+> +		ret = dev_err_probe(imx175->dev, -EINVAL,
+> +				    "%u data lanes not supported\n",
+> +				    bus_cfg.bus.mipi_csi2.num_data_lanes);
+> +		goto out;
+> +	}
+> +
+> +	ret = v4l2_link_freq_to_bitmap(imx175->dev, bus_cfg.link_frequencies,
+> +				       bus_cfg.nr_of_link_frequencies,
+> +				       imx175_link_freqs,
+> +				       ARRAY_SIZE(imx175_link_freqs),
+> +				       &link_freq_bitmap);
+> +out:
+> +	v4l2_fwnode_endpoint_free(&bus_cfg);
 > +	return ret;
 > +}
 > +
-> +static void hm2051_remove(struct i2c_client *client)
+> +static int imx175_probe(struct i2c_client *client)
+> +{
+> +	struct device *dev = &client->dev;
+> +	struct imx175 *imx175;
+> +	unsigned long rate;
+> +	unsigned int i;
+> +	int ret;
+> +
+> +	imx175 = devm_kzalloc(dev, sizeof(*imx175), GFP_KERNEL);
+> +	if (!imx175)
+> +		return -ENOMEM;
+> +
+> +	imx175->dev = dev;
+> +	imx175->mode = &imx175_modes[0];
+> +
+> +	ret = imx175_check_hwcfg(imx175);
+> +	if (ret)
+> +		return ret;
+> +
+> +	imx175->regmap = devm_cci_regmap_init_i2c(client, 16);
+> +	if (IS_ERR(imx175->regmap))
+> +		return PTR_ERR(imx175->regmap);
+> +
+> +	imx175->xclk = devm_v4l2_sensor_clk_get(dev, NULL);
+> +	if (IS_ERR(imx175->xclk))
+> +		return dev_err_probe(dev, PTR_ERR(imx175->xclk),
+> +				     "failed to get xclk\n");
+> +
+> +	rate = clk_get_rate(imx175->xclk);
+> +	if (rate != IMX175_XCLK_FREQ)
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "unsupported xclk rate %lu Hz\n", rate);
+> +
+> +	imx175->reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+> +	if (IS_ERR(imx175->reset))
+> +		return dev_err_probe(dev, PTR_ERR(imx175->reset),
+> +				     "failed to get reset gpio\n");
+> +
+> +	for (i = 0; i < ARRAY_SIZE(imx175_supply_names); i++)
+> +		imx175->supplies[i].supply = imx175_supply_names[i];
+> +
+> +	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(imx175->supplies),
+> +				      imx175->supplies);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to get regulators\n");
+> +
+> +	v4l2_i2c_subdev_init(&imx175->sd, client, &imx175_subdev_ops);
+> +	imx175->sd.internal_ops = &imx175_internal_ops;
+> +
+> +	ret = imx175_power_on(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = imx175_identify(imx175);
+> +	if (ret)
+> +		goto err_power_off;
+> +
+> +	ret = imx175_init_controls(imx175);
+> +	if (ret)
+> +		goto err_power_off;
+> +
+> +	imx175->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
+> +	imx175->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
+> +	imx175->pad.flags = MEDIA_PAD_FL_SOURCE;
+> +
+> +	ret = media_entity_pads_init(&imx175->sd.entity, 1, &imx175->pad);
+> +	if (ret)
+> +		goto err_free_ctrls;
+> +
+> +	imx175->sd.state_lock = imx175->ctrls.lock;
+> +	ret = v4l2_subdev_init_finalize(&imx175->sd);
+> +	if (ret)
+> +		goto err_entity_cleanup;
+> +
+> +	pm_runtime_set_active(dev);
+> +	pm_runtime_enable(dev);
+> +
+> +	ret = v4l2_async_register_subdev_sensor(&imx175->sd);
+> +	if (ret)
+> +		goto err_pm;
+> +
+> +	pm_runtime_idle(dev);
+> +	return 0;
+> +
+> +err_pm:
+> +	pm_runtime_disable(dev);
+> +	pm_runtime_set_suspended(dev);
+> +	v4l2_subdev_cleanup(&imx175->sd);
+> +err_entity_cleanup:
+> +	media_entity_cleanup(&imx175->sd.entity);
+> +err_free_ctrls:
+> +	v4l2_ctrl_handler_free(&imx175->ctrls);
+> +err_power_off:
+> +	imx175_power_off(dev);
+> +	return ret;
+> +}
+> +
+> +static void imx175_remove(struct i2c_client *client)
 > +{
 > +	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-> +	struct hm2051 *hm2051 = to_hm2051(sd);
+> +	struct imx175 *imx175 = to_imx175(sd);
 > +
 > +	v4l2_async_unregister_subdev(sd);
 > +	v4l2_subdev_cleanup(sd);
 > +	media_entity_cleanup(&sd->entity);
-> +	v4l2_ctrl_handler_free(&hm2051->ctrl_handler);
+> +	v4l2_ctrl_handler_free(&imx175->ctrls);
+> +
 > +	pm_runtime_disable(&client->dev);
+> +	if (!pm_runtime_status_suspended(&client->dev))
+> +		imx175_power_off(&client->dev);
 > +	pm_runtime_set_suspended(&client->dev);
 > +}
 > +
-> +static const struct acpi_device_id hm2051_acpi_ids[] = {
-> +	{ "HIMX2051" },
+> +static DEFINE_RUNTIME_DEV_PM_OPS(imx175_pm_ops, imx175_power_off,
+> +				 imx175_power_on, NULL);
+> +
+> +static const struct acpi_device_id imx175_acpi_ids[] = {
+> +	{ "INTCF1A" },
 > +	{ }
 > +};
-> +MODULE_DEVICE_TABLE(acpi, hm2051_acpi_ids);
+> +MODULE_DEVICE_TABLE(acpi, imx175_acpi_ids);
 > +
-> +static const struct i2c_device_id hm2051_id_table[] = {
-> +	{ "hm2051" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(i2c, hm2051_id_table);
-> +
-> +static struct i2c_driver hm2051_i2c_driver = {
+> +static struct i2c_driver imx175_i2c_driver = {
 > +	.driver = {
-> +		.name = "hm2051",
-> +		.acpi_match_table = hm2051_acpi_ids,
+> +		.name = "imx175",
+> +		.acpi_match_table = imx175_acpi_ids,
+> +		.pm = pm_ptr(&imx175_pm_ops),
 > +	},
-> +	.probe = hm2051_probe,
-> +	.remove = hm2051_remove,
-> +	.id_table = hm2051_id_table,
+> +	.probe = imx175_probe,
+> +	.remove = imx175_remove,
 > +};
-> +module_i2c_driver(hm2051_i2c_driver);
+> +module_i2c_driver(imx175_i2c_driver);
 > +
-> +MODULE_DESCRIPTION("Himax HM2051 CMOS image sensor driver");
+> +MODULE_DESCRIPTION("Sony IMX175 sensor driver");
 > +MODULE_LICENSE("GPL");
 
