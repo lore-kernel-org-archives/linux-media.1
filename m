@@ -1,52 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.90.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798318123;
-	b=h7tz3CUzekP1jHcgz2b+Gsy3SolUl7wQ1NLVanY4kalrX6+Zp59bPWZxNCq1oCRjBMAP
-	 t0UKCRuy97jXp6PUc9Q6ICkfBp6X8FBk3zBhO9ao/EFJFM4dpBBPeKQZ4Sj/rr9r+Rzy4
-	 iFrzw9pd7oNuahswzRO34izG0oNsda6w7A/amXcifdiztV1cX3oL8CfMokTSl3u/A8dUZ
-	 2QtF0UYIKECOpQl53PKlRh699yhIkqeKKAbAXHLEUuqMM8LpUvWMulmCPjGQAb+o3yOVc
-	 QsG5oA5heHyLffcelnRk0NGovc1cmrL4byyZRnDZO2SIZ5VAKDKJ+4HFc5W4j1OjS3Q==
+	t=1798325089;
+	b=NjjcckWmd1/W3L2v0bw6IbA5WMlawOxqPaYpQzOXZFvmIqREU19lZrqjI5ZYW0OLXcnQ
+	 Q0pUKEVi9kUxIdCUkMfJeLteX0dnFGljgD4Kejn7sXuLIEnVXYGEQhDrq0miFtDuSnbHh
+	 qUhBWcIDN/zanMSoXtmcAGLxWbUCkHnIsdZxbWM+MMXPAkwNoJNJADQBjbwutc/cX5rAJ
+	 8Vd6AtPm55PplLIlJRiS3wdEI9+PJLqqI191OMofQMyuGtyqDYXG5hgiQbW6enpO0wf+E
+	 xIcWGr3sDrDb7Ei11emVaYL3hS0DsycIUeWH0MmCzfRaRCjidn1GW0pzUxEThzbAvaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798318123;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-Proofpoint-GUID:X-JNJ;
-	bh=zfzeFCfV8HC+LIZrly410psL/h5OnJxSpl+VTc5bpRc=;
-	b=h2yu1IZbYGtfv5ftaCI3OVSCEDkUcRQzPZAQImisJd0vuXOcYKFDSKMCAE3FZgx4IuQ3
-	 EBjR5H533oyiiF34O3/jAVroSbMKNbCL32yY2s3GNlkJYzHFkBUMAh93iluWea3kjRa+L
-	 LdM3x5kuHKB8LgnzPF+fpoEmhicAqqQ0Y+ofeZEwzY8/nMQdwzPpePfhLXFwKI805CczT
-	 0lnTtESZtyo6rAIrEyq2T3yt1Fs/Oq/mQeatpis7QfFlio0EMMHSnOB6AZCJ2XeFZO+x/
-	 iIaPBs/aXEi7YOnqmToIE6MYDXiKH3XOk2GeAqyFcSMFA9WUbv+NoIAaqTadoljxPVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798325089;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xgw9zDpLu5PT/NSpL1Sl0VCtjLyUsNZcqKV4n05KLtg=;
+	b=L6ysXSPgY0b9NFu1XDFFkKYoLQla35424ZFSJrZXcOKNqCut5FTn2yfjjKQcyALWMfBq
+	 vTyXBu7KEmTbiYPHFzLpGgQfXCh4XgR20GKFYh+79fpdZcRD4Q853pzF7kr/SrlVhvwVp
+	 kJJgZ8+0hdOs8taVbSCVe4inWvCKW3/KEV5Bj0jj5IhC9dKhkPUpmRXByTxg7fUpqyGaE
+	 EdczheD2zgN0m33WvzlKzRLoNjuwlNuRyvCjG3zsnD8izjNrs8wGBKU8UO2r2Gaac/ZaX
+	 WQjoPH4CTUtMxqzM6ZnJY1JYHVb+GCASMpuUGzHswVIOIKDSXMqNU4eZb8SUZ3BUXVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dxdmail.cc;
-	spf=pass smtp.mailfrom=dxdmail.cc;
-	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=dsC3bHF+;
-	arc=none smtp.remote-ip=57.103.90.201
-Received: from outbound.ci.icloud.com (ci-2006g-snip4-11.eps.apple.com [57.103.90.201])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=orFKu07z;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C2C606A31A
-	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 20:48:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83C2C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03AF1606A31A
+	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 22:44:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03AF1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=dsC3bHF+
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-60-percent-10 (Postfix) with ESMTPS id B87C418001BC;
-	Sat, 26 Dec 2026 20:48:40 +0000 (UTC)
-X-ICL-RepId: 01a2b41c-dee2-74c2-9e7b-55f66aad7484
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798318121; x=1829854121; bh=zfzeFCfV8HC+LIZrly410psL/h5OnJxSpl+VTc5bpRc=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=dsC3bHF+n/UoNS5rqW4vnqq2NiWQ1ciF4mmrsuKHCSiaEtm+Mk3F1OJ+KGkKI7zVYyyoI/dvpOp2eJrziAbcc0GhuUrK2lYcypCAev2EJaa9beAyW0bEeI9PEA9hZdpH8pGubyTIaRiswCI38IkytQfgqV08uxUwCK1YxTbtOfi/wi0lmmsKje0mNZsS2YgRe93Df14JXXAdwSzVKeV6zq8mzM3jNB0uhrrEzM2nTFPz+5tQsjXQcKXGq810AvNksOEqpUJlTLAF9fGDpiPy1Jl2iRGHXhqwL6BOkP1DVtoMjNucJZP03HFYot/u/uUkSbVAAjDZzbafRG4omJqjpA==
-mail-alias-created-date: 1790174225171
-Received: from [192.168.178.181] (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-60-percent-10 (Postfix) with ESMTPSA id F3CCF18000A1;
-	Sat, 26 Dec 2026 20:48:38 +0000 (UTC)
-Message-ID: <3e0da81c-2a4a-4047-bba8-15b872370d77@dxdmail.cc>
-Date: Sat, 26 Dec 2026 21:48:37 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=orFKu07z
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso7060934eec.0
+        for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 14:44:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798325088; x=1798929888; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xgw9zDpLu5PT/NSpL1Sl0VCtjLyUsNZcqKV4n05KLtg=;
+        b=orFKu07zjrbVL1HqOSDCYq6w8LOW0Izf1HjfdWsslSYR2tbq9BfLs6tjH0X2SoPdGt
+         xMO0XM+2WQ/wJoRB7KwPTY8Eo0Szyi8UOPd8nM7TKzyL53sCT5NKTkj2DA+SYKA5Y4gh
+         uL33IMnVJ/EkJPnE6t8dXXTnc7+cZBNJdFfkhRlZb9iZeH4Q4rSGV/dvw21ohDm6qFfF
+         xSaNfUXnr2RZfz7WATVd31pXGwERrI93uJgz/nSZPmHJDVJtieL+H9GjoPiUt56I9ikN
+         wzTJUu7lXbHHZcU7znWgTTQlrOdIjatnWNTrUKlXY67+bTM1ktsBymQlhga3txHZCmnd
+         VjzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798325088; x=1798929888;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xgw9zDpLu5PT/NSpL1Sl0VCtjLyUsNZcqKV4n05KLtg=;
+        b=jeoDAh59y1VhDTwIxYJBmNc2wBA+97JNEWDn2UTWWNDjKJZE7Is6C0IWsqvCnWfvu0
+         rhSvLouweL9QNvfMSMICdKPExYG3UdqCGbEpV6FdGv0rikKxTzrrF9zqqHadymDPXC2s
+         l5sANvjo8a1UdwTjCsycDLXE0qdW9xrvhrzjDoXVUioK41tKJHyJ2ZMgO26rVTBv5LYh
+         L0di8SShT+G27Dg6Fy7egWaeIcOWGlTGJeLWkdetz6sXWwNOsLwxi7/J+d2NFW/RQCeY
+         NWEJSn8SZL9i0Qp4bBAWw2eHjKxuGIGnD2kCPDFfNMhcz3+AiL+CBRbQtfT4VHc9edK/
+         5YPw==
+X-Forwarded-Encrypted: i=1; AL+hErF8Pcwgb5v5afjcEEnnmNa5C0my/7G6vR3Bs5oUjpgtFDQeasPIxbzRMd3i05OwzppjcC7Oach/wpcF2A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFm9qjIAWcIHnkJrcfsg7FYKLdjQCVa2KbqoZVAGYY0xDXsPRX8
+	gKNSrzyLkS1c5C4vk7q7UtmggrEL1K00YxXZ2nKApojFKPzZS3wAuLa1
+X-Gm-Gg: AZFdTZdaFXN/SYA0C+OrMTNEKLZi4gfz2J5RAMHjIso3J9Nvxpp7BBLLSgdBnYPDZeV
+	PDuPL03BImSpvVcaGrhNui0nBvuzOFzgPQb1DBtSiAWTMaAroVfn7N6h917e++PpnzpqBJJ7z05
+	Ye32SoEgaHTlDm2ynyt6S9I2R31LVqCt66dcW19gwTa/bFJwQRgsZCmsZpKcPKrt8W5ONqngIgH
+	H3pi8B2i0HnJ84PKAdrOlSYzKY1DFck7dcBuN6iMWFIUaI59oghw/49zBCOGF74cu4lSqx9MKW6
+	NmwWluf0QiwGKZtCx22Y3qRpfZnAOy6l8NyQOMymnL2MCPWmt1eXgj4YEmQNhBlYJ1jSmrM794N
+	WmSgG6SCX3QHy5Eln1yTjKAdK3c7VZx5MuVCuKJcYC6as2Q2UPyi0+n5A3+U2IvBDBhuspU4Xcx
+	zP8xTPyCJQHw+pZQDOA5CDk8cx558zqpVRlFMJh/8GabJhQmRzZSxSRQAWIn67bXD7MOauhU4+T
+	uUuFS0vPJE02FF6lUa0VVDwEBW5HSEpAPAfJu+zxocI/XsCVWVeRxnkId9a0YQzoSiGJbjrHFSY
+	raGUyI/R+jx8NcDG1FUBsT6gGpx7RyZif0ikqTjjOFLJ6C+uHd73c/mzoMOkZS8x9sy91q3fFJA
+	0YkUjRGAcqos=
+X-Received: by 2002:a05:7300:8c2c:b0:38a:44df:5d21 with SMTP id 5a478bee46e88-38b27905219mr22407658eec.25.1798325087861;
+        Sat, 26 Dec 2026 14:44:47 -0800 (PST)
+Received: from archlinux ([2800:a4:1bc5:fc00:204c:58cb:b4ce:1278])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm27651762eec.2.2026.12.26.14.44.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 14:44:47 -0800 (PST)
+From: Manuel-Amarillo <manuamarillo833@gmail.com>
+To: Hans Verkuil <hverkuil@kernel.org>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	Manuel-Amarillo <manuamarillo833@gmail.com>
+Subject: [PATCH] media: vivid: Fix TPG stride after crop selection
+Date: Sat, 26 Dec 2026 19:44:13 -0300
+Message-ID: <20261226224413.30575-1-manuamarillo833@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -56,68 +96,57 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] media: i2c: Add SK Hynix Hi-1337 image sensor driver
-To: Hans de Goede <johannes.goede@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
- linux-media@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
- <20261226-hi1337-v1-2-0304832682ab@dxdmail.cc>
- <1cec0ad1-db97-4a86-bace-82edd9031608@oss.qualcomm.com>
-Content-Language: en-US
-From: Nizat Mikayilli <nacht@dxdmail.cc>
-In-Reply-To: <1cec0ad1-db97-4a86-bace-82edd9031608@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: 6O5QszfakWWkUcSnCx4mALSxzUV8ZOm6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA4MiBTYWx0ZWRfX1djsMGuyMs0y
- vSTMkgL1vMyoinUEPf20KiAqkegROKuJYBN0NEnpRCZexuaGgp6oNOQKo3XHQu5yXnQEGR00xq0
- /l1nkAmUJLZVWxeVNVX4g05zJCI4zaQ2RPx1LhtfNyL1PVSmWKbHG3qkXRRTCAT0U/OXYh/NBWr
- KczfqeWHQZgtmA6NY4qMCzP1Q31E7IyX3/B5T+cnUviXOn/TqIzIqRxrUtQxB0du/z/IStvBjeq
- ynxHtz2j77FebjHkenQHr0AOEkMaa/GKfCgPSqWlTlIhjr0WwB+4/gQZQV87tSa6xqCJsodB8uB
- G3TIJbpQNHwzWq6+BEUn2OLWCrB3DKQvuTcRd0SJXBZrks9ecsVzUOv3xhH4Y8=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA4MiBTYWx0ZWRfX6Yp5zPetTwUL
- Dgi097zUMZKVdzs+vzkOTVqf1zROcT2tY+3xHM2hl6Z9Uk4D3KOm4FvkbH53/dVZPvTStISq+g8
- 0Hle/0haxEcyM6wORVtcEYzbM5yiIqU=
-X-Authority-Info-Out: v=2.4 cv=Cv8q4X4D c=1 sm=1 tr=0 ts=6b302829
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
- a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Lz8lNifEoAKVmCoaIBl5:22 a=BNv5N7yem5ZazZjAFbAa:22 a=b8iX37R2JA2j8srVOXgA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: 6O5QszfakWWkUcSnCx4mALSxzUV8ZOm6
-X-JNJ: AAAAAAABai/jBBVsqlgflxgHNsvfdXBp8U5X81ab3BhgqT0zZ3pDL0vwPuBuUYR5QY5yGx
- 2YpWkTy0eYU37TUHNJmI8w9oAr7m8qWVmNMNSA/T6mPL/uE4S9N0n9Kat++7dLIfHv0vkt
- PYoZ3pYxe25h0hBWCgyS2AAxB/3Q7vPexN1UxE3dhT8/SaXigFIuCKYpRVfJA2Ec++wuKI
- DyoPaxsAUj7+yKjT9pE4h0B6J1Tfsg3ecwX15XFB3n8SIO7YzkIhftQ8TV3b4Mu0Yk/iC+
- T63kNa5XKxVLlf4FWZP5VFGqjD7cj6Sm7Xpt0fuAigOaCDu3Ppl/3/5hm4gCSsu3L1otEE
- Tz3zKEcXqFUZK5JjZM1SIa5wdJGU3YNImHrqKsBMzfDSBSl4b7snhvCJoc/yeO6f++c0tK
- QPmM03jXinJPOZP2OOcar5qZzXKKLBz2yB+2rFC22+HtHo1kKmNPeTFgGS1KqxWox9W5Wa
- VFBaOyfYzYd40nZg5C2ZkR9AfWN/YZGsXc0wXfL6VuWXKcPYg0W73YZ7BGorh3sFqTlPmS
- 0LIKJjKdUmG/aqlqe4vwhQSLH7pTJWKXX+374s3wh8SMNqc+/T+Rt5XV9WW3HgFvFdX8hs
- QCsevbvIV1RI5LDOcalsuNRdFeC3M/g0mR5v+1EMboD+7hldf2b+VNQ4Rq0rXjRnZ6paAr
- /UxDTjUJ+QXVR+BrYx7PpnlgHXz9XHYdy0DDqEKVqUcFAi+x+z8ev/Y2OVvPAhX9tFiVgB
- 2Lf/T8MLMzg9hqNmNuc4iziUfgAr99W8GwwLZKVfSQuspnmHBJAGYgjZgwtNe+03XHPHfP
- X2vYRFQAb6OFBUkMuHhEZV+iwk8xtBvtfgIpsampS5hXhUGtN4f3HLivgGA/15ALZCNy7z
- GJc3PVhKttpX3rUbX2H8LQxh96tiZ/m35aRvf4FxmAZUnrzwz+xyKNX5hiR6OG7rfoRQww
- sT8diTdIiWaBRgaDFW7P36hM7a4ld8PUFvelst9OrbyAw7XVqEqKvEuWPWGZgLEIDiXgfi
- oReqj0ih/acSTH/bT5QZztaJWJZo2zBshyknYtTTt/HkJnUOJ3NKptS9KSACkcs4mBl+9A
- enWJ4kd8A3z1rp4btUZQZwu1TnT6HzsuPQuYeH21dpmGMG/f5bjdwb6fbi+89sqxHVG3Rt
- bPJUH1pJE/nL3u+st+ZsQaFNRGODZ4EhmYwEkHndm9uODHT+A8Ygv9roXymjrf1jjXDP7+
- qgzs1b1ppYG9Lsg5aNp164fV/L34p1379X3dQh8NetHh4uoWwJemdwAm24y46d+2jN6o+R
- waVfmRB4Y+RfjEfiU3t6NPvwqNPbl+WeqGOwhjEjFnPH1DXgg=
+Content-Transfer-Encoding: 8bit
 
-> So despite the merging of the v4l2-ml-sensor helpers not being a done
-> deal yet, I hope you can give converting your driver on top a try.
+A crop selection can enlarge fmt_cap_rect without updating the
+TPG's bytesperline. This can cause tpg_fill_plane_pattern() to
+memcpy beyond the allocated video buffer when the new image width
+needs a larger stride.
 
-Hi Hans,
+Ensure that the TPG's bytesperline is large enough for the new
+format width after a crop selection, while preserving any larger
+user configured stride.
 
-Thanks for the quick look. Sure, I'll convert it and test it on the tablet.
-If something doesn't fit or breaks, I'll write it in your thread.
+Tested with KASAN-enabled Vivid capture using YUYV, YU12 and NM12
+formats. Streaming succeeded after enlarging the crop selection.
+Also tested with a custom YUYV bytesperline larger than the minimum.
 
-Best regards,
-Nizat
+v4l2-compliance: 125 tests passed, 0 failed, 3 warnings for both
+single-planar and multiplanar capture.
+
+Fixes: ef834f7836ec ("[media] vivid: add the video capture and output parts")
+Signed-off-by: Manuel-Amarillo <manuamarillo833@gmail.com>
+---
+ drivers/media/test-drivers/vivid/vivid-vid-cap.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/drivers/media/test-drivers/vivid/vivid-vid-cap.c b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
+index 147af0f9b077..95de73fa8c34 100644
+--- a/drivers/media/test-drivers/vivid/vivid-vid-cap.c
++++ b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
+@@ -1053,6 +1053,22 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 	default:
+ 		return -EINVAL;
+ 	}
++	/*
++	 * A crop selection can enlarge fmt_cap_rect. Ensure that the
++	 * TPG's bytesperline is large enough for the new format width.
++	 */
++	if (s->target == V4L2_SEL_TGT_CROP) {
++		unsigned int p;
++
++		for (p = 0; p < tpg_g_buffers(&dev->tpg); p++) {
++			unsigned int min_bpl =
++				(dev->fmt_cap_rect.width *
++				 dev->fmt_cap->bit_depth[p]) >> 3;
++
++			if (tpg_g_bytesperline(&dev->tpg, p) < min_bpl)
++				tpg_s_bytesperline(&dev->tpg, p, min_bpl);
++		}
++	}
+ 
+ 	tpg_s_crop_compose(&dev->tpg, crop, compose);
+ 	return 0;
+-- 
+2.56.1
+
