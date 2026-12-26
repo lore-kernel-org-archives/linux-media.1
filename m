@@ -1,81 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798310791;
-	b=HrjESJ3GcbKLVISYDLL4UumhVdm3i0aNdeC12E0HNYYFXPqjm3hUkuRwCSJrRUo0m4nS
-	 gmqLKlF7J5WT7h+LvZw541KdxlrVnlxzVC90PvOAjF9DKdqqcyZzG/Qbola/zddV94uXE
-	 8zOOu6HmdkwU62ejirZ8XkafOQVm7o4oxQkJHz7WJERVZqwo3Txw69tb2ITNNMyfGpRzJ
-	 UY9E9jnQzsUQAUp84p/ZnU067XjZAb3E2rIbbHlg+rYUMbttMiarGIN54yA7mn18gDQBO
-	 G0jyVRMvrHYeqDMECrmY7DOt84U8xO3VfK7aOvDViwaN0H2xw1lUqHDTdsJM4/SNTUg==
+	t=1798311990;
+	b=nkAJ4nKxdzLNMTRhO6Cha4qqQ+p47FIuj0+u+x721/Hle6gUDvdOLJTOS286Q8UBrhWK
+	 lQj43dZybhNf+6ZfGcJCGr/qxUQdL9p3H/1dh/APLXebRJnvd43auf29kTOFWIGgBgbmc
+	 dKXkzR29git0v/fBPNPTsDT/qdF94PSZeN/FNtlkRafzg7WDEBY5VpCZLPWNZS0jwY7C2
+	 gyiXDSdih8it/lS3URQsQPK8JkzwDkG0uewosulJddKTMh1N9mO3d0wexwl3hPO6mppoz
+	 euJCqnggyQC7+ho3sQ2a2mygsdDFiG9h8oCZ/3MO6lvjv+qHedc+j+Z/rvCLEnNBKGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798310791;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=eeBAFwGX1e0FcRGgopc5kLPztg36h5PbuwwBFi684Uk=;
-	b=oRFAmxDvMhc7wEK4U+UHN5Kg8CfyEt3uhnrGicGAm3MrLpdlZJufMjp9iGpasFXnIL/X
-	 aS1aAYdNfvBtyScUH6gWpOV3M7v2Js3yCpe6GytKuoEvd2aaFdeW04THVW2zXQT7scOjx
-	 xbJr8gEh0RxoA7fgrj7pB+P1h0LQ6JJJgtLhHoIlHC1TAgr1rgXspdaQ6th3Hgtz04C3R
-	 izli/wZvkeXRVfdy1U3jmn/KQDIBCRKJcVD7Ou72jEuun3tmG7vnDQPMTDKJpI8MQ+It0
-	 DJw4R6pnwbWDVtemjkU3rkUxXeeB8RgBjYUYe/wK+NQzb9csLQBasZmYfMwmjC0WcwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798311990;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=1dRC3QMunAU1k2w73AzVh/tBFFqb3DsG70w5f7t813g=;
+	b=DygRadQ5i6ud0gS3twpOY6BCrL1ARGD+XRzZZE7h3FdeFI6J3Ob2c5wXJyYenmlDxyc1
+	 yCdJd4GPs7S0CdsGhr/4sx6Hd0MR/o4eFvAos/7cYy4ZFz1NEN6I1DbJprVEwhJuhWuq/
+	 sw+5y4L3J/Ip6OGssscVEa2HCXJhzUFxqB+9xtux/FNgTF+runuC14fy4/SNN/MBCF1e0
+	 wMI6VTtRvbsSP80ceuDYxD0YywuZU6k9H0mg0gKxvddgI7OokkLslnAo+O4Gf/brm7cIy
+	 s9ZcUZPm7pkbXRZNoFfXGIhrZ9zdgK2ptJW782ePat+YTmqoVxtk/VbVBR4nhJRjY3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZDGSbuuK;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wgjko6JT;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D842F606A31A
-	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 18:46:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D842F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78690606A31F
+	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 19:06:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78690606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZDGSbuuK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wgjko6JT
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab58f2d41so9822320eec.0
+        for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 11:06:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798310790; x=1829846790;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=eeBAFwGX1e0FcRGgopc5kLPztg36h5PbuwwBFi684Uk=;
-  b=ZDGSbuuKWgGaCwL/7h/iqhSsWsNUFNoV8UrSle8M1WvBuYW1hs4gHTUw
-   cE1Ekod9IuNBAAXif7EMzbt5Gfw88aBCuDGsRPy1Hizkt7NRi8L2XOqJ2
-   w+CnrdVU/S1UP+tLNnl6Q4fMwnkA4JR+Mb6/7bC9WrgZILYqGTFAy+bzm
-   8g9pCEtg03do1Yq0N/FUKGps3cup+ekTGXxGCA9hpWdXvr0hnjz4Qqmni
-   xejtnl5aaSS9metLSYkj/ODpO2ZD8ZRsOA/mH9By7loySsU7jWk61vZ89
-   kOpGOntY3pYaTSlX0zfcMAgGgWy/ILW8QbOW0R9me1AaO2BsZ205JXV1L
-   w==;
-X-CSE-ConnectionGUID: JDTb9WtGRtWU1RtTFREnog==
-X-CSE-MsgGUID: wSlc7uKeTz2PRrD1f4FKJg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7277447"
-X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
-   d="scan'208";a="7277447"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 26 Dec 2026 10:46:29 -0800
-X-CSE-ConnectionGUID: FSBeiE3VRbK7M8XLdgUbOg==
-X-CSE-MsgGUID: kWYa+60UQmG+oOo4FOMLwg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
-   d="scan'208";a="19781938"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 26 Dec 2026 10:46:28 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xhWmf-0000000033T-3AqL;
-	Sat, 26 Dec 2026 18:46:25 +0000
-Date: Sat, 26 Dec 2026 19:46:10 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>
-Subject: Re: [PATCH 5/5] media: ov2740: Convert to use v4l2-ml-sensor helpers
-Message-ID: <20261226193746.fOo8jiBt-lkp@intel.com>
-References: <20261226114140.45586-6-johannes.goede@oss.qualcomm.com>
+        d=gmail.com; s=20260707; t=1798311988; x=1798916788; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1dRC3QMunAU1k2w73AzVh/tBFFqb3DsG70w5f7t813g=;
+        b=Wgjko6JTObgROY3ploFgq/n2A/+6zmdUNmQvvNaunFdp7RQBAfg7mbKUrUYmc4FHTB
+         Ct1tRp/tk0IfInwN2HcUqfGwCcecOnzZgk6nZ1FnhDR9FihYLNxHhaZK8MRkcboVDEAg
+         U8dP+omUko3dFJAHGWDg91lyrLyUQUfmWckNSYLB84W2/qJ93PfrT/WFd0pI792B8c28
+         5e06fEzPiEGxV1LM9sNtC3T6/S95dYjhy0Tj63TUcw+XkyeWRi8GoTWJW2B3UYzbjlk1
+         mRvs5aC1f1cPW1NDekg4om74QVEIeohaF8bT/jvw5MbVPnfxHV/LQmvQzjlNxVCURKL/
+         tk2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798311988; x=1798916788;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1dRC3QMunAU1k2w73AzVh/tBFFqb3DsG70w5f7t813g=;
+        b=xnEf9w/wMjukA5e+8AplMKSBPisRl1CQk766GRDoOHVcadpKNtnR9xJCz0bmVq07Lc
+         TZ8ZZPn/e5K9YEl9bCs+hAL4rlVbYgce1RJln9g2q96jT8I7iJA+i2zPDyzvu7FYWBHi
+         ck9K+zW8/wnVaESSOdtkBMCfKoueM71exjvDJZTrEPbF1IbPPsoqCrdZoRdwC4r0k0qH
+         ZuOVNLmvx6tHP8bBSBGPXpdLdbrdPe1B8tGl4gYcpXRE+8chzKvKHemXVhsUdWOpBALY
+         myh65bvUJrFNY6PWyfLTJ9NX3eJ6zx/dVdZoK/Fj+cQhGtbab0buB4Tu2h+vC8nmrKw+
+         yiQA==
+X-Forwarded-Encrypted: i=1; AL+hErFtCgf9LytelvViCCxab1tcUwkjRZ1cuEi0aLPOujbFstXFggG2HOAKXorqePaVLTi2pLhrRvNurfY9MA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBxQvb85NHZkOkfllMB6dhvO35ZzrKFbUq76SKBNRug8uHH5/U
+	87jGlKMKf3tpW7h5UhoKZhIk2rJlhF0hj0ryUxEPmboognwsiOHaNb8q
+X-Gm-Gg: AZFdTZexXcnERTiXdBaU9nJBTjA8DJ0KKkHrfdXn17UWRx89ROD+Nb/oOlO6msCQ0tN
+	HnoOMTaNpWncdPgvt5TcDqOrt+QJzCj+h+xCLt9ggdSNc3/pUaoioIABzz+Of+mwc7CPtZB1Mzj
+	b0bCpUYTnoIOWKex0mzQ7f6ibFqUe3p4i9s9c4p8rbL1HgrzM0SetXaIRZGLtbwCub6hkwVibdN
+	Y+egZ2KyswHHeNmWVw6uWCOFD0t3nWUmL/41zotvuxvA1HBeezv58Nq9iRFtKFLuhKZx4PGONAm
+	d/eZQ0678Fvi0STWbAgkqXb7sKTMSbqwfMjosqWVjYa4zb+XcGhjUnmUj6QZxQhpfmldwOm6v/J
+	tkRCFhpaeqhIV+FljXqT8DuYpPiBN6ChNm+gOVAHsp9FjnJ2KDeRVrGxU9/t1ITkMaDvtLCBJr5
+	MCUFXEdZ8JpcNrLDzjiCjxNoq8xVy6GG5ABuLxXihCdqKYLL5LGsKO7gDI49PdWNce3Tk+x0tQO
+	lmzBw0wNFcl9UFLys0O+zzxl0Qq16yfxEYp7IjNXCX3zp34YIthGEchjfI9/31q+gILLgjVuhUc
+	utV3elTqgmcHG5GUNbL/OvxaXEtue+ZEQEdseNedOtc25/BCqkKO9suJRlcpkfljfHph
+X-Received: by 2002:a05:7300:fd13:b0:386:9b9c:ef1b with SMTP id 5a478bee46e88-38b181e8086mr24283760eec.3.1798311988370;
+        Sat, 26 Dec 2026 11:06:28 -0800 (PST)
+Received: from [127.0.1.1] ([121.125.115.175])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm19967224eec.9.2026.12.26.11.06.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 11:06:27 -0800 (PST)
+From: Gyeyoung Baek <gye976@gmail.com>
+Subject: [PATCH v2 0/7] drm/imagination: Fix and consolidate the VM bind
+ paths
+Date: Sun, 27 Dec 2026 04:05:35 +0900
+Message-Id: <20261227-pvr-vm-bind-v3-prep-v2-0-fb534da51a76@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -85,95 +92,128 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261226114140.45586-6-johannes.goede@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAQMGsC/32Oyw6CMBBFf4V07SgtBsSV/2FY9DHAGFtIiw2G8
+ O9SjFt3c27unNyFBfSEgV2zhXmMFGhwG4hDxnQvXYdAZmMmclFywWsYo4doQZEzEAsYPY6gqlK
+ ZtuJlwQ3bPrewpXm33psvh5d6oJ6SKjWUDAjKS6f7FBlvwVLQp98BDucpFXsK0+Df+77Ik/D/l
+ Mghh1YLec7ztsZLceuspOdRD5Y167p+AMLt+CXxAAAA
+X-Change-ID: 20261219-pvr-vm-bind-v3-prep-b76bdf71631d
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+ Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Matt Coster <opensource@mtcoster.net>, 
+ Sarah Walker <sarah.walker@imgtec.com>, 
+ Donald Robson <donald.robson@imgtec.com>, Sumit Semwal <sumits@kernel.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Brendan King <Brendan.King@imgtec.com>
+Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, Ryan Brue <ryanbrue.dev@gmail.com>, 
+ Sashiko <sashiko-bot@kernel.org>, Gyeyoung Baek <gye976@gmail.com>, 
+ Jiwoo Kim <arpe1618@gmail.com>
+X-Mailer: b4 0.15.1
 
-Hi Hans,
+This series prepares for asynchronous VM_BIND. However, it fixes bugs
+that exist in the driver today, so it stands on its own and can be
+reviewed and merged independently.
 
-kernel test robot noticed the following build warnings:
+The current bind paths do not separate allocation, application and
+release; the three are mixed together. This causes the following
+problems:
 
-[auto build test WARNING on 36a892d0dc65d9e8720dba821643dd267079a54e]
+- Bugs:
+  - pvr_vm_unmap_all() endless loop (hang): it allocates on a path that
+    cannot fail, so an allocation failure makes the unmap fail. The same
+    VA is then found again, and the loop never terminates.
+  - Three UAFs: a page table sync outside the lock, an MMU flush after
+    release, and a VA unlink before the flush. In the last two, the GPU
+    can reach freed pages through its TLB.
+  - Others: a missing flush for maps that overwrite existing mappings,
+    and an unlocked GPUVA list update when a map fails.
+- No asynchronous VM_BIND: its upcoming run_job() is in the fence
+  signalling path, so it cannot allocate, release or take a dma_resv,
+  but the current apply stage is mixed with all of these.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Hans-de-Goede/v4l2-Add-v4l2-mode-list-sensor-helper/20261226-124136
-base:   36a892d0dc65d9e8720dba821643dd267079a54e
-patch link:    https://lore.kernel.org/r/20261226114140.45586-6-johannes.goede%40oss.qualcomm.com
-patch subject: [PATCH 5/5] media: ov2740: Convert to use v4l2-ml-sensor helpers
-config: csky-randconfig-2001-20261226 (https://download.01.org/0day-ci/archive/20261226/20261226193746.fOo8jiBt-lkp@intel.com/config)
-compiler: csky-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226193746.fOo8jiBt-lkp@intel.com/reproduce)
+This series moves allocation to the front and release to the end,
+leaving only the application itself in the apply stage:
+- init: does all the allocation up front.
+- apply: updates the page tables, syncs them and flushes the MMU if
+  needed.
+- fini: only releases, after the flush.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261226193746.fOo8jiBt-lkp@intel.com/
+Patches 1-6 separate the mixed parts on each path, fixing the bugs
+above, and patch 7 makes every path share these three stages.
 
-All warnings (new ones prefixed by >>):
+- Patch 1 separates the sync and the flush from the release and moves
+  them under the lock. (two UAFs)
+- Patches 2-3 switch the GPUVM to immediate mode, so that map and unmap
+  no longer take a dma_resv. This also fixes the unlocked GPUVA list
+  update. (taken from [1], which this series supersedes)
+- Patch 4 defers unlinking removed VAs until after the flush (UAF), and
+  flushes maps that overwrite existing mappings right away as well.
+- Patch 5 splits MMU op context init and fini from allocation.
+  (no functional change)
+- Patch 6 turns pvr_vm_unmap_all() into a single op that does not
+  allocate. (endless loop; supersedes [2])
+- Patch 7 consolidates every bind path into the three stages.
+  The only userspace-visible change: VM_UNMAP returns -EINVAL instead
+  of -ENOENT for an invalid address or size.
 
->> drivers/media/v4l2-core/v4l2-ml-sensor.c:815:12: warning: 'v4l2_ml_sensor_power_down' defined but not used [-Wunused-function]
-     815 | static int v4l2_ml_sensor_power_down(struct device *dev)
-         |            ^~~~~~~~~~~~~~~~~~~~~~~~~
->> drivers/media/v4l2-core/v4l2-ml-sensor.c:776:12: warning: 'v4l2_ml_sensor_power_up' defined but not used [-Wunused-function]
-     776 | static int v4l2_ml_sensor_power_up(struct device *dev)
-         |            ^~~~~~~~~~~~~~~~~~~~~~~
+The VM_BIND ioctl, the asynchronous mode and sparse mappings will be
+sent separately on top.
 
+[1] https://lore.kernel.org/r/20261011-pvr-gpuvm-immediate-v2-0-744ddc6644c3@gmail.com
+[2] https://lore.kernel.org/r/20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com
 
-vim +/v4l2_ml_sensor_power_down +815 drivers/media/v4l2-core/v4l2-ml-sensor.c
+---
+Changes in v2:
+- Patch 1: Move the sync and the flush after the dma_resv unlock.
+  Waiting with it held could deadlock with the IRQ thread. (Sashiko)
+- Patch 2: Drop a redundant deferred cleanup call, as
+  pvr_vm_unmap_all() already does it. No functional change, so Luigi's
+  Reviewed-by is kept.
+- Patch 4: Flush only if a VA was actually removed. VM_UNMAP on a range
+  with no mapping and unmap_all on an empty VM no longer flush.
+  (Ryan, Sashiko)
+- Patch 7:
+  - Keep the op on the caller's stack instead of allocating it. Unmaps
+    could fail at the memcg limit. (Sashiko)
+  - Flush the MMU once per batch instead of once per op. (Sashiko)
+  - Do not claim that apply meets all the rules of the signalling path:
+    a failed flush leads to a GPU reset. (Sashiko)
+  - Fix the pvr_vm_bind_ops_fini() doc and drop an unused include.
+    (Sashiko)
+  - Rename pvr_vm_bind() to pvr_vm_bind_ops_run() and make it static.
+    Rename the create stage to init.
+- Add Ryan's Tested-by to patches 1-6. Patch 7 does not carry it, as
+  its code changed substantially since the tested v1.
+- Link to v1: https://patch.msgid.link/20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com
 
-e0f1aae1f86d448 Hans de Goede 2026-12-26  775  
-e0f1aae1f86d448 Hans de Goede 2026-12-26 @776  static int v4l2_ml_sensor_power_up(struct device *dev)
-e0f1aae1f86d448 Hans de Goede 2026-12-26  777  {
-e0f1aae1f86d448 Hans de Goede 2026-12-26  778  	struct v4l2_subdev *sd = dev_get_drvdata(dev);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  779  	struct v4l2_ml_sensor_data *mls = v4l2_ml_sensor_from_sd(sd);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  780  	const struct v4l2_ml_sensor_desc *desc = mls->desc;
-e0f1aae1f86d448 Hans de Goede 2026-12-26  781  	int ret;
-e0f1aae1f86d448 Hans de Goede 2026-12-26  782  
-e0f1aae1f86d448 Hans de Goede 2026-12-26  783  	ret = clk_prepare_enable(mls->clk);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  784  	if (ret < 0) {
-e0f1aae1f86d448 Hans de Goede 2026-12-26  785  		dev_err(dev, "error enabling clock: %d\n", ret);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  786  		return ret;
-e0f1aae1f86d448 Hans de Goede 2026-12-26  787  	}
-e0f1aae1f86d448 Hans de Goede 2026-12-26  788  
-e0f1aae1f86d448 Hans de Goede 2026-12-26  789  	ret = regulator_bulk_enable(desc->supply_names_count, mls->supplies);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  790  	if (ret < 0) {
-e0f1aae1f86d448 Hans de Goede 2026-12-26  791  		dev_err(dev, "failed to enable regulators: %d", ret);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  792  		clk_disable_unprepare(mls->clk);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  793  		return ret;
-e0f1aae1f86d448 Hans de Goede 2026-12-26  794  	}
-e0f1aae1f86d448 Hans de Goede 2026-12-26  795  
-e0f1aae1f86d448 Hans de Goede 2026-12-26  796  	fsleep(desc->pre_poweron_delay_us);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  797  
-e0f1aae1f86d448 Hans de Goede 2026-12-26  798  	if (!(desc->flags & V4L2_ML_SENSOR_FL_SET_POWERDOWN_AFTER_RESET)) {
-e0f1aae1f86d448 Hans de Goede 2026-12-26  799  		gpiod_set_value_cansleep(mls->powerdown, 0);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  800  		fsleep(desc->powerdown_reset_delay_us);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  801  	}
-e0f1aae1f86d448 Hans de Goede 2026-12-26  802  
-e0f1aae1f86d448 Hans de Goede 2026-12-26  803  	gpiod_set_value_cansleep(mls->reset, 0);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  804  
-e0f1aae1f86d448 Hans de Goede 2026-12-26  805  	if (desc->flags & V4L2_ML_SENSOR_FL_SET_POWERDOWN_AFTER_RESET) {
-e0f1aae1f86d448 Hans de Goede 2026-12-26  806  		fsleep(desc->powerdown_reset_delay_us);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  807  		gpiod_set_value_cansleep(mls->powerdown, 0);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  808  	}
-e0f1aae1f86d448 Hans de Goede 2026-12-26  809  
-e0f1aae1f86d448 Hans de Goede 2026-12-26  810  	fsleep(desc->poweron_delay_us);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  811  
-e0f1aae1f86d448 Hans de Goede 2026-12-26  812  	return 0;
-e0f1aae1f86d448 Hans de Goede 2026-12-26  813  }
-e0f1aae1f86d448 Hans de Goede 2026-12-26  814  
-e0f1aae1f86d448 Hans de Goede 2026-12-26 @815  static int v4l2_ml_sensor_power_down(struct device *dev)
-e0f1aae1f86d448 Hans de Goede 2026-12-26  816  {
-e0f1aae1f86d448 Hans de Goede 2026-12-26  817  	struct v4l2_subdev *sd = dev_get_drvdata(dev);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  818  	struct v4l2_ml_sensor_data *mls = v4l2_ml_sensor_from_sd(sd);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  819  
-e0f1aae1f86d448 Hans de Goede 2026-12-26  820  	gpiod_set_value_cansleep(mls->reset, 1);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  821  	gpiod_set_value_cansleep(mls->powerdown, 1);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  822  	regulator_bulk_disable(mls->desc->supply_names_count, mls->supplies);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  823  	clk_disable_unprepare(mls->clk);
-e0f1aae1f86d448 Hans de Goede 2026-12-26  824  
-e0f1aae1f86d448 Hans de Goede 2026-12-26  825  	return 0;
-e0f1aae1f86d448 Hans de Goede 2026-12-26  826  }
-e0f1aae1f86d448 Hans de Goede 2026-12-26  827  
+---
+Gyeyoung Baek (7):
+      drm/imagination: Sync and flush the MMU before releasing bind resources
+      drm/imagination: Switch the GPUVM to immediate mode
+      drm/imagination: Stop locking reservations around map and unmap
+      drm/imagination: Fix UAF of GEMs freed before the MMU flush
+      drm/imagination: Split MMU op context init and fini from allocation
+      drm/imagination: Fix pvr_vm_unmap_all() hang on unmap failure
+      drm/imagination: Consolidate map and unmap into one bind path
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+ drivers/gpu/drm/imagination/pvr_fw_meta.c  |   6 +-
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c |   6 +-
+ drivers/gpu/drm/imagination/pvr_mmu.c      | 165 +++-------
+ drivers/gpu/drm/imagination/pvr_mmu.h      | 123 +++++++-
+ drivers/gpu/drm/imagination/pvr_vm.c       | 466 +++++++++++++++++------------
+ drivers/gpu/drm/imagination/pvr_vm.h       |   3 -
+ 6 files changed, 438 insertions(+), 331 deletions(-)
+---
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+change-id: 20261219-pvr-vm-bind-v3-prep-b76bdf71631d
+
+Best regards,
+--  
+Gyeyoung Baek <gye976@gmail.com>
+
