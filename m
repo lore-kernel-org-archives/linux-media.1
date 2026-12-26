@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798314870;
-	b=U74ujfSe8bap+Zc7MuwEoDZvgou7x8CGfagzjZSUi/+Qbjh+/wiZQtA9WtIFYB63tubd
-	 uHUB973xXHHhxAP0iT1xWeYqmGnLKq2uaK2pGQeUsTZj/hVpO9sYmvp9aHDEhJ2BObYkr
-	 AIb4IiTnb/tQn4Xhx4qiAZC63mrWuwdz2NN4Xhx1ECBffr+W59e/tUaRkNiDrM/sALKi6
-	 FStisNieaFz9fTLhnN8oZ/MRjlgUj/G2g/cHVKS+nic3k61FsaK3/GlNsJ55IQik6MPY5
-	 EQvgP0h0Au++ONRSn/tvZRQWEjD6I0XT9QsCewXPZc/Bk3+M3lEIj65ynNPKWHWMulg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798314870;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/ph/3rXvdajJ7L8wBaGmOq/WwtiW7tlVeNk57ia5Bd0=;
-	b=BxyW/xuLz2afhmgvph/Q0YHwp5t3zz8A4wwOn0sa2WJvf7dmb1qHJP2gD34v8gpU4M3s
-	 sciTLuWqbxApBZWhCzL4LAVRbUahQovYLHaiaJsn7yrliXnOxa2W/bDPIvK+1EXPSQxB1
-	 gyRye5QtSYpwbAHK2c5aN+ZsU/muS43PQO5CwZa4D8rn9aFQprs6By/fKtf3mCdfud+5V
-	 fZyYMAoc6zIlyq1xbvsauothbk33r00QEXFmILIoXey9uukqSFveAzPZAaWBZHNTemL6A
-	 o+aTpdIkRn6LiAzvOgr5MtAOvsxESMWq3TQGK/0To7sOO5shURwj7OH3rhgVumHzcLA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mKFXsw3W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798316906;
+	b=e56KnNTmPBqRRy24BNxoxuSUamTBO5wSRavXjtMIq8DpkEh2Q5LcTs4ackXoqzB1gy1l
+	 QQwbbs/wELHVZwnG84EzsuvhC4SpOiCKyzfl2LnM/Wu0VoWviDUZsOxTvbaJa9pYdqO9S
+	 /6TVXUxJ+dW+s8gsg3DpGodtQLWXv5tTALVjc8hpmFmQa2X5c/+18ixKbE39c5hcTnfsK
+	 GzgRjKqtuSmbpJ6MxjCqh5rRS86glu0Q8xyoAwbN8Zwwr/lUiqssn2ujRKeistfYqahY/
+	 4sXAKqRWbuUmrGyWSYsnp+spBZRvJy+KqqvBXnhxuRG2LWHn4CYivgHfHsIxgtyswvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798316906;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ALRJBHJqalQmOQdgLEr+mT+oXnoTaUItJFoBraA90dY=;
+	b=G023rMeWeSavDu0hn1U1CgtM35UF0k47yxd84wogoofLk9e9MRy5uafZiX1ChY3Lxdd9
+	 CwagiOh30DXufDj2sBtrh0ApqSs53Iz45VpkmowDOsYoO5juHklujdtkpaoqneqZHvX1p
+	 S8aLI1yNd+RrciUbHcKeBwHaHWVh9H7SE7jc78dKFh2gvhCfsmVHZ+ifoUxvkaoBbnceR
+	 HKgyANBIDQ6i4XwqTeCrAvLmSn4/NqCKeCxvrdioNdK5sX5g4UbqNFCl9yi418ZdRjjMa
+	 1RkOcOZ46FWl7aLAp06RlqJqXOIZc6ixL4DY+jiZtNAus0Z7r12blZgejcZJFpjq/Fw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="FLfv//br";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CevN4wCC;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90258606A31A
-	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 19:54:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90258606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27F19606A321
+	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 20:28:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27F19606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mKFXsw3W
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdbac6d6ebso272715e9.1
-        for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 11:54:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798314868; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qCq8LzF4IY7jbRaKCcv7CAkce7s4wUOq3LNlhiub5iRi2mNRNFqIZGfH8pu/n7aoY8
-         TFktgcsR55dhs3XBGlugI+cdGtEhSpDaxUQgUu4QpO+/OJhOSYoF6i5C6wk2iFxRCnsQ
-         yeqw/7aOUO8xCHUNVvj3xQSbQgio4lnzd3vIC3fRtqqAeAOqTraPTIWs/UYFmYqxnZAL
-         7xx/eLM+R9BkI+naLM4P2Q11ZRK8x3nwJz/73rbHrMHHV8aGGUdWIJZTiACm6LsSxvQc
-         9/90b+JEIFBLhU4yR/r+IdhEZD8Nyk2dlW13kLA4MUFwZvusRqtdnJu8SVrZRW1tI9N3
-         xH0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/ph/3rXvdajJ7L8wBaGmOq/WwtiW7tlVeNk57ia5Bd0=;
-        fh=Cz5/9AkLBhpexzUxuaofTiYhXIrZDJ6TH16oXbiYJtE=;
-        b=oLx5pvwIB1+XNHV2Bo28VC1WFjvFI2YNl9EMR3duwivHD4iD21HPjnOaz04RfrTiv3
-         4L3Z4vDlkuelOPvAWYfN/B1MwxVaBxqQotAbq8X+Aul6mKiIQmlfn5ZIL/xAXP/p1lYW
-         Yi+XjBweiWtnrmm85YIobWPDwzaaaWxf5thNwj5MLTUcQpsi0PkJoiy4jXFwetVFqQPK
-         HbBmf9wd6zGDDHCkBCtuS0kGl58p+N7VVDs9hM0PAQkfl2MRgMa8HkjuRXYKjBe1zxQ2
-         T9ofTd4C3Pmnxu2Jx4LcNCU1Y3jKamfOegrkT1kFf28O74rB0N7io/0jyIXzhfn+KrGt
-         SBxg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FLfv//br;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CevN4wCC
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQGuBHY1926358
+	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 20:28:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ALRJBHJqalQmOQdgLEr+mT+oXnoTaUItJFoBraA90dY=; b=FLfv//bru2jbcjWP
+	flr+xn78GTVhT1Cfl1gUZUNnlhTSbsjgmh4zN4Mad6jkeEwZCcAzcbn0aY4T1LfV
+	KlXf6oIBkt6YZc4KAsVVYNF41GH5rNPwrRYo2NvB8Lh6sOYJujnxZaeKbSqYsATj
+	5OZNg43NITzV7VdtD1SM0GKDs8SJ0OA2munmpT4PG6apl2oyyGYb0OCs2bMM8CEH
+	Iy3GwuC8Q65s1ujKWeFMl9fBacAnuCTEkUfYx+tPv7pTp/yhG684AokULCXBsitQ
+	lheFltZpDlH0b5cehiwIlhyKd3kg0mzjQVd34uPhW/jhljqW63uaCHkNv1MdgZVr
+	ajfwLA==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5t0s93w-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 20:28:24 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-560292e4c75so10336941cf.3
+        for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 12:28:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798314868; x=1798919668; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/ph/3rXvdajJ7L8wBaGmOq/WwtiW7tlVeNk57ia5Bd0=;
-        b=mKFXsw3W+8TbySDl8krqjI3Nf+MgXxZDHyACNLYfNVJIY5S5UDN4gW+mJaJZ2F7/Pu
-         vfazfRjWqCrVqdav0QO8L/Sfycqh46A6temPoqRhOqDWPAs4TEpabgwEuqVNiPq3lnqI
-         iZi4t2gR01QM3OwKWmkllfdr79FHFZg13MUHU1ow6kmcd9diwTTZ3zMqxta/KKJuudQL
-         U6yUCnTSqmIhnuhpu+drv1t+Bp+WGpVZfN6Sctmw8q+xVCkBSBsx5YCU9FCDAX6myrY8
-         RPyIuAt3ip3MAWJ2LB83HBHjsHLS/Z7nnffv6sOF+Zd1YaA+7ZU3TRQpvGzFkXHWcR+o
-         3oMQ==
+        d=oss.qualcomm.com; s=google; t=1798316903; x=1798921703; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ALRJBHJqalQmOQdgLEr+mT+oXnoTaUItJFoBraA90dY=;
+        b=CevN4wCC8FiyillGtbl4DO8ru9484t4qR21s33b/xXZv8SLKQ88wxpDJZ9fqvUs/yW
+         DqgjCOFXrQ3BHLo9/142XC5J2YfiFbVwVH1LHoRvfXMfGlzMVnphVC2Ge7PI7fBeFQbB
+         r+ZJo6i2VIPlUXU4MQoXGevLnscEWtC0CypJBXA0lK3JaiTiy7Jl6Aq2DNvn92Ehsh8M
+         VWyvJuyo0GzLcCc7QLZN3zmVyItZ+uc1wbABQzjGrCeXCbLUbJpx4IRAAjdwwJghc0bV
+         wZP9h2RY6RzhmCYx6dOMjPihJCu9v3+Y5/HhabFfkKxaoRj4n84SiN90+e7fgcmZWZT3
+         bgDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798314868; x=1798919668;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/ph/3rXvdajJ7L8wBaGmOq/WwtiW7tlVeNk57ia5Bd0=;
-        b=BNfINTEcKyspQ4Iq/2rGjX8Nzwc2KhNw328IFPYkNXVmtoy+4xTqVvFzoHIPCBxgLv
-         L456d0uE6GsHKFtRUcZRjZFjhllGrirEXbPW/l770UZ6X7mme042duliLklOg8+I+3Gd
-         bSsAIMtidRdQa1iN2FPVf3AG9+k+JvWzu3pvr62GSioG4l//Atk3XVfBwBVT6o5sq8ON
-         BOmNLwyEJYGUa0aQ66mUQX9CDZy8ZCIOZKlnAX/OgTLJyqxnEKe24Aqs2zSGM11OYasj
-         iUOsG29Ta3r2QuprDPzU5RV7efrxe4rT5QST9O9X9kCTlzjmiWQWDC11gnBZG/rwwqJd
-         2NMQ==
-X-Forwarded-Encrypted: i=1; AL+hErEWYiRKO9ipVQP1aTgGB4GP6XICx7L0dK7nYQENU0t77cb0nH7PUNgA2jQhddbG76RZLiuCjPgoMt4i0w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9qghZTX45LyDs3eRK55grwSqGym4jO99LerqPLkpniIiXy+U2
-	J6vmYp3TO1R2wDkbLRcQT5HBesbjvDX8vrxd5PqsbZ29DlvHpwckXPgbSVMQZXlBC3Om5GjK2gr
-	0P4EH5bGT8Vf7MnYJVoM4nkc2gVtUFlg45COVGPp2
-X-Gm-Gg: AZFdTZdQjo4zuXXkJzuLOs5dkg1DyVe3PXqj5hKUbBKw0d6BO8yLnPUY3Rd4QUUAEbP
-	9fKGafPjUOw2SgJq8DO2uiOS/H4x6uh+o6eS5lpX8k2+R9GHCn1F+oIcIAsUC0zTizuTYi90tji
-	JVDEFEgmGqYGB0+ydg1JagfklWeQbKlQE7Z77cE0SR3Hv5ewzXt1umaIvaS2QQ+YlFMRKijo3Xd
-	adMrbelhx3ebbP8Ee8Q1/VNydtTkoSxuf+aEhtIWAIku2Ia/TL2sgYPI17QYC6H+hSVse2/cJcm
-	ZlNFKZQG4BIpBqOiLDVN141gR96sUrP2TFMcA5B0Sgudd1G4f6NBEu3G2+RdTPOqMA/IpXyuD7q
-	81W+nWP/QNAdvPGdRjS/Po0dUSFzYMQhMLmsrYfhjGgzHtaL9d3F0EMpzCegw2T456yA8jE1mGX
-	Oa2fbFA3Uz9+x+Jg==
-X-Received: by 2002:a05:600c:848e:b0:4bd:cb68:e1fe with SMTP id
- 5b1f17b1804b1-4bdcdf7633emr3318225e9.12.1798314867567; Sat, 26 Dec 2026
- 11:54:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798316903; x=1798921703;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ALRJBHJqalQmOQdgLEr+mT+oXnoTaUItJFoBraA90dY=;
+        b=UOOgFSm/xrR7bKZJ+ItmQ02AZgZx1/H4PPU4IOgDc6Znd19B1qr941XyN4SGsWvUjH
+         sq7rard+b2knHb3P8T+kdYCAal2xr7sXezlzdy7ah57VV9ZMlSiueCmHXivDoglpJwlv
+         nLvfn1aIgA1zuVE0Pj/4bRIiITXEEuWc/6Gxi2pnKC7YogqOFFqY9lWFPxKTHDCbWTpu
+         jrL/t4nbbrJzGkk3O3BXWYWmsc6LW7BvFkliqN9UBpkG+N//gIISOjKCJhFnvHAc+q49
+         HFnFmZ2+RNAyoxZhVCCw+QAxOnbE6sZ4rUuW8cwCiz/3kmjgeS7md+GiaeO5ieu4M+kk
+         Uj5w==
+X-Forwarded-Encrypted: i=1; AL+hErFUMHSyjLF3/WRgNg4IPMByZflHBHs9w5kIYuSIzh5ea0gpnC2NzFMBRu1pa2A+Q2A2Fu78V6tD2NL3DQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFR3pC0dryVrN22OJhpNla6mp0R1hp2CJz1uTW3jnB1Zden/zrN
+	v3f3km2yt7lcoJ/fSh+f3Ru8IaVjaLqfN0Zj1Z3HRtkJOhtwEDbIRUq7iZz8z6C/Z5LaupRZhCh
+	Tg0/Q3yam3TjZtKWH4APal5vUcMiAJROkMyyyuzzqqPw+f08lo+3rgbCtbbkr1Frj6Q==
+X-Gm-Gg: AZFdTZdSJi9COw5vTp8Wa7bkWYy2eJe9uCyQ/rljNtBCp5GQBnMw7WV/Sjsgrd6gQNC
+	WrMS/z4yP3U55NXOgWtWdOpRTxjGvAsS8ocgyC5OOCa2npTudpKSv3B5fZ2tdydOI84Jm1lreMR
+	csUrKJ3Bze4v4DqrVoBISZ9MC7w6gL7B3WrshyYM6JwulLjCq2puudRpfKEYASpfjPDvv6BtpR3
+	A9wn0VGy76SFzxJmCQVMF6ppP8kCLIEQpyrDz2juqihLQyigUA2l+MF+9gco9Goj2mK5wdKKcQU
+	nD4J/Kc1+gT5EW5h43EAE9j+odJs51FIYGltUqm+J4VOx0Z2swdo4YNlADh0yBdtjbcWBRdXJeK
+	ULplL2uP3HUosb4RqHw17AO8l2Hi1NRu4cv/arfKQpaNEOyoLxICuKSXpDPE6i3UB6Sib4rr9Yy
+	gCUxyWwOTfjDyqhG5GMbMib/427BZsZExpDGBiE2UHwEF4N9T6d6QnSMQi81JdWptkjrF+ps2IH
+	GFXfGW9wtfGbsfDd/kxsY1/VhBPjgfTd8xjG/gUR/ml2KmGQAnOPg==
+X-Received: by 2002:a05:622b:303:b0:55c:bc0:63cc with SMTP id d75a77b69052e-5608f3bcce0mr270547251cf.6.1798316902827;
+        Sat, 26 Dec 2026 12:28:22 -0800 (PST)
+X-Received: by 2002:a05:622b:303:b0:55c:bc0:63cc with SMTP id d75a77b69052e-5608f3bcce0mr270546641cf.6.1798316901930;
+        Sat, 26 Dec 2026 12:28:21 -0800 (PST)
+Received: from ?IPV6:2001:1c00:c1f:2c00:fa97:33f5:8404:56d6? (2001-1c00-0c1f-2c00-fa97-33f5-8404-56d6.cable.dynamic.v6.ziggo.nl. [2001:1c00:c1f:2c00:fa97:33f5:8404:56d6])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f2916sm623803966b.34.2026.12.26.12.28.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 26 Dec 2026 12:28:20 -0800 (PST)
+Message-ID: <1cec0ad1-db97-4a86-bace-82edd9031608@oss.qualcomm.com>
+Date: Sat, 26 Dec 2026 21:28:19 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -105,41 +115,1143 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261226191906.37326-1-aaron.ilift@gmail.com> <20261226191906.37326-3-aaron.ilift@gmail.com>
-In-Reply-To: <20261226191906.37326-3-aaron.ilift@gmail.com>
-From: "T.J. Mercier" <tjmercier@google.com>
-Date: Sat, 26 Dec 2026 11:54:14 -0800
-X-Gm-Features: Aa3M54qeNjbKME7iR0XADQKf2auhfSn_bgdHTJJjiL5nBXX4q9rshjw7I7wE06s
-Message-ID: <CABdmKX3jzS8Pi=WYmiJTG+jKoSzEPw9P=9qfu_DuAuGCu1Jb5w@mail.gmail.com>
-Subject: Re: [PATCH bpf v2 2/2] selftests/bpf: Test a retry in the dmabuf iterator
-To: Aaron Lloyd <aaron.ilift@gmail.com>
-Cc: Yonghong Song <yonghong.song@linux.dev>, Alexei Starovoitov <ast@kernel.org>, 
-	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Sumit Semwal <sumits@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, 
-	Qiliang Yuan <odys.yuan@gmail.com>, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	Aaron Lloyd <aaron@iterationlab.io>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] media: i2c: Add SK Hynix Hi-1337 image sensor driver
+To: nacht@dxdmail.cc, Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Venkat Yadlapati <venkat.yadlapati@yahoo.com>, linux-media@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
+ <20261226-hi1337-v1-2-0304832682ab@dxdmail.cc>
+From: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Content-Language: en-US, nl
+In-Reply-To: <20261226-hi1337-v1-2-0304832682ab@dxdmail.cc>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=T/8Z3PKQ c=1 sm=1 tr=0 ts=6b302368 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=QyXUC8HyAAAA:8 a=RaBr-K2kIdleFy1mXg8A:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA4MSBTYWx0ZWRfX9NOHZnuSV61a
+ Wwu7OzwNvUcCtgZ7t+KL/UX+nRxdvJ5PS7n6kcyvSG1IVToE/7t/hUc2O+5mGv2V+oybAXjrYgO
+ sr2p67zOrIv/40u6apQwBEnk/iY2L3apGkVutx53OdKsARyFQ/0g6Xl4bH1IHpvb2KoOXAq5UTv
+ RKPEni7dUBqg09J6Mq485WbXpUygD9e1BAo7QQ7k1QluQ2UTrzjS8A91n+WnVUzoQW9XDreqlvc
+ Yry6AaQe0xExK+ikIRUwmDHPtZ59thJL9sn/myhDoyrjXe5z0kYBHczynbPRZyjiejMJVL/iBtx
+ BudHy41N5y084HkHCWYgQG6vfqD5HPIMt+8JxOx4WE0b+uFsHnbt2+nReagjde6Rjw6KFiciynO
+ P4hBjq9H+thiY1ln7lUnJeMuqscq7sVHB2CgoX8mCbx4LJIFZhsLSrLOJf+wHZKyH0l253vboWZ
+ JTi+BmDxEtInqDRpYSw==
+X-Proofpoint-GUID: 7VF_3L8ictowuCC1N1w6pIvDBrXe_Wqz
+X-Proofpoint-ORIG-GUID: 7VF_3L8ictowuCC1N1w6pIvDBrXe_Wqz
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA4MSBTYWx0ZWRfX9cbZ7Ljku9u2
+ nyAPCH6S4rBH4d2Eg7zCb/VcyFZrlxKxKSR4CmmLjo/cgDPV+0QzzxcZ3NOYim6Msn4NnqLnVeC
+ AWBZ2M8n6H1f5feAD9xma4JTR1PKrss=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-26_04,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 adultscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1015 malwarescore=0 phishscore=0 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260081
 
-On Sat, Dec 26, 2026 at 11:19=E2=80=AFAM Aaron Lloyd <aaron.ilift@gmail.com=
-> wrote:
->
-> From: Aaron Lloyd <aaron@iterationlab.io>
->
-> Ask for one retry of the first buffer, read to the end and check that the
-> program ran for all test buffers. Then check that the next read() doesn't
-> run it again. Without the fix, the iterator starts over from the first
-> buffer:
->
->   subtest_dmabuf_iter_check_retry:FAIL:runs after the end unexpected
->       runs after the end: actual 5 !=3D expected 3
->   #135/5   dmabuf_iter/retry:FAIL
->
-> Signed-off-by: Aaron Lloyd <aaron@iterationlab.io>
+Hi Nizat,
 
-Reviewed-by: T.J. Mercier <tjmercier@google.com>
+On 26-Dec-26 11:39, Nizat Mikayilli via B4 Relay wrote:
+> From: Nizat Mikayilli <nacht@dxdmail.cc>
+> 
+> Add a driver for the SK Hynix Hi-1337, a 13 MP image sensor. The Samsung
+> Galaxy Tab S9 uses it for its front and rear cameras.
+> 
+> The driver supports one mode, 4000x3000 RAW10 at 30 fps over four data
+> lanes.
+> 
+> The register values are from cam_eeprom/hi1337_otp.h in Samsung's
+> GPL-2.0-only kernel source for the SM-X710. Samsung uses this table to
+> read the OTP memory of the front sensor. The power sequence and the
+> control limits are from the camera configuration files on the tablet.
+> The chip ID register, the stop sequence and the maximum frame length are
+> from hi847.c.
+> 
+> Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
+
+Thank you for your work on this.
+
+Recently we have been seeing a lot of new sensor driver submissions
+from the community (which is good) but there is a lot of boiler-plate
+code copied from one driver to the next. Sometimes including known, never
+fixed bugs.
+
+The amount of boiler-plate code in this driver is not that bad and from
+a quick glance it seems to mostly adopt all newest practice and not use
+some deprecated APIs as we often see with new sensor drivers.
+
+But still IMHO it would be good if you can rebase this on to of
+the new (very fresh, just posted hours ago) v4l2 mode-list based sensor
+driver helpers (a single mode also counts as a mode-list):
+
+https://lore.kernel.org/linux-media/20261226114140.45586-1-johannes.goede@oss.qualcomm.com/
+
+Note this is just v1 and still under review, but I'm hopefully that
+Sakari will like the concept and that we can get this reviewed and
+merged soon which should help us with merging new drivers like this
+because:
+
+a) There is a long-standing rework of some of the camera sensor APIs, to
+something called the "Common Raw Sensor model" and I know that Sakari is
+a bit hesitant to merge new sensor drivers since these than later need to be
+re-worked to support this new model. Using the new v4l2-ml-sensor framework
+means we only need to do this rework there once and then all drivers using
+this will automatically support the new sensor model:
+
+https://lore.kernel.org/linux-media/20261207124606.304453-1-sakari.ailus@linux.intel.com/
+
+b) This will make reviewing new drivers like yours a lot easier, a lot of
+the problems are often in the boiler-plate code (*). Using the framework
+allows easier review and focussing on actual sensor specific problems like
+if the exposure / gain controls have the correct range and granularity.
+
+So despite the merging of the v4l2-ml-sensor helpers not being a done
+deal yet, I hope you can give converting your driver on top a try.
+
+Converting your driver may also provide valuable feedback for shortcomings
+in the v4l2-ml-sensor helpers/framework.
+
+Regards,
+
+Hans
+
+
+*) Note I did not do a detailed review of the boiler-plate code in your
+driver and I'm not claiming there are actually any issues there.
+
+
+
+
+> ---
+>  MAINTAINERS                |   1 +
+>  drivers/media/i2c/Kconfig  |  10 +
+>  drivers/media/i2c/Makefile |   1 +
+>  drivers/media/i2c/hi1337.c | 963 +++++++++++++++++++++++++++++++++++++++++++++
+>  4 files changed, 975 insertions(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 906af05a3e9a..d75764c82a13 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -12445,6 +12445,7 @@ HYNIX HI1337 SENSOR DRIVER
+>  M:	Nizat Mikayilli <nacht@dxdmail.cc>
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/media/i2c/hynix,hi1337.yaml
+> +F:	drivers/media/i2c/hi1337.c
+>  
+>  HYNIX HI556 SENSOR DRIVER
+>  M:	Sakari Ailus <sakari.ailus@linux.intel.com>
+> diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
+> index 25fca08fcaab..eb32272a67ec 100644
+> --- a/drivers/media/i2c/Kconfig
+> +++ b/drivers/media/i2c/Kconfig
+> @@ -110,6 +110,16 @@ config VIDEO_GC2145
+>  	  To compile this driver as a module, choose M here: the
+>  	  module will be called gc2145.
+>  
+> +config VIDEO_HI1337
+> +	tristate "SK Hynix Hi-1337 sensor support"
+> +	select V4L2_CCI_I2C
+> +	help
+> +	  This is a Video4Linux2 sensor driver for the SK Hynix
+> +	  Hi-1337 camera.
+> +
+> +	  To compile this driver as a module, choose M here: the
+> +	  module will be called hi1337.
+> +
+>  config VIDEO_HI556
+>  	tristate "Hynix Hi-556 sensor support"
+>  	help
+> diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
+> index 338b67feb189..d4db63962610 100644
+> --- a/drivers/media/i2c/Makefile
+> +++ b/drivers/media/i2c/Makefile
+> @@ -42,6 +42,7 @@ obj-$(CONFIG_VIDEO_GC0310) += gc0310.o
+>  obj-$(CONFIG_VIDEO_GC05A2) += gc05a2.o
+>  obj-$(CONFIG_VIDEO_GC08A3) += gc08a3.o
+>  obj-$(CONFIG_VIDEO_GC2145) += gc2145.o
+> +obj-$(CONFIG_VIDEO_HI1337) += hi1337.o
+>  obj-$(CONFIG_VIDEO_HI556) += hi556.o
+>  obj-$(CONFIG_VIDEO_HI846) += hi846.o
+>  obj-$(CONFIG_VIDEO_HI847) += hi847.o
+> diff --git a/drivers/media/i2c/hi1337.c b/drivers/media/i2c/hi1337.c
+> new file mode 100644
+> index 000000000000..f039764de5c0
+> --- /dev/null
+> +++ b/drivers/media/i2c/hi1337.c
+> @@ -0,0 +1,963 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * SK Hynix Hi-1337 image sensor driver
+> + *
+> + * Copyright (c) 2026, Nizat Mikayilli <nacht@dxdmail.cc>
+> + *
+> + * Register values from Samsung's hi1337_otp.h
+> + * Copyright (c) 2011-2018, The Linux Foundation. All rights reserved.
+> + */
+> +
+> +#include <linux/clk.h>
+> +#include <linux/delay.h>
+> +#include <linux/gpio/consumer.h>
+> +#include <linux/i2c.h>
+> +#include <linux/module.h>
+> +#include <linux/pm_runtime.h>
+> +#include <linux/property.h>
+> +#include <linux/regulator/consumer.h>
+> +#include <media/v4l2-cci.h>
+> +#include <media/v4l2-ctrls.h>
+> +#include <media/v4l2-fwnode.h>
+> +#include <media/v4l2-subdev.h>
+> +
+> +#define HI1337_REG_LLP			CCI_REG16(0x0206)
+> +
+> +#define HI1337_REG_EXPOSURE		CCI_REG16(0x020a)
+> +#define HI1337_EXPOSURE_MIN		4
+> +#define HI1337_EXPOSURE_MARGIN		4
+> +
+> +#define HI1337_REG_FLL			CCI_REG16(0x020e)
+> +#define HI1337_FLL_MAX			0x7fff
+> +
+> +#define HI1337_REG_ANALOG_GAIN		CCI_REG16(0x0212)
+> +#define HI1337_ANALOG_GAIN_MAX		240
+> +
+> +#define HI1337_REG_MWB_GR_GAIN		CCI_REG16(0x0214)
+> +#define HI1337_REG_MWB_GB_GAIN		CCI_REG16(0x0216)
+> +#define HI1337_REG_MWB_R_GAIN		CCI_REG16(0x0218)
+> +#define HI1337_REG_MWB_B_GAIN		CCI_REG16(0x021a)
+> +
+> +#define HI1337_REG_MODE_TG		CCI_REG16(0x027e)
+> +#define HI1337_MODE_TG_DISABLE		0x0000
+> +#define HI1337_MODE_TG_ENABLE		0x0100
+> +
+> +#define HI1337_REG_CHIP_ID		CCI_REG16(0x0716)
+> +#define HI1337_CHIP_ID			0x1337
+> +
+> +#define HI1337_REG_MODE_SELECT		CCI_REG16(0x0b00)
+> +#define HI1337_MODE_STANDBY		0x0000
+> +#define HI1337_MODE_STREAMING		0x0100
+> +
+> +#define HI1337_REG_ISP			CCI_REG16(0x0b04)
+> +#define HI1337_REG_X_OUTPUT_SIZE	CCI_REG16(0x0b12)
+> +#define HI1337_REG_Y_OUTPUT_SIZE	CCI_REG16(0x0b14)
+> +#define HI1337_REG_FORMAT_X		CCI_REG16(0x0f04)
+> +#define HI1337_REG_FORMAT_Y		CCI_REG16(0x0f06)
+> +
+> +#define HI1337_MCLK_FREQ		19200000
+> +#define HI1337_DATA_LANES		4
+> +#define HI1337_LINK_FREQ		704000000ULL
+> +#define HI1337_PIXEL_RATE	(HI1337_LINK_FREQ * 2 * HI1337_DATA_LANES / 10)
+> +
+> +/* Largest mode in Samsung's camera configuration, 4000x3000 is its centre */
+> +#define HI1337_MAX_WIDTH		4128
+> +#define HI1337_MAX_HEIGHT		3096
+> +#define HI1337_WIDTH			4000
+> +#define HI1337_HEIGHT			3000
+> +#define HI1337_FLL			3322
+> +#define HI1337_LLP			720	/* SCLK cycles */
+> +#define HI1337_SCLK			72000000
+> +
+> +static const struct cci_reg_sequence hi1337_start_regs[] = {
+> +	{ CCI_REG16(0x0790), 0x0100 },
+> +	{ CCI_REG16(0x2000), 0x0000 },
+> +	{ CCI_REG16(0x2002), 0x0058 },
+> +};
+> +
+> +/* Code and data loaded into the sensor */
+> +static const u16 hi1337_mem_2006[] = {
+> +	0x40b2, 0xb05c, 0x8446, 0x40b2, 0xb082, 0x8450, 0x40b2, 0xb0ae,
+> +	0x84c6, 0x40b2, 0xb0fa, 0x8470, 0x40b2, 0xb120, 0x84b4, 0x40b2,
+> +	0xb15c, 0x84b0, 0x40b2, 0xb18a, 0x84b8, 0x40b2, 0xb1c0, 0x847c,
+> +	0x40b2, 0xb42e, 0x8478, 0x40b2, 0xb4c2, 0x8476, 0x40b2, 0xb53e,
+> +	0x847e, 0x40b2, 0xb64e, 0x843a, 0x40b2, 0xb830, 0x845c, 0x40b2,
+> +	0xb860, 0x845e, 0x4130, 0x1292, 0xd016, 0xb3d2, 0x0b00, 0x2002,
+> +	0xd2e2, 0x0381, 0x93c2, 0x0263, 0x2001, 0x4130, 0x422d, 0x403e,
+> +	0x879e, 0x403f, 0x192a, 0x1292, 0x843e, 0x3ff7, 0x422d, 0x403e,
+> +	0x192a, 0x403f, 0x862c, 0x1292, 0x843e, 0xb3d2, 0x0267, 0x2403,
+> +	0xd0f2, 0x0040, 0x0381, 0x90f2, 0x0010, 0x0260, 0x2002, 0x1292,
+> +	0x84bc, 0x1292, 0xd020, 0x4130, 0x1292, 0x8470, 0x1292, 0x8452,
+> +	0x0900, 0x7118, 0x1292, 0x848e, 0x0900, 0x7112, 0x0800, 0x7a20,
+> +	0x4292, 0x86ee, 0x7334, 0x0f00, 0x7304, 0x421f, 0x8620, 0x1292,
+> +	0x846e, 0x1292, 0x8488, 0x0b00, 0x7114, 0x0002, 0x1292, 0x848c,
+> +	0x1292, 0x8454, 0x43c2, 0x85f6, 0x4292, 0x0c34, 0x0202, 0x1292,
+> +	0x8444, 0x4130, 0x4392, 0x7360, 0xb3d2, 0x0b00, 0x2402, 0xc2e2,
+> +	0x0381, 0x0900, 0x732c, 0x4382, 0x7360, 0x422d, 0x403e, 0x8700,
+> +	0x403f, 0x86f8, 0x1292, 0x843e, 0x4130, 0x4f0c, 0x403f, 0x0267,
+> +	0xf0ff, 0xffdf, 0x0000, 0xf0ff, 0xffef, 0x0000, 0x421d, 0x84b0,
+> +	0x403e, 0x06f9, 0x4c0f, 0x1292, 0x84ac, 0x4f4e, 0xb31e, 0x2403,
+> +	0xd0f2, 0x0020, 0x0267, 0xb32e, 0x2403, 0xd0f2, 0x0010, 0x0267,
+> +	0xc3e2, 0x0267, 0x4130, 0x120b, 0x120a, 0x403a, 0x1140, 0x1292,
+> +	0xd080, 0x430b, 0x4a0f, 0x532a, 0x1292, 0x84a4, 0x4f0e, 0x430f,
+> +	0x5e82, 0x870c, 0x6f82, 0x870e, 0x531b, 0x923b, 0x2bf3, 0x413a,
+> +	0x413b, 0x4130, 0xf0f2, 0x007f, 0x0267, 0x421d, 0x84b6, 0x403e,
+> +	0x01f9, 0x1292, 0x84ac, 0x4f4e, 0xf35f, 0x2403, 0xd0f2, 0xff80,
+> +	0x0267, 0xb36e, 0x2404, 0xd0f2, 0x0040, 0x0267, 0x3c03, 0xf0f2,
+> +	0xffbf, 0x0267, 0xc2e2, 0x0267, 0x4130, 0x120b, 0x120a, 0x8231,
+> +	0x430b, 0x93c2, 0x0c0a, 0x2404, 0xb3d2, 0x0b05, 0x2401, 0x431b,
+> +	0x422d, 0x403e, 0x192a, 0x403f, 0x879e, 0x1292, 0x843e, 0x930b,
+> +	0x20f4, 0x93e2, 0x0241, 0x24eb, 0x403a, 0x0292, 0x4aa2, 0x0a00,
+> +	0xb2e2, 0x0361, 0x2405, 0x4a2f, 0x1292, 0x8474, 0x4f82, 0x0a1c,
+> +	0x93c2, 0x0360, 0x34cd, 0x430c, 0x4c0f, 0x5f0f, 0x4f0d, 0x510d,
+> +	0x4f0e, 0x5a0e, 0x4e1e, 0x0002, 0x4f1f, 0x192a, 0x1202, 0xc232,
+> +	0x4303, 0x4e82, 0x0130, 0x4f82, 0x0138, 0x421e, 0x013a, 0x421f,
+> +	0x013c, 0x4132, 0x108e, 0x108f, 0xef4e, 0xef0e, 0xf37f, 0xc312,
+> +	0x100f, 0x100e, 0x4e8d, 0x0000, 0x531c, 0x922c, 0x2bdd, 0xb3d2,
+> +	0x1921, 0x2403, 0x410f, 0x1292, 0x847e, 0x403b, 0x843e, 0x422d,
+> +	0x410e, 0x403f, 0x1908, 0x12ab, 0x403d, 0x0005, 0x403e, 0x0292,
+> +	0x403f, 0x85ec, 0x12ab, 0x421f, 0x060e, 0x9f82, 0x8628, 0x288d,
+> +	0x9382, 0x060e, 0x248a, 0x90ba, 0x0010, 0x0000, 0x2c0b, 0x93c2,
+> +	0x85f6, 0x2008, 0x403f, 0x06a7, 0xd0ff, 0x0007, 0x0000, 0xf0ff,
+> +	0xfff8, 0x0000, 0x4392, 0x8628, 0x403f, 0x06a7, 0xd2ef, 0x0000,
+> +	0xc2ef, 0x0000, 0x93c2, 0x86e3, 0x2068, 0xb0f2, 0x0040, 0x0b05,
+> +	0x2461, 0xd3d2, 0x0410, 0xb3e2, 0x0381, 0x2089, 0x90b2, 0x0030,
+> +	0x0a00, 0x2c52, 0x93c2, 0x85f6, 0x204f, 0x430e, 0x430c, 0x4c0f,
+> +	0x5f0f, 0x5f0f, 0x5f0f, 0x4f1f, 0x8570, 0xf03f, 0x07ff, 0x903f,
+> +	0x0400, 0x343e, 0x5f0e, 0x531c, 0x923c, 0x2bf1, 0x4e0f, 0x930e,
+> +	0x3834, 0x110f, 0x110f, 0x110f, 0x9382, 0x85f6, 0x2023, 0x5f82,
+> +	0x86e6, 0x403b, 0x86e6, 0x4b2f, 0x12b0, 0xb3fa, 0x4f8b, 0x0000,
+> +	0x430c, 0x4c0d, 0x5d0d, 0x5d0d, 0x5d0d, 0x403a, 0x86e8, 0x421b,
+> +	0x86e6, 0x4b0f, 0x8a2f, 0x4f0e, 0x4e0f, 0x5f0f, 0x7f0f, 0xe33f,
+> +	0x8e8d, 0x8570, 0x7f8d, 0x8572, 0x531c, 0x923c, 0x2bea, 0x4b8a,
+> +	0x0000, 0x3c45, 0x9382, 0x85f8, 0x2005, 0x4382, 0x86e6, 0x4382,
+> +	0x86e8, 0x3fd7, 0x4f82, 0x86e6, 0x3fd4, 0x503f, 0x0007, 0x3fc9,
+> +	0x5f0e, 0x503e, 0xf800, 0x3fbf, 0x430f, 0x12b0, 0xb3fa, 0x4382,
+> +	0x86e6, 0x3c2d, 0xc3d2, 0x0410, 0x3f9e, 0x430d, 0x403e, 0x0050,
+> +	0x403f, 0x84d0, 0x1292, 0x844e, 0x3f90, 0x5392, 0x8628, 0x3f84,
+> +	0x403b, 0x843e, 0x4a0f, 0x532f, 0x422d, 0x4f0e, 0x403f, 0x0e08,
+> +	0x12ab, 0x422d, 0x403e, 0x192a, 0x410f, 0x12ab, 0x3f48, 0x93c2,
+> +	0x85f6, 0x2312, 0x403a, 0x85ec, 0x3f11, 0x403d, 0x0200, 0x422e,
+> +	0x403f, 0x192a, 0x1292, 0x844e, 0xc3d2, 0x1921, 0x3f02, 0x422d,
+> +	0x403e, 0x879e, 0x403f, 0x192a, 0x1292, 0x843e, 0x5231, 0x413a,
+> +	0x413b, 0x4130, 0x4382, 0x052c, 0x4f0d, 0x930d, 0x3402, 0xe33d,
+> +	0x531d, 0xf03d, 0x07f0, 0x4d0e, 0xc312, 0x100e, 0x110e, 0x110e,
+> +	0x110e, 0x930f, 0x3803, 0x4ec2, 0x052c, 0x3c04, 0x4ec2, 0x052d,
+> +	0xe33d, 0x531d, 0x4d0f, 0x4130, 0x120b, 0x120a, 0x93c2, 0x85f6,
+> +	0x2003, 0xb3d2, 0x0360, 0x2402, 0x1292, 0x847a, 0x1292, 0x847c,
+> +	0x93c2, 0x0600, 0x3803, 0x93c2, 0x0604, 0x3832, 0xd2f2, 0x0f01,
+> +	0xb3d2, 0x0363, 0x2418, 0x421f, 0x1246, 0x4f0e, 0x430f, 0x421b,
+> +	0x1244, 0x430a, 0xda0e, 0xdb0f, 0x821e, 0x86f4, 0x721f, 0x86f6,
+> +	0x2c1b, 0x421f, 0x1240, 0xf03f, 0x01ff, 0x9f82, 0x0a00, 0x2814,
+> +	0xd0f2, 0xff80, 0x1240, 0x93c2, 0x85f6, 0x2015, 0xb0f2, 0x0020,
+> +	0x0381, 0x2407, 0x9292, 0x862a, 0x0384, 0x2c03, 0xd3d2, 0x0649,
+> +	0x3c0a, 0xc3d2, 0x0649, 0x3c07, 0xf0f2, 0x007f, 0x1240, 0x3feb,
+> +	0xc2f2, 0x0f01, 0x3fcd, 0x413a, 0x413b, 0x4130, 0x425f, 0x86e2,
+> +	0xd25f, 0x86e1, 0x4f4e, 0x5e0e, 0x425f, 0x0204, 0xf07f, 0x0003,
+> +	0xf37f, 0xdf0e, 0x40b2, 0x8030, 0x7a00, 0x40b2, 0x0100, 0x7a02,
+> +	0x40b2, 0x0d04, 0x7a0c, 0x40b2, 0xfff0, 0x7a04, 0x93c2, 0x86e0,
+> +	0x240a, 0x40b2, 0xfff1, 0x7a06, 0x40b2, 0xfff4, 0x7a08, 0x40b2,
+> +	0xfff5, 0x7a0a, 0x3c09, 0x40b2, 0xfff2, 0x7a06, 0x40b2, 0xfff4,
+> +	0x7a08, 0x40b2, 0xfff6, 0x7a0a, 0xf03e, 0x0003, 0x5e0e, 0x425f,
+> +	0x86e2, 0xd25f, 0x86e1, 0xf31f, 0x5f0f, 0x5f0f, 0x5f0f, 0xd31e,
+> +	0xdf0e, 0x4e82, 0x7a12, 0x4130, 0x120b, 0x120a, 0x1209, 0x1208,
+> +	0x1207, 0x1206, 0x1205, 0x1204, 0x8231, 0x4f81, 0x0000, 0x4381,
+> +	0x0002, 0x4304, 0x411c, 0x0002, 0x5c0c, 0x4c0f, 0x5f0f, 0x5f0f,
+> +	0x5f0f, 0x5f0f, 0x5f0f, 0x503f, 0x1980, 0x440d, 0x5d0d, 0x4d0e,
+> +	0x5f0e, 0x4e2e, 0x4d05, 0x5505, 0x5f05, 0x4516, 0x0008, 0x4517,
+> +	0x000a, 0x460a, 0x470b, 0xf30a, 0xf32b, 0x4a81, 0x0004, 0x4b81,
+> +	0x0006, 0xb03e, 0x2000, 0x2404, 0xf03e, 0x1fff, 0xe33e, 0x531e,
+> +	0xf317, 0x503e, 0x2000, 0x4e0f, 0x5f0f, 0x7f0f, 0xe33f, 0x512c,
+> +	0x4c28, 0x4309, 0x4e0a, 0x4f0b, 0x480c, 0x490d, 0x1202, 0xc232,
+> +	0x12b0, 0xffc0, 0x4132, 0x108e, 0x108f, 0xef4e, 0xef0e, 0xf37f,
+> +	0xc312, 0x100f, 0x100e, 0x4e85, 0x0018, 0x4f85, 0x001a, 0x480a,
+> +	0x490b, 0x460c, 0x470d, 0x1202, 0xc232, 0x12b0, 0xffc0, 0x4132,
+> +	0x4e0c, 0x4f0d, 0x108c, 0x108d, 0xed4c, 0xed0c, 0xf37d, 0xc312,
+> +	0x100d, 0x100c, 0x411e, 0x0004, 0x411f, 0x0006, 0x5e0e, 0x6f0f,
+> +	0x5e0e, 0x6f0f, 0x5e0e, 0x6f0f, 0xde0c, 0xdf0d, 0x4c85, 0x002c,
+> +	0x4d85, 0x002e, 0x5314, 0x9224, 0x2b95, 0x5391, 0x0002, 0x92a1,
+> +	0x0002, 0x2b8f, 0x5231, 0x4134, 0x4135, 0x4136, 0x4137, 0x4138,
+> +	0x4139, 0x413a, 0x413b, 0x4130, 0x120b, 0x120a, 0x1209, 0x8031,
+> +	0x000c, 0x425f, 0x0205, 0xc312, 0x104f, 0x114f, 0x114f, 0x114f,
+> +	0x114f, 0x114f, 0xf37f, 0x4f0b, 0xf31b, 0x5b0b, 0x5b0b, 0x5b0b,
+> +	0x503b, 0xd196, 0x4219, 0x0508, 0xf039, 0x2000, 0x4f0a, 0xc312,
+> +	0x100a, 0xe31a, 0x421f, 0x86ee, 0x503f, 0xff60, 0x903f, 0x00c8,
+> +	0x2c02, 0x403f, 0x00c8, 0x4f82, 0x7322, 0xb3d2, 0x0381, 0x2009,
+> +	0x421f, 0x85f8, 0xd21f, 0x85f6, 0x930f, 0x24b1, 0x40f2, 0xff80,
+> +	0x0619, 0x1292, 0xd00a, 0x430d, 0x93c2, 0x86e0, 0x2003, 0xb2f2,
+> +	0x0360, 0x2001, 0x431d, 0x425f, 0x86e3, 0xd25f, 0x86e2, 0xf37f,
+> +	0x5f0f, 0x425e, 0x86dd, 0xde0f, 0x5f0f, 0x5b0f, 0x4fa2, 0x0402,
+> +	0x930d, 0x2007, 0x930a, 0x248e, 0x4f5f, 0x0001, 0xf37f, 0x4fc2,
+> +	0x0403, 0x93c2, 0x86dd, 0x2483, 0xc2f2, 0x0400, 0xb2e2, 0x0265,
+> +	0x2407, 0x421f, 0x0508, 0xf03f, 0xffdf, 0xd90f, 0x4f82, 0x0508,
+> +	0xb3d2, 0x0383, 0x2484, 0x403f, 0x0508, 0x4fb1, 0x0000, 0x4fb1,
+> +	0x0002, 0x4fb1, 0x0004, 0x403f, 0x0500, 0x4fb1, 0x0006, 0x4fb1,
+> +	0x0008, 0x4fb1, 0x000a, 0xb3e2, 0x0383, 0x2412, 0xc2e1, 0x0002,
+> +	0xb2e2, 0x0383, 0x434f, 0x634f, 0xf37f, 0x4f4e, 0x114e, 0x434e,
+> +	0x104e, 0x415f, 0x0007, 0xf07f, 0x007f, 0xde4f, 0x4fc1, 0x0007,
+> +	0xb2f2, 0x0383, 0x2415, 0xf0f1, 0xffbf, 0x0000, 0xb0f2, 0x0010,
+> +	0x0383, 0x434e, 0x634e, 0x5e4e, 0x5e4e, 0x5e4e, 0x5e4e, 0x5e4e,
+> +	0x5e4e, 0x415f, 0x0006, 0xf07f, 0xffbf, 0xde4f, 0x4fc1, 0x0006,
+> +	0xb0f2, 0x0020, 0x0383, 0x2410, 0xf0f1, 0xffdf, 0x0002, 0xb0f2,
+> +	0x0040, 0x0383, 0x434e, 0x634e, 0x5e4e, 0x5e4e, 0x415f, 0x0008,
+> +	0xc26f, 0xde4f, 0x4fc1, 0x0008, 0x93c2, 0x0383, 0x3412, 0xf0f1,
+> +	0xffdf, 0x0000, 0x425e, 0x0382, 0xf35e, 0x5e4e, 0x5e4e, 0x5e4e,
+> +	0x5e4e, 0x5e4e, 0x415f, 0x0006, 0xf07f, 0xffdf, 0xde4f, 0x4fc1,
+> +	0x0006, 0x410f, 0x4fb2, 0x0508, 0x4fb2, 0x050a, 0x4fb2, 0x050c,
+> +	0x4fb2, 0x0500, 0x4fb2, 0x0502, 0x4fb2, 0x0504, 0x3c10, 0xd2f2,
+> +	0x0400, 0x3f7c, 0x4f6f, 0xf37f, 0x4fc2, 0x0402, 0x3f72, 0x90f2,
+> +	0x0011, 0x0619, 0x2b4e, 0x50f2, 0xfff0, 0x0619, 0x3f4a, 0x5031,
+> +	0x000c, 0x4139, 0x413a, 0x413b, 0x4130, 0x0900, 0x7312, 0x421f,
+> +	0x0a08, 0xf03f, 0xf7ff, 0x4f82, 0x0a88, 0x0900, 0x7312, 0x421f,
+> +	0x0a0e, 0xf03f, 0x7fff, 0x4f82, 0x0a8e, 0x0900, 0x7312, 0x421f,
+> +	0x0a1e, 0xc31f, 0x4f82, 0x0a9e, 0x4130, 0x4292, 0x0a08, 0x0a88,
+> +	0x0900, 0x7312, 0x4292, 0x0a0e, 0x0a8e, 0x0900, 0x7312, 0x4292,
+> +	0x0a1e, 0x0a9e, 0x4130, 0x7400, 0x8058, 0x1807, 0x00e0, 0x7002,
+> +	0x17c7, 0x0045, 0x0006, 0x17cc, 0x0015, 0x1512, 0x216f, 0x005b,
+> +	0x005d, 0x00de, 0x00dd, 0x5023, 0x00de, 0x005b, 0x0410, 0x0091,
+> +	0x0015, 0x0040, 0x7023, 0x1653, 0x0156, 0x0001, 0x2081, 0x700e,
+> +	0x2f99, 0x005c, 0x0000, 0x5040, 0x0045, 0x213a, 0x0303, 0x0148,
+> +	0x0049, 0x0045, 0x0046, 0x081d, 0x00de, 0x00dd, 0x00dc, 0x00de,
+> +	0x04d6, 0x2014, 0x2081, 0x704e, 0x2f99, 0x005c, 0x0002, 0x5060,
+> +	0x31c0, 0x2122, 0x7800, 0xc08c, 0x0001, 0x9038, 0x59f7, 0x907a,
+> +	0x03d8, 0x8d90, 0x01c0, 0x7400, 0x2002, 0x70df, 0x3f40, 0x0240,
+> +	0x7800, 0x0021, 0x7400, 0x0001, 0x70df, 0x3f5f, 0x7012, 0x2f01,
+> +	0x7800, 0x7400, 0x2004, 0x70df, 0x3f20, 0x0240, 0x7800, 0x0041,
+> +	0x7400, 0x2008, 0x70df, 0x3f20, 0x0240, 0x7800, 0x0041, 0x7400,
+> +	0x0004, 0x70df, 0x3f5f, 0x7012, 0x2f01, 0x7800, 0x7400, 0x2010,
+> +	0x70df, 0x3f40, 0x0240, 0x7800, 0x0000, 0xb87c, 0x0000, 0xb87c,
+> +	0xb8ec, 0x0002, 0x0063, 0xb918, 0x0063, 0xb8fc, 0x0063, 0xb926,
+> +	0x0063, 0xb934, 0xb908, 0x0004, 0x0063, 0xb926, 0x0063, 0xb942,
+> +	0x0063, 0xb918, 0x0063, 0xb90a, 0xb908, 0x0004, 0x0066, 0x0067,
+> +	0x00af, 0x01cf, 0x0087, 0x0083, 0x011b, 0x035a, 0x00fa, 0x00f2,
+> +	0x00a6, 0x00a4, 0xffff, 0x002d, 0x005a, 0x0000, 0x0000, 0xb982,
+> +	0xb94e, 0xb99c, 0xb95a, 0xb96e, 0xb95a, 0xb96e, 0xb95a, 0xb96e,
+> +	0xb95a, 0xb96e, 0xb95a, 0xb96e, 0xb95a, 0xb96e, 0xb95a, 0xb96e,
+> +	0xb95a, 0xb96e, 0xb95a, 0xb96e, 0xb95a, 0xb96e, 0xb95a, 0xb96e,
+> +	0xb95a, 0xb96e, 0xb95a, 0xb96e, 0xb95a, 0xb96e, 0xb95a, 0xb96e,
+> +	0xb95a, 0xb96e,
+> +};
+> +
+> +static const u16 hi1337_mem_3710[] = {
+> +	0x871e, 0xb9ca, 0xb9a8, 0xd140, 0xb9aa, 0xb9a6, 0x0000, 0x0040,
+> +	0x0040, 0x0040, 0x0040, 0x0044, 0x0049, 0x004d, 0x0052, 0x0057,
+> +	0x005c, 0x0062, 0x0068, 0x006e, 0x0074, 0x007a, 0x0080, 0x0087,
+> +	0x008e, 0x0095, 0x009c, 0x00a4, 0x00ab, 0x00b2, 0x00ba, 0x00c1,
+> +	0x00c7, 0x00cd, 0x00d4, 0x00da, 0x00e0, 0x00e6, 0x00e6, 0x0000,
+> +	0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+> +	0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+> +	0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+> +	0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+> +};
+> +
+> +static const struct cci_reg_sequence hi1337_mode_regs[] = {
+> +	{ CCI_REG16(0x026a), 0xffff },
+> +	{ CCI_REG16(0x026c), 0x00ff },
+> +	{ CCI_REG16(0x026e), 0x0000 },
+> +	{ CCI_REG16(0x0360), 0x1e8e },
+> +	{ CCI_REG16(0x040e), 0x01eb },
+> +	{ CCI_REG16(0x0600), 0x1130 },
+> +	{ CCI_REG16(0x0602), 0x3112 },
+> +	{ CCI_REG16(0x0604), 0x8048 },
+> +	{ CCI_REG16(0x0606), 0x00e9 },
+> +	{ CCI_REG16(0x0676), 0x07ff },
+> +	{ CCI_REG16(0x0678), 0x0002 },
+> +	{ CCI_REG16(0x067a), 0x0505 },
+> +	{ CCI_REG16(0x067c), 0x0505 },
+> +	{ CCI_REG16(0x06a8), 0x0240 },
+> +	{ CCI_REG16(0x06aa), 0x00ca },
+> +	{ CCI_REG16(0x06ac), 0x0041 },
+> +	{ CCI_REG16(0x06b4), 0x3fff },
+> +	{ CCI_REG16(0x06de), 0x0505 },
+> +	{ CCI_REG16(0x06e0), 0x0505 },
+> +	{ CCI_REG16(0x06e2), 0xff00 },
+> +	{ CCI_REG16(0x06e4), 0x8369 },
+> +	{ CCI_REG16(0x06e6), 0x8369 },
+> +	{ CCI_REG16(0x06e8), 0x8369 },
+> +	{ CCI_REG16(0x06ea), 0x8369 },
+> +	{ CCI_REG16(0x052a), 0x0000 },
+> +	{ CCI_REG16(0x052c), 0x0000 },
+> +	{ CCI_REG16(0x1102), 0x0008 },
+> +	{ CCI_REG16(0x0a04), 0xb4c5 },
+> +	{ CCI_REG16(0x0a06), 0xc400 },
+> +	{ CCI_REG16(0x0a08), 0x988a },
+> +	{ CCI_REG16(0x0a0a), 0xf386 },
+> +	{ CCI_REG16(0x0a0e), 0xeec0 },
+> +	{ CCI_REG16(0x0a12), 0x0000 },
+> +	{ CCI_REG16(0x0a18), 0x0010 },
+> +	{ CCI_REG16(0x0a1e), 0x000f },
+> +	{ CCI_REG16(0x0a20), 0x0015 },
+> +	{ CCI_REG16(0x0c00), 0x0021 },
+> +	{ CCI_REG16(0x0c16), 0x0002 },
+> +	{ CCI_REG16(0x0708), 0x6fc0 },
+> +	{ CCI_REG16(0x070c), 0x0000 },
+> +	{ CCI_REG16(0x0780), 0x010f },
+> +	{ CCI_REG16(0x120c), 0x1428 },
+> +	{ CCI_REG16(0x121a), 0x0000 },
+> +	{ CCI_REG16(0x121c), 0x1896 },
+> +	{ CCI_REG16(0x121e), 0x0032 },
+> +	{ CCI_REG16(0x1220), 0x0000 },
+> +	{ CCI_REG16(0x1222), 0x96ff },
+> +	{ CCI_REG16(0x1244), 0x0000 },
+> +	{ CCI_REG16(0x105c), 0x0f0b },
+> +	{ CCI_REG16(0x1958), 0x003f },
+> +	{ CCI_REG16(0x195a), 0x004c },
+> +	{ CCI_REG16(0x195c), 0x0097 },
+> +	{ CCI_REG16(0x195e), 0x0221 },
+> +	{ CCI_REG16(0x1960), 0x03ff },
+> +	{ CCI_REG16(0x1980), 0x007d },
+> +	{ CCI_REG16(0x1982), 0x0028 },
+> +	{ CCI_REG16(0x1984), 0x2018 },
+> +	{ CCI_REG16(0x1986), 0x0010 },
+> +	{ CCI_REG16(0x1988), 0x0000 },
+> +	{ CCI_REG16(0x198a), 0x0000 },
+> +	{ CCI_REG16(0x198c), 0x0428 },
+> +	{ CCI_REG16(0x198e), 0x0000 },
+> +	{ CCI_REG16(0x1990), 0x1b33 },
+> +	{ CCI_REG16(0x1992), 0x0000 },
+> +	{ CCI_REG16(0x1994), 0x3000 },
+> +	{ CCI_REG16(0x1996), 0x0002 },
+> +	{ CCI_REG16(0x1962), 0x003f },
+> +	{ CCI_REG16(0x1964), 0x004c },
+> +	{ CCI_REG16(0x1966), 0x0097 },
+> +	{ CCI_REG16(0x1968), 0x0221 },
+> +	{ CCI_REG16(0x196a), 0x03ff },
+> +	{ CCI_REG16(0x19c0), 0x007d },
+> +	{ CCI_REG16(0x19c2), 0x0028 },
+> +	{ CCI_REG16(0x19c4), 0x2018 },
+> +	{ CCI_REG16(0x19c6), 0x0010 },
+> +	{ CCI_REG16(0x19c8), 0x0000 },
+> +	{ CCI_REG16(0x19ca), 0x0000 },
+> +	{ CCI_REG16(0x19cc), 0x0428 },
+> +	{ CCI_REG16(0x19ce), 0x0000 },
+> +	{ CCI_REG16(0x19d0), 0x1b33 },
+> +	{ CCI_REG16(0x19d2), 0x0000 },
+> +	{ CCI_REG16(0x19d4), 0x3000 },
+> +	{ CCI_REG16(0x19d6), 0x0002 },
+> +	{ CCI_REG16(0x196c), 0x003f },
+> +	{ CCI_REG16(0x196e), 0x004c },
+> +	{ CCI_REG16(0x1970), 0x0097 },
+> +	{ CCI_REG16(0x1972), 0x0221 },
+> +	{ CCI_REG16(0x1974), 0x03ff },
+> +	{ CCI_REG16(0x1a00), 0x007d },
+> +	{ CCI_REG16(0x1a02), 0x0028 },
+> +	{ CCI_REG16(0x1a04), 0x2018 },
+> +	{ CCI_REG16(0x1a06), 0x0010 },
+> +	{ CCI_REG16(0x1a08), 0x0000 },
+> +	{ CCI_REG16(0x1a0a), 0x0000 },
+> +	{ CCI_REG16(0x1a0c), 0x0428 },
+> +	{ CCI_REG16(0x1a0e), 0x0000 },
+> +	{ CCI_REG16(0x1a10), 0x1b33 },
+> +	{ CCI_REG16(0x1a12), 0x0000 },
+> +	{ CCI_REG16(0x1a14), 0x3000 },
+> +	{ CCI_REG16(0x1a16), 0x0002 },
+> +	{ CCI_REG16(0x1976), 0x003f },
+> +	{ CCI_REG16(0x1978), 0x004c },
+> +	{ CCI_REG16(0x197a), 0x0097 },
+> +	{ CCI_REG16(0x197c), 0x0221 },
+> +	{ CCI_REG16(0x197e), 0x03ff },
+> +	{ CCI_REG16(0x1a40), 0x007d },
+> +	{ CCI_REG16(0x1a42), 0x0028 },
+> +	{ CCI_REG16(0x1a44), 0x2018 },
+> +	{ CCI_REG16(0x1a46), 0x0010 },
+> +	{ CCI_REG16(0x1a48), 0x0000 },
+> +	{ CCI_REG16(0x1a4a), 0x0000 },
+> +	{ CCI_REG16(0x1a4c), 0x0428 },
+> +	{ CCI_REG16(0x1a4e), 0x0000 },
+> +	{ CCI_REG16(0x1a50), 0x1b33 },
+> +	{ CCI_REG16(0x1a52), 0x0000 },
+> +	{ CCI_REG16(0x1a54), 0x3000 },
+> +	{ CCI_REG16(0x1a56), 0x0002 },
+> +	{ HI1337_REG_MODE_TG, HI1337_MODE_TG_ENABLE },
+> +	{ CCI_REG16(0x0204), 0x0000 },
+> +	{ HI1337_REG_LLP, HI1337_LLP },
+> +	{ HI1337_REG_MWB_GR_GAIN, 0x0200 },
+> +	{ HI1337_REG_MWB_GB_GAIN, 0x0200 },
+> +	{ HI1337_REG_MWB_R_GAIN, 0x0200 },
+> +	{ HI1337_REG_MWB_B_GAIN, 0x0200 },
+> +	{ CCI_REG16(0x0406), 0x0008 },
+> +	{ CCI_REG16(0x0408), 0x1084 },
+> +	{ CCI_REG16(0x0224), 0x002e },
+> +	{ CCI_REG16(0x022a), 0x0017 },
+> +	{ CCI_REG16(0x022c), 0x0e1f },
+> +	{ CCI_REG16(0x022e), 0x0c61 },
+> +	{ CCI_REG16(0x0234), 0x1111 },
+> +	{ CCI_REG16(0x0236), 0x1111 },
+> +	{ CCI_REG16(0x0238), 0x1111 },
+> +	{ CCI_REG16(0x023a), 0x1111 },
+> +	{ CCI_REG16(0x0248), 0x0100 },
+> +	{ CCI_REG16(0x0250), 0x0000 },
+> +	{ CCI_REG16(0x0252), 0x0006 },
+> +	{ CCI_REG16(0x0254), 0x0000 },
+> +	{ CCI_REG16(0x0256), 0x0000 },
+> +	{ CCI_REG16(0x0258), 0x0000 },
+> +	{ CCI_REG16(0x025a), 0x0000 },
+> +	{ CCI_REG16(0x025c), 0x0000 },
+> +	{ CCI_REG16(0x025e), 0x0202 },
+> +	{ CCI_REG16(0x0440), 0x0031 },
+> +	{ CCI_REG16(0x0f00), 0x0000 },
+> +	{ HI1337_REG_FORMAT_X, 0x0070 },
+> +	{ CCI_REG16(0x0b02), 0x0000 },
+> +	{ HI1337_REG_ISP, 0x00dc },
+> +	{ HI1337_REG_X_OUTPUT_SIZE, HI1337_WIDTH },
+> +	{ HI1337_REG_Y_OUTPUT_SIZE, HI1337_HEIGHT },
+> +	{ CCI_REG16(0x0b20), 0x0100 },
+> +	{ CCI_REG16(0x1100), 0x1100 },
+> +	{ CCI_REG16(0x1108), 0x0202 },
+> +	{ CCI_REG16(0x1118), 0x0000 },
+> +	{ CCI_REG16(0x0a10), 0xb040 },
+> +	{ CCI_REG16(0x0c14), 0x0070 },
+> +	{ CCI_REG16(0x0c18), 0x0fa0 },
+> +	{ CCI_REG16(0x0c1a), 0x0bb8 },
+> +	{ CCI_REG16(0x0730), 0x0001 },
+> +	{ CCI_REG16(0x0732), 0x0000 },
+> +	{ CCI_REG16(0x0734), 0x0300 },
+> +	{ CCI_REG16(0x0736), 0x005a },
+> +	{ CCI_REG16(0x0738), 0x0002 },
+> +	{ CCI_REG16(0x073c), 0x0700 },
+> +	{ CCI_REG16(0x0740), 0x0000 },
+> +	{ CCI_REG16(0x0742), 0x0000 },
+> +	{ CCI_REG16(0x0744), 0x0300 },
+> +	{ CCI_REG16(0x0746), 0x00dc },
+> +	{ CCI_REG16(0x0748), 0x0002 },
+> +	{ CCI_REG16(0x074a), 0x0900 },
+> +	{ CCI_REG16(0x074c), 0x0000 },
+> +	{ CCI_REG16(0x074e), 0x0100 },
+> +	{ CCI_REG16(0x0750), 0x0000 },
+> +	{ CCI_REG16(0x1200), 0x0526 },
+> +	{ CCI_REG16(0x1202), 0x0a00 },
+> +	{ CCI_REG16(0x120e), 0xf027 },
+> +	{ CCI_REG16(0x1210), 0x8027 },
+> +	{ CCI_REG16(0x1000), 0x0300 },
+> +	{ CCI_REG16(0x1002), 0xc311 },
+> +	{ CCI_REG16(0x1004), 0x2bab },
+> +	{ CCI_REG16(0x1010), 0x0100 },
+> +	{ CCI_REG16(0x1012), 0x019c },
+> +	{ CCI_REG16(0x1014), 0x0076 },
+> +	{ CCI_REG16(0x1016), 0x0076 },
+> +	{ CCI_REG16(0x101a), 0x0076 },
+> +	{ CCI_REG16(0x1020), 0xc10b },
+> +	{ CCI_REG16(0x1022), 0x0b34 },
+> +	{ CCI_REG16(0x1024), 0x050d },
+> +	{ CCI_REG16(0x1026), 0x1311 },
+> +	{ CCI_REG16(0x1028), 0x1b0e },
+> +	{ CCI_REG16(0x102a), 0x130a },
+> +	{ CCI_REG16(0x102c), 0x2200 },
+> +	{ CCI_REG16(0x1038), 0x1100 },
+> +	{ CCI_REG16(0x103e), 0x0001 },
+> +	{ CCI_REG16(0x1042), 0x0108 },
+> +	{ CCI_REG16(0x1044), 0x00f8 },
+> +	{ CCI_REG16(0x1046), 0x0004 },
+> +	{ CCI_REG16(0x1048), 0x00f8 },
+> +	{ CCI_REG16(0x1066), 0x0100 },
+> +	{ CCI_REG16(0x1600), 0xe000 },
+> +	{ CCI_REG16(0x1608), 0x0080 },
+> +	{ CCI_REG16(0x160a), 0x0f80 },
+> +	{ CCI_REG16(0x160c), 0x004a },
+> +	{ CCI_REG16(0x160e), 0x0ba0 },
+> +	{ CCI_REG16(0x0268), 0x00eb },
+> +	{ HI1337_REG_FORMAT_Y, 0x003e },
+> +	{ CCI_REG16(0x1246), 0x012c },
+> +};
+> +
+> +static const s64 hi1337_link_freqs[] = {
+> +	HI1337_LINK_FREQ,
+> +};
+> +
+> +static const struct regulator_bulk_data hi1337_supplies[] = {
+> +	/* In power-on order */
+> +	{ .supply = "vddio" },
+> +	{ .supply = "vddd" },
+> +	{ .supply = "vdda" },
+> +};
+> +
+> +struct hi1337 {
+> +	struct v4l2_subdev sd;
+> +	struct media_pad pad;
+> +	struct regmap *regmap;
+> +	struct clk *mclk;
+> +	struct gpio_desc *reset_gpio;
+> +	struct regulator_bulk_data *supplies;
+> +	struct v4l2_ctrl_handler ctrl_handler;
+> +	struct v4l2_ctrl *exposure;
+> +};
+> +
+> +static inline struct hi1337 *to_hi1337(struct v4l2_subdev *sd)
+> +{
+> +	return container_of_const(sd, struct hi1337, sd);
+> +}
+> +
+> +static int hi1337_set_ctrl(struct v4l2_ctrl *ctrl)
+> +{
+> +	struct hi1337 *hi1337 = container_of_const(ctrl->handler, struct hi1337,
+> +						   ctrl_handler);
+> +	struct device *dev = hi1337->sd.dev;
+> +	int ret = 0;
+> +
+> +	if (ctrl->id == V4L2_CID_VBLANK) {
+> +		ret = __v4l2_ctrl_modify_range(hi1337->exposure,
+> +					       HI1337_EXPOSURE_MIN,
+> +					       HI1337_HEIGHT + ctrl->val -
+> +					       HI1337_EXPOSURE_MARGIN, 1,
+> +					       hi1337->exposure->default_value);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	if (!pm_runtime_get_if_active(dev))
+> +		return 0;
+> +
+> +	switch (ctrl->id) {
+> +	case V4L2_CID_VBLANK:
+> +		cci_write(hi1337->regmap, HI1337_REG_FLL,
+> +			  HI1337_HEIGHT + ctrl->val, &ret);
+> +		break;
+> +	case V4L2_CID_EXPOSURE:
+> +		cci_write(hi1337->regmap, HI1337_REG_EXPOSURE, ctrl->val, &ret);
+> +		break;
+> +	case V4L2_CID_ANALOGUE_GAIN:
+> +		cci_write(hi1337->regmap, HI1337_REG_ANALOG_GAIN, ctrl->val,
+> +			  &ret);
+> +		break;
+> +	default:
+> +		ret = -EINVAL;
+> +		break;
+> +	}
+> +
+> +	pm_runtime_put_autosuspend(dev);
+> +
+> +	return ret;
+> +}
+> +
+> +static const struct v4l2_ctrl_ops hi1337_ctrl_ops = {
+> +	.s_ctrl = hi1337_set_ctrl,
+> +};
+> +
+> +static int hi1337_init_controls(struct hi1337 *hi1337)
+> +{
+> +	const s64 hblank = HI1337_LLP * HI1337_PIXEL_RATE / HI1337_SCLK -
+> +			   HI1337_WIDTH;
+> +	const s64 vblank = HI1337_FLL - HI1337_HEIGHT;
+> +	const s64 exposure = HI1337_FLL - HI1337_EXPOSURE_MARGIN;
+> +	struct v4l2_ctrl_handler *hdl = &hi1337->ctrl_handler;
+> +	struct v4l2_fwnode_device_properties props;
+> +	struct v4l2_ctrl *link_freq, *hblank_ctrl;
+> +	int ret;
+> +
+> +	ret = v4l2_fwnode_device_parse(hi1337->sd.dev, &props);
+> +	if (ret)
+> +		return ret;
+> +
+> +	v4l2_ctrl_handler_init(hdl, 8);
+> +
+> +	link_freq = v4l2_ctrl_new_int_menu(hdl, NULL, V4L2_CID_LINK_FREQ,
+> +					   ARRAY_SIZE(hi1337_link_freqs) - 1, 0,
+> +					   hi1337_link_freqs);
+> +
+> +	v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_PIXEL_RATE, HI1337_PIXEL_RATE,
+> +			  HI1337_PIXEL_RATE, 1, HI1337_PIXEL_RATE);
+> +
+> +	hblank_ctrl = v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_HBLANK, hblank,
+> +					hblank, 1, hblank);
+> +
+> +	v4l2_ctrl_new_std(hdl, &hi1337_ctrl_ops, V4L2_CID_VBLANK, vblank,
+> +			  HI1337_FLL_MAX - HI1337_HEIGHT, 1, vblank);
+> +
+> +	hi1337->exposure = v4l2_ctrl_new_std(hdl, &hi1337_ctrl_ops,
+> +					     V4L2_CID_EXPOSURE,
+> +					     HI1337_EXPOSURE_MIN, exposure, 1,
+> +					     exposure);
+> +
+> +	v4l2_ctrl_new_std(hdl, &hi1337_ctrl_ops, V4L2_CID_ANALOGUE_GAIN, 0,
+> +			  HI1337_ANALOG_GAIN_MAX, 1, 0);
+> +
+> +	v4l2_ctrl_new_fwnode_properties(hdl, &hi1337_ctrl_ops, &props);
+> +
+> +	if (hdl->error)
+> +		return v4l2_ctrl_handler_free(hdl);
+> +
+> +	link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+> +	hblank_ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+> +
+> +	hi1337->sd.ctrl_handler = hdl;
+> +
+> +	return 0;
+> +}
+> +
+> +static void hi1337_write_mem(struct hi1337 *hi1337, u16 addr, const u16 *mem,
+> +			     unsigned int len, int *err)
+> +{
+> +	for (unsigned int i = 0; i < len; i++)
+> +		cci_write(hi1337->regmap, CCI_REG16(addr + 2 * i), mem[i], err);
+> +}
+> +
+> +static int hi1337_enable_streams(struct v4l2_subdev *sd,
+> +				 struct v4l2_subdev_state *state, u32 pad,
+> +				 u64 streams_mask)
+> +{
+> +	struct hi1337 *hi1337 = to_hi1337(sd);
+> +	int ret;
+> +
+> +	ret = pm_runtime_resume_and_get(sd->dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	cci_multi_reg_write(hi1337->regmap, hi1337_start_regs,
+> +			    ARRAY_SIZE(hi1337_start_regs), &ret);
+> +	hi1337_write_mem(hi1337, 0x2006, hi1337_mem_2006,
+> +			 ARRAY_SIZE(hi1337_mem_2006), &ret);
+> +	hi1337_write_mem(hi1337, 0x3710, hi1337_mem_3710,
+> +			 ARRAY_SIZE(hi1337_mem_3710), &ret);
+> +	cci_multi_reg_write(hi1337->regmap, hi1337_mode_regs,
+> +			    ARRAY_SIZE(hi1337_mode_regs), &ret);
+> +	if (!ret)
+> +		ret = __v4l2_ctrl_handler_setup(sd->ctrl_handler);
+> +	cci_write(hi1337->regmap, HI1337_REG_MODE_SELECT, HI1337_MODE_STREAMING,
+> +		  &ret);
+> +	if (ret)
+> +		pm_runtime_put_autosuspend(sd->dev);
+> +
+> +	return ret;
+> +}
+> +
+> +static int hi1337_disable_streams(struct v4l2_subdev *sd,
+> +				  struct v4l2_subdev_state *state, u32 pad,
+> +				  u64 streams_mask)
+> +{
+> +	struct hi1337 *hi1337 = to_hi1337(sd);
+> +
+> +	cci_write(hi1337->regmap, HI1337_REG_MODE_TG, HI1337_MODE_TG_DISABLE,
+> +		  NULL);
+> +	cci_write(hi1337->regmap, HI1337_REG_MODE_SELECT, HI1337_MODE_STANDBY,
+> +		  NULL);
+> +
+> +	pm_runtime_put_autosuspend(sd->dev);
+> +
+> +	return 0;
+> +}
+> +
+> +static int hi1337_enum_mbus_code(struct v4l2_subdev *sd,
+> +				 struct v4l2_subdev_state *state,
+> +				 struct v4l2_subdev_mbus_code_enum *code)
+> +{
+> +	if (code->index)
+> +		return -EINVAL;
+> +
+> +	code->code = MEDIA_BUS_FMT_SGRBG10_1X10;
+> +
+> +	return 0;
+> +}
+> +
+> +static int hi1337_enum_frame_size(struct v4l2_subdev *sd,
+> +				  struct v4l2_subdev_state *state,
+> +				  struct v4l2_subdev_frame_size_enum *fse)
+> +{
+> +	if (fse->index || fse->code != MEDIA_BUS_FMT_SGRBG10_1X10)
+> +		return -EINVAL;
+> +
+> +	fse->min_width = HI1337_WIDTH;
+> +	fse->max_width = HI1337_WIDTH;
+> +	fse->min_height = HI1337_HEIGHT;
+> +	fse->max_height = HI1337_HEIGHT;
+> +
+> +	return 0;
+> +}
+> +
+> +static int hi1337_get_selection(struct v4l2_subdev *sd,
+> +				const struct v4l2_subdev_client_info *ci,
+> +				struct v4l2_subdev_state *state,
+> +				struct v4l2_subdev_selection *sel)
+> +{
+> +	switch (sel->target) {
+> +	case V4L2_SEL_TGT_CROP:
+> +		sel->r.left = (HI1337_MAX_WIDTH - HI1337_WIDTH) / 2;
+> +		sel->r.top = (HI1337_MAX_HEIGHT - HI1337_HEIGHT) / 2;
+> +		sel->r.width = HI1337_WIDTH;
+> +		sel->r.height = HI1337_HEIGHT;
+> +		return 0;
+> +	case V4L2_SEL_TGT_CROP_DEFAULT:
+> +	case V4L2_SEL_TGT_CROP_BOUNDS:
+> +		sel->r.left = 0;
+> +		sel->r.top = 0;
+> +		sel->r.width = HI1337_MAX_WIDTH;
+> +		sel->r.height = HI1337_MAX_HEIGHT;
+> +		return 0;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+> +
+> +static int hi1337_init_state(struct v4l2_subdev *sd,
+> +			     struct v4l2_subdev_state *state)
+> +{
+> +	struct v4l2_mbus_framefmt *fmt = v4l2_subdev_state_get_format(state, 0);
+> +
+> +	fmt->width = HI1337_WIDTH;
+> +	fmt->height = HI1337_HEIGHT;
+> +	fmt->code = MEDIA_BUS_FMT_SGRBG10_1X10;
+> +	fmt->field = V4L2_FIELD_NONE;
+> +	fmt->colorspace = V4L2_COLORSPACE_RAW;
+> +	fmt->quantization = V4L2_QUANTIZATION_FULL_RANGE;
+> +	fmt->xfer_func = V4L2_XFER_FUNC_NONE;
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct v4l2_subdev_video_ops hi1337_video_ops = {
+> +	.s_stream = v4l2_subdev_s_stream_helper,
+> +};
+> +
+> +static const struct v4l2_subdev_pad_ops hi1337_pad_ops = {
+> +	.enum_mbus_code = hi1337_enum_mbus_code,
+> +	.enum_frame_size = hi1337_enum_frame_size,
+> +	.get_fmt = v4l2_subdev_get_fmt,
+> +	.get_selection = hi1337_get_selection,
+> +	.enable_streams = hi1337_enable_streams,
+> +	.disable_streams = hi1337_disable_streams,
+> +};
+> +
+> +static const struct v4l2_subdev_ops hi1337_subdev_ops = {
+> +	.video = &hi1337_video_ops,
+> +	.pad = &hi1337_pad_ops,
+> +};
+> +
+> +static const struct v4l2_subdev_internal_ops hi1337_internal_ops = {
+> +	.init_state = hi1337_init_state,
+> +};
+> +
+> +static int hi1337_power_on(struct device *dev)
+> +{
+> +	struct hi1337 *hi1337 = to_hi1337(dev_get_drvdata(dev));
+> +	unsigned int i;
+> +	int ret;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(hi1337_supplies); i++) {
+> +		ret = regulator_enable(hi1337->supplies[i].consumer);
+> +		if (ret)
+> +			goto err_disable_supplies;
+> +		fsleep(USEC_PER_MSEC);
+> +	}
+> +	fsleep(4 * USEC_PER_MSEC);
+> +
+> +	ret = clk_prepare_enable(hi1337->mclk);
+> +	if (ret)
+> +		goto err_disable_supplies;
+> +	fsleep(10 * USEC_PER_MSEC);
+> +
+> +	gpiod_set_value_cansleep(hi1337->reset_gpio, 0);
+> +	fsleep(12 * USEC_PER_MSEC);
+> +
+> +	return 0;
+> +
+> +err_disable_supplies:
+> +	dev_err(dev, "failed to enable supplies or clock: %d\n", ret);
+> +	regulator_bulk_disable(i, hi1337->supplies);
+> +
+> +	return ret;
+> +}
+> +
+> +static int hi1337_power_off(struct device *dev)
+> +{
+> +	struct hi1337 *hi1337 = to_hi1337(dev_get_drvdata(dev));
+> +
+> +	gpiod_set_value_cansleep(hi1337->reset_gpio, 1);
+> +	fsleep(USEC_PER_MSEC);
+> +
+> +	clk_disable_unprepare(hi1337->mclk);
+> +	fsleep(USEC_PER_MSEC);
+> +
+> +	regulator_bulk_disable(ARRAY_SIZE(hi1337_supplies), hi1337->supplies);
+> +
+> +	return 0;
+> +}
+> +
+> +static int hi1337_identify(struct hi1337 *hi1337)
+> +{
+> +	u64 val;
+> +	int ret;
+> +
+> +	ret = cci_read(hi1337->regmap, HI1337_REG_CHIP_ID, &val, NULL);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (val != HI1337_CHIP_ID)
+> +		return dev_err_probe(hi1337->sd.dev, -ENXIO,
+> +				     "chip ID is 0x%04llx, expected 0x%04x\n",
+> +				     val, HI1337_CHIP_ID);
+> +
+> +	return 0;
+> +}
+> +
+> +static int hi1337_parse_endpoint(struct device *dev)
+> +{
+> +	struct v4l2_fwnode_endpoint bus_cfg = {
+> +		.bus.mipi_csi2.num_data_lanes = HI1337_DATA_LANES,
+> +		.bus_type = V4L2_MBUS_CSI2_DPHY,
+> +	};
+> +	struct fwnode_handle *ep;
+> +	unsigned long link_freq_bitmap;
+> +	int ret;
+> +
+> +	ep = fwnode_graph_get_endpoint_by_id(dev_fwnode(dev), 0, 0, 0);
+> +	ret = v4l2_fwnode_endpoint_alloc_parse(ep, &bus_cfg);
+> +	fwnode_handle_put(ep);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to parse endpoint\n");
+> +
+> +	if (bus_cfg.bus.mipi_csi2.num_data_lanes != HI1337_DATA_LANES) {
+> +		ret = dev_err_probe(dev, -EINVAL,
+> +				    "only %u data lanes supported\n",
+> +				    HI1337_DATA_LANES);
+> +		goto out_free_endpoint;
+> +	}
+> +
+> +	ret = v4l2_link_freq_to_bitmap(dev, bus_cfg.link_frequencies,
+> +				       bus_cfg.nr_of_link_frequencies,
+> +				       hi1337_link_freqs,
+> +				       ARRAY_SIZE(hi1337_link_freqs),
+> +				       &link_freq_bitmap);
+> +
+> +out_free_endpoint:
+> +	v4l2_fwnode_endpoint_free(&bus_cfg);
+> +
+> +	return ret;
+> +}
+> +
+> +static int hi1337_probe(struct i2c_client *client)
+> +{
+> +	struct device *dev = &client->dev;
+> +	struct hi1337 *hi1337;
+> +	int ret;
+> +
+> +	hi1337 = devm_kzalloc_obj(dev, *hi1337);
+> +	if (!hi1337)
+> +		return -ENOMEM;
+> +
+> +	ret = hi1337_parse_endpoint(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	v4l2_i2c_subdev_init(&hi1337->sd, client, &hi1337_subdev_ops);
+> +	hi1337->sd.internal_ops = &hi1337_internal_ops;
+> +
+> +	hi1337->regmap = devm_cci_regmap_init_i2c(client, 16);
+> +	if (IS_ERR(hi1337->regmap))
+> +		return PTR_ERR(hi1337->regmap);
+> +
+> +	hi1337->mclk = devm_v4l2_sensor_clk_get(dev, NULL);
+> +	if (IS_ERR(hi1337->mclk))
+> +		return dev_err_probe(dev, PTR_ERR(hi1337->mclk),
+> +				     "failed to get clock\n");
+> +
+> +	if (clk_get_rate(hi1337->mclk) != HI1337_MCLK_FREQ)
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "clock rate %lu is not supported\n",
+> +				     clk_get_rate(hi1337->mclk));
+> +
+> +	hi1337->reset_gpio = devm_gpiod_get_optional(dev, "reset",
+> +						     GPIOD_OUT_HIGH);
+> +	if (IS_ERR(hi1337->reset_gpio))
+> +		return dev_err_probe(dev, PTR_ERR(hi1337->reset_gpio),
+> +				     "failed to get reset GPIO\n");
+> +
+> +	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(hi1337_supplies),
+> +					    hi1337_supplies, &hi1337->supplies);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = hi1337_power_on(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = hi1337_identify(hi1337);
+> +	if (ret)
+> +		goto err_power_off;
+> +
+> +	ret = hi1337_init_controls(hi1337);
+> +	if (ret)
+> +		goto err_power_off;
+> +
+> +	hi1337->sd.state_lock = hi1337->ctrl_handler.lock;
+> +	hi1337->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
+> +	hi1337->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
+> +	hi1337->pad.flags = MEDIA_PAD_FL_SOURCE;
+> +
+> +	ret = media_entity_pads_init(&hi1337->sd.entity, 1, &hi1337->pad);
+> +	if (ret)
+> +		goto err_free_ctrls;
+> +
+> +	ret = v4l2_subdev_init_finalize(&hi1337->sd);
+> +	if (ret)
+> +		goto err_cleanup_entity;
+> +
+> +	pm_runtime_set_active(dev);
+> +	pm_runtime_enable(dev);
+> +
+> +	ret = v4l2_async_register_subdev_sensor(&hi1337->sd);
+> +	if (ret)
+> +		goto err_disable_rpm;
+> +
+> +	pm_runtime_set_autosuspend_delay(dev, 1000);
+> +	pm_runtime_use_autosuspend(dev);
+> +	pm_runtime_idle(dev);
+> +
+> +	return 0;
+> +
+> +err_disable_rpm:
+> +	pm_runtime_disable(dev);
+> +	pm_runtime_set_suspended(dev);
+> +	v4l2_subdev_cleanup(&hi1337->sd);
+> +
+> +err_cleanup_entity:
+> +	media_entity_cleanup(&hi1337->sd.entity);
+> +
+> +err_free_ctrls:
+> +	v4l2_ctrl_handler_free(&hi1337->ctrl_handler);
+> +
+> +err_power_off:
+> +	hi1337_power_off(dev);
+> +
+> +	return ret;
+> +}
+> +
+> +static void hi1337_remove(struct i2c_client *client)
+> +{
+> +	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+> +	struct device *dev = &client->dev;
+> +
+> +	v4l2_async_unregister_subdev(sd);
+> +	v4l2_subdev_cleanup(sd);
+> +	media_entity_cleanup(&sd->entity);
+> +	v4l2_ctrl_handler_free(sd->ctrl_handler);
+> +
+> +	pm_runtime_disable(dev);
+> +	if (!pm_runtime_status_suspended(dev)) {
+> +		hi1337_power_off(dev);
+> +		pm_runtime_set_suspended(dev);
+> +	}
+> +}
+> +
+> +static const struct dev_pm_ops hi1337_pm_ops = {
+> +	RUNTIME_PM_OPS(hi1337_power_off, hi1337_power_on, NULL)
+> +};
+> +
+> +static const struct of_device_id hi1337_of_match[] = {
+> +	{ .compatible = "hynix,hi1337" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, hi1337_of_match);
+> +
+> +static struct i2c_driver hi1337_i2c_driver = {
+> +	.driver = {
+> +		.name = "hi1337",
+> +		.pm = pm_ptr(&hi1337_pm_ops),
+> +		.of_match_table = hi1337_of_match,
+> +	},
+> +	.probe = hi1337_probe,
+> +	.remove = hi1337_remove,
+> +};
+> +module_i2c_driver(hi1337_i2c_driver);
+> +
+> +MODULE_AUTHOR("Nizat Mikayilli <nacht@dxdmail.cc>");
+> +MODULE_DESCRIPTION("SK Hynix Hi-1337 image sensor driver");
+> +MODULE_LICENSE("GPL");
+> 
+
