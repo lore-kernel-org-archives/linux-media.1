@@ -1,54 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798239997;
-	b=4PCawR7N7zC2w51UzjFVXOi1GVBcn7nmCuy6YaC6GJ6hrsW1CwaXDoT+b82xEsCMhFPr
-	 HZZOEConHAvThMgbYglR3s0FvMnoxSsCcTLWiTW5fMfE95gDNLeoQl/PjG2D5yJHEzSLe
-	 3cEPPAF+l5WWE1u86Gf9FuGxWzo+kOv/hb/Vd2upENlYCpv1nyEmhkyTGi1JBcj/vBJbG
-	 aYCDcQBGIeYQRZT35sMw1UCdCGB5EuyCrRkefnUvKUZE1L4+9T4/XwwmJ3Spr6FwHKjUC
-	 KBycueAagUjfTkZC+zV6QRdpa6kqRiBH+qFWkkfNI8V8Su6EITlc7nMphnryYjxxjUA==
+	t=1798272309;
+	b=C28w7itp7nVlI/qUrZGGqJJUyKJ/RMnnSIAokv191N3mEmhehshEbMxZox0TgNFpfKoV
+	 VhfBTXbKSiAjFfOFMcCBMaxcIGgGQ8+7OMMLNm9K4mBLEc8UhazYPBbQOhcKQ0pWyxUAx
+	 BJVO07AySPtCfunqKRNydZNogB82MmfqXP63NTWuOWorpC1ecnjB8AbgqnOaOaipdzASZ
+	 BVc4q3buC4cMfcgkxCE7fbeT4jzpS7MprIAAhbk31dQDE/pLWIxBUDxURdg+uhaI7UDkK
+	 +DJzslM+/X9Rzn3p8byJRRZdxhUsxfHxoRCih/6MYhxRehYQB5fBJvUyl3mD0n3romg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798239997;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=C/AnoBr7Sphlac8Tn8V1/PuQHlC6ZGMTbtpHTl254TQ=;
-	b=v1ZmIl/6vjuxDDCyWlbPCvFmd3nWbpMDwTC9cOdKa+beVW4LpBmrKS5zsxeltH7JcgR+
-	 ljLCnb++Y/XOcHklQE+vENdbHVK/eKyAZiGA7ejixZ/UaW2RT2xyckEO1T7PtaOsWS/cK
-	 iAvIwOuPj48gN/i38m4jQUjwsbjTnmYkGH4c0cpRDVYIrLK0YPFz7swbb83mmezZu0m1O
-	 Vksl+Fo0Q/6+VQE9a3bGc9gBntnIWPSaoprKLbOUcmYGiJnyJDRgIU03gFyoc4U4pr52J
-	 3hD+yb3ltfW8CyL+WCv0g7FLh3sxGcN38OKX7KcRClsNJQbIQpKmlCPjTSNNeaKgRKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798272309;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Alb9Z0pJHpc32wyZT0YIglbBXmI/Z8oIhi11px0coMc=;
+	b=xyvtPA8wejCmQL72O11LyIPA8mQa5YAW1EPrh8AbQ8V8N13XMFyh4l4mz6lXwF2twnhl
+	 1pubcECugNkPt2QV+KWhQoopa28UblejwK5cTVqbomhCsi8waV90F01vEURnMoY8iMymR
+	 Kr1cPW3gSLkGy3yPHY5rdjqEdeQC1z6aSF4Q5IlbRUvVO/QnNY/h58a4Axp/riayP3U3k
+	 +YvAK0sX32IEbo3QbGHmudaSuMku0yndTU7W1hIMe5S7ivryrQ+wgApDNE9yEENpsgrJQ
+	 rtgcsbPz9gmoK23Cy9Oj59pR0rLKWjOJpqHiba1tcJPGyxiMrj9B2y1Q1L8jRWsi8pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.75
-Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PE2VenYl;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2BD606A31A
-	for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 23:06:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF2BD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-462dec1c4c5so1667779fac.0
-        for <linux-media@vger.kernel.org>; Fri, 25 Dec 2026 15:06:36 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB224606A31F
+	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 08:05:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB224606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PE2VenYl
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ef23c94113so2608772f8f.1
+        for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 00:05:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798272307; x=1798877107; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Alb9Z0pJHpc32wyZT0YIglbBXmI/Z8oIhi11px0coMc=;
+        b=PE2VenYlfQoc7Sw+8SlELL5C8rI2n02TAJMtbEoZVzLnFc+4XiS2Wd036jbCVWFOGw
+         JkThw+u78n8B5AR+ftb0gtoPU1mYKDKNXZf1vZsbW8ZTPRyBRNvuyrl+lYkcyWkSA0yQ
+         1lMRAGXWGLKV9Z9nfQyGy+Wkg9WeNh44562znYmv372y81j2iROZrlnSS5LietP+7dpB
+         spu7sk0QWw7BFdOibkUOmdHPMEB8MsFAiRTQH85LLzEA4jCBfp8158/IA8pPKWEsde8L
+         IB2AO0veVbZDnr8lcUbKbvFMdzTfXm9MooHQeShH79POFpaSjYAxr2XSOXHlhlhkTyTl
+         WZHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798239996; x=1798844796;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=C/AnoBr7Sphlac8Tn8V1/PuQHlC6ZGMTbtpHTl254TQ=;
-        b=0c+btk+5KiRFyGlR5A+ncTPmHrvfxwNAHcHHC+8AeShEUE42StRyAjYrgle2+PJ5+C
-         srbvZ0CZrFwMuGcjganzQIwpXFtA+K9/p5bZOwdZLKLm7H8XlatJu0x44749lun+iv+p
-         JeW8cnYBZ1RHmtUjQPlU2LknIZMoxRJOmBO+QR1xcyloWNJL72OV2Nm75VCLLDceyN9q
-         59b/q+saBSmTulIlkzQ/Tv7OmqfdTEs7Dt60mcjcIS3CrUjf90XJK5gDpNr9MsarydmW
-         EphDZvF4F6Z/MimfWjT3HYYJRKBKtsKdtYbknjvOwht/XUGR3q8LKF5lgRDZQ7Iz0v+f
-         +vrA==
-X-Forwarded-Encrypted: i=1; AL+hErHrHvur9zIinRMGay1GeTHFsbxYZrTHMft5Fj2M7wapdBVWT714R/kw9/2wMp2jedcnTCupKknNbKTB2A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJN+DsK0iph3HeQNyh3QeY/JBGbYfyLigCzjgdexf4J9fo4NfN
-	FODTSpLiXLVjbY9RWKM93AxI1wUk5O7gSNvWmRcETUUfgOWQNsFxguk8rQI5nq9GrakaNyPOLEU
-	i+GnQbVxXoGr/4tCtVrU/1ej8JZjFWn5EXw/QpBhL4OsL5cK2qezSi+Ux+Lg=
+        d=1e100.net; s=20260707; t=1798272307; x=1798877107;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Alb9Z0pJHpc32wyZT0YIglbBXmI/Z8oIhi11px0coMc=;
+        b=bzs6KP4Wv4fo7+Ab/rsUk4JyqvytietTUVSPu2kNWZOI3PA7o138LcyECRrU6N/64q
+         snKwH9rnknmjLY5nAxLTwIG/+Hd3BgWtXnru3N0l5KkHVcnOHM3V6SwZ5fyUbIiB/R+t
+         6WLFUXT2YS8wCyf5mouzGKZ4Ls90/hgAkrkRw0TL0SFcVSvhuUU3EyqEKJ9zviKxSXHW
+         MOM3yMh1uj4ntFdTLTAmBGPzR+nSDTTwCSe3ck2slVf19Tvt9lwgCsj/v9jSOSPM/JE6
+         4rywAOAn2yhptxok2uywshC8r+qSApUBkRY672wGwA0ITlIKZD9WX2vbH5QXhn40s4qp
+         O66Q==
+X-Forwarded-Encrypted: i=1; AL+hErG461NW1rr3DpXw43DP5qG5R347bAGmaeAB8w8dREmo3QlKO2wR5+twov8yrri4cq0LJZIqqI577prhBA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/nRPqbO122O96VDgwb6pBfKUtFUxVck6YfU8c4fgCcpsdKB+K
+	2lbNQQx5aJeXtsm8Av0o4JMZeXqjimvgyr1H2J/cp4TYoR1VTcVdEhE=
+X-Gm-Gg: AZFdTZcbSATY+EiqXxLnURdGiBUSyXwwfFDGrZDhMCCSV8rtC3mGUziBXrdwynrVEJV
+	R/rzMwYcCTRX5xm6yutvSqahAqdb7cfpcbWTKlX2SkIJ7ax04Bkian7awIh7hoLauLWZ9fVyZKn
+	xfpBzhJLMx0N5kozubHhuRPi3VXd+zyGnwTdRXlXqq5Vl+o9KoXnCvzC/Dk5ZMrF6C7IGX8PP8H
+	Qdae1XukmPnZUQMxX+aVIy/jQ2Sq5JbNsv2Z3tLGhUb81/dF4l+pFoi/U5eu+Wq7AqL4NegTT2S
+	EmC/UMPv0PD30FxZb6rMd9GOJQFj5XO68dLQO4tClOcICPfR4fxXa64OAb9SZnjGFDjr5FER7oX
+	7Nx7wW9wmPxfls6QlNwJjAyROiQdZAM2rMANbYaCCR3nEp8N4PoR7VQbriJ4VY2/9G2V98yDdYH
+	Pf6Vr2WCKDSZcTFYb2yf/ihc1jPND6VL0/RiXYJhOAd92+SUMD7noCIOorgN1AqGU6RVHGozqAp
+	4Q0wCLjP/S05dg6GBWmCHcTAhQJaU2sc0FfnsF8VMMbr9CXv8W5fxr87YJ/3NzloWIRWb/qckw5
+	GISqY9eoSefcNjCebSizihobsYoM7oC0BmgPKWtmghny2f+heEAPYDFdUxkjyxAFX0Iu3gEUjBr
+	3ophBrw8jUDnmx5bIbNv3753iCC/bJvdofgwPXTRlBW7yhz/O6pg=
+X-Received: by 2002:a05:6000:29d2:b0:4f1:4d43:28ee with SMTP id ffacd0b85a97d-4f14d432af5mr9327453f8f.0.1798272307083;
+        Sat, 26 Dec 2026 00:05:07 -0800 (PST)
+Received: from localhost.localdomain ([151.57.14.6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13c5eb94asm20892089f8f.43.2026.12.26.00.05.04
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 26 Dec 2026 00:05:05 -0800 (PST)
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+To: Venkata Atchuta Bheemeswara Sarma Darbha <vdarbha0473@gmail.com>
+Cc: Detlev Casanova <detlev.casanova@collabora.com>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Igor Paunovic <royalnet026@gmail.com>
+Subject: Re: [PATCH 3/4] media: rkvdec: Add VP9 support for VDPU381 variant
+Date: Sat, 26 Dec 2026 09:04:56 +0100
+Message-ID: <20261226080458.59986-1-pavone.lawyer@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20260726-b4-add-rkvdec2-vp9-vdpu381-v1-3-180fb2d1f10c@gmail.com>
+References: <20260726-b4-add-rkvdec2-vp9-vdpu381-v1-0-180fb2d1f10c@gmail.com> <20260726-b4-add-rkvdec2-vp9-vdpu381-v1-3-180fb2d1f10c@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,147 +106,51 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1314:b0:571:d998:332a with SMTP id
- 5614622812f47-5899d3b2beamr10681397b6e.47.1798239995779; Fri, 25 Dec 2026
- 15:06:35 -0800 (PST)
-Date: Fri, 25 Dec 2026 15:06:35 -0800
-In-Reply-To: <6b14f7ed.fe9f304b.d2479.00dc.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2ef6fb.7f7ffe79.20474.0004.GAE@google.com>
-Subject: Re: [syzbot] [media?] general protection fault in dmx_section_feed_release_filter
-From: syzbot <syzbot+504c8fb32a90d697fc6a@syzkaller.appspotmail.com>
-To: 906344049@qq.com, care@chinamailservice.com, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, mchehab@kernel.org, mchehab@redhat.com, 
-	nogunix@gmail.com, obi@linuxtv.org, support@mslogicmx.net, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-syzbot has found a reproducer for the following issue on:
+Hi Sarma,
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=108368ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=7e8d55f22b0423eb
-dashboard link: https://syzkaller.appspot.com/bug?extid=504c8fb32a90d697fc6a
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-userspace arch: i386
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1559d8ed580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=11ceffbb580000
+As a co-developer of this patch, I run an older version of the code in a
+7.4 tree. While working on that I found four things that also apply here.
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/3855cc981d3a/vmlinux-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/41446fb6e147/bzImage-a79543c1.xz
+On 2026-07-26, Venkata Atchuta Bheemeswara Sarma Darbha wrote:
+> +	rkvdec_run_preamble(ctx, &run->base);
 
-The issue was bisected by AI to:
+This drops the error of v4l2_ctrl_request_setup(). If the bit depth
+changes while CAPTURE has buffers, the new header is refused, and the
+frame is decoded with the previous one. I'll send a fix that makes
+rkvdec_run_preamble() return the error, so VP9 could check it too.
 
-commit 1cb662a3144992259edfd3cf9f54a6b25a913a0f
-Author: Andreas Oberritter <obi@linuxtv.org>
-Date:   Tue Jul 14 23:28:50 2009 +0000
+> +	if (aligned_width != ctx->decoded_fmt.fmt.pix_mp.width ||
+> +	    aligned_height != ctx->decoded_fmt.fmt.pix_mp.height) {
 
-    V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID
+The bit depth needs a check here as well. As it is, a 10-bit header with
+NV12 buffers is decoded with the 8-bit stride.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=48f7f65f-cc0e-41a6-bfed-71167b888559
+> +		ctx->image_fmt = RKVDEC_IMG_FMT_420_8BIT;
 
-AI-generated root cause summary:
-In dvb_dmxdev_start_feed() (drivers/media/dvb-core/dmxdev.c), when tsfeed->set()
-or tsfeed->start_filtering() fails, release_ts_feed() is called without
-resetting feed->ts to NULL, leaving a dangling pointer on the dmxdev_filter's
-feed.ts list. A concurrent open demux handle can reallocate the freed
-dvb_demux_feed and dvb_demux_filter slots as a section feed (DMX_TYPE_SEC),
-after which dvb_dmxdev_remove_pid() (DMX_REMOVE_PID) uses the dangling feed->ts
-pointer to stop and prematurely release that active section feed via
-dvbdmx_release_ts_feed(). A third handle can then reallocate the same feed and
-filter slots, causing two open handles to share ownership; closing them
-sequentially unlinks the filter on the first close (leaving dvbdmxfeed->filter
-== NULL while dvbdmxfilter->feed still points to dvbdmxfeed) and causes
-dmx_section_feed_release_filter() (drivers/media/dvb-core/dvb_demux.c) to
-dereference NULL->next at offset 0x70 on the second close.
+This runs on every S_FMT(OUTPUT). If userspace then sets the same 10-bit
+header again, the control framework sees no change and doesn't call
+s_ctrl, so CAPTURE stays on NV12. I set V4L2_CTRL_FLAG_EXECUTE_ON_WRITE
+on the VP9 frame control for this. Weihong Guan proposed the same flag
+for the HEVC RPS controls [1].
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=504c8fb32a90d697fc6a
+> +#define RKVDEC_VP9_MAX_SEGMAP_SIZE 524288
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+504c8fb32a90d697fc6a@syzkaller.appspotmail.com
+That is enough for 8192 blocks of 64x64. 7680x4320 needs 8160, but
+8192x4320 needs 8704, and the format allows up to 65472x65472. Larger
+frames should be refused, or the map sized from the format.
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 1cb662a31449 ("V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID")
+I saw the first on a ROCK 5B+ (RK3588). The other three come from reading
+the code. My versions of the first three are in [2].
 
-dvb_demux: dvb_demux_feed_del: feed not in list (type=0 state=0 pid=ffff)
-Oops: general protection fault, probably for non-canonical address 0xdffffc000000000e: 0000 [#1] SMP KASAN NOPTI
-KASAN: null-ptr-deref in range [0x0000000000000070-0x0000000000000077]
-CPU: 3 UID: 0 PID: 6186 Comm: syz.3.69 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-RIP: 0010:dmx_section_feed_release_filter+0x11a/0x2b0 drivers/media/dvb-core/dvb_demux.c:1044
-Code: 11 00 00 49 bc 00 00 00 00 00 fc ff df 48 39 dd 75 08 e9 08 01 00 00 48 89 c3 e8 41 4e b1 f9 48 8d 7b 70 48 89 f8 48 c1 e8 03 <42> 80 3c 20 00 0f 85 3f 01 00 00 48 8b 43 70 48 39 e8 75 d9 e8 1d
-RSP: 0018:ffffc90002cd7bb0 EFLAGS: 00010002
-RAX: 000000000000000e RBX: 0000000000000000 RCX: 0000000000000001
-RDX: ffff888024f10000 RSI: 0000000000000004 RDI: 0000000000000070
-RBP: ffffc90007571000 R08: 0000000000000001 R09: fffff5200059af68
-R10: 0000000000000003 R11: 0000000000000000 R12: dffffc0000000000
-R13: ffff888025ff84b0 R14: ffff888025ff8428 R15: ffffc9000eef1000
-FS:  0000000000000000(0000) GS:ffff88809528d000(0063) knlGS:00000000566ee480
-CS:  0010 DS: 002b ES: 002b CR0: 0000000080050033
-CR2: 0000000080001e00 CR3: 0000000025bdc000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- dvb_dmxdev_filter_stop+0x17e/0x390 drivers/media/dvb-core/dmxdev.c:565
- dvb_dmxdev_filter_free drivers/media/dvb-core/dmxdev.c:856 [inline]
- dvb_demux_release+0x92/0x560 drivers/media/dvb-core/dmxdev.c:1256
- __fput+0x3fb/0xb50 fs/file_table.c:512
- fput_close_sync+0x118/0x250 fs/file_table.c:618
- filp_close_sync+0x75/0xa0 fs/open.c:1632
- __range_close+0x4a6/0x8b0 fs/file.c:919
- __do_sys_close_range fs/file.c:1003 [inline]
- __se_sys_close_range fs/file.c:954 [inline]
- __ia32_sys_close_range+0x1f8/0x430 fs/file.c:954
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-RIP: 0023:0xf708effc
-Code: Unable to access opcode bytes at 0xf708efd2.
-RSP: 002b:00000000ff8fa7dc EFLAGS: 00000202 ORIG_RAX: 00000000000001b4
-RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 000000000000001e
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:dmx_section_feed_release_filter+0x11a/0x2b0 drivers/media/dvb-core/dvb_demux.c:1044
-Code: 11 00 00 49 bc 00 00 00 00 00 fc ff df 48 39 dd 75 08 e9 08 01 00 00 48 89 c3 e8 41 4e b1 f9 48 8d 7b 70 48 89 f8 48 c1 e8 03 <42> 80 3c 20 00 0f 85 3f 01 00 00 48 8b 43 70 48 39 e8 75 d9 e8 1d
-RSP: 0018:ffffc90002cd7bb0 EFLAGS: 00010002
-RAX: 000000000000000e RBX: 0000000000000000 RCX: 0000000000000001
-RDX: ffff888024f10000 RSI: 0000000000000004 RDI: 0000000000000070
-RBP: ffffc90007571000 R08: 0000000000000001 R09: fffff5200059af68
-R10: 0000000000000003 R11: 0000000000000000 R12: dffffc0000000000
-R13: ffff888025ff84b0 R14: ffff888025ff8428 R15: ffffc9000eef1000
-FS:  0000000000000000(0000) GS:ffff88809528d000(0063) knlGS:00000000566ee480
-CS:  0010 DS: 002b ES: 002b CR0: 0000000080050033
-CR2: 00000000f708f000 CR3: 0000000025bdc000 CR4: 0000000000352ef0
-----------------
-Code disassembly (best guess):
-   0:	11 00                	adc    %eax,(%rax)
-   2:	00 49 bc             	add    %cl,-0x44(%rcx)
-   5:	00 00                	add    %al,(%rax)
-   7:	00 00                	add    %al,(%rax)
-   9:	00 fc                	add    %bh,%ah
-   b:	ff                   	lcall  (bad)
-   c:	df 48 39             	fisttps 0x39(%rax)
-   f:	dd 75 08             	fnsave 0x8(%rbp)
-  12:	e9 08 01 00 00       	jmp    0x11f
-  17:	48 89 c3             	mov    %rax,%rbx
-  1a:	e8 41 4e b1 f9       	call   0xf9b14e60
-  1f:	48 8d 7b 70          	lea    0x70(%rbx),%rdi
-  23:	48 89 f8             	mov    %rdi,%rax
-  26:	48 c1 e8 03          	shr    $0x3,%rax
-* 2a:	42 80 3c 20 00       	cmpb   $0x0,(%rax,%r12,1) <-- trapping instruction
-  2f:	0f 85 3f 01 00 00    	jne    0x174
-  35:	48 8b 43 70          	mov    0x70(%rbx),%rax
-  39:	48 39 e8             	cmp    %rbp,%rax
-  3c:	75 d9                	jne    0x17
-  3e:	e8                   	.byte 0xe8
-  3f:	1d                   	.byte 0x1d
+Are you planning a v2? I can test it.
+
+I worked on this with the help of an LLM (Claude), which also ran the
+tests on my board.
+
+[1] https://lore.kernel.org/all/20261212013742.1736179-1-weihong.guan@gmail.com/
+[2] https://github.com/beryllium-org/linux-beryllium/pull/16
+
+Regards,
+Francesco
