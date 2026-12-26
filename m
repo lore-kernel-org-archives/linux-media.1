@@ -1,116 +1,116 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798285312;
-	b=w75UiDUl9tSrc3/qtOeMl25PS8Hel8vaQFzyTxAvlzaHJDwC1XBgyQs/P2S0olsFZcRf
-	 zNJJMizQzZwsBz2gFOjaLiYmdSb/LEgegwYLcmaq+3p30Z+uIDPIG6r+t5YHzLh4tUwqn
-	 xHhUoRKyu9Q4PpBRxUGECP4hOodsL+V1f0BuQ8/tr8vXMHznV3J8dOn2fCh5AvVo/iyZo
-	 YGcUq/nDhEOr7oeThzDsOvR+2FB1ZZ2jCifx6JLn+2DoCOtWjAuzDAAYWp4P/GvP6WPY9
-	 9BVQDN3m9k9+OH51HKfzwDbX04oK4GOULNtE1+m/cBihSyBrKCsgpluMu+rJ4e+Rxug==
+	t=1798285315;
+	b=zHjv8xpcGgWcSePmqDNd0un53bCHtfSfNcbKr6rCFTrnGcyveUEI0iGNIoqlOhWLIyBK
+	 lnSG3tT+8z3UNS0kQX66T6J3BZlqIA1jPOb2xlLZCQlM2w0RumIGSA1XnfG5KT6txj7hP
+	 5rSP++rWUa8TNRaYvyZsCMGGErLA3Mh08Uv9ql4NFhz8co3CRZIdiQSsihkGMQL5Hlce9
+	 /pHlRMwKpLwEEsDIfbpRMarPNalgeUWnaGZz3B9ewU8iALFv0tY01WDYY+nm0SVQPhUgk
+	 Vt6RRqBQtcs6kbxl6JJyMD442/38mIsWZR5DlMjR/zmLFqUXrd0kE4g7kq0cQuFSahA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285315;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=+ZVZTLymVhV2rrKOgwYGW6ulTRRqiCgogk0YtPgAX0Q=;
-	b=VecQcnnuSag+JAR7r07zwUXZj9SA8jUAF8ciiPibmqlUJVRjr2PNmcjlqCeU7jQitwwa
-	 wNaEMtIHLB5hJVMUGCztsmtmec+cykjLn6M3c/HzVmZojNZIs/aUl9+caOIEcjYY+sC7+
-	 J/wmX4rWsnhA6XcSeXQNs/gqRe9heyh6GLWjH+fOaViekONRAfPWl/D0zgpJA8vRjjGHv
-	 uO7r4Y3+dTvtcbotXXh/x1snNcFFfjudwB1oETTUnwO58ICnyndeqPP1zPzrHdw1UsCXc
-	 YY6irilrIjqlBi0vjjJo21qAJrK//S6W/SFraIT32wHif+GrLS1iDaSYrLBXwlsfg2Q==
+	bh=MocoesWDIVCNSJZPnEnfyMuCtSMYA3puGSg85Ij3LtU=;
+	b=UdFqk8IzwSUTLIWlQQoZjuZqnAefuYXiFVLnTqG3kuP1m8CQU9Fsletsz1LDz4IYcOQ+
+	 bIZy/BamKuEkLInS+jAuOzFkvm5PPqHPkrfi2VfV9mzOJXbGfrzjo4OL10spha9qqTSv9
+	 VFtFiihBktJFXSMA/LCo5YUGa/AJgj50RJDeuSIrCcw8QWvX6dTRQnoR8j1jmgl/REr0b
+	 lCZvBtOuxTvfN2QR7ajKt9W2cPewexT9GIiuEs2h+0cHmwhNK/wJrBIZC7Hpg9U8dxwy0
+	 JRk3MUgtIy+1wuMZ20B3J9PvRDqQZKf98KgOkEXNJ0LUf9E+8kjnheqaWUL4uLPSixw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IvQD833K;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fG7tOZfZ;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jWSOXIUd;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AXAZkBQv;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBFC5606A31A
-	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 11:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBFC5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21948606A31A
+	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 11:41:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21948606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IvQD833K;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fG7tOZfZ
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQ7bOna266373
-	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 11:41:51 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jWSOXIUd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AXAZkBQv
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQ7asJl1733200
+	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 11:41:53 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=+ZVZTLymVhV
-	2rrKOgwYGW6ulTRRqiCgogk0YtPgAX0Q=; b=IvQD833KME8aZg5Qw5voYmmTdPr
-	09tHQX4CAeSennFte3zHORexRJ0jFSssotMHBcubvQLYisrh7xQl0ts3ae2NJfG0
-	WgrJ2mizOOoxKjqj3Q+stM/h0xE9A69e3eP2bLDPyTm+1SvwTCoj6HWC/HZwscZg
-	QgSwlMshyji97bwVdX+zZ3WE/ZrxezXQjkGtLE7QmXj6Xxkqt1UQAF4eJy91JjzQ
-	hj9xMvTjzMyvb+/BlxtWYs0ZLAzVSDlmVUMMe10xjBLRhRgTb7mEOk9/MH/Rfcs4
-	3vEQmR9He4qD9eWiKk2YpvEVPUSLoIQMZfJQL4BKfp1NOG9Voasll3V9dxQ==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5y7gk5s-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=MocoesWDIVC
+	NSJZPnEnfyMuCtSMYA3puGSg85Ij3LtU=; b=jWSOXIUdFt9+d33AjHNMHyMAAtG
+	lBlAyUrtKHZMeuiViaoblvUtfd58f+KdlSWY0PCoexUZe9572HneCaE4cPwij9mE
+	lc9TOfFTcPyNEU3ov7nzMzzaYEeb9K7Scre9KAJOvPMsTam4ijiPHzl+OLV3w9Qw
+	4tyO5F2wjNHmrUc2wIGBb9nw3pHPtaLg8NNzCvhwSGDGjGwpsgHNCcjNXw3qN6Yb
+	bUjUHZroF4+32Z0EP3/l6TzR8+CYZKRvABYvXh++RIUdsBP6aE73NmwQi7fYbQL9
+	+i6wl+2oSQIrHEhhhHfSvYAqPrWgQ0zsDewmaiB6Hr/JMSkoYpx8GTkwkwg==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4k68pt1-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 11:41:50 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94b075c37d7so905509885a.2
-        for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 03:41:50 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 11:41:53 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-934963b2bc0so755611185a.3
+        for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 03:41:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798285310; x=1798890110; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798285313; x=1798890113; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+ZVZTLymVhV2rrKOgwYGW6ulTRRqiCgogk0YtPgAX0Q=;
-        b=fG7tOZfZvt68nMDUi3CtdEbDYc+B2se8a5UfvFjLWCWnYFYxbjqyRhEYsQuag5klgV
-         kbJyhGfmNliAryaj6GYwZyYcqJVM38YmLJuQrfpbEsI5Ovzoqp4E5qGrP9zPNFoJDkjG
-         GiMJ8mhmufMDv8HJIh6hkO7KZHESLpGliZ+rcCS/KCHdNzvv07yF1G9FIT09OACrzeTa
-         IWmCMNXHkmK9kWHHuxoeqpE+GOX47oQOHMyKISyLLC0GMuIEXKWMgUS5zNGky/GKaDZM
-         sWkLWy2oeBcgDdqHaNU0NXGtVrfXqPmtyRMPaaBD2ZDO6SwljXSygcTDz88cDvB/th4g
-         t2Zg==
+        bh=MocoesWDIVCNSJZPnEnfyMuCtSMYA3puGSg85Ij3LtU=;
+        b=AXAZkBQvND9A5DIK3AL09pjEAP3W85foVB4e+FkP14sRS5hFeMoNShn20dO4cCRAtf
+         xRpyN+YpY0XEMOCmF5y5b8y5jnCzrdJs2clBhGMn87WlyMZ7JHTeVq7/LbOzYth0CUdX
+         eVEV7f5b8ukdBJYkvVJgUIt+VUoZ+1e+aup4lCEOv6IFjoy1HGhOANIdXWDnNp751JZn
+         pGSEVzueQtLGxyZ6M8AP6zru5Q2JD/VQJ5xtFwMvYIDv2YQL+dA3xFWDZ5w5EC8B/mN0
+         oniBviYk1qqM18d0x3RFT44/hxu7zEVfueQJtRuDL7MBXKX6uM4jB2cls6QalQ3WfPvL
+         3Z8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798285310; x=1798890110;
+        d=1e100.net; s=20260707; t=1798285313; x=1798890113;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+ZVZTLymVhV2rrKOgwYGW6ulTRRqiCgogk0YtPgAX0Q=;
-        b=Rig9mbw+00qim6NfwzCCCc7pgiJpej2DVGjUesCU8r18paQ5x4i0eByqSRAPeITeCY
-         KgYn0O5lYEgUGNpC5fcxERE8wZHuYa1Lsim8heufTTxgkuW2HGt8TDYxrmIeI1R105S4
-         uGqPH25ZyP4UEvG33+B95r6OyEm/RGYqo4Y+M+Gg6uqT2sni3+99Br7AFzdmuT0xFc6V
-         ADNZTFjflazfQaB+Skp3iro3Wy21YnCi+1KKKT3xZAHSaaTaQtrAUKstA/iUaeMT9ffa
-         ZRK/n++i56WsCTCoKMIDU2R74HtdJOxkmAf2WAEOZ+LJ0rTfERcRB6eilTVsVVZmG9Ml
-         6cZg==
-X-Forwarded-Encrypted: i=1; AL+hErFwbnn4tcvziT7DRgEwN6lJkUTcBjk2M3tqW5Q7791eqLuKnRKvvQlFM/3YepTGG8px5D/pxThaRNXACw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOuJLmL0gnA8HjEQiDxVzl9cnBvATTlNC/CVDNrMgHio4VnN+D
-	6OMWKP5IkUUb1l68kd46Iy2p/k7jfwB4iTlsaydTNCcFP0mLm5STAKxI7PwTnF3rVwmQiUPAEei
-	oXm1o7jmzMu+7nHYslArEZ1g9z/2isuZ4KzvNPABB59VQgZ3bUdWEEIdnL1aSGNAznQ==
-X-Gm-Gg: AZFdTZdvQZauRKZoRideX7WUv3kzYYpkVMcy/DgpCBT1oV2lKPmcpgg6sNDLBXpIVDJ
-	hhvJGzGb9qmjLgtJPtO/wkMyydYKIyanf6MP4n5Ve+zk0Zx6RLZJPUog79Z3VXwyaXLkKTkYgcC
-	8rqnH3JzbAYfr8mN/JrsdTJxm7meJ66hWD30k2NjJNW1NfXnkO+65Wh5Czs85txDO4pWVv7iLKo
-	/9jLvh3xaFQUvCiNtBJZcxy/QuHqlClTy2XEOyT1gyQbfFV9wByOTivU4V0X7rKsSQsi1TDEOtk
-	+WgKofvwb9nB+cCttxhZpzZWlsPjwxSvokB7bj/DsBlCihDGB0SiAl2esr55U2aRTkQrXH0aYjO
-	2/EJhybk9j4P7W+ohbhBkHbIUkvrkPAxup/8+hIswBnVddT6v6VzCx/COXtZNmBfJdDOAp7/Qa0
-	ijo7JJ1x0UtJuzztL/+NSUGA02JpPJoR6aEhqs0y83yySMZR2K1QwuLgNNS7T98tDuXX4NrWIJb
-	fHMvQEZUcKUx90tDx3H0sWkAA==
-X-Received: by 2002:a05:620a:28c8:b0:94d:6c7c:f98a with SMTP id af79cd13be357-9562926416bmr2640510085a.7.1798285310116;
-        Sat, 26 Dec 2026 03:41:50 -0800 (PST)
-X-Received: by 2002:a05:620a:28c8:b0:94d:6c7c:f98a with SMTP id af79cd13be357-9562926416bmr2640508085a.7.1798285309620;
-        Sat, 26 Dec 2026 03:41:49 -0800 (PST)
+        bh=MocoesWDIVCNSJZPnEnfyMuCtSMYA3puGSg85Ij3LtU=;
+        b=YN1Mz0DghgYP4UYOZZA37U3kpMj6I79n9gIXH9xu3kzsW9gcGf0o+3eFb4Kw7GugeL
+         19pN41X1D1c62RoDzJP3KvOd24V++CLaqpOArFo6qvdtzrOFiklsJShNI+jXzkfFV/Hq
+         4Y/6trW8jGfNdnxtRlvmYQR1wo9Q2Y7CxcDc6vTVWGF5DjD68iOECYe83nurruoyGo4L
+         9TuGY5aGOGRVYQzw8kNySIChAk8ULt6v7ih8qGz0srbi8uW3a9+nt80Nmwn0R6sD0jg2
+         8symxMJaO93sNRalfelViGoi8c7lC/IdvqRFskTnvK9F3dYpscGzY+Yo/6vPAhQhuiNH
+         qvPQ==
+X-Forwarded-Encrypted: i=1; AL+hErFr4XrMDmxDLoaGTQ7gz/CEdz0cPIh4hYQgsPYW/BAhZUWQEKsjqUMxBh7MoXTY96HGmL9qWv0xFRuwMw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBa23BXUbIIkONm3/xQF2k5rNSJ/OYxhdffbaldYR85AwroiBP
+	QWaEtDhhVMMtbroxAboVBl9VghAOQUxjqDAKdnzW5/qFtuhz0QCHVefKnDjewvEZcWqVbXoTF1Y
+	UU27IJW4SbuTWDBrh/L/7NfeEMYs6rf4vuJu94Ha1Bmj+MmO8q8VUTfdWdf6mqrH+og==
+X-Gm-Gg: AZFdTZeOR/6ibZq7wwp6MzhKHIn8Dr1dVkSwkl05gKvyDnbEX1HZgEooS2/PyhKmzNO
+	1e/PGHv0rueiSwhEk0UUaqNUwJ+v3tByOMrOoNFsQGbJuKiVDmvyQl4dQziqyauspxJH2LGhb5k
+	soxSRsT18hoTTYRYBzSS2TqxSMvXQw+T9LBoAkRCRmMJnkYLYvs0yMDQHWroGZ0fgMC7qqLg/9f
+	HoYbA47yCk8G/Eb0M0FEh0FKsHyj8hQvIY3HamdXHdCDcgIvbXm+yamniGzrWZB8IGnsNH6pphJ
+	vAL6JdlWejUDUIYSMlJISg7Aks4BKTB7ghDr3N6shS3R06jJiMmi9LwrDxwyhcLBIkdxTS5u0KX
+	Ta2m+/Vd9FZqqDReH/mdhoFbk8XKXQCptxSgNAdh4wVDKodb8gXvhupS9VFZmKLlA/oqHGSPlxf
+	Pl+SfMFhFU36utKyFqKS3dnlrk+Gk5MPTDJkzLAJVIRxGV5KJrmJn3MZnACQWk70iT04ObDpo0h
+	znCA8jqtpzGgx5CHDM4N9mEPA==
+X-Received: by 2002:a05:620a:31a2:b0:955:7112:6f6 with SMTP id af79cd13be357-9562c0009e5mr2502611985a.81.1798285312802;
+        Sat, 26 Dec 2026 03:41:52 -0800 (PST)
+X-Received: by 2002:a05:620a:31a2:b0:955:7112:6f6 with SMTP id af79cd13be357-9562c0009e5mr2502609385a.81.1798285312349;
+        Sat, 26 Dec 2026 03:41:52 -0800 (PST)
 Received: from shalem.dynamic.ziggo.nl (2001-1c00-0c1f-2c00-fa97-33f5-8404-56d6.cable.dynamic.v6.ziggo.nl. [2001:1c00:c1f:2c00:fa97:33f5:8404:56d6])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cbd64sm602717366b.21.2026.12.26.03.41.46
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cbd64sm602717366b.21.2026.12.26.03.41.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 03:41:47 -0800 (PST)
+        Sat, 26 Dec 2026 03:41:50 -0800 (PST)
 From: Hans de Goede <johannes.goede@oss.qualcomm.com>
 To: Hans Verkuil <hverkuil@kernel.org>,
         Mauro Carvalho Chehab <mchehab@kernel.org>,
         Sakari Ailus <sakari.ailus@linux.intel.com>
 Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>,
         linux-media@vger.kernel.org
-Subject: [PATCH 2/5] media: v4l2-ml-sensor: Add flip support
-Date: Sat, 26 Dec 2026 12:41:37 +0100
-Message-ID: <20261226114140.45586-3-johannes.goede@oss.qualcomm.com>
+Subject: [PATCH 3/5] media: v4l2-ml-sensor: Add get_selection support
+Date: Sat, 26 Dec 2026 12:41:38 +0100
+Message-ID: <20261226114140.45586-4-johannes.goede@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261226114140.45586-1-johannes.goede@oss.qualcomm.com>
 References: <20261226114140.45586-1-johannes.goede@oss.qualcomm.com>
@@ -124,406 +124,206 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: KY-Yh4UOoGEmJfEPrAz8kKWSO_mbh-m-
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA0NiBTYWx0ZWRfX5Rthg6441R5E
- 190hRXYKgAKY51U5EE0Ezl1HUt3jPYS1+ducb0IMBUptvnfeRaE+B2cMN7myJjfF3ev9eHQGA+H
- SVI1k2a+BVIElKD5YBw2eUsnbwmWevlZ9f70BtF1goOpP+1bvefq7gtr5+WPZ3cg+aOqul1YuYf
- mZKfichpMQPEcYNF43ggc+xZOQ3FQG4Ra4B1RkDR9iKWikBDbqP43rxCW9hXms0GxZSB9OhLvOe
- WfCeAxbsDM6hyYodKGeOoV4+3r/XQJvYsIp9vz/sewDNpaa6OA6/PolnPhx+Hex+HBLGGlSMTV5
- MYXWgcbbAfgGQxXFzq6U5CUawZIIKmtkPZT/1e+SFRD5oFY0YuEYPaic9Zr54nGbcipHWKPqNjZ
- maFVuP7WYRU57nHLgCLyap0wUCnmNxbpf/a2pzJBdOCB2yBl3Lee86yfDKoBMaI8OGl4QIul9ps
- MsJum3VynXR8R3q7X8A==
-X-Authority-Analysis: v=2.4 cv=M77YuCws c=1 sm=1 tr=0 ts=6b2fa7fe cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
+X-Proofpoint-ORIG-GUID: -AtbQMT8dPIkT8kp_V8gECDqnYZu1Amu
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA0NiBTYWx0ZWRfXwrtt3LzRKS/F
+ Rj688yWH0GA6kAG5cRIi4X+ce6eGNP0DoJ+zXWkJrdHar5MYkS3S0TTBFr/Y5i7W+OI2g/Ufge/
+ BZAc1YnaxUZ8IZTvqL6t0n5j+eytYQQ=
+X-Proofpoint-GUID: -AtbQMT8dPIkT8kp_V8gECDqnYZu1Amu
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA0NiBTYWx0ZWRfX/4Kyt8Ta57ar
+ GN43Y4T6WopOM7m+D0QryQplKGayKMCUJgYJteZktqT5/YvnWk8JOLqKa9w9A7lFkD4UpyHGIK3
+ lSjT/7kEGIkKIyxI/P6oSsgFjDnBVi72XP4zjMIlAZ6mgxqT4RHj01NVLawDe7rG0/HYE4guPWX
+ ReApipOophmeUFgvJYIptKS1gIrMEkK5l9Cwf+ydVU8qrQmD/bt8aj46lwOhI7qAUKRbf4zRuaQ
+ MU1yBGwN8S2WIw1oN3A0vyfBGZgDoc40T74qujRonhFc/+z/SmwN0IpUKHZGnxIdG+WuA5TlOdq
+ eJIUhu0a3w+VbA/9vH82yTxVRMT9Tti6PbuBhY8shnq7/Yvq04i8iJorEjOdyQaJbYSSkT+QWAV
+ UDH5hiEKdnWoiSO+OiUwy1lRMac8RXwAzTX0LU8P8CZLWldlq+J3EbdVDTFzyNdtSDI7jgIi4A5
+ iuywJPmjqGvfvw0I5lQ==
+X-Authority-Analysis: v=2.4 cv=Nu9E4MdJ c=1 sm=1 tr=0 ts=6b2fa801 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
  a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8 a=pTlqG6c8PY6PnKDDgQoA:9
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-ORIG-GUID: KY-Yh4UOoGEmJfEPrAz8kKWSO_mbh-m-
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA0NiBTYWx0ZWRfXwy8Tgya64Kr6
- Yjb+hTVupN1E7MiHxgwNcLf5mU7NiV2HQnRojVRT2myeh0C8Mr5lZwHMzFIeNtIfiZIeUxJazQ2
- yfOoDEk7BIzXZ0WdZ1gXNUxZIVpeBYk=
+ a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8 a=-gjxBwF2Cs7xlprNtD4A:9
+ a=NFOGd7dJGGMPyQGDc5-O:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-26_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 lowpriorityscore=0 bulkscore=0 adultscore=0
- impostorscore=0 spamscore=0 suspectscore=0 malwarescore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260046
+ malwarescore=0 suspectscore=0 spamscore=0 adultscore=0 phishscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612260046
 
-Add support for flip controls, including taking care of
-V4L2_CTRL_FLAG_MODIFY_LAYOUT.
+Add support for the get_selection v4l2-subdev pad-operation.
 
-This also drops the bpp member from v4l2_ml_sensor_desc since this can now
-be derived from the mbus_pixecode-s.
+This requires sensor drivers using the v4l2-ml-sensor helpers to provide
+native_size and crop_bounds rects.
 
-For sensors with V4L2_CTRL_FLAG_MODIFY_LAYOUT this tries to be lenient
-towards userspace wrt accepted input values, like the vd55g1 driver,
-since various drivers currently behave differently:
+Sensor drivers can also optionally specify the active crop per mode in
+v4l2_ml_sensor_mode. If no crop info is provided a crop centered on
+the native_size will automatically be created.
 
-* Accepts all 4 possible Bayer layouts as pixelcode in enum_frame_size()
-* Accepts all 4 possible Bayer layouts to select the bpp in set_fmt()
-  (for sensors which support multiple bpp values)
-
-This does report the current (adjusted for flip control values) pixelcode
-in enum_mbus_code() and in sd_state (for get_fmt()) and set_fmt() results.
+Drivers providing binned modes and using auto crop rects *must* set
+v4l2_ml_sensor_descs.binning_factors for this to work correctly. E.g. if
+2x binning is supported set .binning_factors = BIT(2). For both 2x and 4x
+set .binning_factors = BIT(2) | BIT(4).
 
 Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 ---
- drivers/media/v4l2-core/v4l2-ml-sensor.c | 205 +++++++++++++++++++++--
- include/media/v4l2-ml-sensor.h           |  10 ++
- 2 files changed, 202 insertions(+), 13 deletions(-)
+ drivers/media/v4l2-core/v4l2-ml-sensor.c | 72 ++++++++++++++++++++++++
+ include/media/v4l2-ml-sensor.h           |  9 +++
+ 2 files changed, 81 insertions(+)
 
 diff --git a/drivers/media/v4l2-core/v4l2-ml-sensor.c b/drivers/media/v4l2-core/v4l2-ml-sensor.c
-index 94c1da813df6..9ba05593dc2c 100644
+index 9ba05593dc2c..fa63e60be311 100644
 --- a/drivers/media/v4l2-core/v4l2-ml-sensor.c
 +++ b/drivers/media/v4l2-core/v4l2-ml-sensor.c
-@@ -26,6 +26,14 @@
- #include <media/v4l2-ml-sensor.h>
- #include <media/v4l2-subdev.h>
- 
-+struct v4l2_ml_sensor_fmt_info {
-+	u32 code;
-+	bool line0_blue;
-+	bool pixel0_green;
-+	int bpp;
-+	bool mono;
-+};
-+
- static bool filter_mode_by_mipi_cfg(const void *array, size_t index,
- 				    const void *context)
- {
-@@ -47,26 +55,162 @@ v4l2_ml_sensor_first_supported_mode(struct v4l2_ml_sensor_data *mls)
- 	return NULL;
- }
- 
--/* Return a supported v4l2_mbus_pixelcode, prefering "req" code */
--static u32 v4l2_ml_sensor_get_code(struct v4l2_ml_sensor_data *mls, u32 req)
-+static const struct v4l2_ml_sensor_fmt_info v4l2_ml_sensor_fmt_info[] = {
-+	/* code,                      line0_blue, pixel0_green, bpp, mono */
-+	{ MEDIA_BUS_FMT_SRGGB8_1X8,   false,      false,        8,   false },
-+	{ MEDIA_BUS_FMT_SGRBG8_1X8,   false,      true,         8,   false },
-+	{ MEDIA_BUS_FMT_SBGGR8_1X8,   true,       false,        8,   false },
-+	{ MEDIA_BUS_FMT_SGBRG8_1X8,   true,       true,         8,   false },
-+	{ MEDIA_BUS_FMT_SRGGB10_1X10, false,      false,       10,   false },
-+	{ MEDIA_BUS_FMT_SGRBG10_1X10, false,      true,        10,   false },
-+	{ MEDIA_BUS_FMT_SBGGR10_1X10, true,       false,       10,   false },
-+	{ MEDIA_BUS_FMT_SGBRG10_1X10, true,       true,        10,   false },
-+	{ MEDIA_BUS_FMT_Y8_1X8,       false,      false,        8,   true  },
-+	{ MEDIA_BUS_FMT_Y10_1X10,     false,      false,       10,   true  },
-+};
-+
-+static const struct v4l2_ml_sensor_fmt_info *
-+__v4l2_ml_sensor_get_fmt_info(u32 code, bool no_fail)
- {
-+	for (int i = 0; i < ARRAY_SIZE(v4l2_ml_sensor_fmt_info); i++) {
-+		if (v4l2_ml_sensor_fmt_info[i].code == code)
-+			return &v4l2_ml_sensor_fmt_info[i];
-+	}
-+
-+	if (WARN_ON(no_fail))
-+		return &v4l2_ml_sensor_fmt_info[0];
-+
-+	return NULL;
-+}
-+
-+static const struct v4l2_ml_sensor_fmt_info *
-+v4l2_ml_sensor_get_fmt_info(u32 code)
-+{
-+	return __v4l2_ml_sensor_get_fmt_info(code, false);
-+}
-+
-+static const struct v4l2_ml_sensor_fmt_info *
-+v4l2_ml_sensor_get_fmt_info_no_fail(u32 code)
-+{
-+	return __v4l2_ml_sensor_get_fmt_info(code, true);
-+}
-+
-+/* Must only be called with supported bpp values */
-+static const struct v4l2_ml_sensor_fmt_info *
-+v4l2_ml_sensor_get_fmt_info_by_layout(bool line0_blue, bool pixel0_green,
-+				      int bpp)
-+{
-+	for (int i = 0; i < ARRAY_SIZE(v4l2_ml_sensor_fmt_info); i++) {
-+		if (v4l2_ml_sensor_fmt_info[i].line0_blue == line0_blue &&
-+		    v4l2_ml_sensor_fmt_info[i].pixel0_green == pixel0_green &&
-+		    v4l2_ml_sensor_fmt_info[i].bpp == bpp &&
-+		    !v4l2_ml_sensor_fmt_info[i].mono)
-+			return &v4l2_ml_sensor_fmt_info[i];
-+	}
-+
-+	WARN_ON(1);
-+	return &v4l2_ml_sensor_fmt_info[0];
-+}
-+
-+/* Must be called with a supported v4l2_mbus_pixelcode */
-+static u32 v4l2_ml_sensor_adjust_code_for_flip(struct v4l2_ml_sensor_data *mls,
-+					       u32 code)
-+{
-+	const struct v4l2_ml_sensor_fmt_info *info;
-+	bool line0_blue;
-+	bool pixel0_green;
-+
-+	if (!(mls->desc->flags & V4L2_ML_SENSOR_FL_FLIP_MODIFY_LAYOUT))
-+		return code;
-+
-+	info = v4l2_ml_sensor_get_fmt_info_no_fail(code);
-+	/* Mono sensors must not use V4L2_ML_SENSOR_FL_FLIP_MODIFY_LAYOUT */
-+	if (WARN_ON(info->mono))
-+		return code;
-+
-+	line0_blue = info->line0_blue;
-+	pixel0_green = info->pixel0_green;
-+
-+	if (mls->vflip && mls->vflip->val)
-+		line0_blue = !line0_blue;
-+
-+	if (mls->hflip && mls->hflip->val)
-+		pixel0_green = !pixel0_green;
-+
-+	return v4l2_ml_sensor_get_fmt_info_by_layout(line0_blue, pixel0_green,
-+						     info->bpp)->code;
-+}
-+
-+static u32 __v4l2_ml_sensor_get_code(struct v4l2_ml_sensor_data *mls,
-+				     u32 req, bool *valid)
-+{
-+	const struct v4l2_ml_sensor_fmt_info *req_info, *supported_info;
- 	const struct v4l2_ml_sensor_desc *desc = mls->desc;
-+	u32 code;
- 	int i;
- 
- 	for (i = 0; i < desc->mbus_pixelcodes_count; i++) {
--		if (desc->mbus_pixelcodes[i] == req)
-+		if (desc->mbus_pixelcodes[i] == req) {
-+			*valid = true;
- 			return desc->mbus_pixelcodes[i];
-+		}
- 	}
- 
-+	if (!(desc->flags & V4L2_ML_SENSOR_FL_FLIP_MODIFY_LAYOUT))
-+		goto invalid;
-+
-+	/*
-+	 * For sensors where flip controls modify the bayer layout, try to find
-+	 * a bayer mbus pixelcode with the same bpp.
-+	 */
-+	req_info = v4l2_ml_sensor_get_fmt_info(req);
-+	if (!req_info || req_info->mono)
-+		goto invalid;
-+
-+	for (i = 0; i < desc->mbus_pixelcodes_count; i++) {
-+		code = desc->mbus_pixelcodes[i];
-+		supported_info = v4l2_ml_sensor_get_fmt_info_no_fail(code);
-+
-+		if (supported_info->bpp == req_info->bpp) {
-+			*valid = true;
-+			return desc->mbus_pixelcodes[i];
-+		}
-+	}
-+
-+invalid:
-+	*valid = false;
- 	return desc->mbus_pixelcodes[0];
- }
- 
--static u64 v4l2_ml_sensor_pixel_rate(struct v4l2_ml_sensor_data *mls)
-+/*
-+ * Return a supported v4l2_mbus_pixelcode, prefering "req" code. The returned
-+ * code is *not* yet adjusted for layout changes due to flipping.
-+ */
-+static u32 v4l2_ml_sensor_get_code(struct v4l2_ml_sensor_data *mls, u32 req)
- {
-+	bool dummy;
-+
-+	return __v4l2_ml_sensor_get_code(mls, req, &dummy);
-+}
-+
-+/* Validate that "code" is a supported v4l2_mbus_pixelcode */
-+static u32 v4l2_ml_sensor_valid_code(struct v4l2_ml_sensor_data *mls, u32 code)
-+{
-+	bool valid;
-+
-+	__v4l2_ml_sensor_get_code(mls, code, &valid);
-+	return valid;
-+}
-+
-+/* Must be called with a supported v4l2_mbus_pixelcode */
-+static u64 v4l2_ml_sensor_pixel_rate(struct v4l2_ml_sensor_data *mls, u32 code)
-+{
-+	const struct v4l2_ml_sensor_fmt_info *info;
- 	u64 pixel_rate = mls->desc->link_freq_menu_items[mls->link_freq_index] *
- 			 2 * mls->lanes;
- 
--	do_div(pixel_rate, mls->cur_mode->bpp);
-+	info = v4l2_ml_sensor_get_fmt_info_no_fail(code);
-+	do_div(pixel_rate, info->bpp);
- 
+@@ -215,6 +215,37 @@ static u64 v4l2_ml_sensor_pixel_rate(struct v4l2_ml_sensor_data *mls, u32 code)
  	return pixel_rate;
  }
-@@ -82,9 +226,12 @@ static int v4l2_ml_sensor_set_fmt(struct v4l2_subdev *sd,
- 	struct v4l2_mbus_framefmt *format;
- 	s32 vblank_def, h_blank;
- 	u64 pixel_rate;
-+	u32 code;
  
- 	format = v4l2_subdev_state_get_format(sd_state, fmt->pad);
--	format->code = v4l2_ml_sensor_get_code(mls, fmt->format.code);
++static void v4l2_ml_sensor_set_crop(struct v4l2_ml_sensor_data *mls,
++				    const struct v4l2_ml_sensor_mode *mode,
++				    struct v4l2_subdev_state *sd_state)
++{
++	struct v4l2_rect *crop = v4l2_subdev_state_get_crop(sd_state, 0);
++	const struct v4l2_ml_sensor_desc *desc = mls->desc;
++	unsigned int i, bin_fact = 1;
 +
-+	code = v4l2_ml_sensor_get_code(mls, fmt->format.code);
-+	format->code = v4l2_ml_sensor_adjust_code_for_flip(mls, code);
- 
- 	mode = v4l2_find_nearest_size_conditional(desc->supported_modes,
- 						  desc->supported_modes_count,
-@@ -102,7 +249,7 @@ static int v4l2_ml_sensor_set_fmt(struct v4l2_subdev *sd,
- 	mls->cur_mode = mode;
- 
- 	/* Update pixel-rate in case the bpp of format->code has changed */
--	pixel_rate = v4l2_ml_sensor_pixel_rate(mls);
-+	pixel_rate = v4l2_ml_sensor_pixel_rate(mls, code);
- 	__v4l2_ctrl_modify_range(mls->pixel_rate, 0, pixel_rate, 1, pixel_rate);
- 	__v4l2_ctrl_s_ctrl_int64(mls->pixel_rate, pixel_rate);
- 
-@@ -124,11 +271,13 @@ v4l2_ml_sensor_enum_mbus_code(struct v4l2_subdev *sd,
- 			      struct v4l2_subdev_mbus_code_enum *code)
- {
- 	struct v4l2_ml_sensor_data *mls = v4l2_ml_sensor_from_sd(sd);
-+	u32 mbus_pixelcode;
- 
- 	if (code->index >= mls->desc->mbus_pixelcodes_count)
- 		return -EINVAL;
- 
--	code->code = mls->desc->mbus_pixelcodes[code->index];
-+	mbus_pixelcode = mls->desc->mbus_pixelcodes[code->index];
-+	code->code = v4l2_ml_sensor_adjust_code_for_flip(mls, mbus_pixelcode);
- 
- 	return 0;
- }
-@@ -142,10 +291,8 @@ v4l2_ml_sensor_enum_frame_size(struct v4l2_subdev *sd,
- 	const struct v4l2_ml_sensor_mode *supported_modes =
- 		mls->desc->supported_modes;
- 	int index = 0;
--	u32 code;
- 
--	code = v4l2_ml_sensor_get_code(mls, fse->code);
--	if (fse->code != code)
-+	if (!v4l2_ml_sensor_valid_code(mls, fse->code))
- 		return -EINVAL;
- 
- 	for (int i = 0; i < mls->desc->supported_modes_count; i++) {
-@@ -192,6 +339,12 @@ static int v4l2_ml_sensor_enable_streams(struct v4l2_subdev *sd,
- 	if (ret)
- 		goto err_pm_runtime_put;
- 
-+	if ((mls->desc->flags & V4L2_ML_SENSOR_FL_GRAB_FLIP) && mls->hflip)
-+		__v4l2_ctrl_grab(mls->hflip, true);
++	/* Prefer driver specified crop */
++	if (mode->crop.width) {
++		*crop = mode->crop;
++		return;
++	}
 +
-+	if ((mls->desc->flags & V4L2_ML_SENSOR_FL_GRAB_FLIP) && mls->vflip)
-+		__v4l2_ctrl_grab(mls->vflip, true);
++	/* Generate centered crop, with the biggest fitting binning factor */
++	for_each_set_bit(i, &desc->binning_factors, sizeof(unsigned long)) {
++		if (mode->width * i <= desc->native_size.width &&
++		    mode->height * i <= desc->native_size.height)
++			bin_fact = i;
++	}
 +
- 	return 0;
- 
- err_pm_runtime_put:
-@@ -208,6 +361,12 @@ static int v4l2_ml_sensor_disable_streams(struct v4l2_subdev *sd,
- 	if (!(streams_mask & BIT_ULL(0)))
- 		return 0;
- 
-+	if ((mls->desc->flags & V4L2_ML_SENSOR_FL_GRAB_FLIP) && mls->hflip)
-+		__v4l2_ctrl_grab(mls->hflip, false);
++	u32 width = bin_fact * mode->width;
++	u32 height = bin_fact * mode->height;
 +
-+	if ((mls->desc->flags & V4L2_ML_SENSOR_FL_GRAB_FLIP) && mls->vflip)
-+		__v4l2_ctrl_grab(mls->vflip, false);
++	/* Round-down left/top to leave bayer pattern unchanged */
++	crop->left = ((desc->native_size.width - width) / 2) & ~1;
++	crop->top = ((desc->native_size.height - height) / 2) & ~1;
++	crop->width = width;
++	crop->width = height;
++}
 +
- 	mls->desc->disable_streams(mls, sd_state);
- 	pm_runtime_put_autosuspend(sd->dev);
- 
-@@ -299,7 +458,7 @@ static int v4l2_ml_sensor_init_controls(struct v4l2_ml_sensor_data *mls)
- 	if (mls->link_freq)
- 		mls->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
- 
--	pixel_rate = v4l2_ml_sensor_pixel_rate(mls);
-+	pixel_rate = v4l2_ml_sensor_pixel_rate(mls, desc->mbus_pixelcodes[0]);
- 	mls->pixel_rate = v4l2_ctrl_new_std(ctrl_hdlr, NULL,
- 					    V4L2_CID_PIXEL_RATE, 0, pixel_rate,
- 					    1, pixel_rate);
-@@ -343,6 +502,16 @@ static int v4l2_ml_sensor_init_controls(struct v4l2_ml_sensor_data *mls)
- 					     0, 0,
- 					     desc->test_pattern_menu_items);
- 
-+	if (desc->flags & V4L2_ML_SENSOR_FL_HFLIP)
-+		mls->hflip = v4l2_ctrl_new_std(ctrl_hdlr,
-+					       &v4l2_ml_sensor_ctrl_ops,
-+					       V4L2_CID_HFLIP, 0, 1, 1, 0);
-+
-+	if (desc->flags & V4L2_ML_SENSOR_FL_VFLIP)
-+		mls->vflip = v4l2_ctrl_new_std(ctrl_hdlr,
-+					       &v4l2_ml_sensor_ctrl_ops,
-+					       V4L2_CID_VFLIP, 0, 1, 1, 0);
-+
- 	ret = v4l2_fwnode_device_parse(dev, &props);
- 	if (ret) {
- 		v4l2_ctrl_handler_free(ctrl_hdlr);
-@@ -365,14 +534,17 @@ static int v4l2_ml_sensor_init_state(struct v4l2_subdev *sd,
- 	struct v4l2_ml_sensor_data *mls = v4l2_ml_sensor_from_sd(sd);
- 	const struct v4l2_ml_sensor_mode *mode;
- 	struct v4l2_mbus_framefmt *format;
-+	u32 code;
- 
- 	/* mode != NULL has already been validated by check_desc() */
- 	mode = v4l2_ml_sensor_first_supported_mode(mls);
-+	code = mls->desc->mbus_pixelcodes[0];
-+
- 	format = v4l2_subdev_state_get_format(sd_state, 0);
- 
+ static int v4l2_ml_sensor_set_fmt(struct v4l2_subdev *sd,
+ 				  const struct v4l2_subdev_client_info *ci,
+ 				  struct v4l2_subdev_state *sd_state,
+@@ -241,6 +272,8 @@ static int v4l2_ml_sensor_set_fmt(struct v4l2_subdev *sd,
  	format->width = mode->width;
  	format->height = mode->height;
--	format->code = mls->desc->mbus_pixelcodes[0];
-+	format->code = v4l2_ml_sensor_adjust_code_for_flip(mls, code);
+ 
++	v4l2_ml_sensor_set_crop(mls, mode, sd_state);
++
+ 	fmt->format = *format;
+ 
+ 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
+@@ -373,6 +406,30 @@ static int v4l2_ml_sensor_disable_streams(struct v4l2_subdev *sd,
+ 	return 0;
+ }
+ 
++static int
++v4l2_ml_sensor_get_selection(struct v4l2_subdev *sd,
++			     const struct v4l2_subdev_client_info *ci,
++			     struct v4l2_subdev_state *state,
++			     struct v4l2_subdev_selection *sel)
++{
++	struct v4l2_ml_sensor_data *mls = v4l2_ml_sensor_from_sd(sd);
++
++	switch (sel->target) {
++	case V4L2_SEL_TGT_CROP:
++		sel->r = *v4l2_subdev_state_get_crop(state, 0);
++		return 0;
++	case V4L2_SEL_TGT_NATIVE_SIZE:
++		sel->r = mls->desc->native_size;
++		return 0;
++	case V4L2_SEL_TGT_CROP_BOUNDS:
++	case V4L2_SEL_TGT_CROP_DEFAULT:
++		sel->r = mls->desc->crop_bounds;
++		return 0;
++	}
++
++	return -EINVAL;
++}
++
+ static const struct v4l2_subdev_video_ops v4l2_ml_sensor_video_ops = {
+ 	.s_stream = v4l2_subdev_s_stream_helper,
+ };
+@@ -384,6 +441,8 @@ static const struct v4l2_subdev_pad_ops v4l2_ml_sensor_pad_ops = {
+ 	.enum_frame_size = v4l2_ml_sensor_enum_frame_size,
+ 	.enable_streams = v4l2_ml_sensor_enable_streams,
+ 	.disable_streams = v4l2_ml_sensor_disable_streams,
++	.get_selection = v4l2_ml_sensor_get_selection,
++	.set_selection = v4l2_ml_sensor_get_selection,
+ };
+ 
+ static const struct v4l2_subdev_ops v4l2_ml_sensor_subdev_ops = {
+@@ -548,6 +607,8 @@ static int v4l2_ml_sensor_init_state(struct v4l2_subdev *sd,
  	format->field = V4L2_FIELD_NONE;
  	format->colorspace = V4L2_COLORSPACE_SRGB;
  
-@@ -470,6 +642,13 @@ static int v4l2_ml_sensor_check_desc(struct v4l2_ml_sensor_data *mls)
- 		return dev_err_probe(dev, -EINVAL,
- 				     "missing mode for current CSI lanes/link-freq combo\n");
++	v4l2_ml_sensor_set_crop(mls, mode, sd_state);
++
+ 	return 0;
+ }
  
-+	for (int i = 0; i < desc->mbus_pixelcodes_count; i++) {
-+		if (!v4l2_ml_sensor_get_fmt_info(desc->mbus_pixelcodes[i]))
+@@ -649,6 +710,17 @@ static int v4l2_ml_sensor_check_desc(struct v4l2_ml_sensor_data *mls)
+ 					     desc->mbus_pixelcodes[i]);
+ 	}
+ 
++	for (int i = 0; i < desc->supported_modes_count; i++) {
++		if (desc->supported_modes[i].width > desc->native_size.width ||
++		    desc->supported_modes[i].height > desc->native_size.height)
 +			return dev_err_probe(dev, -EINVAL,
-+					     "no format info for mbus pixelcode 0x%x\n",
-+					     desc->mbus_pixelcodes[i]);
++					     "invalid mode %dx%d > %dx%d\n",
++					     desc->supported_modes[i].width,
++					     desc->supported_modes[i].height,
++					     desc->native_size.width,
++					     desc->native_size.height);
 +	}
 +
  	return 0;
  }
  
 diff --git a/include/media/v4l2-ml-sensor.h b/include/media/v4l2-ml-sensor.h
-index 13ddd69ddc24..3aa791003025 100644
+index 3aa791003025..6039547d2af5 100644
 --- a/include/media/v4l2-ml-sensor.h
 +++ b/include/media/v4l2-ml-sensor.h
-@@ -69,6 +69,14 @@ struct v4l2_ml_sensor_mode {
- #define V4L2_ML_SENSOR_FL_FIXED_LEGACY_CLK			BIT(1)
- /* During power-up set powerdown GPIO to 0 after the reset GPIO */
- #define V4L2_ML_SENSOR_FL_SET_POWERDOWN_AFTER_RESET		BIT(2)
-+/* Sensor supports hflip/mirroring */
-+#define V4L2_ML_SENSOR_FL_HFLIP					BIT(3)
-+/* Sensor supports vflip */
-+#define V4L2_ML_SENSOR_FL_VFLIP					BIT(4)
-+/* Flipping changes the Bayer pattern layout */
-+#define V4L2_ML_SENSOR_FL_FLIP_MODIFY_LAYOUT			BIT(5)
-+/* Grab (disable) flip controls during streaming */
-+#define V4L2_ML_SENSOR_FL_GRAB_FLIP				BIT(6)
+@@ -33,6 +33,9 @@ struct v4l2_ml_sensor_mode {
+ 	/* Mode / resolution register-sequence */
+ 	struct v4l2_ml_sensor_reg_seq mode_regs;
+ 
++	/* Crop for this mode, leave empty for automatic centered wxh crop */
++	struct v4l2_rect crop;
++
+ 	/* Frame width in pixels */
+ 	u32 width;
+ 
+@@ -80,6 +83,10 @@ struct v4l2_ml_sensor_mode {
  
  /* This entire structure should always be declared const */
  struct v4l2_ml_sensor_desc {
-@@ -162,6 +170,8 @@ struct v4l2_ml_sensor_data {
- 	struct v4l2_ctrl *vblank;
- 	struct v4l2_ctrl *hblank;
- 	struct v4l2_ctrl *exposure;
-+	struct v4l2_ctrl *hflip;
-+	struct v4l2_ctrl *vflip;
- 	/* CCI link info */
- 	int lanes;
- 	int link_freq_index;
++	/* Sensor native size for get_sel() pad-op V4L2_SEL_TGT_NATIVE_SIZE */
++	struct v4l2_rect native_size;
++	/* Crop-bounds for get_sel() pad-op V4L2_SEL_TGT_CROP_BOUNDS */
++	struct v4l2_rect crop_bounds;
+ 	/* Supported modes */
+ 	const struct v4l2_ml_sensor_mode *supported_modes;
+ 	/* Supported mbus pixelcodes (from enum v4l2_mbus_pixelcode) */
+@@ -100,6 +107,8 @@ struct v4l2_ml_sensor_desc {
+ 	unsigned long def_clk_rate;
+ 	/* From V4L2_ML_SENSOR_FL_* defines above */
+ 	unsigned long flags;
++	/* Bitmask with supported binning factors, for auto-centered crop */
++	unsigned long binning_factors;
+ 	/* Supported modes count */
+ 	int supported_modes_count;
+ 	/* Supported mbus pixelcodes count */
 -- 
 2.56.1
 
