@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798276716;
-	b=BjpLUYT75giFHUi45cr+tuChJOjZDcvP46ypz56iGyR9yS9AuVghcGQ0vwALekBLSasN
-	 /dR97ZETdqHgE+Nbg/csZW5/kJFb5RTHKNw0Wo3SJaiBtpQJ/gNAdfP1l99yy14mVos9Q
-	 P8PvuEc8pZ3POhbk/vMip4PkVo3Sfadd8EE1wf2UmE9s5R3i2io986nGHDm7ud8XR+iB4
-	 ZKSfytHNls9yOSquupcPHzE61ezgFbfFW9Dl+MqDwPQzFz5BUuxfYeByFeeeZsPhQLyrc
-	 nD924TGHc4NlKTaTobxo68dVYLElOxzosHWJAqWoaoQoJgBadu6g72kjSQRzZGhFhEQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798276716;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=e3NLKxvPDT6jFiFakOSnPrC2mGDJmhkwFchLx4SL8jM=;
-	b=HN5HY3DcYaHqArNQFlvh/jF8JaetBsaCoD/9eB1Y6FLVeIpxbOhTFwFZDiuG0mqYufPw
-	 aL/0/NWAYBaPrB8+vQNmkREIwML02sNrNrquRE301zXcY8BgOFdPzZBM8v/EWptzWwU7e
-	 A1O6tHxkroSbuCTVVMvz6qZ+PJSh2OGh6IHltlY57/vNQz5ugYWkYocxDK58l6ES20Qde
-	 8soZf+8JA4nvaW3K5KboYHXY4zV/WzAWIE5FpxJuBJ24HrRrBK/s1CtJOwFRbsf26ugzx
-	 6U2g9KEtp5gtjqNHrOLPNKl6dWA6KCnon9uhW/h6NKWsw2KOj45NsEJyLrstLZWvDcQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798281564;
+	b=EHIpaDU3HHJfZUu96tJ9AICXN84YmZEM4PrWt6rRlbuTZsdkqHdyE94dyDD/xxbzAJ7N
+	 YOCYsZc5EkRhrTG2M07EiFE008gXTbwADJYWlw6TS8aNizkoyjaO3O7BBMMXDz6Jk4FuO
+	 8Z5PkZAk9ieHEI8nfF3ss+7LOSrAswE2CSDv5KHREIzTuDvvQh4t4IvCMwepC8W3+ThhL
+	 yS1l01rBGmUBgKcu4WNPWkbFUpXwYpHfPhM1xBREG3ZEEoqfZeBzvIxvHnca8nXxkxJdi
+	 z43nryyDhAK9yHG4YV0+yIAaOzdQdt6XJ6DxBrygnpBTlZNpXTS+/c0lG/fcxVFzKrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798281564;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=l9tDXVu27QpkqMfTUG0PMcv4ZRl1APSYq9b9hzuMFH4=;
+	b=qgiu8X4lByPYc3ywSwR0lVrcxLyawn0bpasvMQc5b0X5SDS/7vd2+lnfkjcedmTcJqkz
+	 bTYoW6R18TFvWQ7ujJMrR4EmzmhOzC4C8jyT4ucvzbE6tHcBQLVpWFUn2KVUF0jZaMFY1
+	 Zhu92af7y7vpSiLxt8kSVqs/B/g4BwBb/YL7luCPEPpEyXaoCuNZC4JaUEeTBoGKxRzPq
+	 3NbQMxDtp4i/eHvgwUdz0N5w/aRYNItCzKXxT8GB/s+MRn3bUqX2twfB4XvoVpbcm6Jxy
+	 TWvGHBjt/iwiPXtcZWeXWTdHqsURXUtKbUrBC0RDqzSHVIp0kP3FyT8MaXFPTj2uayA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSTzHXpS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8188606A329;
+	Sat, 26 Dec 2026 10:39:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSTzHXpS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798281564;
+	b=l5tQ8ePNWmbx5u77U4BofFNj5mUe5+2tkyg24iR5cEjtTlfZBdvPSR1ZSgC2gpBRV0BA
+	 nQca83M9GQfDy1SQbayJCu6axQb/+gkw1qDuztWCGxjrBlyqkAo3n4ycRHyv/wOVsMvfz
+	 iO/tGQbwG383+9/7E8iZs8NBGdmr6zENz1khrCaKYnYa9/bEOFuJiOG9PrRNxVbZ/RzHR
+	 EeYDtkqa7s2iyo4AjKK+y0+gXvVeq6MzTzfSaSZQpD4/cn88sjXzdgRt2MhWPBCJjK+0+
+	 ZbAK93LYZS8FLgey/sRXnWVunmFxIbMTu/4hTQKYIBWfo7fV1BWM8qmY6aH9nhut5mw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798281564;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=l9tDXVu27QpkqMfTUG0PMcv4ZRl1APSYq9b9hzuMFH4=;
+	b=bdTO6suyRZ/DohMyYF8IOpKTOObO2C4OIEAG1EHXd/HyqDc5ntrNzGk8i8OAMvBTXEst
+	 alP4rit6KuBZeq33+/Uon3Ve0dWvn2R0W3uGcMJxoVoDNkBhBzxtmdSU9vZjkt9HkMOZN
+	 vkyh6s8wqQI5DFP3hA+pOH8jhFD/dhw2l5GVt5d1RzlYSyoaMPOril+1kYbkoIl9DJYif
+	 /aQWUJ9bWy3ik9afHqA78MUQCsqGhDQwf2bXxb2d1W96K0/euIrwIZ88enyD+qpK/2zcP
+	 Go2ySJMMtZnN3liW2CZP7IeBkXz8YHAeB+dwtAwdjmCYn0UJgeZFf1ZXINkGA3xoL3Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4964606A320
-	for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 09:18:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4964606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4fb73e868aaso4270833b6e.0
-        for <linux-media@vger.kernel.org>; Sat, 26 Dec 2026 01:18:35 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798276715; x=1798881515;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e3NLKxvPDT6jFiFakOSnPrC2mGDJmhkwFchLx4SL8jM=;
-        b=0O/2XojOYlFstqiLw1yJBDieRQpwTZEL88ZyUqURs3lkPoAUnXtiGu4Up/qqwmBRvC
-         xSiitsIew3GfakDqmtQXiqHeXIEdQUUflkLMHa33M/fotopvi/1n07tvSalMC/G50itA
-         9MDfvZkWQ738I4y3gE0dJgEyR0R3B0xqzoEtS8piXNRe30w5ZEaZXDOdq0r0AWONs3wy
-         rNTDJMUxQZ2Pei3sBYXpVQMy9vk7uy2aQ1ouI/jTJhwbOo3nCgh6AakpDhhAKcsSCEL/
-         Dwe/6VxhXxjhQSTibtcpMQtl4gvlJ5+Nh9Rg0kve+Jf9jf1dk1FKmjyvZB7DOhc/Y1EH
-         xJHQ==
-X-Forwarded-Encrypted: i=1; AL+hErH4BnLLwFtpYrlbSjQEtM0Z+5fvL1GDthS99jx+NadcaEROov/xUsEWvizRd2tVtsU0lQTIcJDQB6qc9Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhvTng06L0UIAHF7PyvLnfBlDYg1F+9aLWcbBkICbeAeMk64at
-	kFGwf8eXc2DHK5a9P0xRJ521BDgp3zwNe2q9qI/PSlXxSZ1QboK1cZ+58oNAWt3MFu96pqYMGR8
-	KGVmHsSJygBFjpx+U5Ia6qliDtQyAi5JcDP+Rrg0NlZqr6bG9dehkY2FzikI=
+	by smtp.kernel.org (Postfix) with ESMTPS id 8E0241F000DA;
+	Sat, 26 Dec 2026 10:39:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798281564;
+	bh=l9tDXVu27QpkqMfTUG0PMcv4ZRl1APSYq9b9hzuMFH4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=SSTzHXpSrm6FBNhrdoCu5ZOcR7RtsqTdPofLur18Qam2PUuKiQLxiYmXyku0px+/R
+	 pMwu7lLGGS0wqB4hiMIzXX4ASfqdPKXZOyfoYHctlVZn16sMhBliABH260WcMLXyT1
+	 exnSONVnOGcsx1FCSgLrjLypO2JNDD3JkFobtVjPBAecdpPt8bpcgjOybe5Kotseg/
+	 oH+H2+BwQceLrj/JTZ9E17fyCgS/9B64JncUCa30qBPVNTf8ComeAmYydUQ0GmwSA/
+	 EiEjtxhBBngXBGxDRKjwgdYSHri8Wi4SrMlVdUqnIHXZKYfk0z3sth5Zyg4axJIVb2
+	 v5VSGOkdahHhg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1C22F57BA7;
+	Sat, 26 Dec 2026 10:39:23 +0000 (UTC)
+From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
+Date: Sat, 26 Dec 2026 11:39:20 +0100
+Subject: [PATCH 1/2] dt-bindings: media: i2c: Add SK Hynix Hi-1337
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,185 +82,174 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:171a:b0:572:f1d1:d6c3 with SMTP id
- 5614622812f47-589a376b781mr10897118b6e.41.1798276715063; Sat, 26 Dec 2026
- 01:18:35 -0800 (PST)
-Date: Sat, 26 Dec 2026 01:18:35 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2f866b.cb0b2b3a.6cf20.0063.GAE@google.com>
-Subject: [syzbot] [media?] KASAN: vmalloc-out-of-bounds Write in tpg_fill_plane_pattern
-From: syzbot <syzbot+22410cdef2f649f80393@syzkaller.appspotmail.com>
-To: arnd@arndb.de, hans.verkuil@cisco.com, hverkuil+cisco@kernel.org, 
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
-	m.chehab@samsung.com, mchehab@kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-hi1337-v1-1-0304832682ab@dxdmail.cc>
+References: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
+In-Reply-To: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
+To: Nizat Mikayilli <nacht@dxdmail.cc>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
+ linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798281562; l=3666;
+ i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
+ bh=4V/jukTGZkyG/brvTM8zFF5wb1bE7TK59BRIrI7jses=;
+ b=RIXFw9TaFCOP17z5OFx+lamrFX8AcVn4apJbnMhQxHcu+ox59axKApTUxzAHt7hXVHfpBZ0PV
+ oExHb+l6WROCuV19tbcRo1CjXTX7A8IyWzqIZkLfl5jE7xjCxIAo5ZK
+X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
+ pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
+X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
+ auth_id=1111
+X-Original-From: Nizat Mikayilli <nacht@dxdmail.cc>
+Reply-To: nacht@dxdmail.cc
+Content-Transfer-Encoding: 7bit
 
-Hello,
+From: Nizat Mikayilli <nacht@dxdmail.cc>
 
-syzbot found the following issue on:
+Add the binding for the SK Hynix Hi-1337, a 13 MP image sensor with a
+4-lane MIPI CSI-2 output.
 
-HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=11a71365580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=17a56a55036ef4ac
-dashboard link: https://syzkaller.appspot.com/bug?extid=22410cdef2f649f80393
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: arm64
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15a71365580000
+It is not compatible with the Hi-846, the registers are different. The
+Hi-846 also has a shutdown pin and a two-lane mode. Neither is known for
+the Hi-1337, so it gets its own file.
 
-The issue was bisected by AI to:
+The Hi-1336 has the same control registers, but another chip ID and other
+register values, so it is not compatible either.
 
-commit ef834f7836ec0502f49f20bbc42f1240577a9c83
-Author: Hans Verkuil <hans.verkuil@cisco.com>
-Date:   Mon Aug 25 10:56:18 2014 +0000
-
-    [media] vivid: add the video capture and output parts
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=9b4b7a6a-d739-4862-a3e9-1fb4a8954fec
-
-AI-generated root cause summary:
-In `vivid_vid_cap_s_selection()`
-(`drivers/media/test-drivers/vivid/vivid-vid-cap.c:945-1005`), all three
-branches handling `V4L2_SEL_TGT_CROP` can enlarge `dev->fmt_cap_rect` (and
-`compose`) and update `tpg->buf_height` and `tpg->compose` without calling
-`tpg_s_bytesperline()` to keep `dev->tpg.bytesperline[p]` large enough for the
-new `dev->fmt_cap_rect.width`, and without rounding `fmt.height` down to a
-multiple of the maximum `vdownsampling[p]`. Because `vid_cap_queue_setup()` and
-`vid_cap_buf_prepare()` compute buffer sizes using the stale
-`tpg->bytesperline[p]` (and unrounded `dev->fmt_cap_rect.height`), the allocated
-vmalloc buffer is smaller than what `tpg_fill_plane_buffer()` writes. During
-capture, `tpg_fill_plane_buffer()` passes `params.img_width = tpg_hdiv(tpg, p,
-tpg->compose.width)` (e.g., 1440 bytes for 720-wide 16bpp formats) and the stale
-`params.stride = tpg->bytesperline[p]` (e.g., 1024 bytes) to
-`tpg_fill_plane_pattern()`, whose `memcpy()` writes past the end of the buffer
-(e.g., at offset `15 * 1024 = 0x3c00` in a 16 KiB 4-page allocation, overflowing
-by 416 bytes). A secondary defect in the same branches allows odd heights for
-vertically subsampled formats (e.g., `NV12M`, `YUV420M`) after dividing by
-`factor` (2) or `MAX_ZOOM` (4), bypassing the `rounddown(mp->height, vdiv)`
-invariant enforced in `vivid_try_fmt_vid_cap()`.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=22410cdef2f649f80393
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+22410cdef2f649f80393@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: ef834f7836ec ("[media] vivid: add the video capture and output parts")
-
-==================================================================
-BUG: KASAN: vmalloc-out-of-bounds in tpg_fill_plane_pattern+0x5bc/0x1264 drivers/media/common/v4l2-tpg/v4l2-tpg-core.c:-1
-Write of size 1440 at addr ffff8000934fec00 by task vivid-000-vid-c/5075
-
-CPU: 0 UID: 0 PID: 5075 Comm: vivid-000-vid-c Not tainted syzkaller #0 PREEMPT 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call trace:
- show_stack+0x2c/0x3c arch/arm64/kernel/stacktrace.c:499 (C)
- __dump_stack+0x30/0x40 lib/dump_stack.c:94
- dump_stack_lvl+0xd8/0x12c lib/dump_stack.c:120
- print_address_description+0xb0/0x238 mm/kasan/report.c:378
- print_report+0x68/0x84 mm/kasan/report.c:482
- kasan_report+0x8c/0xc4 mm/kasan/report.c:595
- check_region_inline mm/kasan/generic.c:-1 [inline]
- kasan_check_range+0x17c/0x1ac mm/kasan/generic.c:200
- __asan_memcpy+0x54/0x84 mm/kasan/shadow.c:106
- tpg_fill_plane_pattern+0x5bc/0x1264 drivers/media/common/v4l2-tpg/v4l2-tpg-core.c:-1
- tpg_fill_plane_buffer+0xcd4/0x1ae0 drivers/media/common/v4l2-tpg/v4l2-tpg-core.c:2707
- vivid_fillbuff drivers/media/test-drivers/vivid/vivid-kthread-cap.c:470 [inline]
- vivid_thread_vid_cap_tick+0x130c/0x4b58 drivers/media/test-drivers/vivid/vivid-kthread-cap.c:629
- vivid_thread_vid_cap+0x6f0/0xe28 drivers/media/test-drivers/vivid/vivid-kthread-cap.c:767
- kthread+0x304/0x3d4 kernel/kthread.c:436
- ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
-
-The buggy address belongs to a 4-page vmalloc region starting at 0xffff8000934fb000 allocated at vb2_vmalloc_alloc+0xf8/0x304 drivers/media/common/videobuf2/videobuf2-vmalloc.c:47
-The buggy address belongs to the physical page:
-page: refcount:2 mapcount:1 mapping:0000000000000000 index:0x0 pfn:0x131233
-flags: 0x5ffc00000000000(node=0|zone=2|lastcpupid=0x7ff)
-raw: 05ffc0000
-raw: 05ffc00000000000 0000000000000000 fffffdffc3c48cc8 0000000000000000
-raw: 0000000000000000 0000000000000000 0000000200000000 0000000000000000
-page dumped because: kasan: bad access detected
-
-Memory state around the buggy address:
- ffff8000934fef00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
- ffff8000934fef80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
->ffff8000934ff000: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
-                   ^
- ffff8000934ff080: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
- ffff8000934ff100: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
-==================================================================
-Unable to handle kernel paging request at virtual address ffff80009382d000
-KASAN: probably user-memory-access in range [0x000000049c168000-0x000000049c168007]
-Mem abort info:
-  ESR = 0x0000000096000047
-  EC = 0x25: DABT (current EL), IL = 32 bits
-  SET = 0, FnV = 0
-  EA = 0, S1PTW = 0
-  FSC = 0x07: level 3 translation fault
-Data abort info:
-  ISV = 0, ISS = 0x00000047, ISS2 = 0x00000000
-  CM = 0, WnR = 1, TnD = 0, TagAccess = 0
-  GCS = 0, Overlay = 0, DirtyBit = 0
-swapper pgtable: 4k pages, 48-bit VAs, pgdp=00000002193fe000
-[ffff80009382d000] pgd=0000000000000000, p4d=100000021f734003, pud=100000021f735003, pmd=10000001059ef403, pte=0000000000000000
-Internal error: Oops: 0000000096000047 [#1]  SMP
-Modules linked in:
-CPU: 1 UID: 0 PID: 5075 Comm: vivid-000-vid-c Tainted: G    B               syzkaller #0 PREEMPT 
-Tainted: [B]=BAD_PAGE
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-pstate: 23400005 (nzCv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
-pc : __pi_memcpy_generic+0x158/0x22c arch/arm64/lib/memcpy.S:175
-lr : __asan_memcpy+0x68/0x84 mm/kasan/shadow.c:109
-sp : ffff80009acf7590
-x29: ffff80009acf7590 x28: 000000000000000f x27: ffff8000982aa000
-x26: 000000000000000f x25: 0000000000000001 x24: ffff8000982aa000
-x23: ffff8000982aa000 x22: ffff800083bad30c x21: ffff80009382cc00
-x20: ffff8000982aa000 x19: 00000000000005a0 x18: 1fffe000359cae30
-x17: 0000000000000003 x16: ffff8000898f7000 x15: 1080108010801080
-x14: 0000000000000000 x13: 40d3406340d34063 x12: 40d3406340d34063
-x11: 227222d3227222d3 x10: 40d3406340d34063 x9 : 40d3406340d34063
-x8 : 40d3406340d34063 x7 : 40d3406340d34063 x6 : 40d3406340d34063
-x5 : ffff80009382d1a0 x4 : ffff8000982aa5a0 x3 : ffff80009382cfc0
-x2 : 0000000000000150 x1 : ffff8000982aa400 x0 : ffff80009382cc00
-Call trace:
- __pi_memcpy_generic+0x158/0x22c arch/arm64/lib/memcpy.S:174 (P)
- tpg_fill_plane_pattern+0x5bc/0x1264 drivers/media/common/v4l2-tpg/v4l2-tpg-core.c:-1
- tpg_fill_plane_buffer+0xcd4/0x1ae0 drivers/media/common/v4l2-tpg/v4l2-tpg-core.c:2707
- vivid_fillbuff drivers/media/test-drivers/vivid/vivid-kthread-cap.c:470 [inline]
- vivid_thread_vid_cap_tick+0x130c/0x4b58 drivers/media/test-drivers/vivid/vivid-kthread-cap.c:629
- vivid_thread_vid_cap+0x6f0/0xe28 drivers/media/test-drivers/vivid/vivid-kthread-cap.c:767
- kthread+0x304/0x3d4 kernel/kthread.c:436
- ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
-Code: a9022468 a9422428 a9032c6a a9432c2a (a984346c) 
----[ end trace 0000000000000000 ]---
-----------------
-Code disassembly (best guess):
-   0:	a9022468 	stp	x8, x9, [x3, #32]
-   4:	a9422428 	ldp	x8, x9, [x1, #32]
-   8:	a9032c6a 	stp	x10, x11, [x3, #48]
-   c:	a9432c2a 	ldp	x10, x11, [x1, #48]
-* 10:	a984346c 	stp	x12, x13, [x3, #64]! <-- trapping instruction
-
-
+Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ .../bindings/media/i2c/hynix,hi1337.yaml           | 100 +++++++++++++++++++++
+ MAINTAINERS                                        |   5 ++
+ 2 files changed, 105 insertions(+)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+diff --git a/Documentation/devicetree/bindings/media/i2c/hynix,hi1337.yaml b/Documentation/devicetree/bindings/media/i2c/hynix,hi1337.yaml
+new file mode 100644
+index 000000000000..32597d06a7ed
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/i2c/hynix,hi1337.yaml
+@@ -0,0 +1,100 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/i2c/hynix,hi1337.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: SK Hynix Hi-1337 Image Sensor
++
++maintainers:
++  - Nizat Mikayilli <nacht@dxdmail.cc>
++
++description:
++  SK Hynix Hi-1337 is a 13 MP RAW10 image sensor with a 4-lane MIPI CSI-2 D-PHY
++  output.
++
++allOf:
++  - $ref: /schemas/media/video-interface-devices.yaml#
++
++properties:
++  compatible:
++    const: hynix,hi1337
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  reset-gpios:
++    description: Active low reset.
++    maxItems: 1
++
++  vdda-supply:
++    description: Analogue supply.
++
++  vddd-supply:
++    description: Digital core supply.
++
++  vddio-supply:
++    description: Digital I/O supply.
++
++  port:
++    $ref: /schemas/graph.yaml#/$defs/port-base
++    additionalProperties: false
++
++    properties:
++      endpoint:
++        $ref: /schemas/media/video-interfaces.yaml#
++        unevaluatedProperties: false
++
++        properties:
++          data-lanes:
++            items:
++              - const: 1
++              - const: 2
++              - const: 3
++              - const: 4
++
++        required:
++          - link-frequencies
++
++    required:
++      - endpoint
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - vdda-supply
++  - vddd-supply
++  - vddio-supply
++  - port
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        camera@21 {
++            compatible = "hynix,hi1337";
++            reg = <0x21>;
++            clocks = <&camera_mclk 0>;
++            reset-gpios = <&gpio1 10 GPIO_ACTIVE_LOW>;
++            vdda-supply = <&vreg_cam_vdda>;
++            vddd-supply = <&vreg_1p1>;
++            vddio-supply = <&vreg_1p8>;
++
++            port {
++                endpoint {
++                    link-frequencies = /bits/ 64 <704000000>;
++                    remote-endpoint = <&mipi_csi2_ep>;
++                };
++            };
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ba4249428e52..906af05a3e9a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -12441,6 +12441,11 @@ L:	linux-kernel@vger.kernel.org
+ S:	Maintained
+ F:	arch/x86/kernel/cpu/hygon.c
+ 
++HYNIX HI1337 SENSOR DRIVER
++M:	Nizat Mikayilli <nacht@dxdmail.cc>
++S:	Maintained
++F:	Documentation/devicetree/bindings/media/i2c/hynix,hi1337.yaml
++
+ HYNIX HI556 SENSOR DRIVER
+ M:	Sakari Ailus <sakari.ailus@linux.intel.com>
+ L:	linux-media@vger.kernel.org
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+-- 
+2.56.1
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
