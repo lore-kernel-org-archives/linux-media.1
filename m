@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798281564;
-	b=EHIpaDU3HHJfZUu96tJ9AICXN84YmZEM4PrWt6rRlbuTZsdkqHdyE94dyDD/xxbzAJ7N
-	 YOCYsZc5EkRhrTG2M07EiFE008gXTbwADJYWlw6TS8aNizkoyjaO3O7BBMMXDz6Jk4FuO
-	 8Z5PkZAk9ieHEI8nfF3ss+7LOSrAswE2CSDv5KHREIzTuDvvQh4t4IvCMwepC8W3+ThhL
-	 yS1l01rBGmUBgKcu4WNPWkbFUpXwYpHfPhM1xBREG3ZEEoqfZeBzvIxvHnca8nXxkxJdi
-	 z43nryyDhAK9yHG4YV0+yIAaOzdQdt6XJ6DxBrygnpBTlZNpXTS+/c0lG/fcxVFzKrA==
+	b=WVHwaJMxFRTnhJ9X80tAm63QpHAcYkbdZwV3EwNM+prVioU7xa3QMdu7w25UbRdDXC5o
+	 +zYa0X+GRRXzia/7RM+oqHZ/y5nHgHqjogNEM3ZaASk+yr03rR5iUcQStVjx1VaJQrTN7
+	 7mEQQQc2cFjoRj2Uca0JNlCBIrkvdpM4IJqr8QDns1tsQE6V7FicPTyH+BZI6Wo76XCvD
+	 qqpZW24VuyiUdHlTbX3NT7uWYXudcV904lvi5El0SMxbAS7GVNilMJ7gcdK93i8t4jdw1
+	 2he4Q99fLWJK8yRGlK6dKCbcaZm6ILR1g8eAfVc9EO9R79XhMn8DXf8SmrxS7p59g8w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798281564;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l9tDXVu27QpkqMfTUG0PMcv4ZRl1APSYq9b9hzuMFH4=;
-	b=qgiu8X4lByPYc3ywSwR0lVrcxLyawn0bpasvMQc5b0X5SDS/7vd2+lnfkjcedmTcJqkz
-	 bTYoW6R18TFvWQ7ujJMrR4EmzmhOzC4C8jyT4ucvzbE6tHcBQLVpWFUn2KVUF0jZaMFY1
-	 Zhu92af7y7vpSiLxt8kSVqs/B/g4BwBb/YL7luCPEPpEyXaoCuNZC4JaUEeTBoGKxRzPq
-	 3NbQMxDtp4i/eHvgwUdz0N5w/aRYNItCzKXxT8GB/s+MRn3bUqX2twfB4XvoVpbcm6Jxy
-	 TWvGHBjt/iwiPXtcZWeXWTdHqsURXUtKbUrBC0RDqzSHVIp0kP3FyT8MaXFPTj2uayA==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=F1I/D7+ouBZbYTSYkfzkVGUoRAU/KL1bT8urpbs4e0o=;
+	b=IfaLnlg+++tBeGO3JlDW8G+z4EkQ60NOZJV6XQqSBP5zd1Kw4Qi7cLq5TpY4F+g2Wk+Z
+	 hgdtFXz+JFjRdgzqp8XQQR8L0DdG4PccHgvnaXZagmNtS+PEiqA+SiR49XSUS+svoZV/g
+	 WZmOIRd/5o0hsQ1gtT4t87IxaHGavxmaNTb0WJrQnU/Cyy1VtuOfg8Ivzm5DJdxlPnSQ8
+	 06+k1IWD8RAtO2tDRbL5JcVmbIpOKQ2yhQ6nxG4H92EAOrNPcww6AXOGB8XfVttWzAtIF
+	 k4th11e35BwSQGOO/wp4S+cXDKcHZwo4SibATi0Irs12A+eGy++yxK3aiHwjGfGlV/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSTzHXpS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOuGXF8+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8188606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E51606A31A;
 	Sat, 26 Dec 2026 10:39:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSTzHXpS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOuGXF8+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798281564;
-	b=l5tQ8ePNWmbx5u77U4BofFNj5mUe5+2tkyg24iR5cEjtTlfZBdvPSR1ZSgC2gpBRV0BA
-	 nQca83M9GQfDy1SQbayJCu6axQb/+gkw1qDuztWCGxjrBlyqkAo3n4ycRHyv/wOVsMvfz
-	 iO/tGQbwG383+9/7E8iZs8NBGdmr6zENz1khrCaKYnYa9/bEOFuJiOG9PrRNxVbZ/RzHR
-	 EeYDtkqa7s2iyo4AjKK+y0+gXvVeq6MzTzfSaSZQpD4/cn88sjXzdgRt2MhWPBCJjK+0+
-	 ZbAK93LYZS8FLgey/sRXnWVunmFxIbMTu/4hTQKYIBWfo7fV1BWM8qmY6aH9nhut5mw==
+	b=Zz16rO6anaLxM1pM3O6wqeOqKey2YbZ02kJgoaSX2kOHhU5+QaoFbok5G6LBOAsx4es5
+	 44sYYOmnE7hWfvAWy4YMpdO81/T1vc0PVxTeqb/hWfTDiAskeCR+RYLEJg9xBTeh3p5NU
+	 Kms4lYqP2sykqplnsouIZEkosw3/njVI33xZiihTowM5Q03KTDeg818lfrHO/4KxZNrzi
+	 zDt7agCvfAD+bW72k7UQnT+WR2KzvSxxP9q9Ei6k4Dewrv5tzC4y003P36rsIi4ZqxJeT
+	 a6IeW/oWTixpsFxNGDG9nM7562PzjDrqhP+FQFx9uYA2L2XzlIKSBB6rrGcd7Qfrm0A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798281564;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l9tDXVu27QpkqMfTUG0PMcv4ZRl1APSYq9b9hzuMFH4=;
-	b=bdTO6suyRZ/DohMyYF8IOpKTOObO2C4OIEAG1EHXd/HyqDc5ntrNzGk8i8OAMvBTXEst
-	 alP4rit6KuBZeq33+/Uon3Ve0dWvn2R0W3uGcMJxoVoDNkBhBzxtmdSU9vZjkt9HkMOZN
-	 vkyh6s8wqQI5DFP3hA+pOH8jhFD/dhw2l5GVt5d1RzlYSyoaMPOril+1kYbkoIl9DJYif
-	 /aQWUJ9bWy3ik9afHqA78MUQCsqGhDQwf2bXxb2d1W96K0/euIrwIZ88enyD+qpK/2zcP
-	 Go2ySJMMtZnN3liW2CZP7IeBkXz8YHAeB+dwtAwdjmCYn0UJgeZFf1ZXINkGA3xoL3Q==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=F1I/D7+ouBZbYTSYkfzkVGUoRAU/KL1bT8urpbs4e0o=;
+	b=VbPlHHU8VQ4XE126sF5Ffc1zOQzivwEFMKaxXRxtiuD1Jjlam2J6DS+VEQ1lsGNBSQyf
+	 nNFoF5PzPqc5YGs6qYk+tHX6OX5FS7+8ruKUO3UzpVm0VPobLMto+W3P/bvQFopvfaK4a
+	 tUi5r3HKUNdsJ+GVcr/RpEoPLbk4COAlINh85JcD2XZff4U+xO30ZlLlshEoCJfjDzqsp
+	 dRXtR9ANAgeDEPCiQ0H/tYtFnActp39ZBytVMFivZQxdyl69oVMgrNMZCEQltplG0kcMs
+	 fyGyjT3CWkoy8b8OFonh6DmCAxL8gf5+cv+a2HjY1t5ppOukLGYdVYV4FLIdqpJBInQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8E0241F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 65EDC1F000D9;
 	Sat, 26 Dec 2026 10:39:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798281564;
-	bh=l9tDXVu27QpkqMfTUG0PMcv4ZRl1APSYq9b9hzuMFH4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SSTzHXpSrm6FBNhrdoCu5ZOcR7RtsqTdPofLur18Qam2PUuKiQLxiYmXyku0px+/R
-	 pMwu7lLGGS0wqB4hiMIzXX4ASfqdPKXZOyfoYHctlVZn16sMhBliABH260WcMLXyT1
-	 exnSONVnOGcsx1FCSgLrjLypO2JNDD3JkFobtVjPBAecdpPt8bpcgjOybe5Kotseg/
-	 oH+H2+BwQceLrj/JTZ9E17fyCgS/9B64JncUCa30qBPVNTf8ComeAmYydUQ0GmwSA/
-	 EiEjtxhBBngXBGxDRKjwgdYSHri8Wi4SrMlVdUqnIHXZKYfk0z3sth5Zyg4axJIVb2
-	 v5VSGOkdahHhg==
+	s=k20260515; t=1798281563;
+	bh=F1I/D7+ouBZbYTSYkfzkVGUoRAU/KL1bT8urpbs4e0o=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BOuGXF8+lSTNae2eMA1rXsoUtjDRlo+BXV6U893VWNqrNOzLmzksHO//Wnp833dVm
+	 R3Iew7RGV0QupcX6wEIkcwU3p/6W7aDYfYOWJnyWL68lF+jsLxpxMlb3hMa5ZTh8Q3
+	 6hGkRYFOH0TrHx/XBdhiJN7AVXnRXEDy0m4TNUKPyK1QCnE6oceoEzLdOiJ7+A6iLK
+	 oy5Z6lwG9ggPprV98ip9K5N1Dq9nQ1rt1ld7PbKy+s256qo8HeRfnHblGZmF0LsJ0L
+	 3BPdXCd+NsPf1oxfZooT/XUkJ/X6q6nf2fWFajB7nLAJVttF2ulkMYV4XKSjmGdzPl
+	 ygHpeqITwXApw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1C22F57BA7;
-	Sat, 26 Dec 2026 10:39:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id BBB4257BD1;
+	Sat, 26 Dec 2026 10:39:22 +0000 (UTC)
 From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
-Date: Sat, 26 Dec 2026 11:39:20 +0100
-Subject: [PATCH 1/2] dt-bindings: media: i2c: Add SK Hynix Hi-1337
+Subject: [PATCH 0/2] media: i2c: Add SK Hynix Hi-1337 image sensor driver
+Date: Sat, 26 Dec 2026 11:39:19 +0100
+Message-Id: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,9 +84,11 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-hi1337-v1-1-0304832682ab@dxdmail.cc>
-References: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
-In-Reply-To: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMz3YxMQ2Njc92URJMkc2MLgzQTy1QloOKCotS0zAqwQdGxtbUApFF
+ h4VgAAAA=
+X-Change-ID: 20261226-hi1337-da4b7380f49e
 To: Nizat Mikayilli <nacht@dxdmail.cc>, 
  Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -95,161 +98,64 @@ Cc: Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
  linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798281562; l=3666;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798281562; l=2068;
  i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
- bh=4V/jukTGZkyG/brvTM8zFF5wb1bE7TK59BRIrI7jses=;
- b=RIXFw9TaFCOP17z5OFx+lamrFX8AcVn4apJbnMhQxHcu+ox59axKApTUxzAHt7hXVHfpBZ0PV
- oExHb+l6WROCuV19tbcRo1CjXTX7A8IyWzqIZkLfl5jE7xjCxIAo5ZK
+ bh=lqa/ivYvcniP3a0ASPNLfFBD/0B62Z9IUOJ28465d5A=;
+ b=e5mingvvAYyIeas2LwzY1soXkynq2lMnOP87U7HKQD0ZtLoEK0iyRzrQoQ4KH/5oLONToZgXx
+ gV3gQy9Og4TBwLy7PejMC47fy66m7/lvxXuGAXOSnV7YRzR67HRFpgv
 X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
  pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
 X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
  auth_id=1111
 X-Original-From: Nizat Mikayilli <nacht@dxdmail.cc>
 Reply-To: nacht@dxdmail.cc
-Content-Transfer-Encoding: 7bit
 
-From: Nizat Mikayilli <nacht@dxdmail.cc>
+This adds a driver for the SK Hynix Hi-1337, a 13 MP image sensor. The
+Samsung Galaxy Tab S9 (SM-X710) uses it for its front and rear cameras.
+The driver has one mode, 4000x3000 RAW10 at 30 fps.
 
-Add the binding for the SK Hynix Hi-1337, a 13 MP image sensor with a
-4-lane MIPI CSI-2 output.
+The control registers are the same as in hi847.c and in the Hi-1336 driver
+posted on 13 December [1], but the code loaded into the sensor and many
+register values are different. hi847.c also only supports ACPI and has no
+supplies and no reset GPIO, so I wrote a new driver. If you prefer one
+driver for the Hi-1336 and the Hi-1337, please tell me.
 
-It is not compatible with the Hi-846, the registers are different. The
-Hi-846 also has a shutdown pin and a two-lane mode. Neither is known for
-the Hi-1337, so it gets its own file.
+The register values are from Samsung's GPL kernel source. I have no
+datasheet and don't know the size of the full pixel array, so NATIVE_SIZE
+is not reported. PIXEL_RATE is calculated from the link frequency.
 
-The Hi-1336 has the same control registers, but another chip ID and other
-register values, so it is not compatible either.
+Tested with the rear camera on next-20261221 plus three camera fixes from
+the list. Colours, frame rate, exposure and gain are right, and it works
+with libcamera. The picture is not sharp, nothing controls the lens yet.
+The sensor passes v4l2-compliance, with two warnings because the crop is
+fixed.
+
+Unbinding the driver gives a clock warning on SM8550, because the power
+domain of the camera clock is already off then.
+
+The device tree change for the tablet will be sent separately.
+
+[1] https://lore.kernel.org/r/20261213-aries-camera-v1-4-88d84cb310dc@yahoo.com
 
 Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
+
 ---
- .../bindings/media/i2c/hynix,hi1337.yaml           | 100 +++++++++++++++++++++
- MAINTAINERS                                        |   5 ++
- 2 files changed, 105 insertions(+)
+Nizat Mikayilli (2):
+      dt-bindings: media: i2c: Add SK Hynix Hi-1337
+      media: i2c: Add SK Hynix Hi-1337 image sensor driver
 
-diff --git a/Documentation/devicetree/bindings/media/i2c/hynix,hi1337.yaml b/Documentation/devicetree/bindings/media/i2c/hynix,hi1337.yaml
-new file mode 100644
-index 000000000000..32597d06a7ed
---- /dev/null
-+++ b/Documentation/devicetree/bindings/media/i2c/hynix,hi1337.yaml
-@@ -0,0 +1,100 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/media/i2c/hynix,hi1337.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: SK Hynix Hi-1337 Image Sensor
-+
-+maintainers:
-+  - Nizat Mikayilli <nacht@dxdmail.cc>
-+
-+description:
-+  SK Hynix Hi-1337 is a 13 MP RAW10 image sensor with a 4-lane MIPI CSI-2 D-PHY
-+  output.
-+
-+allOf:
-+  - $ref: /schemas/media/video-interface-devices.yaml#
-+
-+properties:
-+  compatible:
-+    const: hynix,hi1337
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    maxItems: 1
-+
-+  reset-gpios:
-+    description: Active low reset.
-+    maxItems: 1
-+
-+  vdda-supply:
-+    description: Analogue supply.
-+
-+  vddd-supply:
-+    description: Digital core supply.
-+
-+  vddio-supply:
-+    description: Digital I/O supply.
-+
-+  port:
-+    $ref: /schemas/graph.yaml#/$defs/port-base
-+    additionalProperties: false
-+
-+    properties:
-+      endpoint:
-+        $ref: /schemas/media/video-interfaces.yaml#
-+        unevaluatedProperties: false
-+
-+        properties:
-+          data-lanes:
-+            items:
-+              - const: 1
-+              - const: 2
-+              - const: 3
-+              - const: 4
-+
-+        required:
-+          - link-frequencies
-+
-+    required:
-+      - endpoint
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - vdda-supply
-+  - vddd-supply
-+  - vddio-supply
-+  - port
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        camera@21 {
-+            compatible = "hynix,hi1337";
-+            reg = <0x21>;
-+            clocks = <&camera_mclk 0>;
-+            reset-gpios = <&gpio1 10 GPIO_ACTIVE_LOW>;
-+            vdda-supply = <&vreg_cam_vdda>;
-+            vddd-supply = <&vreg_1p1>;
-+            vddio-supply = <&vreg_1p8>;
-+
-+            port {
-+                endpoint {
-+                    link-frequencies = /bits/ 64 <704000000>;
-+                    remote-endpoint = <&mipi_csi2_ep>;
-+                };
-+            };
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ba4249428e52..906af05a3e9a 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12441,6 +12441,11 @@ L:	linux-kernel@vger.kernel.org
- S:	Maintained
- F:	arch/x86/kernel/cpu/hygon.c
- 
-+HYNIX HI1337 SENSOR DRIVER
-+M:	Nizat Mikayilli <nacht@dxdmail.cc>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/media/i2c/hynix,hi1337.yaml
-+
- HYNIX HI556 SENSOR DRIVER
- M:	Sakari Ailus <sakari.ailus@linux.intel.com>
- L:	linux-media@vger.kernel.org
+ .../bindings/media/i2c/hynix,hi1337.yaml           | 100 +++
+ MAINTAINERS                                        |   6 +
+ drivers/media/i2c/Kconfig                          |  10 +
+ drivers/media/i2c/Makefile                         |   1 +
+ drivers/media/i2c/hi1337.c                         | 963 +++++++++++++++++++++
+ 5 files changed, 1080 insertions(+)
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+change-id: 20261226-hi1337-da4b7380f49e
 
+Best regards,
 -- 
-2.56.1
+Nizat Mikayilli <nacht@dxdmail.cc>
 
 
