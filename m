@@ -1,91 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798364999;
-	b=sZ8n58XwHh6m+1BSkANYsHuVsm4ACJccw2ORMy1E3d8vtfnfOoIgtHvmkqs7H3+9x2wV
-	 llx5uNjwdw1kRYtRY30MjUyqfakkD6oizhsCIufitr2x7O/4FD8Tgo232YGM8kOvjTqSb
-	 tgmj0k0RU+yU0Kqo0dbbWScgSpUVvFUzzsDdCZ0iJpwSRkXJWAKMJ8iQMlWYniWKINyQg
-	 1ShAZBOGcIATkLaX9Wb6zOWzIhYh17dz7e2cNFE70X2Ym+VWUFuy+/kH5n1Ep76YTSTTg
-	 Qcyc0hSl39N+hlzgkg0kLA3C4TPu9+bPiOGqNmZacQ046d91Xo4SG8Xq1Q2Tk06BJDg==
+	t=1798367388;
+	b=1EBkRt1y0WQ9nb0/vV19wtd4g7VmCYbPJqT+MdB7l9K5DGjKTZQCH7ASAv3wph7saBx6
+	 H32ZsY62u3rnpG6ESpFxA+SvSzBcn8X3LebP6ovqQ30ILAQzR2vOJ9CDO+PJcoTsrcujc
+	 G9S+xjOIxTF5brmWqJleeF6gMf07y00XmcpXOCGQsBLWRH9zszNsD+Eykf7Y+LlT/PI1x
+	 vjyaGPHBnw5Pk0/dkLz/e271KuqiIT4Fdv+tfmldp5AOqHll1XZ4j1O4T/V8/iMF4nRfU
+	 HimceW2tnG731hQRQ0dQvu+dJWKsDrazEkzGt5oC3aAKGlw+MhwOnx7V22CZu1weXfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798364999;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=qmIM79tuSgVlwzJgsgxPbTI/jyLPzelAoPOuVmw9Fkk=;
-	b=oXOdFJg5+M9xSxj9W6OnsFpEtsVN93ZrdgBMR9g6nJx0M7Od2gGhLwAG9LWOpNnX4j/v
-	 hDoc3UCHfDi4fnfIcHbT3viyYkRlSF3W+FkDdW3wEVQR3+E8QByKfxa2QUZ/AQ7yAgfdK
-	 gCCKsX7jNqo2ZnuKgPw+glJqlnBLUdlORWihIXQUk0fFB0/FnEQuGWbh3znrOS/cg3cyi
-	 sIKEfRKtItVYpvvLUyMIwV7aEggayFZ4WS0Qrw93vvfwah31cDUlaJ8hbIlmVDvaeB/ym
-	 u9v1aAawUxfzGbsUTlc3Qa3M2PZbIlRbjxsdD6uWEPFm+A5TUfybOOXhh/7abBgYxFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798367388;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Organization:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XJJN6sL6hCCXf6Ik0ty7n0jSvyVdRM/+n2Y+2h6CPGE=;
+	b=3W4PUw4NJDpuMAfQ74TE5i9NfKrFCFqiRwDetuqolCK00/GbSajtBmIwnWKan84EZO1V
+	 okuFn8RCL/AH2H6A6Uf2DMhwKNW57gsk1N537dtyuq+9SnIsCSR+dxpSvOu/ED6MFFNnC
+	 steNSmIJ7DqCiwxMkT2wjZC9+37TymrG8fVXFxgh2x01V838cPxcWQ4uVG/vuuTvOpNcL
+	 1swNMigG9Vyo6FwyQ8KLBlj6xkqAL2JpDuQO3An4tDkPl92T6NBkmRq/irtvLe5OY/zs8
+	 I7Hk6e8eKMzlzk+UTOiiAlcIR0wwZ9A/kIUOcyNAewU585fl4/cmNgcOztFMbjor9rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxFvqtf8;
-	arc=none smtp.remote-ip=74.125.229.138
-Received: from mail-dl2-f10.google.com (mail-dl2-f10.google.com [74.125.229.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NgdR07a+;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD76A606A31F
-	for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 09:49:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD76A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED25606A31A
+	for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 10:29:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ED25606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxFvqtf8
-Received: by mail-dl2-f10.google.com with SMTP id a92af1059eb24-1b56273f6d0so1441973c88.1
-        for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 01:49:58 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NgdR07a+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798364998; x=1798969798; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qmIM79tuSgVlwzJgsgxPbTI/jyLPzelAoPOuVmw9Fkk=;
-        b=TxFvqtf8LUu5YtdKUNlHhTpkbZUehG5jPCbPaZBv2KNgFVfnVGeNjPV0FES1Q7kA7i
-         ZGtvOGne7ufKziAogWWaoJPvxVSztZ4EUogZwfAHVkXjWgMtdGB3qZUiJfrfEf8VpPTw
-         598K3MP0QCasXn+rBXmArDCFqSg5HF66t2uyGnO/7dfUPF46ZgGYVbcYVAkVvr9v3ht9
-         vgYEmzgct4TWFmYDux9tUujIrYOFIm4g4TvvpZBeI+HRVDe6qvIFbdP2u3sOKlJBJt0V
-         krSHnoDE1memP8LhEdyljVEOXEMuW6ndzCkij/NafyRpSwjRQcx1LJ7ZtTbRmprciIBz
-         hQxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798364998; x=1798969798;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qmIM79tuSgVlwzJgsgxPbTI/jyLPzelAoPOuVmw9Fkk=;
-        b=gOZ9buuKNeV7vF+8LvPA1zmQH42ny9G0td1wM9K2xvtodjk3+3N0gfj/cr++y+C+p7
-         O3oJ6MSECgkrTroNm29vqj7g1o5FGekLV4tByiLRX/pgjUZThQHHrTQuKD3PlC2tmC0v
-         vszYhC4uQAk1cwpZOrjbvI3L062+0gCImDtQmbNXarLSOcH9hYHZlXpSIhMiPolHNwOw
-         MZnQD+owBstFf6tCYPm8YVEPped1c2FhCFtJl0PgQjBTbGj+hi4Wr7YmPAywwp9mNL8T
-         QNEaJxMoBia5UhLkKAnFvPQ9VLyg5sNe9aj8yBUm9982zNUa6PPCZQGIUBVC0JmYbjka
-         V00Q==
-X-Gm-Message-State: AB4q+uGPTp6CpW76MfVzBlH5aU9RBdFZfMw5yCVt57wkEw6FGwbeGTXH
-	YwiZH/SV0jAR+H85wfIzClwgYwg55LLpswTJuQ41nFauHIc/+/m2hNo7ZHGrlXC+7Wn1aFCG
-X-Gm-Gg: AZFdTZe9lob5t3Jm3kXpYwCigRbPCQZ6oNDAr9i3xHqEKAa0qv2h/1TwPZGSxfayGxu
-	z71b1+uFKo3tce+YtocPRGkRSBHunhh14Ni22b/xPVfBCuQhV3H3bQsiftXGYg+SfTFXI0+QxJF
-	/qYkE9FK1Jjt9I5oeoxXLkUBNjHt9lcXmFv3v6yQDMsi/yR+GmOksRE1+UqbbZhnJnN9hg2LSfk
-	2SutqqRfd3WTdORFP8Kr6fIplSLFAW3agsA2HNHtXictaNQhOfOCcXgKoUQT21zSWBgEPz7uRxu
-	MqU2Ms8bB3cB9UmOvG3AmBkxSLeDuG1IVO20aVAlxkbjgv2xjQ8XvYuO1lgH0iGyjU6r9mxDjzS
-	VGI5JJGAKY5PTFMJmnjySrGgenOKxBGc9VPinYBW3cy+sUEke5gJgyHlnYFcTCKF52VeO6rWTla
-	Qvh57An3Zo/9/SN0/y3nxTnR5NPmsL9A5gwH1qta+yo5mVoffvvQNecmHC8yztiRFDLG4JfjGs8
-	m7kudUO9o8APSPV9XLD8JrDmO/5Y917Hdyou4Sa8PASVzOdZE5BOK5G5D1C8RSYjg3AVwLopfRt
-	URQKMcj27iVx8x/k3VFFjXf6+x3n/HuvsRJighvFXGr9RJyMSrtpa6tIJQy9K4VAFCv4PujJCFU
-	RwVXhiKuv2+A=
-X-Received: by 2002:a05:7300:d507:b0:38a:7bfd:91 with SMTP id 5a478bee46e88-38b182a904amr25049417eec.13.1798364997760;
-        Sun, 27 Dec 2026 01:49:57 -0800 (PST)
-Received: from navy ([38.114.93.92])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm25109497eec.9.2026.12.27.01.49.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 01:49:57 -0800 (PST)
-From: fl <navyi0206@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798367388; x=1829903388;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=XJJN6sL6hCCXf6Ik0ty7n0jSvyVdRM/+n2Y+2h6CPGE=;
+  b=NgdR07a+SGclyzR9dxFjij5hOJutkJv7PrA30UmJtTSqkRJ/l8tNhy9j
+   qmJaZLXt8HbRa7fyVamGT3NjaquXuClbSO0xPxP9G0RPFqk6sj1flzUZn
+   YwP3EfzM6YKBUVJoj3gN91S0IsBzBiUEWFj2ezqeijrnQJk9xoHRtFUPH
+   fGV1NefPcvFsKjaouxrtv1yQ4LJJ73wO6S4syZ6fytUF8TcGW0HBxK+Sr
+   0OSQ7d8ox1w8JxNU2CBT6hSZgwnZo1eUP7bYzoLDiHnQtCY7xqGL9Yj7d
+   dQIjHl2Vg2fzmwiyfpJGUc1L4Dg0lO4Nl8RoWBCMxRlv7SET0mnyRdRpa
+   A==;
+X-CSE-ConnectionGUID: QE36bt5BR+2C4I8PsMK+bw==
+X-CSE-MsgGUID: 9EXulTzvRJKsrs3Fj7KehQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7275229"
+X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
+   d="scan'208";a="7275229"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 02:29:47 -0800
+X-CSE-ConnectionGUID: Gcyy03TIRMuZHEs+8mptTQ==
+X-CSE-MsgGUID: 12v3EliOQ6mg01tUoAxK+g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
+   d="scan'208";a="17831124"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.108])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 02:29:46 -0800
+Received: from punajuuri.localdomain (unknown [192.168.240.130])
+	by kekkonen.fi.intel.com (Postfix) with ESMTP id A1276121B10;
+	Sun, 27 Dec 2026 12:29:51 +0200 (EET)
+Received: from sailus by punajuuri.localdomain with local (Exim 4.98.2)
+	(envelope-from <sakari.ailus@linux.intel.com>)
+	id 1xhlVe-00000001Fjn-34yF;
+	Sun, 27 Dec 2026 12:29:50 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
 To: linux-media@vger.kernel.org
-Cc: mchehab@kernel.org,
-	hverkuil@xs4all.nl,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] media: vivid: round the height down in the selection/crop path
-Date: Sun, 27 Dec 2026 17:49:51 +0800
-Message-ID: <20261227094951.976-1-navyi0206@gmail.com>
-X-Mailer: git-send-email 2.53.0.windows.3
+Cc: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Subject: [PATCH 1/1] media: ds90ub913: Drop OF dependency
+Date: Sun, 27 Dec 2026 12:29:50 +0200
+Message-ID: <20261227102950.298816-1-sakari.ailus@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -97,106 +87,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The capture buffer size is derived from fmt_cap_rect.height by a truncating
-division by the vertical subsampling factor:
+The ds90ub913 driver only depends on OF in assigning OF specific struct
+gpio_chip fields. Put the assignments behind #ifdefs and drop the driver's
+OF dependency and so allow compiling and using it without CONFIG_OF
+set.
 
-	sizes[p] = (tpg_g_line_width(&dev->tpg, p) * h) /
-		   dev->fmt_cap->vdownsampling[p] +
-		   dev->fmt_cap->data_offset[p];
-
-while tpg_fill_plane_buffer() emits DIV_ROUND_UP() chroma lines.
-Commit a2ec28dd2a88 ("media: vivid: round the height down to the vertical
-subsampling factor") fixed this for the TRY_FMT/S_FMT path, but the
-selection/crop path can still make the height odd.
-
-vivid_vid_cap_s_selection() computes min_rect.height from
-s->r.height / MAX_ZOOM (4) and raises fmt_cap_rect.height to it.  A crop
-height of 68 therefore results in fmt_cap_rect.height = 17.  For NV12 the
-buffer is allocated for 16 chroma lines (8160 bytes in total) while the TPG
-writes 9 chroma lines of 320 bytes (8320 bytes in total).
-
-Reproducer on vivid-000 (single planar, NV12):
-
-	ioctl(fd, VIDIOC_S_INPUT, 3 /* HDMI */);
-	ioctl(fd, VIDIOC_S_FMT, 320x16 NV12);
-	ioctl(fd, VIDIOC_S_CROP, { 0, 0, 320, 68 });
-	poll(fd, ...);
-
-triggers:
-
-	BUG: KASAN: vmalloc-out-of-bounds in tpg_fill_plane_pattern+0x5c4/0x13f0
-	Write of size 320 at addr ffffc9000206ff40 by task vivid-000-vid-c/5189
-	The buggy address belongs to a 2-page vmalloc region starting at 0xffffc9000206e000
-
-The same path is reachable via VIDIOC_S_SELECTION with
-V4L2_SEL_TGT_CROP.
-
-Round fmt_cap_rect.height and compose_cap.height down to the vertical
-subsampling factor at the end of vivid_vid_cap_s_selection(), before
-updating the TPG, matching what vivid_try_fmt_vid_cap() does.
-
-The media-ci review of that commit already flagged this as a pre-existing
-issue ("dev->fmt_cap_rect.height can still be mutated to an odd value via
-VIDIOC_S_SELECTION"); it is the fix for CVE-2026-139027, so this is a
-bypass of that fix.
-
-Tested on v7.4-rc6: the reproducer above triggers the KASAN splat in 3/3
-cold-boot runs on the unpatched kernel.  With this patch the C reproducer
-runs twice, G_FMT reports 320x16 instead of 320x17 after the S_CROP call,
-and no KASAN report is produced.
-
-Fixes: ddcaee9dd4c0 ("[media] vivid: add support for single buffer planar formats")
-Cc: stable@vger.kernel.org
-Signed-off-by: fl <navyi0206@gmail.com>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 ---
-Changes in v3:
-- Fix the commit reference hash length and rewrap a long line as reported
-  by checkpatch.
-- Use stable@vger.kernel.org in Cc as reported by the media-ci patchstyle
-  check. No code changes.
+ drivers/media/i2c/Kconfig     | 2 +-
+ drivers/media/i2c/ds90ub913.c | 4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-Changes in v2:
-- Resend via git send-email: v1 was line-wrapped and had tabs converted by
-  the webmail client, so it could not be applied.
-
- .../media/test-drivers/vivid/vivid-vid-cap.c    | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/drivers/media/test-drivers/vivid/vivid-vid-cap.c b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-index 147af0f9b07..fc94f113441 100644
---- a/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-+++ b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-@@ -931,6 +931,8 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 	struct vivid_dev *dev = video_drvdata(file);
- 	struct v4l2_rect *crop = &dev->crop_cap;
- 	struct v4l2_rect *compose = &dev->compose_cap;
-+	unsigned int vdiv = 1;
-+	unsigned int p;
- 	unsigned factor = V4L2_FIELD_HAS_T_OR_B(dev->field_cap) ? 2 : 1;
- 	int ret;
+diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
+index 25fca08fcaab..3a512b528daa 100644
+--- a/drivers/media/i2c/Kconfig
++++ b/drivers/media/i2c/Kconfig
+@@ -1869,7 +1869,7 @@ menu "Video serializers and deserializers"
  
-@@ -1054,6 +1056,21 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 		return -EINVAL;
- 	}
- 
-+	/*
-+	 * The chroma planes of vertically subsampled formats hold
-+	 * height / vdownsampling lines.  The buffer size calculation
-+	 * truncates the height while the test pattern generator emits
-+	 * DIV_ROUND_UP() chroma lines, so an odd height writes one line
-+	 * past the end of the buffer.  Round the height down to the
-+	 * subsampling factor, like vivid_try_fmt_vid_cap() does.
-+	 */
-+	for (p = 0; p < dev->fmt_cap->planes; p++)
-+		vdiv = max(vdiv, dev->fmt_cap->vdownsampling[p]);
-+	dev->fmt_cap_rect.height = rounddown(dev->fmt_cap_rect.height, vdiv);
-+	dev->compose_cap.height = rounddown(dev->compose_cap.height, vdiv);
-+	v4l2_rect_map_inside(&dev->compose_cap, &dev->fmt_cap_rect);
-+	tpg_s_buf_height(&dev->tpg, dev->fmt_cap_rect.height);
-+
- 	tpg_s_crop_compose(&dev->tpg, crop, compose);
- 	return 0;
+ config VIDEO_DS90UB913
+ 	tristate "TI DS90UB913 FPD-Link III Serializer"
+-	depends on OF && I2C && VIDEO_DEV && COMMON_CLK
++	depends on I2C && VIDEO_DEV && COMMON_CLK
+ 	select I2C_ATR
+ 	select MEDIA_CONTROLLER
+ 	select GPIOLIB
+diff --git a/drivers/media/i2c/ds90ub913.c b/drivers/media/i2c/ds90ub913.c
+index 09dff471c46f..04654e9d4f1a 100644
+--- a/drivers/media/i2c/ds90ub913.c
++++ b/drivers/media/i2c/ds90ub913.c
+@@ -208,6 +208,7 @@ static int ub913_gpio_set(struct gpio_chip *gc, unsigned int offset, int value)
+ 	return ub913_gpio_direction_out(gc, offset, value);
  }
+ 
++#ifdef CONFIG_OF
+ static int ub913_gpio_of_xlate(struct gpio_chip *gc,
+ 			       const struct of_phandle_args *gpiospec,
+ 			       u32 *flags)
+@@ -217,6 +218,7 @@ static int ub913_gpio_of_xlate(struct gpio_chip *gc,
+ 
+ 	return gpiospec->args[0];
+ }
++#endif /* CONFIG_OF */
+ 
+ static int ub913_gpiochip_probe(struct ub913_data *priv)
+ {
+@@ -236,8 +238,10 @@ static int ub913_gpiochip_probe(struct ub913_data *priv)
+ 	gc->get_direction = ub913_gpio_get_direction;
+ 	gc->direction_output = ub913_gpio_direction_out;
+ 	gc->set = ub913_gpio_set;
++#ifdef CONFIG_OF
+ 	gc->of_xlate = ub913_gpio_of_xlate;
+ 	gc->of_gpio_n_cells = 2;
++#endif /* CONFIG_OF */
+ 
+ 	ret = gpiochip_add_data(gc, priv);
+ 	if (ret) {
 -- 
-2.34.1
+2.47.3
 
