@@ -1,64 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798384257;
-	b=HUduyr+8I3uEgq2bDxkKtojGOLsIG/G604aT3SWqla55PtBv5JnHifrI6Hcz/PQmqv6m
-	 p3MBuKMGKCHdE0skXZXYpYEA+OamLtu79JsvIAgZjatk0AZ5+rQQzFlNpSbAOdSSCnbr1
-	 kaGFbAHrFD3kx7eAJNAg7vFkjSx7HGpjMFLhYDYcUAOWDGGXEJIMISWkfQrfUiDk/CJqX
-	 o+bD/PVIDAIueGSyeND2AjoVUvlHiG0De0Hq14j+xWR4qtjDul8Zungpphjk686D4WABB
-	 MBfbtTAQ/Z6ypCtT01gZ82PWjCZUUIPTIX8QRaGYrvLW3mMT0C2cqPfu0JgRMaOJEAQ==
+	t=1798392938;
+	b=qTIjFqB2hD2tWXbh/Z/rNwOOFuDW+M8iVRhJIYT040sbAA1PXvsK4z+phD9Q82KnAM97
+	 asYIj3328WJ0maeqmBwV4Ozb1UYBpkq63sZ3VxLWiGVO9uDuECefvUlMPtz1qHEhZwvI2
+	 KtgXfs9NajEE15k+0UBkmKP1yvvnXyn8oHX+BcjBfPfvw/QEh1NsRg2lQxRC3UzezOmxi
+	 MO1KWkWt355rrCqQKLKeF4LN9pkDgXmjia9enSr1q0/OvMKZlGY7g1FAv3W0H6Rlhvc29
+	 zjAnI9lziTVeMygEIp6brHkjhD5z7b78b+BxD4hwvMg6OzOKG0M+QRfVUEskmPnhq+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798384257;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=ZyCXmC2dYQe3QA5wGau9fZxhVIvjrNFj/j48ElokQ6M=;
-	b=vXTBBKiCoSbb0j0RGmZAuD0Ol5dsHEqmP9YqQfFkCOw8l6Fs9pfNs7zd6NTb+z++FDRL
-	 GOl7MIFpDlgWwgBoCOSZcItbri7usyoT53lppqGfK9RHBT8RKWCUd2gaTx7fqGCsxDNyb
-	 dRlNRdIrZ2QeIt1BT6bK2BCdhkyikBS54o8pdN/p7HiVnV3555CESOy8HHe6dW/nORoqr
-	 RQYz7yDeWPGuu/i5S+mkO+s1RQ8d7bdi3J6Z8Fgrv/jCQOiALTsfAQikt5aFApd34nj+O
-	 TgfNS7N/OnKSsZL5LPu/iSZGPJFhfYIFTLmyYjJt/o8PGug6dUH8+IdgU+Ex+5kTrcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798392938;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Organization:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gLK3XrZvv8lxdppA2aBSr2erRgGRrkkpfais/+0jt8Q=;
+	b=SPh7xMjyI5ikLsrnvS+ccJKSPKM4+6fxbKbnttw3bwiWjHYtuTikYCc6yn8rxrEoHbCY
+	 BxDcUGwKjPs97pYIJJpjT3dxEsmFkhhGL8vcyVwKlwmY1mpwOU9FBIovNXhoFUGjKrLC5
+	 x594hRwHKg4VlZ85V029i4yPK5v65x+lg23YOPSZDn8gZbdNf68SQKvwMWsHnOVmd/8q4
+	 oJ4ejYe0/ZkMk/x+DP1lrFWJlI0nJGWC/nEHeMGj1tZjZdjHi0FyMWTNQp4xqcfjiw5BD
+	 KcvNZFNiiuLKI+wjsGseud8F793DDkfcNQVuOD2GFHf9Ujml/dGsYbnXleII4VyD46g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dIQcTUcH;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kP5QExHI;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9B5606A31A;
-	Sun, 27 Dec 2026 15:10:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B9B5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F54606A31A
+	for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 17:35:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80F54606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dIQcTUcH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Zy
-	CXmC2dYQe3QA5wGau9fZxhVIvjrNFj/j48ElokQ6M=; b=dIQcTUcHMnwURYqpxk
-	x5JzwWfFfjybnMwpYTs7K4363FG28rh3gkFukzAcv/kc1b1BJY5v8yAZb+zTxCef
-	Zp6aNX+UgNiG1AR6KOEcM9bGYllteArMhb4HRDwvkKQtJcfciTQgZUdJaNN/IDBH
-	ManwtjUmIJg04b04s1jwy9vdM=
-Received: from 163.com (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgCXDkJfKjFr3cbEOQ--.53857S2;
-	Sun, 27 Dec 2026 23:10:24 +0800 (CST)
-From: Zeknes <zeknes@163.com>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Wangao Wang <wangao.wang@oss.qualcomm.com>,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: iris: only allocate the IBC buffer for AV1 decode
-Date: Sun, 27 Dec 2026 23:10:23 +0800
-Message-ID: <20261227151023.1259410-1-zeknes@163.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kP5QExHI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798392938; x=1829928938;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=gLK3XrZvv8lxdppA2aBSr2erRgGRrkkpfais/+0jt8Q=;
+  b=kP5QExHI2SizOnzZJ9/osClpbLNnupp5EEX2SaZbm7nj30UNvThv+Iyb
+   yOmoMqN3A1PoG4GvRiGYtwbyJ8rHqX6Ywzy2P89J+buztfWEU2d/So4tX
+   ydjQifXlSy3PgFd/LFWWv/OdsEyXUr6hYq7eylwv1XtlB3nPqgi5JiOwr
+   gkLmJWbNZYU25m+SFgMRf8bSquDKl+s6UEXeMsbMTA13CRElknTkmxvhI
+   DQVM9OR8e6fDEMq5MPXYdG8CdIU2yxEiAnmJ6q2e0/piOQI8y+Eso6o/Y
+   fUyx65xMozA+/rC3VPKRsezRN1Pe8pUGtBK1xeEeyCDyE1tbKUPOX0xG7
+   Q==;
+X-CSE-ConnectionGUID: P++qF8Z4QoyULcKT9BLB5g==
+X-CSE-MsgGUID: hlpWSaNqRVqfZdvuUUZGYw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7310348"
+X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
+   d="scan'208";a="7310348"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 09:35:38 -0800
+X-CSE-ConnectionGUID: FWllGwOySt6OvseN5YuRQQ==
+X-CSE-MsgGUID: dUbE3m7sRBmbRdFfpYtHUA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
+   d="scan'208";a="20223670"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.108])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 09:35:36 -0800
+Received: from punajuuri.localdomain (unknown [192.168.240.130])
+	by kekkonen.fi.intel.com (Postfix) with ESMTP id A5D0E121840;
+	Sun, 27 Dec 2026 19:35:41 +0200 (EET)
+Received: from sailus by punajuuri.localdomain with local (Exim 4.98.2)
+	(envelope-from <sakari.ailus@linux.intel.com>)
+	id 1xhs9k-00000001Y8n-3LyF;
+	Sun, 27 Dec 2026 19:35:40 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: linux-media@vger.kernel.org
+Cc: Jai Luthra <jai.luthra@ideasonboard.com>
+Subject: [PATCH 1/1] media: ti: j721e-csi2rx: Correctly determine no stream was found
+Date: Sun, 27 Dec 2026 19:35:40 +0200
+Message-ID: <20261227173540.369558-1-sakari.ailus@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -69,61 +86,42 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgCXDkJfKjFr3cbEOQ--.53857S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw4kJr4furWfXr18ury5twb_yoW8uFyrpa
-	1FkFWfCrW8GF40yw4kCa1FvFs0yFyqgFW5uFZ293sxAw15ZFZF9rn5tFyfGFykZF1Iv3W5
-	uFnrXFWS9ws0vr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UvoGdUUUUU=
-X-CM-SenderInfo: x2hn0vrv6rljoofrz/xtbC7gDJRWsxKmAlGQAA3O
 
-The HFI Gen2 decoder input internal buffer table
-(sm8550_dec_ip_int_buf_tbl) includes BUF_PARTIAL for every codec,
-including platforms using iris_hfi_gen2_no_av1_data. Because
-iris_vpu_dec_partial_size() unconditionally calls
-hfi_buffer_ibc_av1d(), H.264, HEVC, and VP9 decode sessions also
-allocate a full UBWC AV1 intra block copy surface.
+ti_csi2rx_get_vc_and_dt() loops over entries in a frame descriptor and
+apparenly checks whether a stream is found. The loop runs up to
+num_entries in the frame descriptor, but the loop exits before reaching
+that value.
 
-At 1920x1080, 3840x2160, and 7680x4320 this wastes 4,210,688,
-16,736,256, and 66,670,592 bytes respectively per set of input internal
-buffers. At the first source change, the replacement set is allocated
-before firmware release replies free the previous set, doubling the
-wasted DMA/IOVA space.
+Move the check out of the loop.
 
-Return zero for codecs other than V4L2_PIX_FMT_AV1.
-iris_create_internal_buffer() already skips zero-sized buffers.
-
-Fixes: 819fcf055438 ("media: iris: Add internal buffer calculation for AV1 decoder")
+Fixes: 3ed9c0a1fdba ("media: ti: j721e-csi2rx: add multistream support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zeknes <zeknes@163.com>
+Suggested-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 ---
-Tested on Lenovo Legion Tab Y700 5th Gen (TB323FU, Kaanapali / Iris4
-VPU4x): 34/34 bit-exact V4L2 hardware decode runs (H.264 8-bit, HEVC
-8/10-bit, VP9 8/10-bit, AV1 8/10-bit across 720p/1080p/1440p/4K and
-portrait), plus H.264 and HEVC 1080p hardware encode, with 0 Iris
-errors in dmesg.
+ drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Note: this also protects VPU4x once the pending AV1 buffer patch
-(which adds BUF_PARTIAL to iris_vpu4x_buf_size()) lands.
-
- drivers/media/platform/qcom/iris/iris_vpu_buffer.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-index 574df1b8e..eb151337f 100644
---- a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-+++ b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-@@ -1294,6 +1294,9 @@ static u32 iris_vpu_dec_partial_size(struct iris_inst *inst)
- 	u32 height = f->fmt.pix_mp.height;
- 	u32 width = f->fmt.pix_mp.width;
- 
-+	if (inst->codec != V4L2_PIX_FMT_AV1)
-+		return 0;
+diff --git a/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c b/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c
+index 998423fa2f33..0b09a0de6e73 100644
+--- a/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c
++++ b/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c
+@@ -971,11 +971,11 @@ static int ti_csi2rx_get_vc_and_dt(struct ti_csi2rx_ctx *ctx)
+ 				curr_ctx->dt = fd.entry[j].bus.csi2.dt;
+ 				break;
+ 			}
+-
+-			/* Return error if no matching stream found */
+-			if (j == fd.num_entries)
+-				return -EINVAL;
+ 		}
 +
- 	return hfi_buffer_ibc_av1d(width, height);
- }
++		/* Return error if no matching stream found */
++		if (j == fd.num_entries)
++			return -EINVAL;
+ 	}
  
-
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+ 	return 0;
 -- 
-2.56.1
+2.47.3
 
