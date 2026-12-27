@@ -1,97 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.139
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798382563;
-	b=vjy3CKunGCYa/mhdWPGZkvON2OEfy9WzLdWXHs/0d1dLA9Sw5VYo4f8e7Wg70psTWBLw
-	 Fmlc1FwtgQQNUMv4wYPFLyK/z/jUOqm0rqOB2lz8mbVWoorj+JxlXWVt5y+9JgJaqW98b
-	 M9se4bCAZpq8SKnHWA9PtmQ3jscB+m91LjkNgbeV7gwtbbjj2Xsvndsi6Ydf4ViBNhXO4
-	 WlCQgDdwWu5znhtQ09iAFL+jY/4rrQ4XCDVuPOk9wqwdRnUQEYAlp06C/dOPCULpNKW5f
-	 9+0XcEqjbINtuSYNFQZcx1b/xM+Fdm2nMjxRnHVBddAF6k4QZQjeIzZewmLSC52pUlw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798382563;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=2fpg3hkblIRenKxXb+wLi/rnzgRCC+RlxSf6a4z6S0s=;
-	b=WtvA0al9r9KP0tCVgCTtrShhya+xQIpWJ3/szBDy3lPn29hWsf8F2AN4cmspc+mZ1mva
-	 DwDC3uQ6KklJWjJkjQqi09xIDl0AH3DyHHJgj/dP33/+9tuNrYuEoOPM8NIWs5dZFL/TC
-	 1OwmGKBQu6933ey+Pi3vwEjz1+ylUwKweKFckKjozgAeNa5xZP7JsU6oxu0xvuO1EnWM+
-	 QDbDn7vaqqZtg3eIWceLWA/25dXryNULFLQ9Kyedr67ZKmOemulJp03ZxAQ0HKW0ol3p1
-	 aGcbH9QRZdjZAXSeunCrqVVTHpdh2dDHcYlkgZ9uXNB/VLRk5R37IXazH5giWVXqFxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oLLA7s1T;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.139
-Received: from mail-qv2-f11.google.com (mail-qv2-f11.google.com [74.125.230.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798384255;
+	b=yTjW/w4j1KeXP2waU/sA9QQYt1XdhpW9uL3PmsIPThm4EnCyboGWE/DUQVaqO54yCYAf
+	 44K/pYSWhDKAcXhv0U44FHIXT1ebyO2OzsDxou70S6cwcKjyCE+1LeU5wld2NEK/eNIy7
+	 b4g5HAkCrF3Hg14sme24VRiS8RBOH6lAqQjguqP2suDUl7cY3ujucSvEjb5+K/h3lqZVm
+	 sk6H1TRAIA8VEKS3iXlSvLjPuZCVtpvylDvKVheEDd7JQKDf48d86iTeEFfDRkmwgiVes
+	 Cg6xug1nDYLtq+fpX8A2URKQT3Ythh5b2nb0TsZwTEOju6TUWrpznf+x2Je+rrlEMPw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798384255;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=RPu/a0rsjG0bQ6IO6XYewmQUP8BlHusrdZXhCHgfAdk=;
+	b=rDQTn4kDdLca/q3J374s5gN1qTt8+D/7ENod0PX3D9JJcWZ3x+gAtmck3KMKkkP1Gpqq
+	 TTIX1TbjpUAuRwEFz8hUMjr+UIj8qWufo/Rm6Nju5PPTXj0LmtetX8SfPh3umz7MCNC3l
+	 FCnBVMYRUzIRH5Sj/4pkwURk+xknh2lF4l5c142d9Bl/BmXEg9JdhZ+g8MbM2RWU22tJ9
+	 qlNimUcqMHVSnFNAjHqWDnCirYoXJRVOELRpiSwDWVx9Bg5HCUlSClOrE1KKGyIA0v33X
+	 6F3LWOZYhKliPtCeNRkjjoNcWMmpFRRqboKS5gYgh04ZYzEfEj/3eGJMXZHoBKm+/GQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RWDwi2nA;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB96606A31A
-	for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 14:42:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DB96606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3539606A322;
+	Sun, 27 Dec 2026 15:10:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3539606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oLLA7s1T
-Received: by mail-qv2-f11.google.com with SMTP id 6a1803df08f44-926501a4555so27394066d6.0
-        for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 06:42:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798382561; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PCOKESayYrmPkMrWaizPknOczDkNgEdYhig10J+9n1fbktL/B4Bkj7v4uPi/Kqqhpj
-         QXsnUIfZC9Bg7MizMvJDqfL6tDnJzVr6Z72kOI7dn0VZAr/YnJKvAAgTARmNkMgunV/c
-         A7qODkQQ11M4F1hoqj1hjX/IMqNTSTOHYMq67/ItplqYXZQQFBRlUuZx3lFuuoNWn8TP
-         XYKpFeKUKlcD+THVq07OgKmpaup9z8u3adEkDNn/AtG5rD0oos9lAqItQ4ZvCxe1t4im
-         ObzO9Jkw2sik+2K/1g1VB8XD5y0wri4k8k7/GaGKV4rU7FkIw3Gucix85pGUsprE1KTe
-         t8bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=2fpg3hkblIRenKxXb+wLi/rnzgRCC+RlxSf6a4z6S0s=;
-        fh=sb63l8vD2rm9khx1eOQP785f2m9iAa3pT5NLnLS+txc=;
-        b=DWyl826nHsvxiBsJ2VL3jaamFZk6XddsLlfHJMxDLWlzN9JI45jW4SsKvzLC9MduKB
-         nUMSMqUb0GfSG1uHWEUS8AT7d3TO2JwqKUQv1df0QZAxAu1FblwjfI02pA18KVGSuYZn
-         1y8DDPDvmuKufZJz0bHVmO5bffRYwuSHE5bNP7HIsogIPCKEtxa5VHI3nL3Nso4520qc
-         R6sntWk3xxba1uLlEbIoCDVQ566CC2t8ueXj0/9lDSEjFKQSjXx3PWbxfCCpRHenSe9t
-         aCyH2aZy7JWbwPrh25h7JhJU/A9/LW0JsZGpEjV6p+6g86AJnjYBKZDSMBTT7Vhzrpds
-         vPiw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798382561; x=1798987361; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2fpg3hkblIRenKxXb+wLi/rnzgRCC+RlxSf6a4z6S0s=;
-        b=oLLA7s1TSDzzyldD+QBI4Vru0hYo9QbvlHtlbK117icAKqnwKSusaIjmQaN2AO3wtj
-         Eayjy/s7vugWZt63NIpaJvLuutYskSLDpZj8BKKcK04UpTkjBiSdd19Z/j3jY4l3l12k
-         oaFmH07nttpsY7Rv33zSorjqYRWPeZR2SCWm0GYIUGLPht+7U4O3hphv/e3OkB+9QBWv
-         3h/eB0AvCtI0pXX/h89tLFU9LvEMdNJdxGdgzd3bIiev+aVRmO/CZsD7feOYZUnJO+6m
-         ORYqDZhyF/Ch5+IYaCDwCBVm6DF5vsFYaNKdfeTCeOab4Nrb8JHkRUkQCvoO82KyKPKW
-         jgag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798382561; x=1798987361;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=2fpg3hkblIRenKxXb+wLi/rnzgRCC+RlxSf6a4z6S0s=;
-        b=R9b4t+UpIzGZgsPP+XyqATwGw7Shv+Va9Wq/catKbS4XkztEFl4qY+fCD02ykZUPGy
-         vVZN19KMHKlCLb3NVBO5bzji8dqdtT0wIiLOmxV2OyLVY6aoKhPEW3wXQuTvBCdUdwJt
-         9i2NKpJdnN9jbMlYW/+5FMTV8VwPeLHYA6T1enN5/MAFOZnoOGG8LEbFxdLqBOa/QzHH
-         m9ArowU8WonB4IeXgr2Zt9dVHWcXi1fkZxSyE9nsXsSzzg+YhgCLcF7BBWMsTwZvsula
-         WlC+j+aDX0gsfdHWHWKb+sbH3YU2MsuyXuVbp114QPQiKvskThHAEUDXeJ4qFdzpC2NT
-         6wkg==
-X-Forwarded-Encrypted: i=1; AL+hErFfD9WThD2jKRBX/9a6iYoBio7X5mGL1umRFpci+8JcBnhkzW+/JUuHDnRlv2aIedWfXLqk+8f5w+RWjg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHh8AVel0IHwdPeS5w9pThmXlOQxj2VBY+AEsRN9BfZgtaAQx0n
-	FuIYRnQ1/g7fNueWgLPlceqElfxmy8EcPNOne8txg7uLzZXoKJgRc3cXHmQNa7IJfXQFVar3iGx
-	BU0roPDfOwntaz0hjxWZfB+2Iz+zVwRQ=
-X-Gm-Gg: AZFdTZdq4rjxNbKDgUJWMB1Fn7o4qb2Y/MkYzwUEYsrOan/dHJUty+tI4OG2q/98u+f
-	EJnMXf1zVdQEdUTW8WF9jnX3fTq861gXrC+3LHbzD0P8kHxZc7Z4on3bwBEicBrIdz10LVPoPoH
-	yGVrR7PFuIsDclr0S1JmeC6IPGneJ12dafjWGbw03lGssXNr/9UErdlK3264eK7BPhdeX7tigJR
-	qiHki8yEdwTv6nDjuUxdZggfSc6f8j/0JOJOa8LwBWw/vuszkeBKSKR59t4ajbZGnZS+phdqx9a
-	rr1NWbL2r/h9Erb6EtlgWjGfVPkaGNibjlGrac9DPX2WpnkyI3RiTslOa+hZc6Wilvj75uCo5mK
-	L4ELtFfiPnXOPvUWOfkfbzNHeAAXTF4XCCkDeUhuG/zXM2GOm72wkgbkv
-X-Received: by 2002:a05:6214:880e:20b0:926:4acf:8139 with SMTP id
- 6a1803df08f44-9264acf81bbmr192879326d6.56.1798382561362; Sun, 27 Dec 2026
- 06:42:41 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RWDwi2nA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=RPu/a0rsjG0bQ6IO6XYewmQUP8BlHusrdZXhCHgfAdk=;
+	b=RWDwi2nAwV6v7ahLzQn1G1KG5PTqd06ajbJuCckyAEjx9ks13QmyIeTDnUaGWk
+	KGmyn53FFqABuStMMhnH1jY5sL6SGMsHawMvlCzraU230cvftvDCbS39yo+VnzdX
+	VOSD4rwaS0ItngmQHYGbpdoQ10tRZbU93sNZCdprCsxNE=
+Received: from 163.com (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgDnMKBkKjFr0EHoOA--.31701S2;
+	Sun, 27 Dec 2026 23:10:29 +0800 (CST)
+From: Zeknes <zeknes@163.com>
+To: Wangao Wang <wangao.wang@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Stanimir Varbanov <stanimir.k.varbanov@gmail.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/8] media: iris: add AV1 decode buffer size support for vpu4x
+Date: Sun, 27 Dec 2026 23:10:28 +0800
+Message-ID: <20261227151028.1259928-1-zeknes@163.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261118-add_iris_for_hawi-v3-1-51786f6d4057@oss.qualcomm.com>
+References: <20261118-add_iris_for_hawi-v3-0-51786f6d4057@oss.qualcomm.com> <20261118-add_iris_for_hawi-v3-1-51786f6d4057@oss.qualcomm.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -101,48 +71,49 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Xuanzhe Yu <xuanzheyu6@gmail.com>
-Date: Sun, 27 Dec 2026 22:42:30 +0800
-X-Gm-Features: Aa3M54oU403gsL1pridP3vHLvw_wfT0druohrPYV1rrBHKO9ypZMRxqxGu3CtXw
-Message-ID: <CAKW5h4WiVBN7dk=dryBhSSg94mVRGpoPTO8EobAdanAg_Mh1mA@mail.gmail.com>
-Subject: [PATCH] media: as102: drop the device reference on probe errors
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: hverkuil@kernel.org, aha310510@gmail.com, linux-media@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgDnMKBkKjFr0EHoOA--.31701S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uryDZr13tr1xXr13Kr18uFg_yoW8AF1kpr
+	s2kFyUArykAFyIkrZ8C3yfZa9Yg3yDWr1UGFWFkry5Aw15Zr1Ygayvkw47KrW8AF9F9asI
+	qFnFv348Gr15CFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UI2NNUUUUU=
+X-CM-SenderInfo: x2hn0vrv6rljoofrz/xtbC7QXKRmsxKmUragAA3w
 
-The stream allocation and DVB registration error paths unregister the
-USB minor but leave the initial AS102 reference outstanding. The
-reference keeps both the private allocation and the USB device alive.
+Hi Wangao,
 
-Drop the initial reference after unregistering the minor so the existing
-release callback handles both resources.
+On Wed, 18 Nov 2026, Wangao Wang wrote:
+> Add necessary buffer size calculation to support AV1 decode for vpu4x
+>
+> - wire AV1 into iris_vpu4x_dec_line_size() via hfi_buffer_line_av1d()
 
-Fixes: 8bd29dbe03fc ("media: as102: fix to not free memory after the
-device is registered in as102_usb_probe()")
-Signed-off-by: Xuanzhe Yu <xuanzheyu6@gmail.com>
----
+Small commit-message nit: v3 switched iris_vpu4x_dec_line_size() from
+hfi_buffer_line_av1d() to the new hfi_vpu4x_buffer_line_av1() LUT helper,
+so this bullet is now stale.
 
-Testing: Applied this patch alone and built the affected x86-64 object
-with W=1 and sparse.
-Hardware behavior was not tested.
+On the technical side, switching away from the legacy VPU3x
+hfi_buffer_line_av1d() formula is essential on Kaanapali (Iris4 / VPU4x):
+with v2's hfi_buffer_line_av1d() fallback, 10-bit AV1 bitstreams using
+128x128 superblocks under-allocated HFI_BUFFER_LINE and failed firmware
+START/decode on Lenovo Legion Tab Y700 5th Gen (TB323FU). Switching
+iris_vpu4x_dec_line_size() to the Iris4 resolution-bucket LUT (same
+lut_left values; v3's lut_top entries add small Iris4/5 headroom over the
+Iris4-only table) fixed all failures — 34/34 bit-exact decode runs across
+720p/1080p/1440p/4K, portrait, P010 and QC10C (UBWC), and Film Grain +
+Loop Restoration + 2x2 tiles with 0 Iris errors in dmesg.
 
- drivers/media/usb/as102/as102_usb_drv.c | 1 +
- 1 file changed, 1 insertion(+)
+> - add BUF_PARTIAL to the vpu4x decoder dispatch table, which AV1D
+>   requires
 
-diff --git a/drivers/media/usb/as102/as102_usb_drv.c
-b/drivers/media/usb/as102/as102_usb_drv.c
-index be2f8be56..4d8706413 100644
---- a/drivers/media/usb/as102/as102_usb_drv.c
-+++ b/drivers/media/usb/as102/as102_usb_drv.c
-@@ -392,6 +392,7 @@ static int as102_usb_probe(struct usb_interface *intf,
- failed_stream:
-  usb_set_intfdata(intf, NULL);
-  usb_deregister_dev(intf, &as102_usb_class_driver);
-+ kref_put(&as102_dev->kref, as102_usb_release);
-  return ret;
- failed:
-  usb_put_dev(as102_dev->bus_adap.usb_dev);
+Related note: because sm8550_dec_ip_int_buf_tbl includes BUF_PARTIAL for
+all codecs and iris_vpu_dec_partial_size() currently calls
+hfi_buffer_ibc_av1d() unconditionally, adding BUF_PARTIAL to
+iris_vpu4x_buf_size() also allocates the AV1 IBC surface for H.264, HEVC,
+and VP9 sessions (up to 66,670,592 bytes per set at 7680x4320). I am
+sending a separate fix against media-committers/next ("media: iris: only
+allocate the IBC buffer for AV1 decode") to return 0 from
+iris_vpu_dec_partial_size() for non-AV1 codecs.
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.54.0
+Best regards,
+Zeknes
+
