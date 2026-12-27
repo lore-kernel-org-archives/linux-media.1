@@ -1,81 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798367388;
-	b=1EBkRt1y0WQ9nb0/vV19wtd4g7VmCYbPJqT+MdB7l9K5DGjKTZQCH7ASAv3wph7saBx6
-	 H32ZsY62u3rnpG6ESpFxA+SvSzBcn8X3LebP6ovqQ30ILAQzR2vOJ9CDO+PJcoTsrcujc
-	 G9S+xjOIxTF5brmWqJleeF6gMf07y00XmcpXOCGQsBLWRH9zszNsD+Eykf7Y+LlT/PI1x
-	 vjyaGPHBnw5Pk0/dkLz/e271KuqiIT4Fdv+tfmldp5AOqHll1XZ4j1O4T/V8/iMF4nRfU
-	 HimceW2tnG731hQRQ0dQvu+dJWKsDrazEkzGt5oC3aAKGlw+MhwOnx7V22CZu1weXfw==
+	t=1798368503;
+	b=BEqIHFKqMmw6nXxCoIE+AVtkqRTYP4EAZEqnLwfzkl6+gqCKAgPx8/wy4+tgvQ1sHroB
+	 oqzRdoIRCm0Sp9m12I7BxjLzF+jnR+w31nr5sZtB+GJnwL3aKIsr32FMj+C0dc8ZZIxrr
+	 jxe87Dxh34+A+6PeFZyh4FaAm7vy8fKLl0Vb4dtvEw5zrSp7RJN3HwoMEdSM+cbmpR3u1
+	 fDVHpFHmPNm27giGNHwpiSRf4cNeX1k3piCWFbuhYoEWnWfwroRGkkyokXck4SMYK5o3E
+	 RU3z4wggKOf9mqOdk+IbBYHPbc+/Ii7fi14dJZ50j0WM3p4+7MktfRy8JaDgwsYPpag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798367388;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Organization:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XJJN6sL6hCCXf6Ik0ty7n0jSvyVdRM/+n2Y+2h6CPGE=;
-	b=3W4PUw4NJDpuMAfQ74TE5i9NfKrFCFqiRwDetuqolCK00/GbSajtBmIwnWKan84EZO1V
-	 okuFn8RCL/AH2H6A6Uf2DMhwKNW57gsk1N537dtyuq+9SnIsCSR+dxpSvOu/ED6MFFNnC
-	 steNSmIJ7DqCiwxMkT2wjZC9+37TymrG8fVXFxgh2x01V838cPxcWQ4uVG/vuuTvOpNcL
-	 1swNMigG9Vyo6FwyQ8KLBlj6xkqAL2JpDuQO3An4tDkPl92T6NBkmRq/irtvLe5OY/zs8
-	 I7Hk6e8eKMzlzk+UTOiiAlcIR0wwZ9A/kIUOcyNAewU585fl4/cmNgcOztFMbjor9rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798368503;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=pN5nVKkv/BYv3903nrS5cGJEY4K9aSGTfTs4qYYI2fM=;
+	b=nREFePeXkZ/VXX6oiTSnN2PQMp64xBLsDV2ubTOgnffPo/btevxaQFLeN8uu4qgt4yun
+	 FXtV2mZN4J5EtJT/T15CEmoM+fmAMeIs6q5VYQZ0DkxpimC8ZwDgd9WgmP6v5gEwp+6U5
+	 Sbq40D/mC5soixAl9uj1Lu7kC1yss9XLAr8/qeGpz09/TXk4Q/lqdPG4Uovmd3XauAwcp
+	 FvZ7/f38BKM3nxCeNYiqawcO8uWOvISnwmHO+RpDFERGj1DnIPkx9XTrOvZ0GkcMEyUGf
+	 AjePls6XTymmq6AYJo4z/502OUgR9UtgrFwdJBCq2QsA+TG/s0I9/sz0sDLanB9A9Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NgdR07a+;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z47FRzEU;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED25606A31A
-	for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 10:29:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ED25606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC717606A320
+	for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 10:48:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC717606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NgdR07a+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z47FRzEU
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so6381431c88.1
+        for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 02:48:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798367388; x=1829903388;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=XJJN6sL6hCCXf6Ik0ty7n0jSvyVdRM/+n2Y+2h6CPGE=;
-  b=NgdR07a+SGclyzR9dxFjij5hOJutkJv7PrA30UmJtTSqkRJ/l8tNhy9j
-   qmJaZLXt8HbRa7fyVamGT3NjaquXuClbSO0xPxP9G0RPFqk6sj1flzUZn
-   YwP3EfzM6YKBUVJoj3gN91S0IsBzBiUEWFj2ezqeijrnQJk9xoHRtFUPH
-   fGV1NefPcvFsKjaouxrtv1yQ4LJJ73wO6S4syZ6fytUF8TcGW0HBxK+Sr
-   0OSQ7d8ox1w8JxNU2CBT6hSZgwnZo1eUP7bYzoLDiHnQtCY7xqGL9Yj7d
-   dQIjHl2Vg2fzmwiyfpJGUc1L4Dg0lO4Nl8RoWBCMxRlv7SET0mnyRdRpa
-   A==;
-X-CSE-ConnectionGUID: QE36bt5BR+2C4I8PsMK+bw==
-X-CSE-MsgGUID: 9EXulTzvRJKsrs3Fj7KehQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7275229"
-X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
-   d="scan'208";a="7275229"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 02:29:47 -0800
-X-CSE-ConnectionGUID: Gcyy03TIRMuZHEs+8mptTQ==
-X-CSE-MsgGUID: 12v3EliOQ6mg01tUoAxK+g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
-   d="scan'208";a="17831124"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 02:29:46 -0800
-Received: from punajuuri.localdomain (unknown [192.168.240.130])
-	by kekkonen.fi.intel.com (Postfix) with ESMTP id A1276121B10;
-	Sun, 27 Dec 2026 12:29:51 +0200 (EET)
-Received: from sailus by punajuuri.localdomain with local (Exim 4.98.2)
-	(envelope-from <sakari.ailus@linux.intel.com>)
-	id 1xhlVe-00000001Fjn-34yF;
-	Sun, 27 Dec 2026 12:29:50 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: linux-media@vger.kernel.org
-Cc: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Subject: [PATCH 1/1] media: ds90ub913: Drop OF dependency
-Date: Sun, 27 Dec 2026 12:29:50 +0200
-Message-ID: <20261227102950.298816-1-sakari.ailus@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
+        d=gmail.com; s=20260707; t=1798368502; x=1798973302; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pN5nVKkv/BYv3903nrS5cGJEY4K9aSGTfTs4qYYI2fM=;
+        b=z47FRzEU4soGCEHs2Xfy0Nk6EeBG5lJsCuVOBO2unSJO1NDQKYs2rdTZY4JQ1emFZs
+         Hafmk3mHi0ZLJyQcN8+BLDvzsPHVgusXgU4qSYtCGXeLsO8gPZZPYyKyE0YiOxUjbspK
+         dY70rJTPUFAVLG96OQ9aAaZJi1jIbdVuBSBryzhbWTV7l7y2NLR2lvMUJS6mE0q9uxxR
+         OWg5zvsU0HrQOwxYql0yv828gfjG9MQPzLw+6TtCr7poM7OKiTiecB21wT6/cV19vj7T
+         78MoMk5gu4uQg8R2vFYlGDMdDoD4APerlxr7R5cz++fzpp9d6LCmXRFMY4UV7yeSkKkT
+         Kp2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798368502; x=1798973302;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pN5nVKkv/BYv3903nrS5cGJEY4K9aSGTfTs4qYYI2fM=;
+        b=tNrW659fkKMvXeeBxsZ3FO1/GM8vy/WTdXyNw7sNCe2fUbNcWkTk9h9iMRQM+ywn1s
+         pZWZvH3SiMy/KKGddhWXKL8oPx3zwiboxodDKPYCoGe/LCR+u7e6qC93w4Mbposp1/Gh
+         mYQfKmw6+oRrzhtALhVKnEK8Wx7mYgOKSuieQbuJ1UHCK/2l5OxtWLD5Sn2LklvbTA5e
+         187VZgHv8a1yJVy3jfblGl0QFvpy2EzY/taBeZ/kmsClKNKY9o6xFQ7WJAXPh2MI2SZq
+         3AIZLalnVzQcHIJQwc38q80wgcqCBtpXZz4L50CSrrYw4Z70taEluShjkIUaFM8xoZbe
+         xuEg==
+X-Forwarded-Encrypted: i=1; AL+hErGaudADr79kbTyL44fsDbGDxVDLSA1O2UTwzseQzNKZc7HWFywRdhEWVRLpuReZM5qJFROeXjW6wDksIw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAnAzkibhlcN6OCyC9blt2cFHi7UQoBc7Gpy0AVHqGrJ+qvFoz
+	jdEEOKtTFXV8CnD9Skq7PkuXUHO5Mo5CrOpDjtbzNsJlBsaF7uUGMgqa
+X-Gm-Gg: AZFdTZcnbjfl4a1Rq0pUt82cXo6H6ydSTqwkrW5gbx4mdPNiETyA/GksuSshz6A00hy
+	dfgvgZsKwv2iRKNTPQoUH+IJCK2Qa/gWn7nBHkcher/AfWFebf/m/E+qaJf0lf6GpRjnM/HbBpy
+	AkxVeos5dK2SIO7GnWgrp+mrFXPPRsHyMwF7mevu9FpJOjrBaHUsKaGHhURdZIez7UjlAw+jxxc
+	dFvsV7RzB+ark1Q/cZMGPz5d8igpmRqufZF1H44z7eiJoLLZC7/ByWEcwwF3ZbK693A8U0YE9Cb
+	5zrCC69k6A9hF5yeC7Fh1LJftc86L7SjjFQm6ahLltWwQhrTjmvD/RTWVK+LWYIf+AMrieSiefm
+	tOi8pPEJL4+Dq/riGrPnBQCgOyzQrBtuIYaK6zYEFAJAIl8zPBJEsqiWuxmvYs5tAxxLsJV26oy
+	6AIuakz7kSe5sXjqeYyuy4Xt2YIsFDa948Z5a+4McTVk0auk2pgHMnYRNtR+Cnw+MlsVyIsFblL
+	rkgs/E8KfaPybdDQRlP7veghtO/VTo/+W/indmv5rHD3VyTHqIY1khibrw30C9jPrx+hxbSH2I1
+	WGYUZVH23DyNT5w4Ln2BZ3yYxv0R6VGfRt6G41b3TS0Uhg/pkxZzqQt2Bg/rONkP0O6CQh4evMw
+	7XENQ0CbSqB2uH7bFqM1kHI8HaTIrQrsIqaliklFkYbUlC/DEmALMdmJkrxK1kTj1
+X-Received: by 2002:a05:7300:4351:b0:386:a70b:75dc with SMTP id 5a478bee46e88-38b1822e6d3mr27239461eec.11.1798368501255;
+        Sun, 27 Dec 2026 02:48:21 -0800 (PST)
+Received: from gmail.com ([212.87.193.62])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm32115470eec.11.2026.12.27.02.48.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 02:48:20 -0800 (PST)
+From: Kunwu Chan <kunwu.chan@gmail.com>
+To: Philipp Stanner <phasta@kernel.org>
+Cc: Kunwu Chan <kunwu.chan@gmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Lyude Paul <lyude@redhat.com>,
+	"Joel Fernandes (NVIDIA)" <joel@joelfernandes.org>,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	rust-for-linux@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	rcu@vger.kernel.org
+Subject: Re: [PATCH v4 1/9] rust: rcu: Add RcuState
+Date: Sun, 27 Dec 2026 18:47:57 +0800
+Message-ID: <20261227104805.3325220-1-kunwu.chan@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222101534.620641-3-phasta@kernel.org>
+References: 
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -87,61 +133,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The ds90ub913 driver only depends on OF in assigning OF specific struct
-gpio_chip fields. Put the assignments behind #ifdefs and drop the driver's
-OF dependency and so allow compiling and using it without CONFIG_OF
-set.
+On Tue, 22 Dec 2026 11:15:27 +0100 Philipp Stanner <phasta@kernel.org> wrote:
 
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
----
- drivers/media/i2c/Kconfig     | 2 +-
- drivers/media/i2c/ds90ub913.c | 4 ++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+> Currently, Rust's RCU abstractions only provide a full
+> synchronize_rcu(). Many users, however, only want to wait for one grace
+> period if a specific grace period has not already passed.
+> 
+> Add RcuState, an object identifying a grace period, and implement a
+> method to conditionally synchronize for that grace period.
+> 
+> Signed-off-by: Philipp Stanner <phasta@kernel.org>
+> Suggested-by: Gary Guo <gary@garyguo.net>
+> Acked-by: Gary Guo <gary@garyguo.net>
+> ---
+>  rust/helpers/rcu.c      |  5 +++++
+>  rust/kernel/sync/rcu.rs | 37 +++++++++++++++++++++++++++++++++++++
+>  2 files changed, 42 insertions(+)
+> 
+> diff --git a/rust/helpers/rcu.c b/rust/helpers/rcu.c
+> index 481274c05857..570ee76b7247 100644
+> --- a/rust/helpers/rcu.c
+> +++ b/rust/helpers/rcu.c
+> @@ -11,3 +11,8 @@ __rust_helper void rust_helper_rcu_read_unlock(void)
+>  {
+>  	rcu_read_unlock();
+>  }
+> +
+> +__rust_helper void rust_helper_cond_synchronize_rcu(unsigned long cookie)
+> +{
+> +	cond_synchronize_rcu(cookie);
+> +}
+> diff --git a/rust/kernel/sync/rcu.rs b/rust/kernel/sync/rcu.rs
+> index 0daa1ac87d81..ca1bd6e1d6db 100644
+> --- a/rust/kernel/sync/rcu.rs
+> +++ b/rust/kernel/sync/rcu.rs
+> @@ -86,3 +86,40 @@ pub fn synchronize_rcu() {
+>      // SAFETY: `synchronize_rcu()` is always safe to be called from process context.
+>      unsafe { bindings::synchronize_rcu() };
+>  }
+> +
+> +/// An RCU grace period snapshot.
+> +///
+> +/// Useful for waiting for said grace period if necessary. If you just drop this
+> +/// object, nothing happens.
+> +#[derive(Copy, Clone)]
+> +pub struct RcuState(usize);
+> +
+> +impl RcuState {
+> +    /// Create a new RcuState. It stores an identifier of the current grace
+> +    /// period so that you can later wait on it.
 
-diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
-index 25fca08fcaab..3a512b528daa 100644
---- a/drivers/media/i2c/Kconfig
-+++ b/drivers/media/i2c/Kconfig
-@@ -1869,7 +1869,7 @@ menu "Video serializers and deserializers"
- 
- config VIDEO_DS90UB913
- 	tristate "TI DS90UB913 FPD-Link III Serializer"
--	depends on OF && I2C && VIDEO_DEV && COMMON_CLK
-+	depends on I2C && VIDEO_DEV && COMMON_CLK
- 	select I2C_ATR
- 	select MEDIA_CONTROLLER
- 	select GPIOLIB
-diff --git a/drivers/media/i2c/ds90ub913.c b/drivers/media/i2c/ds90ub913.c
-index 09dff471c46f..04654e9d4f1a 100644
---- a/drivers/media/i2c/ds90ub913.c
-+++ b/drivers/media/i2c/ds90ub913.c
-@@ -208,6 +208,7 @@ static int ub913_gpio_set(struct gpio_chip *gc, unsigned int offset, int value)
- 	return ub913_gpio_direction_out(gc, offset, value);
- }
- 
-+#ifdef CONFIG_OF
- static int ub913_gpio_of_xlate(struct gpio_chip *gc,
- 			       const struct of_phandle_args *gpiospec,
- 			       u32 *flags)
-@@ -217,6 +218,7 @@ static int ub913_gpio_of_xlate(struct gpio_chip *gc,
- 
- 	return gpiospec->args[0];
- }
-+#endif /* CONFIG_OF */
- 
- static int ub913_gpiochip_probe(struct ub913_data *priv)
- {
-@@ -236,8 +238,10 @@ static int ub913_gpiochip_probe(struct ub913_data *priv)
- 	gc->get_direction = ub913_gpio_get_direction;
- 	gc->direction_output = ub913_gpio_direction_out;
- 	gc->set = ub913_gpio_set;
-+#ifdef CONFIG_OF
- 	gc->of_xlate = ub913_gpio_of_xlate;
- 	gc->of_gpio_n_cells = 2;
-+#endif /* CONFIG_OF */
- 
- 	ret = gpiochip_add_data(gc, priv);
- 	if (ret) {
--- 
-2.47.3
+
+A reader could start after the current GP started but before
+new().  That GP needn't wait for this reader, but
+cond_synchronize() has to.
+
+I like Gary's wording from v2 [1] here.
+
+    /// Snapshot current RCU state.
+
+I'd also drop "said grace period" from the comment above
+RcuState.
+
+Thanks,
+Kunwu
+
+[1] https://lore.kernel.org/all/DN4G16NA0JJF.QCQBZ2S4U1GZ@garyguo.net/
+
+
+> +    #[inline]
+> +    pub fn new() -> Self {
+> +        // SAFETY: `get_state_synchronize_rcu()` is always safe to be called.
+> +        let cookie: usize = unsafe { bindings::get_state_synchronize_rcu() };
+> +
+> +        Self(cookie)
+> +    }
+> +
+> +    /// Make sure that a full RCU grace period has passed since this RcuState
+> +    /// was created.
+> +    ///
+> +    /// Executes a [`synchronize_rcu()`] if that's not the case. Thus, you must
+> +    /// not call this in atomic context.
+> +    #[inline]
+
+> +        // SAFETY: This is the right cookie. The function runs in process context.
+> +        unsafe { bindings::cond_synchronize_rcu(self.0) };
+> +    }
+> +}
+> +
+> +impl Default for RcuState {
+> +    #[inline]
+> +    fn default() -> Self {
+> +        Self::new()
+> +    }
+> +}
+> -- 
+> 2.56.0
+> 
+> 
 
