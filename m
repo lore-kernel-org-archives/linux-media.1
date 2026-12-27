@@ -1,76 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798355357;
-	b=ZkjfhBvsvfrMfZRZ6L9VWHngGMTFmKCmWE7Me76G3gcNKmKDm3x2PKjifM3FPPkn/5Ef
-	 LXvLPAovRhz11zV1DBWoaE2tV3uj0mO2jmlP7pww00vkGfOjr2S/uxQVcQf3zLtFl4Otu
-	 myaUC2TjEhGXndBa3utRmNYSVM5useLF4JQEUor85hhA0Jj5XbRRTLWAMcvh9U0ybsFF1
-	 Gb7yUvoPteWIg7zib3XTmjJLcVvsJ6wS7fhIYS4IuBbtHFNpZsJFvVxFawXI+d64kWA6O
-	 VnSlkhoHZNNKBlj6QsiHl5WrkhTyEU7OcxOwOQVSZ0XoY+yAqIZOPkp+QqtCZgGrrIQ==
+	t=1798364999;
+	b=sZ8n58XwHh6m+1BSkANYsHuVsm4ACJccw2ORMy1E3d8vtfnfOoIgtHvmkqs7H3+9x2wV
+	 llx5uNjwdw1kRYtRY30MjUyqfakkD6oizhsCIufitr2x7O/4FD8Tgo232YGM8kOvjTqSb
+	 tgmj0k0RU+yU0Kqo0dbbWScgSpUVvFUzzsDdCZ0iJpwSRkXJWAKMJ8iQMlWYniWKINyQg
+	 1ShAZBOGcIATkLaX9Wb6zOWzIhYh17dz7e2cNFE70X2Ym+VWUFuy+/kH5n1Ep76YTSTTg
+	 Qcyc0hSl39N+hlzgkg0kLA3C4TPu9+bPiOGqNmZacQ046d91Xo4SG8Xq1Q2Tk06BJDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798355357;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=r+ZXe0UyCkru1L/Udd9m9ZMO+wHWEy9FRKJV4+RnH8k=;
-	b=Ts/YzBxxhIIOi76AGda77zyCgTpFQQ4grQV7L/PIBmOs9sfuswDG0Bu1YAMB8ZOpMzCS
-	 ZKMG0q3H9tNCq4sfa4vwqY8o2R3A07s+3E3kGqCYrVwTuT78ucvz0v8nbJirhKe517Tyf
-	 Bb4kS52NDCLK8D23b2mftz5gg/mEtZmJNnaQTL2Z9mY0S1r+ybMEDveHtwBo8l040vL8M
-	 AlGpP7xyXG3Sg70CGMFigo8qKPmW1MNRoIEEFRBXjalGQ9Eo1YAOAyhxXYvlNz32Izokq
-	 cw7W7pwykUImpiBIbW/i9NSgdXw6NtNHMukUrZIXi7/hNWvDxnpPIs8NRxXFzUzK86A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798364999;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=qmIM79tuSgVlwzJgsgxPbTI/jyLPzelAoPOuVmw9Fkk=;
+	b=oXOdFJg5+M9xSxj9W6OnsFpEtsVN93ZrdgBMR9g6nJx0M7Od2gGhLwAG9LWOpNnX4j/v
+	 hDoc3UCHfDi4fnfIcHbT3viyYkRlSF3W+FkDdW3wEVQR3+E8QByKfxa2QUZ/AQ7yAgfdK
+	 gCCKsX7jNqo2ZnuKgPw+glJqlnBLUdlORWihIXQUk0fFB0/FnEQuGWbh3znrOS/cg3cyi
+	 sIKEfRKtItVYpvvLUyMIwV7aEggayFZ4WS0Qrw93vvfwah31cDUlaJ8hbIlmVDvaeB/ym
+	 u9v1aAawUxfzGbsUTlc3Qa3M2PZbIlRbjxsdD6uWEPFm+A5TUfybOOXhh/7abBgYxFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=VNwW5NJD;
-	arc=none smtp.remote-ip=162.62.57.49
-Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxFvqtf8;
+	arc=none smtp.remote-ip=74.125.229.138
+Received: from mail-dl2-f10.google.com (mail-dl2-f10.google.com [74.125.229.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08FAB606A31A
-	for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 07:09:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08FAB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD76A606A31F
+	for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 09:49:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD76A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=VNwW5NJD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798355350; bh=r+ZXe0UyCkru1L/Udd9m9ZMO+wHWEy9FRKJV4+RnH8k=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VNwW5NJD5X86HJJNxxRVWRpYY2EJwNX9TMXaPVlrDHOG17eyh8szGHkkFLuFEJCCz
-	 5rcmnuuQ0f3kg/5B9XeBp/pQf++2HlxB8bfqL5JyBoZp0S2dhYnGWE3rZPoZx64vFJ
-	 WyYIJWr3p38XjcSfbcwcMolyWC4VuYsFit5MGN94=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 24822462; Sun, 27 Dec 2026 15:09:08 +0800
-X-QQ-mid: xmsmtpt1798355348t81gp882u
-Message-ID: <tencent_C21670C9C4C426ACDD59A4C75818E5519A09@qq.com>
-X-QQ-XMAILINFO: OBlHcmIAkWj9os3k5rrmyGwbB72ji0JEQD1fkNedL5R+9bTndveAJppHZyxkvu
-	 V/9OxpilJ4Qd7HTTMtgH4B0zVtshDEMjOHErkcRuzDW4Uvi9qn4H+1z76lvJ2OAIjiLZPRb8fJy3
-	 MNfE7cPx1kHbdculq1wom0t6vE3XX5MHXD1//wc4GnMaraCI+gCjbm9I/NorS6ZXiPUO1H7202+S
-	 BuC1jql7KN2u4hIP6bThZ4YCgnUfcJM+2ilKSM1/tA84/ENU+P9ibrF0CAEESUd9H2WdfHMa3dCa
-	 dEEKGpJJTHb0yhUOOcRSsEIXyipfQ5fteXJ1tBoldPtKm8Z9ewCsLL1gGfRNG7oA9w7SR134A4gV
-	 waCyp3IVYPhjz0xq0ydl9oM375BZfI5nueYW5Kf4yXNez+PS2Oda8J23xStobM2qBT7j3UgDJDpA
-	 EwT/MeSYGjAr/Iny278URK8KO/mMAnbq1hD98EhBllrUq47/VJr5IrPjrTtBIGCBIb/A0er/xPFu
-	 P3h/YoqudPa+bL+kk2oiL5GPBgg1jDGGwwJ7nXQsbH1CGF/ZuJbvPmuoEtUnaGMr/HZYvgq+C6cE
-	 a7ekUIp/FDG6a1qC0d/2igNgUq0fh71jxxhzucEVebYJDYbIRkGH8L5nGkkioz1GiKjLZVwSdQV7
-	 zzLOFT3nQ4yaqCpZjMIwMVQz9E3/Pom5uJP+fGkHOyHYQF9N8OHsXNo9YQqHUqu406JL2eLtQhB8
-	 BwGHXZpq7Fq+eMv1Zs+/dj5Q35dpy35I5VHzkm+0uPy4uPwlm7sknNYE1XOVEGs6vidG1+HyubiG
-	 S6fM8WmESCZdVnEmS64H6YZ3QSFf4v14EciTFpqYADkAeMHz+esrsKBizic9bNO5Anc9G8hKdTis
-	 WWAA3k9HYmoHdngITgJmB6VN97DEkz9pZ5yftkYKyintgXVbPtMYHo4CVM+1qfG50yj9bDRLm3/v
-	 DqUlyVxwuLlKhN2dvMJZZFBWjSjG/+SP0o6veJ4+hVzYW5MNDZ0g35YLjQDStlLmCYC0WJSmonUv
-	 3BCiwFn7+o5go6hZUjJ2MImJKMGrJFWIkIum7Oj3pMi7oXbc1mT6LiZ9a5V5C+0zTqmx7ML9LgmK
-	 rei0uX/CLNBDy66RtgwDozQwGl0Q==
-X-QQ-XMRINFO: NIY0FsY06mWik60O6xSizP/2tkZG+oPoPQ==
-From: Shuai Liu <847807867@qq.com>
-To: mchehab@kernel.org,
-	linux-media@vger.kernel.org
-Cc: syzbot+411cc3d819cd0e8ae553@syzkaller.appspotmail.com
-Subject: [PATCH] media: dvb_frontend: don't access the adapter in release after unregister
-Date: Sun, 27 Dec 2026 15:09:07 +0800
-X-OQ-MSGID: <20261227070907.1030151-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <6b2f866a.cb0b2b3a.6cf20.0062.GAE@google.com>
-References: <6b2f866a.cb0b2b3a.6cf20.0062.GAE@google.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxFvqtf8
+Received: by mail-dl2-f10.google.com with SMTP id a92af1059eb24-1b56273f6d0so1441973c88.1
+        for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 01:49:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798364998; x=1798969798; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qmIM79tuSgVlwzJgsgxPbTI/jyLPzelAoPOuVmw9Fkk=;
+        b=TxFvqtf8LUu5YtdKUNlHhTpkbZUehG5jPCbPaZBv2KNgFVfnVGeNjPV0FES1Q7kA7i
+         ZGtvOGne7ufKziAogWWaoJPvxVSztZ4EUogZwfAHVkXjWgMtdGB3qZUiJfrfEf8VpPTw
+         598K3MP0QCasXn+rBXmArDCFqSg5HF66t2uyGnO/7dfUPF46ZgGYVbcYVAkVvr9v3ht9
+         vgYEmzgct4TWFmYDux9tUujIrYOFIm4g4TvvpZBeI+HRVDe6qvIFbdP2u3sOKlJBJt0V
+         krSHnoDE1memP8LhEdyljVEOXEMuW6ndzCkij/NafyRpSwjRQcx1LJ7ZtTbRmprciIBz
+         hQxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798364998; x=1798969798;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qmIM79tuSgVlwzJgsgxPbTI/jyLPzelAoPOuVmw9Fkk=;
+        b=gOZ9buuKNeV7vF+8LvPA1zmQH42ny9G0td1wM9K2xvtodjk3+3N0gfj/cr++y+C+p7
+         O3oJ6MSECgkrTroNm29vqj7g1o5FGekLV4tByiLRX/pgjUZThQHHrTQuKD3PlC2tmC0v
+         vszYhC4uQAk1cwpZOrjbvI3L062+0gCImDtQmbNXarLSOcH9hYHZlXpSIhMiPolHNwOw
+         MZnQD+owBstFf6tCYPm8YVEPped1c2FhCFtJl0PgQjBTbGj+hi4Wr7YmPAywwp9mNL8T
+         QNEaJxMoBia5UhLkKAnFvPQ9VLyg5sNe9aj8yBUm9982zNUa6PPCZQGIUBVC0JmYbjka
+         V00Q==
+X-Gm-Message-State: AB4q+uGPTp6CpW76MfVzBlH5aU9RBdFZfMw5yCVt57wkEw6FGwbeGTXH
+	YwiZH/SV0jAR+H85wfIzClwgYwg55LLpswTJuQ41nFauHIc/+/m2hNo7ZHGrlXC+7Wn1aFCG
+X-Gm-Gg: AZFdTZe9lob5t3Jm3kXpYwCigRbPCQZ6oNDAr9i3xHqEKAa0qv2h/1TwPZGSxfayGxu
+	z71b1+uFKo3tce+YtocPRGkRSBHunhh14Ni22b/xPVfBCuQhV3H3bQsiftXGYg+SfTFXI0+QxJF
+	/qYkE9FK1Jjt9I5oeoxXLkUBNjHt9lcXmFv3v6yQDMsi/yR+GmOksRE1+UqbbZhnJnN9hg2LSfk
+	2SutqqRfd3WTdORFP8Kr6fIplSLFAW3agsA2HNHtXictaNQhOfOCcXgKoUQT21zSWBgEPz7uRxu
+	MqU2Ms8bB3cB9UmOvG3AmBkxSLeDuG1IVO20aVAlxkbjgv2xjQ8XvYuO1lgH0iGyjU6r9mxDjzS
+	VGI5JJGAKY5PTFMJmnjySrGgenOKxBGc9VPinYBW3cy+sUEke5gJgyHlnYFcTCKF52VeO6rWTla
+	Qvh57An3Zo/9/SN0/y3nxTnR5NPmsL9A5gwH1qta+yo5mVoffvvQNecmHC8yztiRFDLG4JfjGs8
+	m7kudUO9o8APSPV9XLD8JrDmO/5Y917Hdyou4Sa8PASVzOdZE5BOK5G5D1C8RSYjg3AVwLopfRt
+	URQKMcj27iVx8x/k3VFFjXf6+x3n/HuvsRJighvFXGr9RJyMSrtpa6tIJQy9K4VAFCv4PujJCFU
+	RwVXhiKuv2+A=
+X-Received: by 2002:a05:7300:d507:b0:38a:7bfd:91 with SMTP id 5a478bee46e88-38b182a904amr25049417eec.13.1798364997760;
+        Sun, 27 Dec 2026 01:49:57 -0800 (PST)
+Received: from navy ([38.114.93.92])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm25109497eec.9.2026.12.27.01.49.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 01:49:57 -0800 (PST)
+From: fl <navyi0206@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: mchehab@kernel.org,
+	hverkuil@xs4all.nl,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] media: vivid: round the height down in the selection/crop path
+Date: Sun, 27 Dec 2026 17:49:51 +0800
+Message-ID: <20261227094951.976-1-navyi0206@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.3
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -82,119 +97,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An open frontend file keeps the frontend object and its private data
-alive via the frontend kref, but nothing pins the adapter: drivers
-embed struct dvb_adapter in their own device structure and free it on
-disconnect without waiting for the open file to be closed.  ttusb_dec
-is such a driver: ttusb_dec_disconnect() calls ttusb_dec_exit_dvb()
-and then unconditionally kfree(dec), even when a frontend fd is still
-open.
+The capture buffer size is derived from fmt_cap_rect.height by a truncating
+division by the vertical subsampling factor:
 
-On that final close(), dvb_frontend_release() dereferences the
-dangling fe->dvb pointer in the media controller cleanup section:
+	sizes[p] = (tpg_g_line_width(&dev->tpg, p) * h) /
+		   dev->fmt_cap->vdownsampling[p] +
+		   dev->fmt_cap->data_offset[p];
 
-  BUG: spinlock bad magic on CPU#0, syz-executor229/6030
-   lock: 0xffff888026248100, .magic: ffffffff, .owner: <none>/-1, .owner_cpu: -1
-   rt_mutex_slowlock+0xe9/0x780 kernel/locking/rtmutex.c:1826
-   mutex_lock_nested+0x163/0x1d0 kernel/locking/rtmutex_api.c:580
-   dvb_frontend_release+0x1c2/0x4d0 drivers/media/dvb-core/dvb_frontend.c:2942
-   __fput+0x41a/0xa70 fs/file_table.c:512
-   fput_close_sync+0x11f/0x240 fs/file_table.c:618
-   __do_sys_close fs/open.c:1632 [inline]
+while tpg_fill_plane_buffer() emits DIV_ROUND_UP() chroma lines.
+Commit a2ec28dd2a88 ("media: vivid: round the height down to the vertical
+subsampling factor") fixed this for the TRY_FMT/S_FMT path, but the
+selection/crop path can still make the height odd.
 
-The ioctl path already refuses to operate on a removed frontend (the
-fe->exit check in dvb_frontend_do_ioctl()), but the release path has
-no such guard.
+vivid_vid_cap_s_selection() computes min_rect.height from
+s->r.height / MAX_ZOOM (4) and raises fmt_cap_rect.height to it.  A crop
+height of 68 therefore results in fmt_cap_rect.height = 17.  For NV12 the
+buffer is allocated for 16 chroma lines (8160 bytes in total) while the TPG
+writes 9 chroma lines of 320 bytes (8320 bytes in total).
 
-Mark the frontend as unregistered in dvb_unregister_frontend() under
-frontend_mutex, and skip every fe->dvb access plus the ts_bus_ctrl
-driver callback in dvb_frontend_release() for an unregistered
-frontend.  Since drivers may only free the adapter after
-dvb_unregister_frontend() returns, holding frontend_mutex around the
-last-user cleanup also prevents a concurrent close() from touching the
-adapter while the driver is tearing it down.
+Reproducer on vivid-000 (single planar, NV12):
 
-Verified on QEMU with a raw-gadget emulated ttusb_dec device (syzbot
-repro): the unpatched kernel hits a lockdep "trying to register
-non-static key" warning from mutex_lock_nested() in
-dvb_frontend_release() on the freed adapter's mdev_lock; the patched
-kernel completes all ten repro iterations plus a live-device close
-with zero warnings.
+	ioctl(fd, VIDIOC_S_INPUT, 3 /* HDMI */);
+	ioctl(fd, VIDIOC_S_FMT, 320x16 NV12);
+	ioctl(fd, VIDIOC_S_CROP, { 0, 0, 320, 68 });
+	poll(fd, ...);
 
-Reported-by: syzbot+411cc3d819cd0e8ae553@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=411cc3d819cd0e8ae553
-Signed-off-by: Shuai Liu <847807867@qq.com>
+triggers:
+
+	BUG: KASAN: vmalloc-out-of-bounds in tpg_fill_plane_pattern+0x5c4/0x13f0
+	Write of size 320 at addr ffffc9000206ff40 by task vivid-000-vid-c/5189
+	The buggy address belongs to a 2-page vmalloc region starting at 0xffffc9000206e000
+
+The same path is reachable via VIDIOC_S_SELECTION with
+V4L2_SEL_TGT_CROP.
+
+Round fmt_cap_rect.height and compose_cap.height down to the vertical
+subsampling factor at the end of vivid_vid_cap_s_selection(), before
+updating the TPG, matching what vivid_try_fmt_vid_cap() does.
+
+The media-ci review of that commit already flagged this as a pre-existing
+issue ("dev->fmt_cap_rect.height can still be mutated to an odd value via
+VIDIOC_S_SELECTION"); it is the fix for CVE-2026-139027, so this is a
+bypass of that fix.
+
+Tested on v7.4-rc6: the reproducer above triggers the KASAN splat in 3/3
+cold-boot runs on the unpatched kernel.  With this patch the C reproducer
+runs twice, G_FMT reports 320x16 instead of 320x17 after the S_CROP call,
+and no KASAN report is produced.
+
+Fixes: ddcaee9dd4c0 ("[media] vivid: add support for single buffer planar formats")
+Cc: stable@vger.kernel.org
+Signed-off-by: fl <navyi0206@gmail.com>
 ---
- drivers/media/dvb-core/dvb_frontend.c | 31 +++++++++++++++++----------
- 1 file changed, 20 insertions(+), 11 deletions(-)
+Changes in v3:
+- Fix the commit reference hash length and rewrap a long line as reported
+  by checkpatch.
+- Use stable@vger.kernel.org in Cc as reported by the media-ci patchstyle
+  check. No code changes.
 
-diff --git a/drivers/media/dvb-core/dvb_frontend.c b/drivers/media/dvb-core/dvb_frontend.c
-index 0286da57f382..85e8f542c4b8 100644
---- a/drivers/media/dvb-core/dvb_frontend.c
-+++ b/drivers/media/dvb-core/dvb_frontend.c
-@@ -123,6 +123,7 @@ struct dvb_frontend_private {
- 	int quality;
- 	unsigned int check_wrapped;
- 	enum dvbfe_search algo_status;
-+	bool unregistered;
- 
- #if defined(CONFIG_MEDIA_CONTROLLER_DVB)
- 	struct media_pipeline pipe;
-@@ -2927,7 +2928,8 @@ static int dvb_frontend_release(struct inode *inode, struct file *file)
- 	struct dvb_frontend_private *fepriv = fe->frontend_priv;
+Changes in v2:
+- Resend via git send-email: v1 was line-wrapped and had tabs converted by
+  the webmail client, so it could not be applied.
+
+ .../media/test-drivers/vivid/vivid-vid-cap.c    | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/drivers/media/test-drivers/vivid/vivid-vid-cap.c b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
+index 147af0f9b07..fc94f113441 100644
+--- a/drivers/media/test-drivers/vivid/vivid-vid-cap.c
++++ b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
+@@ -931,6 +931,8 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 	struct vivid_dev *dev = video_drvdata(file);
+ 	struct v4l2_rect *crop = &dev->crop_cap;
+ 	struct v4l2_rect *compose = &dev->compose_cap;
++	unsigned int vdiv = 1;
++	unsigned int p;
+ 	unsigned factor = V4L2_FIELD_HAS_T_OR_B(dev->field_cap) ? 2 : 1;
  	int ret;
  
--	dev_dbg(fe->dvb->device, "%s:\n", __func__);
-+	if (!fepriv->unregistered)
-+		dev_dbg(fe->dvb->device, "%s:\n", __func__);
- 
- 	if ((file->f_flags & O_ACCMODE) != O_RDONLY) {
- 		fepriv->release_jiffies = jiffies;
-@@ -2938,20 +2940,26 @@ static int dvb_frontend_release(struct inode *inode, struct file *file)
- 
- 	if (dvbdev->users == -1) {
- 		wake_up(&fepriv->wait_queue);
-+
-+		mutex_lock(&frontend_mutex);
-+		if (!fepriv->unregistered) {
- #ifdef CONFIG_MEDIA_CONTROLLER_DVB
--		mutex_lock(&fe->dvb->mdev_lock);
--		if (fe->dvb->mdev) {
--			mutex_lock(&fe->dvb->mdev->graph_mutex);
--			if (fe->dvb->mdev->disable_source)
--				fe->dvb->mdev->disable_source(dvbdev->entity);
--			mutex_unlock(&fe->dvb->mdev->graph_mutex);
--		}
--		mutex_unlock(&fe->dvb->mdev_lock);
-+			mutex_lock(&fe->dvb->mdev_lock);
-+			if (fe->dvb->mdev) {
-+				mutex_lock(&fe->dvb->mdev->graph_mutex);
-+				if (fe->dvb->mdev->disable_source)
-+					fe->dvb->mdev->disable_source(dvbdev->entity);
-+				mutex_unlock(&fe->dvb->mdev->graph_mutex);
-+			}
-+			mutex_unlock(&fe->dvb->mdev_lock);
- #endif
-+			if (fe->ops.ts_bus_ctrl)
-+				fe->ops.ts_bus_ctrl(fe, 0);
-+		}
-+		mutex_unlock(&frontend_mutex);
-+
- 		if (fe->exit != DVB_FE_NO_EXIT)
- 			wake_up(&dvbdev->wait_queue);
--		if (fe->ops.ts_bus_ctrl)
--			fe->ops.ts_bus_ctrl(fe, 0);
+@@ -1054,6 +1056,21 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 		return -EINVAL;
  	}
  
- 	dvb_frontend_put(fe);
-@@ -3099,6 +3107,7 @@ int dvb_unregister_frontend(struct dvb_frontend *fe)
- 	dev_dbg(fe->dvb->device, "%s:\n", __func__);
- 
- 	mutex_lock(&frontend_mutex);
-+	fepriv->unregistered = true;
- 	dvb_frontend_stop(fe);
- 	dvb_remove_device(fepriv->dvbdev);
- 
++	/*
++	 * The chroma planes of vertically subsampled formats hold
++	 * height / vdownsampling lines.  The buffer size calculation
++	 * truncates the height while the test pattern generator emits
++	 * DIV_ROUND_UP() chroma lines, so an odd height writes one line
++	 * past the end of the buffer.  Round the height down to the
++	 * subsampling factor, like vivid_try_fmt_vid_cap() does.
++	 */
++	for (p = 0; p < dev->fmt_cap->planes; p++)
++		vdiv = max(vdiv, dev->fmt_cap->vdownsampling[p]);
++	dev->fmt_cap_rect.height = rounddown(dev->fmt_cap_rect.height, vdiv);
++	dev->compose_cap.height = rounddown(dev->compose_cap.height, vdiv);
++	v4l2_rect_map_inside(&dev->compose_cap, &dev->fmt_cap_rect);
++	tpg_s_buf_height(&dev->tpg, dev->fmt_cap_rect.height);
++
+ 	tpg_s_crop_compose(&dev->tpg, crop, compose);
+ 	return 0;
+ }
 -- 
-2.43.0
+2.34.1
 
