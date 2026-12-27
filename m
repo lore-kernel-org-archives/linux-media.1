@@ -1,47 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798374686;
-	b=uCPeJ7V5bT7ePuyxZqYPBL2e+j6pXoyjVyANY07B67IwegQWpLsFnDECip486d45vM7B
-	 GSEG6CjRj8ciElGuk0Z2V6cxTmv63MvzNIeEpxDUHshMRpqhOKS0PG4TJ9EK1jesoGuQY
-	 mKnJjTZGipm02efFxEW5vTr5TRoHoc+m+B4+5Q2V9J69K4BOGc7w/HmXqyG3twNauuiiW
-	 PoVzsSxmCPpQ++7VLoYoyA+63Y719uHDJxT1EGlCIEZOS4f2Zuj7DcVUJDcLVxjoe/yB4
-	 XAjAD8qFRsWdZqLTJFDTCOCQik7Lk8yUIWh62viWLbTylCtMqPFUqnZK/EGni5UTmiQ==
+	t=1798377115;
+	b=YfVo78uy69AqzlUrh8AwHqxvXCD0l4cEBykHkaE1Y6u5babOm9ip1X7YXyKhb7DRqU3i
+	 HfElnKQ9Fp/El0LA6FFp9Z68KB5VDialzAp+HzZP7TCEbPEvc11/Fj8OkaNwkWFZ6J19W
+	 1pe9Nn+9GJApu/OXkKn32LK2bd4tI+qkVLnTjDUe44l/LBCgojJT2u5vzLB188oq2zeJ9
+	 KVjKO96W888lsuEV9GTyy9J4UrMR5DKKQcL3grwRKE99ZHoS2J8FFByyvQMYJuMZOCWVW
+	 AZHrToOpDyXtVHnNhPgIFjTP5tk3FBYMEDjv2KfVJ0jfBvxO6TfDHM7LKeHaZ08xsGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798374686;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5IfgieE7I1nR/mFZZf3GuOYpMSVE5qcPxRUYXeItFuw=;
-	b=xHvvzY1QfC1vWYdFrry5JzcjX242oOX3vxBkWBswjxlitKs9ywiO8XHVNYvOHznn0xQM
-	 jdtj6xhAhI+uMCF5E3D3D2s2VHdNtoNCPYt2opKY+tCLS4Q1LdBbvcBHFU+GHhWQXzPPr
-	 K19SLOs+iLNTWoS12UkgYyWMf54zSFF6Xd9tys5rVriNz4LmvlkBVtzjsjx9faPV1QT7Q
-	 +qF9XMVZ21UallDAid4U2v86gXL/evAquNPU1E4RIOnqWBguDe+8LAODageApaQpY91mf
-	 XJy5r/mWJyl3+PMi3ujKGRoiwXNLdCbp3znu2mdT2psfVX03EyJhBH/GBBv83TLNwYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798377115;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4dLoGLPpdMe3mE7WuKrf9OR0g2NBzwCrByNxxlpt1DA=;
+	b=W6e31bdUugDrLxQV+dypzs2ErdCGka/R+A8x1lNph7kEE9jsq9ECvt8hVISgAwaCG15g
+	 Ni+0kfoLWN8DPT0GNNQJBoDdrA0eCOGw9r3m4Dw/20zMHpHv/zlYCylbPYst4nvMYcud5
+	 iDo0YhXpNastFZdHXtyP+KMU1y1Ro39LONxWp+oZaZQDn1HpLnw0EXnzihcA48c85BG9y
+	 QOjYIYNZOojNHQ8FUZ5GrZSD+7dEG1Qet9e0B+sysKPf43lQD8+p8B7heyTLAp12HBj3O
+	 XDM6V2uDF6N4eZ8BtZMUAPR2y+vLfp5THT7DF4hCpfLqebD3iryoxWBqwcBkCO409bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOwwqFpc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YAlM/8ug";
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1864E606A31A;
-	Sun, 27 Dec 2026 12:31:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA6C606A31A
+	for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 13:11:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FA6C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOwwqFpc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DB201F000D9;
-	Sun, 27 Dec 2026 12:31:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798374685;
-	bh=5IfgieE7I1nR/mFZZf3GuOYpMSVE5qcPxRUYXeItFuw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OOwwqFpcxENO0GdlYXtIllOXreMghKkJC977iu3FpmYrrShR6NaadmjrYHb9dBmrJ
-	 d80hkuMv3MmtUH64VLpf++fPlI5rm0u9LF21hNfzAIi3EraL4hHwiCq/Um5E8ieR06
-	 m5fQ5u85qZ9Ud89DXyxe9kkQAynG46hfMBDjRRjbmFcJ8SSObO7oRp8uKuvQGX4UAD
-	 qGuv6ZvFyf5WsO54XC420lueJcMVkH3fsqkNKUCdRFM/piKvMoWoOmXX+Hz7Mq2Vvz
-	 hEs5WuXVd7BWaEKsssax4/QeHK8EgrWEbuXE1QaPNlit1J7lhfDFhpNEHFJvbiO4hq
-	 Hvga0PTG3eyBA==
-Message-ID: <9a8dcfd7-3895-4f78-ab14-5cbd7358e619@kernel.org>
-Date: Sun, 27 Dec 2026 13:31:21 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YAlM/8ug
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38abd922fc3so7007128eec.0
+        for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 05:11:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798377114; x=1798981914; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4dLoGLPpdMe3mE7WuKrf9OR0g2NBzwCrByNxxlpt1DA=;
+        b=YAlM/8ugJOGkDo9cpyDBBRveDYSv/xUCxXjRzDAXVAR0SsWGKcZ/SmIMeoDYlnlTeY
+         WcRO5qKPHuFoFRhjEgFEKo1Frr4hbqaW+33uPS8LtEODXbOXdhxzhusYyCv9HVsmTfzN
+         fQnbKuJat/hGX3lFv3aUbBCPmEArWglpVrcrGc3RfHLymqF7AsHa8Q8I++ZRKQyhVN7A
+         kEa1R5YW6vQgelb0v8pc26rr3gVLkwmMc8XFHDEkl73lVT8mBAY3TnolOKkANrnOvHTj
+         iGuWXKfmseiTY+uz0LLftKuCkD+6mYRauxfHaGrEyEsEICebwBESnOnFoCaWdca1GXNb
+         Qb0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798377114; x=1798981914;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4dLoGLPpdMe3mE7WuKrf9OR0g2NBzwCrByNxxlpt1DA=;
+        b=0MQ5oanPhGi1GJIsagm/F3kcT4MY7VmF6emANHzG9wb1FFTfaS802zA3ALbt/0XJO+
+         NsCo9qHY/X5JDU7sqzp/sieSwCjrcEoba5YBId28NYvhYe1/H4LHIQpYMfLfuHWBHHJW
+         exfdKkwmN9hAc730z//UpyyW+cVC6pa9eJRIR55FKTqr4okdUXu0hsIPwTrVOF2CgPkY
+         42gJ7Zy2EENSxB4eWYpBgD4rrnh1nkM178vcZa7vI68zDf0pwWmx2Z8a30NLGgZcidhp
+         VSGG4qam/FYV+RzNlw3vfMYfVz+O3PgIKQQ7/dYPn1vrtDjGFHme8ezWa+qyK0BIyHXs
+         hOyg==
+X-Forwarded-Encrypted: i=1; AL+hErERrXUFU8gnOccrAFBErz+Ed20Lu0P1JSGyerMV2mFf5ctqw6icSwH2EX+vJusWaBF4l5X39b8cpkCYGA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGxMq/g2tn/ba/RN7Eecj7vmtBdEZjD3e7k6ZNMFjRMUIqhZ70
+	GP9ncPv8ikcHoFZpZeIiYaq8H7cN+ppy+JWe4cjNh0+R6n4wW9xu+zB3
+X-Gm-Gg: AZFdTZfM+PjfCmd2dZSrf/hshq/IvA7mZyA2xOcxG/+DoAp6dmUU625OPydinOdVGzK
+	hFUUoII32sZI1uVNiLbEnsk9tqbNaoC18dpzqDw51s2aDBiMmpmzIsvQ69zA7XNqno3nLrnN5rw
+	TyJOgV/MCHfUVV74l2JDo10SPFcSKM3W5ELE5Bbf1oqDSvGtgSueqFaFO+G8aZZ1rGX8C9kdiPw
+	NXyS6rpNDfbj/ZomKRbWvZaQZPtvumBIFUdRLyTLFuvjzPw6lP7birabD80qNV3lPoiL/rnR9LD
+	UnqPgYBSJR7MlNgpApFLrJQop12SySyt5mpifw6zyobnUy5Xan7EWMPPdmNesFKlssUanmKJjpO
+	ixftfbnJ3PSGikdcJXYG7Wu0RNLsdvT8xeLyfDfFxzNhl/SfpwiAdoN26BJpCQO3Qa/4hOF9wvj
+	WN9uae+K2nZyIgJxiZjArEkn8YKBavj8qRn1/cs6RFDndCjvxwUH6KA5uu41Uv1g1z/i5CwkXrG
+	9QABFx7KW/mFh52znT84hFkYGWW0/ZKR+760/tG1GJ+RFzEkIVJTP5w8DvKo4nSmKuEp8MbdhFW
+	RM+saoVkI3hn7h/Fhim0Paewbe64EDH9To9NSQCfaqKhXNrSljthQjeI91M6BOo8jh5H532unfy
+	SvDb4Sayn8cN40Ctn5cH5bACrl6lwAqjHDsVIwgjeNRq7WMIqeYNewLp9H5OHoNHzhbpIBShb2W
+	YZXZ65owSxpA==
+X-Received: by 2002:a05:7300:6da4:b0:386:d0f0:5f75 with SMTP id 5a478bee46e88-38b2783baf8mr22670265eec.6.1798377114192;
+        Sun, 27 Dec 2026 05:11:54 -0800 (PST)
+Received: from rahuls-x2elite ([117.250.205.36])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm26402538eec.13.2026.12.27.05.11.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 05:11:53 -0800 (PST)
+From: Rahul Pon <theflyingrahul@gmail.com>
+To: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
+	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v5 2/3] media: iris: add mahua platform data and enable qcom,mahua-iris
+Date: Sun, 27 Dec 2026 18:41:47 +0530
+Message-ID: <20261227131147.320-1-theflyingrahul@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
+In-Reply-To: <20261224163612.294-1-theflyingrahul@gmail.com>
+References: <20261216-mahua_iris_enable-v5-0-524f89fa4c91@oss.qualcomm.com> <20261216-mahua_iris_enable-v5-2-524f89fa4c91@oss.qualcomm.com> <20261224163612.294-1-theflyingrahul@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,130 +113,27 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: atomisp: ov2722: Report SGRBG10 consistently as
- media bus code
-To: Volodymyr Chapman <volodymyrchapman@gmail.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
- Andy Shevchenko <andy@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261116173143.13584-1-volodymyrchapman@gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261116173143.13584-1-volodymyrchapman@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Hi Deepa,
 
-On 16-Nov-26 18:31, Volodymyr Chapman wrote:
-> ov2722_set_fmt() returns MEDIA_BUS_FMT_SGRBG10_1X10, while
-> ov2722_get_fmt(), ov2722_enum_mbus_code() and the format initialised in
-> ov2722_probe() all use MEDIA_BUS_FMT_SBGGR10_1X10.
-> 
-> atomisp propagates the code returned by set_fmt() to the sink pad of the
-> CSI-2 receiver, but link validation compares that pad against the
-> sensor's get_fmt(). Since link validation runs on every stream start,
-> the mismatch makes streaming fail unconditionally:
-> 
->   atomisp-isp2 0000:00:03.0: Error starting mc pipeline: -32
-> 
-> and VIDIOC_STREAMON returns -EPIPE.
-> 
-> The sensor registers atomisp_bayer_order_grbg as its platform data, and
-> because the platform data sets an input format, atomisp configures the
-> ISP's Bayer order from mipi_info->raw_bayer_order rather than from the
-> media bus code. Changing the platform data to BGGR as an experiment
-> produced a nearly colourless image, while GRBG produces correct colours,
-> so GRBG is the order the sensor actually outputs with this driver's
-> register settings. Use MEDIA_BUS_FMT_SGRBG10_1X10 everywhere.
-> 
-> The Bayer order does not depend on the platform: the driver passes
-> atomisp_bayer_order_grbg to gmin_camera_platform_data() itself, and the
-> board specific data which atomisp reads from EFI variables, its DMI tables
-> or ACPI only sets the CSI port, lane count and clock. All three sensor
-> modes program the same mirror and flip settings (0x3820 = 0x80,
-> 0x3821 = 0x06), an even horizontal crop start and the same vertical crop
-> start, so they all output GRBG.
-> 
-> Tested on a Lenovo ThinkPad 10 (20C3, Atom Z3795, BIOS GWET50WW 1.50)
-> with the ISP configured as PCI device 00:03.0, using this driver built
-> out of tree against a 7.2.15 kernel. Before the change VIDIOC_STREAMON
-> fails with -EPIPE; after it, 1616x1076 YUYV frames are captured with
-> correct colours, and YUV420 frames in all three modes (1916x1076,
-> 1616x1076 and 1436x1076) have correct colours too. v4l2-compliance on
-> /dev/video0 goes from 8 to 7 failures (the streaming test now passes);
-> the results for the ov2722 subdev are unchanged.
-> 
-> The problem was found, and this patch and changelog drafted, with the
-> help of an AI coding assistant (Claude); the testing above was done on
-> the hardware by the submitter.
-> 
-> Fixes: 1c3432df2339 ("media: atomisp: Call media_pipeline_alloc_start() in stream start")
-> Signed-off-by: Volodymyr Chapman <volodymyrchapman@gmail.com>
+Two more findings on the HP OmniBook 5 16 (Mahua, video-firmware.3.6 from
+HP), both with local changes on top of qcom-next:
 
-Thank you for this patch, I was just debugging the same problem
-while quickly testing that the ov2722 sensor on an Acer Iconia w4-820
-still works with the current code.
+1. vcodec0 works from Linux if HFI_PROP_CORE_ID is 2 before
+   HFI_CMD_START and 4 right after it, before any buffer is queued. The
+   firmware checks the ID when the property arrives and again at START.
+   H.264, HEVC, VP9 and AV1 then decode, with output identical to a
+   software decoder. This only goes around the check, so a firmware fix
+   would be better.
 
-I plan to convert the ov2722 driver to a proper V4L2 sensor driver
-using the new v4l2 mode-list based sensor driver helpers / framework
-which I posted yesterday:
+2. The encoder needs a larger ARP buffer. With HFI_BUFFER_ARP_ENC
+   (204800) every encode fails with a session error when the second port
+   starts. I tried sizes in between: up to 356352 bytes fail, 360448
+   bytes work, for H.264 and HEVC up to 4K.
 
-https://lore.kernel.org/linux-media/20261226114140.45586-1-johannes.goede@oss.qualcomm.com/
+Does your board encode with 204800 bytes? If not, I can send the ARP
+change as a patch on top of your series.
 
-So the plan is to completely remove this driver (replacing it with
-the new one) soon. With that said:
-
-The patch looks good to me:
-
-Tested-by: Hans de Goede <johannes.goede@oss.qualcomm.com> # Acer Iconia W4-820
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-
-Regards,
-
-Hans
-
-
-
-> ---
->  drivers/staging/media/atomisp/i2c/atomisp-ov2722.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/staging/media/atomisp/i2c/atomisp-ov2722.c b/drivers/staging/media/atomisp/i2c/atomisp-ov2722.c
-> index 2a8c3ee77..4d0ab2555 100644
-> --- a/drivers/staging/media/atomisp/i2c/atomisp-ov2722.c
-> +++ b/drivers/staging/media/atomisp/i2c/atomisp-ov2722.c
-> @@ -711,7 +711,7 @@ static int ov2722_get_fmt(struct v4l2_subdev *sd,
->  
->  	fmt->width = dev->res->width;
->  	fmt->height = dev->res->height;
-> -	fmt->code = MEDIA_BUS_FMT_SBGGR10_1X10;
-> +	fmt->code = MEDIA_BUS_FMT_SGRBG10_1X10;
->  
->  	return 0;
->  }
-> @@ -851,7 +851,7 @@ static int ov2722_enum_mbus_code(struct v4l2_subdev *sd,
->  	if (code->index >= MAX_FMTS)
->  		return -EINVAL;
->  
-> -	code->code = MEDIA_BUS_FMT_SBGGR10_1X10;
-> +	code->code = MEDIA_BUS_FMT_SGRBG10_1X10;
->  	return 0;
->  }
->  
-> @@ -976,7 +976,7 @@ static int ov2722_probe(struct i2c_client *client)
->  
->  	dev->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
->  	dev->pad.flags = MEDIA_PAD_FL_SOURCE;
-> -	dev->format.code = MEDIA_BUS_FMT_SBGGR10_1X10;
-> +	dev->format.code = MEDIA_BUS_FMT_SGRBG10_1X10;
->  	dev->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
->  
->  	ret = media_entity_pads_init(&dev->sd.entity, 1, &dev->pad);
-> 
-> base-commit: 3fc9303dba01676c2090768126e5327e341b7761
-
+Thanks,
+Rahul
