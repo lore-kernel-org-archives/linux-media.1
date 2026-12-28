@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798421187;
-	b=f3oc72N3LBDUxTJy+xLyae6S9BHlsLfLQfFRmZ1KRRJ1eAfT60O+i+Bzo8lJbLlauWG/
-	 bkiP/XYIfu6CmD/VEDzxq1Qf6oUBG4ovscyabw3AhwHkA4CcXwDPu0aPSjlSZoH8ne5A4
-	 jbvtuu1WRrSOQDh1xB/73HPXB9CsBsSXl5r7r9op87btbW4r2R9jbRZ6hEyeWpY4OE1ZP
-	 upMqXpyp2AXSoEVrBAw9Sek6FR9ROvzTRDx2cBIA1hADt6TIUKDLUbGMc0eEuKhmY/y4j
-	 +YMB7sNXdADC8d5sSciesBNMHVDrqYKfEaY9bOFUXh7MD3mNQ0NBVMTKPa0hS1s0Ypw==
+	t=1798421194;
+	b=qHVOBjHm6RRb7p9NS05EjWUe8IcpnvaMBhV207RZLnUAfYakzXpK/LQCsyLlZ5LfL+Fd
+	 CPKUtsQSzuiqlqdKNmeRXvU9K6SHVqnBi8rhf2ztUf+FmnyTZ1b+y7DAKpzniUOJ5t/jh
+	 qU4eLHEuk0zFwf3zWTZNH6ABz71FY4Wg5nu91ETxhuFYLckRs7rC7huy7FKVr6+PMQRjB
+	 u31kstu+lEnTUblkPrOJv8Ln1/px8YOTdktfBzoF7lUQ90oNJdeHK7fU3aZ0GjVHt393K
+	 x9dyPW6R1UxSOJ+mtWb7LS7nf5oO8sZiK5KEy25R8UIfFyqMocN/j+l7KO+vYxyVXhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798421187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798421194;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-MBO-RS-META:X-MBO-RS-ID;
-	bh=AoDuUTfx0RSCD2znwL72SLvQnxQw3sKfHBPmtMnebdI=;
-	b=ZGH5otZHHlHBlaaLGEGKifjdHArYGqqwy6BzGsL0RAgF/wP7C16ET6jHeLPIGfBa52fw
-	 CNSjtGtzleR6dj5NE6VODZ2PXLsJkDf5XZE4Dvp8cdiERhu+2A0O6i5fAWM65WQe28N//
-	 WDiXE38k+1yeHI0WdBeYzFU9bTmJnUOdH96Xzkbyl7SwvlRb5FCZW67SuI8M9aTtPb1GV
-	 jUKEXYBZm9EKHtsyftEooAp/hyA6bQupv39e1yos8FfzxEGJdY3AhVn1LZIo7n5++d9yb
-	 hqdc0oiXRGE3/8SfUmKOnvMQv7C+qDdzAIHfiINBT9vQUAedj2LM4Lt5jBvuoBnr4Yg==
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=trn4VmwovQSfaAryeHWlqFAwUR3893PyVjhGP5rF2Co=;
+	b=pQ/VI+gbmMp1FCNQT0dkkZkNkDnC6yG8XaPaUkPx2wtV9CfZHbXfeHvYk3uHT+k7Gq59
+	 UlwfD3A4YNxZ+WHRcYP6B+SS3M39UaKSZKCF4TM4XXfug0boqaGf2yF6kE9Jk8rPw9vMJ
+	 yHDAet9RE2LgQ5U3iazH3fOi0srIjkLtYCOemWU9lIzYPZAQU3p+gJjJ8KDo93mle2Wcv
+	 qLUlOV0Baxocd9Iq01vLb79HG9KjLNiZLnZ1vvK6qc5JwiA88BhVd7KZMXx1keVp2w3Kj
+	 P6Yxoh1zJ/VwSc1jhxF7tSC2o6+VZJzX6CQeuofd3OJpabFz2Ut5ZrE3Co+JONDACFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=c2UkfMgG;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=LIkQkJQK;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D127606A339;
-	Mon, 28 Dec 2026 01:26:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D127606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E697606A32E;
+	Mon, 28 Dec 2026 01:26:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E697606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=c2UkfMgG
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=LIkQkJQK
 Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jyJZm13m4zMlls;
-	Mon, 28 Dec 2026 02:26:24 +0100 (CET)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jyJZt3gk6z8tRK;
+	Mon, 28 Dec 2026 02:26:30 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798421184;
+	t=1798421191;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=AoDuUTfx0RSCD2znwL72SLvQnxQw3sKfHBPmtMnebdI=;
-	b=c2UkfMgG7ONtPyt2pEYlwXtHn2Ny+NK6Uz2Y47/9wPQX0KnlwxAUfutN/kPjGUEG08J2XC
-	DrVABgx49rhm/xnoMh3Uwz5Z9oAr+EzeF8bEaoOiDAwXLVPxNQuS9l/XMfHrj/BBWp/b4r
-	U2mD800tkj8aG8GLXHxuu2C/5T22EVUzE8dn/Pyp/fp8eGHZBVW+D6Xo1L1SuTw4lyvkQ7
-	JyaFoAabvgOHaWtFOfDcrvOq7yPYSD99J10rkUBOXZBchyFUvYA3/+lblU9S4r1UwkSaTf
-	DSiFaZ9LMNuv43XTk7knfG+NJK5g0DumdycULFQwUAxWVTjEmqHLA7wgZ/FK5g==
+	bh=trn4VmwovQSfaAryeHWlqFAwUR3893PyVjhGP5rF2Co=;
+	b=LIkQkJQKkpA8CuoebM5k+c7TNw3SUhMBRfr5PrSuBuptSaHPlZtfREwXF1wVnEr2ComYgs
+	LsDnYEUb12mxhNfZdPJUZCQkKKoI37CR2uAlNwiueFaGB8B2hu+Mh1pHrfB2xAzngup9QN
+	iB2gZxWzTt+K0NkgxBkSYlDvAgmdTEEqaBUqR/FngtQRJLwqjirq2GRcJDEqRa4h7rzLJ4
+	Y2X/OqivFLtCRc4y7+kQtwRxDxICAJ7s/aCjZZ4z/2sBHKdhxMj3l//M+hEt7CuGoZSkTH
+	TAbf4GfnCsEIjgfUNK7Otx01GqmIBMzljrOvhPIPlDXy94UV9dgKX1weqYWa8A==
 From: Shuwei Wu <shuwei.wu@mailbox.org>
-Date: Mon, 28 Dec 2026 09:25:01 +0800
-Subject: [PATCH 6/7] riscv: dts: sophgo: sg2000: Add camera subsystem nodes
+Date: Mon, 28 Dec 2026 09:25:02 +0800
+Subject: [PATCH 7/7] riscv: dts: sophgo: Add Milk-V Duo S OV5647 camera
+ overlay
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -66,7 +67,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-sg2000-camera-v1-6-f5e7c5b5377e@mailbox.org>
+Message-Id: <20261228-sg2000-camera-v1-7-f5e7c5b5377e@mailbox.org>
 References: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
 In-Reply-To: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
 To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -81,124 +82,131 @@ Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, sophgo@lists.linux.dev,
  linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-riscv@lists.infradead.org, Shuwei Wu <shuwei.wu@mailbox.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798421138; l=2679;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798421138; l=3271;
  i=shuwei.wu@mailbox.org; s=20251125; h=from:subject:message-id;
- bh=xTAYINrkfycJO83RXWQjP0HmNYJk+r5za19aDdDJLDQ=;
- b=JWeHyknRYX/uiVi/Gknbg5KM35cOeW11Jtq+xCGu5vz5YpGPw6YLDzHCzB1fNvIijYV4PuJ9y
- 0VLG/lxspyTBcutrZM0nb7PwtUDB/9VtHeftv0vPIQvI0FU1cJX/Sx+
+ bh=Sbjh3raSwl/4im4n9MdHMm5Rqfk20fDhZoZF042Fs6Q=;
+ b=PZV2fYSQvGE7bQxlxLGqNcIfOmA0UjnBbkbB62yVTNjwb+XcWgoabAfUb0pwrcLVqeWSQGv8X
+ ZMYANqphT95AhaKYyJKUpD4MS7i4sPCWHMyHCofpdwHX3v9L/SIrGkV
 X-Developer-Key: i=shuwei.wu@mailbox.org; a=ed25519;
  pk=qZs6i2UZnXkmjUrwO5HJxcfpCvgSNrR4dcU5cjtfTSk=
-X-MBO-RS-META: ea3pzp7y1hzicwftd94tx4yfmc6xy1k5
-X-MBO-RS-ID: 31c5fd7789f6254c4ef
+X-MBO-RS-ID: 4e15cc55cee354f5c9d
+X-MBO-RS-META: 7pdfiztjs9cwgotn66oyyc8ks8mgx7ic
 
-Add the VIP syscon, MIPI CSI-2 receiver and ISP nodes to the SG2000 SoC
-Devicetree.
+Add a Devicetree overlay enabling an optional OV5647 camera module on
+connector J2 of the Milk-V Duo S, together with the SG2000 MIPI CSI-2
+receiver and ISP.
 
 Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
 ---
- arch/riscv/boot/dts/sophgo/sg2000.dtsi | 89 ++++++++++++++++++++++++++++++++++
- 1 file changed, 89 insertions(+)
+ arch/riscv/boot/dts/sophgo/Makefile                |  3 +
+ .../boot/dts/sophgo/sg2000-milkv-duo-s-ov5647.dtso | 85 ++++++++++++++++++++++
+ 2 files changed, 88 insertions(+)
 
-diff --git a/arch/riscv/boot/dts/sophgo/sg2000.dtsi b/arch/riscv/boot/dts/sophgo/sg2000.dtsi
-index 38462769574f..2bf5b80475ba 100644
---- a/arch/riscv/boot/dts/sophgo/sg2000.dtsi
-+++ b/arch/riscv/boot/dts/sophgo/sg2000.dtsi
-@@ -34,6 +34,95 @@ clk: clock-controller@3002000 {
- 			#clock-cells = <1>;
- 		};
- 
-+		isp: isp@a000000 {
-+			compatible = "sophgo,sg2000-isp";
-+			reg = <0x0a000000 0x80000>;
-+			interrupts = <SOC_PERIPHERAL_IRQ(8) IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&clk CLK_SRC_VIP_SYS_0>,
-+				 <&clk CLK_RAW_VIP>,
-+				 <&clk CLK_ISP_TOP_VIP>,
-+				 <&clk CLK_CFG_REG_VIP>;
-+			clock-names = "sys", "raw", "top", "cfg";
-+			resets = <&rst RST_VIPSYS>;
-+			status = "disabled";
+diff --git a/arch/riscv/boot/dts/sophgo/Makefile b/arch/riscv/boot/dts/sophgo/Makefile
+index 49639cb0888b..bd57b918d1e5 100644
+--- a/arch/riscv/boot/dts/sophgo/Makefile
++++ b/arch/riscv/boot/dts/sophgo/Makefile
+@@ -2,6 +2,9 @@
+ dtb-$(CONFIG_ARCH_SOPHGO) += cv1800b-milkv-duo.dtb
+ dtb-$(CONFIG_ARCH_SOPHGO) += cv1812h-huashan-pi.dtb
+ dtb-$(CONFIG_ARCH_SOPHGO) += sg2000-milkv-duo-s.dtb
++sg2000-milkv-duo-s-ov5647-dtbs := sg2000-milkv-duo-s.dtb sg2000-milkv-duo-s-ov5647.dtbo
++dtb-$(CONFIG_ARCH_SOPHGO) += sg2000-milkv-duo-s-ov5647.dtb
++dtb-$(CONFIG_ARCH_SOPHGO) += sg2000-milkv-duo-s-ov5647.dtbo
+ dtb-$(CONFIG_ARCH_SOPHGO) += sg2002-licheerv-nano-b.dtb
+ dtb-$(CONFIG_ARCH_SOPHGO) += sg2002-milkv-duo256m.dtb
+ sg2002-milkv-duo256m-eth-dtbs := sg2002-milkv-duo256m.dtb sg2002-milkv-duo256m-eth.dtbo
+diff --git a/arch/riscv/boot/dts/sophgo/sg2000-milkv-duo-s-ov5647.dtso b/arch/riscv/boot/dts/sophgo/sg2000-milkv-duo-s-ov5647.dtso
+new file mode 100644
+index 000000000000..7809206b31a9
+--- /dev/null
++++ b/arch/riscv/boot/dts/sophgo/sg2000-milkv-duo-s-ov5647.dtso
+@@ -0,0 +1,85 @@
++// SPDX-License-Identifier: (GPL-2.0 OR MIT)
++/*
++ * Device Tree Overlay for an OV5647 camera module on connector J2 of the
++ * Milk-V Duo S board.
++ *
++ * Copyright (C) 2026 Shuwei Wu <shuwei.wu@mailbox.org>
++ */
 +
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
++/dts-v1/;
++/plugin/;
 +
-+				port@0 {
-+					reg = <0>;
++#include <dt-bindings/clock/sophgo,cv1800.h>
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/media/video-interfaces.h>
++#include <dt-bindings/pinctrl/pinctrl-sg2000.h>
 +
-+					isp_in0: endpoint {
-+						remote-endpoint = <&csi2_out0>;
-+					};
-+				};
++&csi2 {
++	status = "okay";
 +
-+				port@1 {
-+					reg = <1>;
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
 +
-+					isp_in1: endpoint {
-+						remote-endpoint = <&csi2_out1>;
-+					};
-+				};
++		port@0 {
++			reg = <0>;
++
++			csi2_in0: endpoint {
++				bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
++				clock-lanes = <5>;
++				data-lanes = <3 4>;
++				remote-endpoint = <&ov5647_out>;
 +			};
 +		};
++	};
++};
 +
-+		csi2: csi@a0c2000 {
-+			compatible = "sophgo,sg2000-csi2";
-+			reg = <0x0a0c2000 0x1000>,
-+			      <0x0a0c4000 0x1000>,
-+			      <0x0a0d0000 0x1000>;
-+			reg-names = "mac0", "mac1", "dphy";
-+			clocks = <&clk CLK_SRC_VIP_SYS_2>,
-+				 <&clk CLK_CSI_BE_VIP>,
-+				 <&clk CLK_CSI_MAC0_VIP>,
-+				 <&clk CLK_CSI_MAC1_VIP>,
-+				 <&clk CLK_CSI0_RX_VIP>,
-+				 <&clk CLK_CSI1_RX_VIP>,
-+				 <&clk CLK_CFG_REG_VIP>;
-+			clock-names = "sys", "be", "mac0", "mac1", "rx0",
-+				      "rx1", "cfg";
-+			resets = <&rst RST_VIPSYS>, <&rst RST_VIP_CAM0>;
-+			reset-names = "vip", "cam0";
-+			sophgo,vip-syscon = <&vip_sys>;
-+			status = "disabled";
++&i2c2 {
++	#address-cells = <1>;
++	#size-cells = <0>;
++	pinctrl-0 = <&i2c2_cfg>;
++	pinctrl-names = "default";
++	status = "okay";
 +
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
++	ov5647: camera@36 {
++		compatible = "ovti,ov5647";
++		reg = <0x36>;
++		clocks = <&clk CLK_CAM1>;
++		assigned-clocks = <&clk CLK_CAM1>;
++		assigned-clock-rates = <25000000>;
++		pinctrl-0 = <&ov5647_cfg>;
++		pinctrl-names = "default";
++		pwdn-gpios = <&porta 4 GPIO_ACTIVE_LOW>;
 +
-+				port@0 {
-+					reg = <0>;
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+				};
-+
-+				port@2 {
-+					reg = <2>;
-+
-+					csi2_out0: endpoint {
-+						remote-endpoint = <&isp_in0>;
-+					};
-+				};
-+
-+				port@3 {
-+					reg = <3>;
-+
-+					csi2_out1: endpoint {
-+						remote-endpoint = <&isp_in1>;
-+					};
-+				};
++		port {
++			ov5647_out: endpoint {
++				bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
++				clock-lanes = <0>;
++				data-lanes = <1 2>;
++				remote-endpoint = <&csi2_in0>;
 +			};
 +		};
++	};
++};
 +
-+		vip_sys: system-controller@a0c8000 {
-+			compatible = "sophgo,sg2000-vip-sys", "syscon";
-+			reg = <0x0a0c8000 0x1000>;
++&isp {
++	status = "okay";
++};
++
++&pinctrl {
++	i2c2_cfg: i2c2-cfg {
++		i2c2-pins {
++			pinmux = <PINMUX(PIN_IIC2_SCL, 0)>,
++				 <PINMUX(PIN_IIC2_SDA, 0)>;
++			power-source = <1800>;
 +		};
++	};
 +
- 		plic: interrupt-controller@70000000 {
- 			compatible = "sophgo,sg2000-plic", "thead,c900-plic";
- 			reg = <0x70000000 0x4000000>;
++	ov5647_cfg: ov5647-cfg {
++		ov5647-pins {
++			pinmux = <PINMUX(PIN_CAM_MCLK1, 0)>,
++				 <PINMUX(PIN_CAM_PD1, 3)>;
++			power-source = <1800>;
++		};
++	};
++};
 
 -- 
 2.55.0
