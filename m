@@ -1,73 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470103;
-	b=IBUGsVrhHX1JLIvhXYd9NvGJT4EIQpz0KDjLJqtVZE+b7QbGrGtvHXLppvZQm3gfT+YN
-	 WKSJ49Y/JfS4XvlE4+6VbqERVLkEOW42Rjd9iOrJFi9r/3kXgONHqjJN966aCpxmkSEMA
-	 Rx5uft20Hv8zmntkMyfxeGjAXe2MxQVBEoCVMV7iV5vlqfK/wiNdOIzFPLQR3DARaRo8R
-	 fLObA2BwM7WxF2UjFBm290A1M2Cz+lNalUcKB6XAlyCM1oRgZJHYtBZe44ODj9ae1L2Uv
-	 pJC6XbfuBDjzoI91//iX9mBHEnMRtJOyws9KMwxnoV4YfCpcXSPadkxrw4ZVR2zBcvQ==
+	t=1798471471;
+	b=2a4pRbYHNj8gfur/wpajKEr/dNBU8QwCbWjk6E+8ZWd5I1TIjGVEgHqJTYhRXQPWPtj8
+	 4Hmw/+Ma/NV28B+kAtrn4Gis0skBTyG55wEMAjP15F3Zs0Cb0/SQkNxc0GJC4ilqTPcZs
+	 537hwPYyNQQXnURbTYk+S5TVBqAUFa1l/q9Mm/xyOku9OCRD0PIQsLIWK0/lpLw8XXjk8
+	 84qe1gp8Sxx3l1IIHw+0PlPb9ZLcNepDCRKzCT3SrDMWsYeluNlw3GQ0Fb/ZeTsdiXMki
+	 amyA66hkskdBPHdHpBoYfXK1LADOKZr5cvyZFYsYo65T184aetJCfgjPADmLKbYrSEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470103;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=NJeqToMmw9q8q4Jrhy1jlajN1j9lcoDc3r/OM+F6L6M=;
-	b=W8gONIC4ZklEzfmePQ9HqbM8LRCcSz2K9eBmUfq/6JrzLGTUvtQrRsBuxOdl/JVvl2XL
-	 F+lej42Agcz2ghzDPNSCtNwUzk1jH/ORleEP2IGNHSpLmpjJeGa91/IBSF5E66H7GLfrI
-	 zDs1gzjcMHo3pBgXKtOdJHJkPTSlsMwKCVFUcRJN6yU1oUOWzSLJ6oHaD/FMQ8Pa6zKv4
-	 ZWvL/2q8HTxRi5HnVb69TRy4xHz/jwrRagpDe2xTdB166CVKL3nuwiTi05Leg0W94huYp
-	 6yUQBKe+BmZ0iZe1BTOrRs/Ei0PswYhSSkCJUb1b3W9c51XaARZPu7Os6lPUYo6mV2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471471;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=WtVZkWf07TaUJnYLr1ITVBzyIEq+rtmW4Im4JB2Y2BQ=;
+	b=OU+vGmHvRG3jhTQiW+2L8oskRadPrQuvYnys78iEroLPuWK89Ii0iPjvknx5zYHEgakq
+	 WikcRy+9jMBwYQqsoyOd/SHiL8Fe0XU05Kv8pOrtTFEX1IktXkEWaSBZMDM27qfkE+PSC
+	 I1cTf1xT//R+xMahG4NDLqsNyAf9Uzk+lQoW0h6QtEAtMegGDn95Pgs74+JexphETCTpZ
+	 La18GqR+u+63Jxk8WvIIDl2MSksiOzoXdO23EybI9RT77DanhoOzc+WDv7MWLLPrNaBgT
+	 5yLdrpjnLBCC9zl91HpI29E0FwWfQ45hB4ALlBSYVWDBzvkCLSRxickXweYcq1sjvCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=f8rxY9Xs;
-	arc=none smtp.remote-ip=162.62.57.210
-Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J4GzOqPD;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47117606A31F;
-	Mon, 28 Dec 2026 15:01:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47117606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E334606A31F
+	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 15:24:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E334606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=f8rxY9Xs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798470091; bh=NJeqToMmw9q8q4Jrhy1jlajN1j9lcoDc3r/OM+F6L6M=;
-	h=From:To:Cc:Subject:Date;
-	b=f8rxY9XsWoxhatcOsdI2epNoWdmdx6mLhn488Od9mnmpVKmM6arTmsjj/CGhPQkoQ
-	 WZ62SucTSHmSlHlHl3BO8Ei1SnbMjnl8ddwq6993Sx9h+2vvPSQqvcNG68HMr0+eFl
-	 whBtKzNYNOgtJ45qg8gEIQS0Dro3PDaPhKS6Cvbc=
-Received: from ubuntu-embedded ([223.160.129.165])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 488E095; Mon, 28 Dec 2026 23:01:08 +0800
-X-QQ-mid: xmsmtpt1798470068tl08zdrvq
-Message-ID: <tencent_AF3837DA06F677BD13437A5DAA55792C1A05@qq.com>
-X-QQ-XMAILINFO: MqswyhUqVe0CR73dzLsDtBXDr1AmwZMvPFqPyrewDzWdC7tHa17NvwSOf6YM2w
-	 LcFdbwsF6+B0iWDhwzARYUZ3KPDpOX+vwZf0908S5FUvqk035zxI5OlBriUZQ/xf9Nn0FfIGXhNY
-	 IUg5pbBJs0QAp+zMynJPbElygu47mXTlB826HuTqLj/H3y/S6fD2D4lA3Cb0dERQd1SRvZubnGgi
-	 UqxrtE4UXXPGUojYqX50s32ZxQhcU5YQmktkTVgmItDDhpwLlTej1FMFsmNTH8j/vrW2yjErlWoO
-	 0f/5xuh/ym6094Su6YTNSbK4PbiUNsuKI5f2wi60YvIsLsEVaNrYM+r+M169sJBEGEk/YCNZhvYf
-	 6Biu7ECoMrl8mMAJkidB13vef+/FA9qdXUFAKMSxcJeOPhUBsTKx4H3XGwoKIG2dBXUwegka2SD9
-	 l3v+dcwIixStj9MQQsLzBbuWV0Cw+l2qdCm6GFN1iYiecZFdzR/U6DCUkpwzwG2UDgWiwqWrFQZB
-	 Z80xGa+Wi4hYx168txrgD+Afz8GpKk2I1zgaHRT59PtSnHZnlTUgQ6f4c9Hq2XR1rWepp+HtNYge
-	 BvxMwZKHIUckNCy6CwundlUuptyLmcclwNqBkSZ2D4rPYqWsfIs6hLvZ4py/cQfSUxS0pcM8HbED
-	 jGWAfIDaRTzMa5St6mFrwVaZxCxXN8nmTTyy7e4ugYhGmEN5H+CN+h0vRg9zzjPVYbwv9SrJMq0N
-	 YXIDo86J93aXRiPCHESz76L0JyA/oB5ELi7ZMNMkUXvncmJqqhi5SMqjwl+K1WOKhz+aLRMPmXhN
-	 E3Oa+YWMGM5Hn+4Kb6+sHMn8N6q6kFc7SydpBPwCJXAXCJM/Q9I4c4IjaVpVIkcm/KTM6Q8Qijpb
-	 zgNsWcRUq/Mboli/xvrSZl9WsQyWI32Z31cdSbWUDAmIVdDeCa71tC6GAxpd5kFw5ny4T/TmqNYH
-	 tNwFIaSn/sNBVHl7dh0MX2SPnue7TwKAez1VelGP2xLXftMQzNArNQ4ZSZHAfdfQv6Kf2Y1U9KBk
-	 6cGM7LeAU3lCa9MvrAr9fnPQvQGf0zKcKrYY1BWw==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: huangnv <2453323231@qq.com>
-To: linux-media@vger.kernel.org
-Cc: hverkuil@kernel.org,
-	mchehab@kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: Documentation: vivid.rst: Correct metadata output requirements
-Date: Mon, 28 Dec 2026 23:00:59 +0800
-X-OQ-MSGID: <20261228150059.20463-1-2453323231@qq.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J4GzOqPD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798471470; x=1830007470;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=WtVZkWf07TaUJnYLr1ITVBzyIEq+rtmW4Im4JB2Y2BQ=;
+  b=J4GzOqPDvwgaXv1JODz8Dv8Tyie5W1YFDbUzHnvcrFtd4FuRrjBknmSL
+   6MjgmCI6F7q6pNJZfGJIFEhBja9IOAQbrzZ2QMWjlVkkubJFBFXDxrLUo
+   wjzqxV5Oj7CWlR3rrOahehyTUsbEC1Ak2xDf2Xc0MTCdc7lIKYvv/nvc5
+   BmK8CLiKePt4XebrhnJ6FTdOVtPA8P2EdLMr+ObAtnU7SU568Dipds4aw
+   ug4yASsTDj+OOYXoowMokVgmPQD/Py6Y2IfotnTyfkC1IWab0lBPnbiyB
+   jDXBCovysqKI9SCpQ+ikT8/lm9JiRTHfjdhnJKgik8RnZ6Axxe1tfv0m4
+   w==;
+X-CSE-ConnectionGUID: p8QNcNq9SSi4D5tT80H7lg==
+X-CSE-MsgGUID: Kef8PkDUQzG3M9v7jxk5Tw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7412364"
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="7412364"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 07:24:30 -0800
+X-CSE-ConnectionGUID: K6on3gzzSYS1Ww6bC+8IAQ==
+X-CSE-MsgGUID: Cjton8dnQ9CZwHuqAaILvA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="20192891"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.165])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 07:24:28 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with SMTP id DFE47121B03;
+	Mon, 28 Dec 2026 17:24:33 +0200 (EET)
+Date: Mon, 28 Dec 2026 17:24:33 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Cc: Hans Verkuil <hverkuil@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org
+Subject: Re: [PATCH 0/5] v4l2: Add v4l2 mode-list sensor helper/framework
+Message-ID: <azJ_MSRnHfCDtwIY@kekkonen.localdomain>
+References: <20261226114140.45586-1-johannes.goede@oss.qualcomm.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -77,49 +83,122 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261226114140.45586-1-johannes.goede@oss.qualcomm.com>
 
-The vivid documentation states that metadata output only works
-with a webcam output. However, vivid only supports S-Video and
-HDMI as video outputs. A webcam is a video input, not a video
-output.
+Hi Hans,
 
-The original driver implementation required a webcam input for
-metadata output, but the documentation incorrectly described
-this requirement as a webcam output.
+Thank you for the patchset.
 
-Commit 6eac7371089f ("media: vivid: always allow meta output
-streaming") removed the webcam input requirement for metadata
-output. This restriction now applies only to metadata capture.
+On Sat, Dec 26, 2026 at 12:41:35PM +0100, Hans de Goede wrote:
+> Hi All,
+> 
+> Ideally sensor drivers should support arbitrary output resolutions through
+> optional binning + setting a crop window. But in pratice most vendor
+> written sensor drivers use an approach with a fixed mode list.
+> 
+> Recently we are seeing the community upstream support for more and more
+> camera models on phones / tablets / laptops based on out of tree mode-list
+> based sensor drivers. This is a good thing, but there is a lot of boiler-
+> plate being copy pasted in all these new drivers and often this is gotten
+> wrong or deprecated functionality is used.
+> 
+> This series introduces a set of v4l2 mode-list sensor helpers which contain
+> all the common/duplicated code between sensors allowing the driver to only
+> contain the really hw-specific bits like mode register lists and setting
+> controls.
+> 
+> Advantages of this are:
+> * Avoid duplication of the same hard-to-get-right boilerplate over and over
+> * Making it much easier to review new drivers, since most of the problems
+>   are often in the boilerplate code or using deprecated ways to do things
+>   which will now all be gone
+> * When the new "Common Raw Sensor Model" lands, support for this can be
+>   added to the new v4l2-ml-sensor helpers, making all sensor drivers
+>   converted to the helpers support the new model in one go
+> * Instead of extending drivers to support the new "Common Raw Sensor
+>   Model", they can be converted to the new helpers reducing the amount of
+>   code and often fixing a bunch of subtle bugs at the same time.
 
-Update the documentation to reflect the current driver behavior
-and clarify when the metadata device applies these settings.
+Some of this is driver specific so code changes would be needed either way.
 
-OpenAI Codex compared the guide with the driver, identified the
-discrepancy, drafted the text and commit message, and checked the
-rendered HTML after rebuilding the media guide.
+> * Sensor drivers based on/moved to this always use the newest v4l2-core
+>   functionality, like:
+>   * Use sd_state + active-sd-state locking instead of DIY locking
+>   * Use [en|dis]able_streams ops instead of the deprecated s_stream op
+>   * Proper runtime-pm, with 1 second autosuspend to avoid needless
+>     power-cycles on quick stream stop + start
 
-Fixes: 6eac7371089f ("media: vivid: always allow meta output streaming")
-Signed-off-by: huangnv <2453323231@qq.com>
----
- Documentation/admin-guide/media/vivid.rst | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Most of sensor drivers we have today are indeed mode based, but a number of
+mode based drivers have been since improved to allow dynamic configuration
+of cropping and PLL, for instance.
 
-diff --git a/Documentation/admin-guide/media/vivid.rst b/Documentation/admin-guide/media/vivid.rst
-index 6741f252..2726c4e0 100644
---- a/Documentation/admin-guide/media/vivid.rst
-+++ b/Documentation/admin-guide/media/vivid.rst
-@@ -600,8 +600,8 @@ Metadata Output
- 
- The Metadata output can be used to set brightness, contrast, saturation and hue.
- 
--The Metadata device will only work for the Webcam output, it will give
--back an error for all other outputs.
-+The Metadata device will only apply these settings if the vivid instance
-+has a video capture node.
- 
- 
- Touch Capture
+What concerns me most in the approach taken in this set is that it makes
+multiple assumptions on how the sensors work. For drivers to gain more
+capabilities or that if something in the framework doesn't fit for the
+driver (there are often subtle differences here and there), they cannot
+use, either right from the beginning, or no longer use the framework. Sure
+you could add more capabilities to the framework, but it'd probably become
+rather hairy quickly.
+
+What I think could be done is
+
+1. Add helpers that do not make assumption on features. There may still be
+some room for this.
+
+2. Add helpers that work on a single property of sensors, so we could
+potentially have multiple such helpers drivers could pick one of to
+implement a particular feature.
+
+As Laurent noted, the metadata series (nor the CRSM in it) do not address
+the UAPI issues some mode based sensor drivers have, in particular
+selecting a mode when it e.g. assumes certain cropping or binning
+configuration. V4L2 API assumes these configurations are independent and
+(virtually) always that is the case in hardware, too.
+
+> 
+> This v1 series only converts the ov2740, which might not be the best choice
+> because that is also one of the sensors getting metadata support in the
+> "Generic line based metadata support, internal pads" series (1).
+> 
+> For v2 I plan to also convert the ov02c10, ov08x40 and gc0310 drivers.
+> 
+> Eventually I want to also support sensors which support arbitrary output
+> sizes though set_selection with the crop-tgt.
+> 
+> But one thing at a time for now I would really like to see the current
+> helpers (patches 1-3) landed + a couple of conversions as examples (1),
+> so that we can start telling people who submit new drivers to use these
+> helpers instead of adding even more duplication of all the boilerplate.
+> 
+> So I hope we can get this reviewed and merged into next during the 7.5
+> cycle.
+> 
+> Note this series is based on "Merge tag 'media/v7.5-1' of 
+> git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media" rather
+> than on media-committers/next .
+> 
+> Regards,
+> 
+> Hans
+> 
+> 
+> 1) I don't want to get in the way of the metadata series making progress,
+> so I'm fine with only converting the ov2740 driver over to the helpers
+> after that lands. OTOH it might also be interesting to directly add
+> metadata support to the helpers as part of that series (behind a flag) to
+> make it easier to add support for metadata to more sensors. Either way
+> works for me.
+> 
+> Converting the imx219 driver should also be doable and that is one of
+> the drivers the design tries to take into account, but that is the other
+> driver supported in the metadata series...
+
+The metadata series makes cropping freely configurable in the imx219 driver
+so I understand it's already out of scope here.
+
 -- 
-2.53.0
+Kind regards,
 
+Sakari Ailus
