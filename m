@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798442665;
-	b=F6ju0EkThUGgJbhdxoBK/T76HWqPjMflEiTlANFqg1+tRoX0cTvKt84uzj5H8MrxgE8x
-	 lxry+WejEt+PEVa3H0ACsaMi3eVm4cG83EEyXh5sODnW/ecG9ebZKJkaz8AG+zpHc3WLJ
-	 Llaq1jKK943Oy8PSRtZq9+KlljfgWGjVHuVYeG9bliwOzkmwhSST97b6PQzJ6jPZaCAVU
-	 vh5Vb0gkm37g7KMZKq6AclchyJYmbah8KJc5ZWNcnaukoVHvx8yTqVGwP4xc/ku8I7/4l
-	 RYtoFr//wWwN+uwTnwQ/pDnlpmQq5KUKUNjzisNYifFyg0MSH4p49VpjsLNG1b6YyAw==
+	b=kEW9MksBA4AYVbR/Ixx2A9pgZ1wIClz4LXp+APb99URJp/aZ0+FZnqnHFrp2Rdwtos8D
+	 iCcCEeIhsO7vmmssTVRnkEvOgjKwLAaKa1z0MSwRaQmx9Q+KqI60IG62JMQDXQ9aDswDf
+	 bN3VBPuhJYAN8/tc0OdAeY98ax4MMuCUKmX5UblhyW6l2vhJ9LqOFZf+xw7iRThhjpwXV
+	 qMySVXEZ26w+VlgK0uWfpCsBHzzK/vetOFPGC3vozQ+UmejqOlyDEVwYfHygKE6wjpLdt
+	 +F07B8Ualp6tXU+3To7y85XcWatjaVS/mwNdQQbwiQp9H+dtg+hMWTKHGNtoqmgqFjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798442665;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1Ls0dslWS8D0fSZ19bbwaR5fAxOFH1XmvN01sg83Mb8=;
-	b=IkETU+3hJRxM7bIGZ+ySxshz6mugVnN0KpKSh77O1Suuf+++2Q63q/i0flv5bn2FOOCC
-	 8M99hq9APbn5iiWgXkpK8n0rOZBSm24e7QgZm1fV2r2SjKfwY1jsFL5KdksfMWQqlq2al
-	 M0rYbg/YvDuezkH8LYs9Db1MvGyMkr+SAGu5/SpHr8ByDK6sKP4GXbXTGimh/XQ+pAgG4
-	 LFrincf4GI/as/STGNU66GnKYHqjUZdxeWDBRv8hGiq+U7vYtwFcFVgdzRuxL4kN6PLEG
-	 xmecsNcpi+j63cDWWWip/qbnTMC3CM3Gqh+FFgVQ0gwPFCoi3611DB8uphZTxOLY3TA==
+	bh=qKkpsI8Bd49icg5J0nCAYe9T0QFnN7fnVh35s8h+lYo=;
+	b=XOP7jScjz94nfbDWRV5NvsPnvQYYXuRneXrBI8BgThStNloSEuVjoTCAoTMLD5bBXHJQ
+	 hsG3UtLAH+p+qQnIADdxVAr5j2DBdw6PUHTtnvIvJwx0j/EIWHV53GMWp6yUJ0lFcHz21
+	 KoSTqvHalpZw5CAoAI8S6cRkTvFdCE4tp+NpVOhrefcMc3wQmeBwh5zijFbtRGcINdzYV
+	 8Li4kh1MMu7fPjkNFcVF6pKsSizBdt32k3auXAvGq+0eRCihU1AiG5FmmgtiEnxncWD7n
+	 bUUdwyM4g/dEpX/0ea9R75XeIRTAjsQ+MSrRzpq2a8psORoxW4N2VdLvX50edCHYMYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZ3nuddq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExRXNNRC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1BB606A693;
-	Mon, 28 Dec 2026 07:24:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 206E9606A686;
+	Mon, 28 Dec 2026 07:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZ3nuddq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C168F1F000DC;
-	Mon, 28 Dec 2026 07:24:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExRXNNRC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60AE11F000D9;
+	Mon, 28 Dec 2026 07:24:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798442665;
-	bh=1Ls0dslWS8D0fSZ19bbwaR5fAxOFH1XmvN01sg83Mb8=;
+	s=k20260515; t=1798442664;
+	bh=qKkpsI8Bd49icg5J0nCAYe9T0QFnN7fnVh35s8h+lYo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EZ3nuddqmF65FgGGUu2BuWIiPpbykQEzM7mBnOaNq1iA8SYzdJwxHWLy3a1OiiEYZ
-	 fTDRvjJ7aEnR7KE7BX3XVH3W+08N1lAFpZKQTsAeO2NKU8aBSXXuK+rHEsADoSLfKT
-	 mka5LzoRXp7IYrhPqU8ghx/YQxEuCRb7Dw8LV8+jxYxHu2XuZga/BQXMteipwTLuSd
-	 jCN4aVem1t8LnmWdEQtG872iAYqAe5EbrJgCKISCu5eceC9krk2GoYIEDBiPwcfvWI
-	 zuKy0Fkk2C2GzHYlxs/DAwgS2UaTJIugWN56cYn16DB8Gll+ObCrcCdkmkOW1hoW/a
-	 GDrIB2wCIuhYQ==
+	b=ExRXNNRCTVEhNujyK4m9xKq8c0oBot1Hqi8w1O0iJiWbHh+40BCkItMZNk37KWOlx
+	 SwprZnFoD/tozbdBobkI3+Sime22rn4J8sgWJ5dpxDdztRHlfXJnAy4ppCi9LASPZW
+	 74E5BBUdvnLXcrRkiOlSIvuWXY3O43PQNNZp/qNChJjjZ8h7WKYhfx2lhmMJJ+OzFt
+	 HBY6WGfmxrD91U5rPEmtVqVv9j9JYGz13Ivo5HN5CbUaygg+O2JKNPnLGWbgv6ZVAV
+	 cDjQNYvIOpJT2ToeMGZ65DMuR2A5pYbr6j7yxjJxuZgFEYROb6Etr8huuMBcsgtYDz
+	 HEhkQg8ymzxvQ==
 Date: Mon, 28 Dec 2026 08:24:19 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Erik Peterson <emcp@enser.io>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Mark Brown <broonie@kernel.org>, linux-kernel@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-media@vger.kernel.org, Liam Girdwood <lgirdwood@gmail.com>, 
-	Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] media: dt-bindings: dongwoon,dw9807-vcm: Add
- DW9808 and supplies
-Message-ID: <20261228-traditional-enthusiastic-hyena-04bfff@quoll>
-References: <20261224-b4-dw9808-v2-0-bd526d8a1176@enser.io>
- <20261224-b4-dw9808-v2-1-bd526d8a1176@enser.io>
+Cc: Bryan O'Donoghue <bod@kernel.org>, 
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, linux-media@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, Robert Foss <rfoss@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, linux-kernel@vger.kernel.org, 
+	Loic Poulain <loic.poulain@oss.qualcomm.com>
+Subject: Re: [PATCH v2 1/3] dt-bindings: media: qcom,sdm845-camss: Add
+ interconnects
+Message-ID: <20261228-diligent-analytic-ibex-5da50c@quoll>
+References: <20261224-b4-camss-sdm845-icc-v2-0-eecdfc9d4822@enser.io>
+ <20261224-b4-camss-sdm845-icc-v2-1-eecdfc9d4822@enser.io>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -63,31 +66,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261224-b4-dw9808-v2-1-bd526d8a1176@enser.io>
+In-Reply-To: <20261224-b4-camss-sdm845-icc-v2-1-eecdfc9d4822@enser.io>
 
 
-On Thu, 24 Dec 2026 03:29:05 +0000, Erik Peterson wrote:
-> The DW9808 is a voice coil lens driver programmed through the DW9807
-> registers: CTL, the 10-bit DAC in MSB/LSB and STATUS at the same
-> addresses. Add it with "dongwoon,dw9807-vcm" as the fallback, so that
-> a driver that knows only the DW9807 still binds and drives the lens.
+On Thu, 24 Dec 2026 03:22:05 +0000, Erik Peterson wrote:
+> CAMSS on SDM845 reaches DDR through two camnoc HF ports and one SF
+> port, and its registers through the config NoC. Describe the four
+> paths, named as in the sm6150 binding, which has the same two HF ports.
 > 
-> Also document the core and I/O supplies. The part does not work without
-> them. They are required for the DW9808. For "dongwoon,dw9807-vcm" alone
-> they stay optional, because its users so far are ACPI systems that
-> describe no supplies in DT.
-> 
-> On the Samsung Galaxy Tab S6 and Tab S7+ the two rails are switched and
-> shared with the rear camera sensor, and they are off whenever the sensor
-> is powered down.
+> The properties are optional, so existing device trees stay valid.
 > 
 > Signed-off-by: Erik Peterson <emcp@enser.io>
 > ---
->  .../bindings/media/i2c/dongwoon,dw9807-vcm.yaml    | 35 ++++++++++++++++++++--
->  1 file changed, 32 insertions(+), 3 deletions(-)
+>  .../bindings/media/qcom,sdm845-camss.yaml          | 25 ++++++++++++++++++++++
+>  1 file changed, 25 insertions(+)
 > 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
