@@ -1,119 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798480562;
-	b=1r0/nn/Sxjhl9BNQk4L4BfxOJKpetellLz8xY+gzzYf4oX5jfyD6w0wSWlvrxabFisb6
-	 vBKOF/jR0XoPsH+NxMwWPVR2LyNJQ3ag2jWduBjGvLOclTK5agIeGDehCYpVmWRFMziqA
-	 hf/juWaggZZl8/35teIXIXQ0pw534Uyc0HWOXoYRv7V2R0ZJMtUPDSand4QKnN4WW2a4A
-	 g/qccxYVCMf94EgJZTkNB71enJxZ5FeAjYpzf8/EqJb6RNqQgOCSHAPD9s5Du70RCFemE
-	 7arI9AWfPO1S9NlQEp8lB+0RviSRvxkLRU4shIntdpHqeaB8Bp7QS+hktiKYPiCbW6A==
+	t=1798485073;
+	b=weHv1X/JX1WZEfYwqRt+jUd7PvSebh1kJxXr6m/s9bahG5Nl8GOAsJCP6BU87SfsPy8a
+	 0RnHcSde8ZPIUpfM/ByOpp9ya1qb64GU7QwGIrPVBFFK9jauzpZDFbBZ2C4vJyRkRDtlC
+	 YrRUEo5B5Vo8igrQFEHipd1Ork31C5agmVf8NBNRA2+DVU4rRmbys2qTxlZBe8ENTAbTz
+	 YkeRQXKw8Fs7PfiypYH0JHAeGwOWr8L+G4a1DVwZkzODKcoIMVUhLmngJnXNSxORlXClr
+	 QsH/vi/bXLa+YbarZtUW6m4R4jJRNDBMuoPhkxNVS7IIROQLoNu1Bf8zb5Fxh7IZIIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798480562;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=zOdNK/JmuychbpUul8qDsqz4AcJwc2CzRelQgW6PsVE=;
-	b=YCh6liVP8boWd3LnZr81jsznASG3AG/GDxo2NRVmdE4q0cWz4lZdqIUhcuuQA+1ukROg
-	 z9bsCIcgocu9B0O3/tNHTB7imwFMVcDx4Ct2V/LDuEvKwVBgRKu6SlKUfdpXR5cdE0hqq
-	 /mkW5KN6w197LhDh7WduqmLY9xydX9U7GH2RkoIG7Us8gs7TjjgHjG3OTkN6MgNKHpTHY
-	 TCEhpNnbglI0BICECDUc+CL9Px9sZ9balHiiGb2FJF/51WVupfL/CDCVz4azXQyqQQZrf
-	 dI08HsOnbEtgcu86hsltoEd8XtyH9KaTFY6ErNoH6RcDVDOOd+u5Sik4COA4ivlGO4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798485073;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Lcy+3wI43qnLbVPt78eTNiWERnGQiOZyeQi15NELbg0=;
+	b=SA2jcgjQyuQgXQ/X0hrmBNXj6xMtuZ/grR2G4TNLbwNWILY9Mrht6rr70vUomSpa330G
+	 EXBvPi6nbTWddg49bAlDb93rlb7kmV53p49jEVrD/ZJeAoMLvJYW1FOHOdPVayzAJ+iET
+	 aDOOezJnld1GIFymqyitHlv+nWkO4N+oruREVaJSZVasfmdmXJhySX5H0OEuzcVITVX+y
+	 ePO6HOc8NpNv/PVdfXyR0uKXU+MlI++Eq++mxSnz1odDpRqonQPOGl/IiDwj9u9qJ9mju
+	 Z+1xozx1PCeSUyx1je+WBpaqnr+6cttgrYqbKfd1pusJ4rpEVEbzLOgWC/WbAttsGrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TkmnOuwR;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eNhZWwb5;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L8wiLBTj;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A069606A682
-	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 17:56:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A069606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF11F606A31F
+	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 19:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF11F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TkmnOuwR;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eNhZWwb5
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSFkNdQ1424957
-	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 17:56:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=zOdNK/JmuychbpUul8qDsqz4
-	AcJwc2CzRelQgW6PsVE=; b=TkmnOuwRc+InOxHNiHEhgKe6ieZ93Vi9mmWlbl8D
-	guGCO+4fd+88RISkduBQMJkPBVFul/190TN47dY99hpAsttgN2IG9nn50doeHLbx
-	CwOgbzAqk+zhPtvsObGu+y40mr+EB83spWFcrf3Cwj3tmut9/HLFCQ7SPo8FjQHd
-	/tzLPKcNGZQzT943rSqvyytmOsRDEcQ/Jm9DnHzHFtmCoqXG06lfoqf9v+gbAe+s
-	A3TFrxnMUv7IiL9EykBvujDEbrUj9+eXGi0f62K3TF95dND+msEf1vE1WgxuGPWF
-	f4ho2heyblzoqbv2d0Avq6zIIb1Qf9VpYN1HfGn+z1L55A==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4justr8hnm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 17:56:00 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-95370f75e01so763866185a.3
-        for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 09:56:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L8wiLBTj
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38adaf3b69aso5922080eec.0
+        for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 11:11:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798480559; x=1799085359; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zOdNK/JmuychbpUul8qDsqz4AcJwc2CzRelQgW6PsVE=;
-        b=eNhZWwb5Az/FuETUrQGlPyr8a5vXEfi5DU1Z/ncgOPCN6f4DOM5PgU7fIKmm+gf3T5
-         1TgkP4/+obDuaYu502Iv+PFqbaPY4pEd5z2JveBnXQOhfI6EfdUF7PKBsEg+NuZD6I2D
-         lEDI+mSXjkL3oP67l3yEU3KIR4THa46U9E2nwrEQZvlbsnENrwRA99aH96ju7g92yUvN
-         gTFmE1gaYrCR8nse8PnOTII/M5nqvuJvyMWwb9vnuGY/QLgKk065GQesAnJTer29TJyv
-         McoLWzmfDJ0t7VZodB1f3YFy9bTh7+jjUZheLF2+iRMqtQn8f1vpEGFa+pg9UNN+MMea
-         RwNA==
+        d=gmail.com; s=20260707; t=1798485072; x=1799089872; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lcy+3wI43qnLbVPt78eTNiWERnGQiOZyeQi15NELbg0=;
+        b=L8wiLBTjDh9635dQjvYwZBMKyZvJx4Gfaew2fm2yXGJOydvB2UWMmzvr9EfC7p/E/E
+         XoNY2HsuscDjL3bpkLcC705WwOir+3BZeo1WohYFL5pcWIuTIgZ1/lpu7C0RaS6LeGa5
+         vt0m6hLkO3peewgFk4E0z92BZKA2eDdtZhtQpQU/MmEtMEdRAk20abwPavUuAadEorXH
+         SCzRnayV80wgyrKmc8HoxweVNlA9KLQWa/b8avyQ13Frbstx4mJnBeI1eA+uNHjVcuO/
+         wQHmLrY3vw6JX/uBhTn9H1vkHPf946bpPO9xEm0uN+ZGRo5YfTVNlqHXcNnGnCwwSaIh
+         +c+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798480559; x=1799085359;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zOdNK/JmuychbpUul8qDsqz4AcJwc2CzRelQgW6PsVE=;
-        b=tic61xjlPNm7dQ5t09Q02DClpK2+EfLZeDCK6U9RPKb+sOgWMnaciqyBTvxXvixyRd
-         uduFGq7ya0890ZloIfxK1MAMyzLh0t7Zwrp7esMERxvKzHhvbp10yaYRIpAlf1LTVZWw
-         w4uvK3BzaQVL11zxjiICQv0D4eDeMy9HkstooUM5o5p/XtE2+5FD5dlOpLE5BcKgKBqM
-         kK3W9nLsiY1rbWFkFUjEpff8htTLdMa8Hd0Py6dd+nmPbvSc4nff3Hq1+8QgWK+eb58Q
-         z58JDf42pXE/nxD7BsVlSBNtexf8Ubpw8f3LlVgeeyyq+mChpFmcrHaLK67y32UVKuQq
-         8NEA==
-X-Forwarded-Encrypted: i=1; AL+hErHMLziDF8QpXvd7rLijorUWuf3fvbvLoruclJbuSNPoK/IoThVrTRFhIs07uB10sJenx8/3zlatafAnHA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3IHEh3XQ34rKMOS+D+8dOimBHtyx5nbh1Xrfb4RkkeE9FGglF
-	cfk98sULW9JYZ8msZC2imB8ZlLT3Wo0k2Lf5qWdYuaY9dwv2GxzV6KqRLcP78wXRfDc/Aajv0PG
-	JTQkw5oZHY4X+eNDIaNHycy9yMbwxUkf7dTeS4b2nIXnT0QL7vKl9jcawGUd+zWvx0Q==
-X-Gm-Gg: AZFdTZf3ujAAGLI1oR3XxkwMpwhFYoCHKhGEfSD1FVlYVFHLeuV+sUGPkNd5zvHmZxX
-	jla+ZGXJyoI4RIcrrGL+cD8jpIC1PKkoiVwgkTwZT4SR9wpp9jKydeEKPNnOrLdpMABRpfzKGM4
-	/BBIc2yizlxpbTjku/MleCEHrgI9j62cZCDoef8KHDseaYc1eqivinklAlcNTuh8Ka4bo7cjxrL
-	OXUuK1yvd6e1yg5MoNd+7IgOsZx61NTP/zZ4sxhtSgpbPD9lhXvE7fvMYdlkDLEOKm9pd6mjDZy
-	7NswPGBMUK9adcbrtTQS1jSbNkb1/wfMZWkqT8U5OM5KIvX0zkRgLmaXsEXkWNDe3P8L1sEMtfa
-	sLbbbaxccrNNoDMnQ/EwmhiBJ+QTr0Otu7z1HxPDTaNGdI0GYc5JaC6zvZU7yrVKS0ewPrRdO41
-	SCPGOk1gsbFompVQvIR0m0U0+Ue4OfJDeojiA2kfLZM183645AkEZfU7Mik+s9qi76qsW5CRd+
-X-Received: by 2002:a05:620a:4712:b0:955:bda3:56cc with SMTP id af79cd13be357-9562ec8f610mr3816850685a.83.1798480559377;
-        Mon, 28 Dec 2026 09:55:59 -0800 (PST)
-X-Received: by 2002:a05:620a:4712:b0:955:bda3:56cc with SMTP id af79cd13be357-9562ec8f610mr3816846485a.83.1798480558876;
-        Mon, 28 Dec 2026 09:55:58 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea1a7c5sm5314548e87.74.2026.12.28.09.55.57
+        d=1e100.net; s=20260707; t=1798485072; x=1799089872;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lcy+3wI43qnLbVPt78eTNiWERnGQiOZyeQi15NELbg0=;
+        b=kKYZP9JZX5MFxfOipA2IXbGDnjVSM79UfGDDkTUJHvztJbXWOakDwBlq/bV6Yh1gLX
+         ajn0TqLc+wAgVcAoXQzZmvB54vWfG35KATWdQC/EZdcWOt+YKj6yYTEysr7IUjkCmEdi
+         lUAr4T3vLbX6u90sH6RjO3SzhgXjov6Ek50q3ae4jNbFQSc+nLrfTlFjHRo/PONOOkVb
+         5ryyK45IFZAylsLjoEH1inNmVLaECgwtQY1OOARMj0lRPIl4NSNaUTX0JtjJyv6ErxGl
+         tx/E+xJbfw/o9ie6GuhY1GwQcyrWt+oRMludqzdufe0VQXHUqX4CkDFh3vDkZ4Zv3NwW
+         9DOw==
+X-Gm-Message-State: AB4q+uHj0olCBeA/gpiq3Y6eBmSp8FOru7zWbYh/KcLRsYv+BhrzJEar
+	vOafwS4cEj3I9pYqwwA7Qz0JWjaYrZ0EoIE55m+xaG8+DGfK6+O7MMcxdbha44k+
+X-Gm-Gg: AZFdTZd7tIZEd8KpO1bCA7rdWsze+2ReUsLO0Jh+tSGt8C+Mx0WcqsYK0E5JFHVpcRo
+	HBiPsoUI/eazc4Qgz9yiUW0ljq1QzlrN9oFtMLE15bEls6iTeZd3Xs96OVvixHLOEhticXcqDor
+	aB6JBKboCc8zbtcfD5rBQrW56y7emCU1kB7Twzkp6eLHu0fSOTVDq22YXUmFeXWnlQ8BDwPYA8s
+	vFtIVN1gxY6qjZD1yusTQQR0ZFXmLwFIT+j2CnVziwnU2jav3+vXFXN+PDZWArOak+z00QUL3uy
+	NCQ8lXTlXXYe0nkXKd/jVYQwUMP1QrcAeRfbrbocjLdO1E7jNoZ5taYl/kpNJQhUV7827dTqfUa
+	LVA4lR6WjnFyRhY7HVctI00yeUQeL3AhXXFUw/q82oqA7cRTacS5nRI2Z4YEfGk51bGq0xZg7YN
+	8tvtJwXOg8F2xvo56r3dRK3F39NTf74Ytm4srjM3bYY4Ut0A7N4B+lULTlz31LjihPEIOQo+hi5
+	65YVjGmI+bLP+h6ij5vbQP02nxTJqwAnYvVZXcRSFxFrn/HEyyx7jQ+M/Tb8Mw1Dz1LFWqOIr6Q
+	HND8Qol2gCZ5YKZYnZDzVt3dCie2uNLjHRmQwHohfXPFRKXko8rykOJz+HXbry9tcFFrMSZIROK
+	6si7ORaqFMe8WO4YrJZWL8fFJoYl50jjhzGZsdpFVyE074SPdWCGMlBvdCGzZE3LPRIKRIX7gQc
+	o/19VXaWS+rXLKxhtp538oD2bkVpuDmG//6LzOhDueI584aVM=
+X-Received: by 2002:a05:7300:6d23:b0:38d:290a:a201 with SMTP id 5a478bee46e88-38d290ab644mr19301405eec.5.1798485071876;
+        Mon, 28 Dec 2026 11:11:11 -0800 (PST)
+Received: from suraj-HP-Laptop-15s-fq2xxx.tailee6f87.ts.net ([2402:a00:163:3509:9372:5047:63db:fde8])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm109020719eec.24.2026.12.28.11.11.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:55:57 -0800 (PST)
-Date: Mon, 28 Dec 2026 19:55:56 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: River Zhou <riverzhou2000@163.com>
-Cc: vikash.garodia@oss.qualcomm.com, dikshita.agarwal@oss.qualcomm.com,
-        abhinav.kumar@linux.dev, bod@kernel.org, mchehab@kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/1] media: iris: fix SM8250 HFI Gen1 decode EOS and
- add VA-API
-Message-ID: <lvbrzf4dhbqshivswqyc2j3rleyutcntxcvlpyjrs2kjwwkefs@okt7yzzfwqqb>
-References: <river-v2-08-media-cover-20261228@163.com>
- <20261228162350.6602-1-riverzhou2000@163.com>
+        Mon, 28 Dec 2026 11:11:11 -0800 (PST)
+From: Suraj Sonawane <surajsonawane0215@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	surajsonawane0215@gmail.com
+Subject: [PATCH 0/3] media: i2c: Add SmartSens SC2336 image sensor driver
+Date: Tue, 29 Dec 2026 00:39:58 +0530
+Message-Id: <20261228191001.19030-1-surajsonawane0215@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -123,44 +99,126 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228162350.6602-1-riverzhou2000@163.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA3MCBTYWx0ZWRfX733QOiRUNRSA
- opsd2XocCrQMJwdztlLdwjFQr2hhYnCwDQI3MrqO8R5+/CY9VNifsJxliIgwF3DeWMhLY9OSUhH
- YEvHQ0hvVLQvsrkP0cQiFpE2nAi5eLE=
-X-Authority-Analysis: v=2.4 cv=OojaWC/t c=1 sm=1 tr=0 ts=6b32a2b0 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=Byx-y9mGAAAA:8
- a=cUwr9a_Mi5MtUGE6glEA:9 a=CjuIK1q_8ugA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-ORIG-GUID: Xnj-YjMXQoeo5tE8wKvr-yFR0CRYwiNU
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA3MCBTYWx0ZWRfX0bf291ShUsKX
- HwaMBBG1DFRejuHxUC+t7/BH2voVT2xZ1SpLfPdXdQb+rtXtqh3r4p7oX5DSX0JiMtvqAaYjcU5
- GOllDiuUGyYLyjoqlM4ThnYmsA22op5utMkZGQcvGw8I18T1pG96kKQW6/6A4HZusT467MTNJ9g
- PItiMTvfkAb5KJfJipSF3bncHG+qEM+d5BCWMpmFhVvgexXSk8SPG/CZbzLBooiso4bjIVAtuG7
- 2i6AV13WzFJZgzue1Slh0Ojr+rWnJ3G+AnnKieey2GQnlHucouEL0UoA5YXDF4duzXdxBVFIjUD
- +XyIwUaPVNejVBHQvRa/+BnLddAkhLAni8f0CqM7IcQnb9PTi0MahWbwLYqfakaNUvl8Pl5dGto
- tsL8MGQrPK1LdK81zTATwJaum5zDmIAvGhCTdIozZmPm8ykNbNt/usldqesxtkXXI2hloP1H2u8
- zbZ7jZBa1btBZ4IQPsA==
-X-Proofpoint-GUID: Xnj-YjMXQoeo5tE8wKvr-yFR0CRYwiNU
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
- malwarescore=0 priorityscore=1501 impostorscore=0 bulkscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280070
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 12:23:50AM +0800, River Zhou wrote:
-> Signed-off-by: River Zhou <riverzhou2000@163.com>
-> 
+This series adds support for the SmartSens SC2336, a 2 megapixel CMOS
+image sensor with a 10-bit RAW Bayer output over a 2-lane MIPI CSI-2
+interface.
 
-Missing commit message. For v2 please split this into logical changes
-and also write a sensible commit message for each, descirbing the
-reasons for the change.
+Patch 1 adds the SmartSens vendor prefix, patch 2 the devicetree
+binding and patch 3 the driver.
 
+The driver is based on the Rockchip BSP sc2336 driver. It supports
+1920x1080 at 30 fps with 2 lanes at 405 Mbps per lane, and exposes
+exposure, analogue and digital gain, vertical blanking, flip and test
+pattern controls.
+
+Testing:
+
+The driver was tested on an i.MX8MM custom board with an SC2336
+module, using the imx-mipi-csis and imx7-media-csi capture drivers.
+The test ran on a 6.18.2 kernel, with the driver adapted only for
+the older set_fmt signature and the devm_kzalloc() allocation call.
+Frames were captured with v4l2-ctl in BG10 format.
+
+v4l2-compliance -u /dev/v4l-subdev2
+v4l2-compliance 1.28.1-5233, 64 bits, 64-bit time_t
+v4l2-compliance SHA: fc15e229d9d3 2024-07-23 19:22:15
+
+Compliance test for device /dev/v4l-subdev2:
+
+Driver Info:
+	Driver version   : 6.18.2
+	Capabilities     : 0x00000000
+	Client Capabilities: 0x0000000000000003
+streams interval-uses-which 
+Required ioctls:
+	test VIDIOC_SUDBEV_QUERYCAP: OK
+	test invalid ioctls: OK
+
+Allow for multiple opens:
+	test second /dev/v4l-subdev2 open: OK
+	test VIDIOC_SUBDEV_QUERYCAP: OK
+	test for unlimited opens: OK
+
+Debug ioctls:
+	test VIDIOC_LOG_STATUS: OK (Not Supported)
+
+Input ioctls:
+	test VIDIOC_G/S_TUNER/ENUM_FREQ_BANDS: OK (Not Supported)
+	test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+	test VIDIOC_S_HW_FREQ_SEEK: OK (Not Supported)
+	test VIDIOC_ENUMAUDIO: OK (Not Supported)
+	test VIDIOC_G/S/ENUMINPUT: OK (Not Supported)
+	test VIDIOC_G/S_AUDIO: OK (Not Supported)
+	Inputs: 0 Audio Inputs: 0 Tuners: 0
+
+Output ioctls:
+	test VIDIOC_G/S_MODULATOR: OK (Not Supported)
+	test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+	test VIDIOC_ENUMAUDOUT: OK (Not Supported)
+	test VIDIOC_G/S/ENUMOUTPUT: OK (Not Supported)
+	test VIDIOC_G/S_AUDOUT: OK (Not Supported)
+	Outputs: 0 Audio Outputs: 0 Modulators: 0
+
+Input/Output configuration ioctls:
+	test VIDIOC_ENUM/G/S/QUERY_STD: OK (Not Supported)
+	test VIDIOC_ENUM/G/S/QUERY_DV_TIMINGS: OK (Not Supported)
+	test VIDIOC_DV_TIMINGS_CAP: OK (Not Supported)
+	test VIDIOC_G/S_EDID: OK (Not Supported)
+
+Control ioctls:
+	test VIDIOC_QUERY_EXT_CTRL/QUERYMENU: OK
+	test VIDIOC_QUERYCTRL: OK
+	test VIDIOC_G/S_CTRL: OK
+	test VIDIOC_G/S/TRY_EXT_CTRLS: OK
+	test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: OK
+	test VIDIOC_G/S_JPEGCOMP: OK (Not Supported)
+	Standard Controls: 13 Private Controls: 0
+
+Format ioctls:
+	test VIDIOC_ENUM_FMT/FRAMESIZES/FRAMEINTERVALS: OK (Not Supported)
+	test VIDIOC_G/S_PARM: OK (Not Supported)
+	test VIDIOC_G_FBUF: OK (Not Supported)
+	test VIDIOC_G_FMT: OK (Not Supported)
+	test VIDIOC_TRY_FMT: OK (Not Supported)
+	test VIDIOC_S_FMT: OK (Not Supported)
+	test VIDIOC_G_SLICED_VBI_CAP: OK (Not Supported)
+	test Cropping: OK (Not Supported)
+	test Composing: OK (Not Supported)
+	test Scaling: OK (Not Supported)
+
+Codec ioctls:
+	test VIDIOC_(TRY_)ENCODER_CMD: OK (Not Supported)
+	test VIDIOC_G_ENC_INDEX: OK (Not Supported)
+	test VIDIOC_(TRY_)DECODER_CMD: OK (Not Supported)
+
+Buffer ioctls:
+	test VIDIOC_REQBUFS/CREATE_BUFS/QUERYBUF: OK (Not Supported)
+	test CREATE_BUFS maximum buffers: OK
+	test VIDIOC_REMOVE_BUFS: OK
+	test VIDIOC_EXPBUF: OK (Not Supported)
+	test Requests: OK (Not Supported)
+
+Total for device /dev/v4l-subdev2: 45, Succeeded: 45, Failed: 0, Warnings: 0
+
+Suraj Sonawane (3):
+  dt-bindings: vendor-prefixes: Add SmartSens Technology
+  dt-bindings: media: i2c: Add SmartSens SC2336 image sensor
+  media: i2c: Add SmartSens SC2336 image sensor driver
+
+ .../bindings/media/i2c/smartsens,sc2336.yaml  | 108 ++
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |   8 +
+ drivers/media/i2c/Kconfig                     |  10 +
+ drivers/media/i2c/Makefile                    |   1 +
+ drivers/media/i2c/sc2336.c                    | 901 ++++++++++++++++++
+ 6 files changed, 1030 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/smartsens,sc2336.yaml
+ create mode 100644 drivers/media/i2c/sc2336.c
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
-With best wishes
-Dmitry
+2.34.1
+
