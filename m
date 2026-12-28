@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798436219;
-	b=w7Y1dE4FfyC/ZqMWr9oQfDAa0QNx4s2iBpbkFQbsoAdr4q3GszNEy+3e2IP3gMhATiUE
-	 tVPGODa/JSxiva6GFvzlOYLuIGyDxmEVh+rk8u9gpIs50q5aFn6PcteoBPNEv6+cYjxRd
-	 Pwho6T7DGPlmId4Q9l6NuHx1GLut+cWQ/1wgu68C5g7x5Y6uZVtGtSWRWgFL/kh5KgpeL
-	 0t1a4zJt9ukSLLFuGjRmCFQv7EURzFq0QEkgaNv0pcAkoAnEErDpSbTOZsxSa6Z8OLZNz
-	 NJqrAKfsm/uDSj/L70EXTjsLBQ9snfKJpV3pBHQRJHIr43kIFkCYZJaOtLQa6y1wdMg==
+	t=1798436231;
+	b=S3cXeYutaiqBu4zl0KUy+KjpZZQxPnpP/w5QyLttuYeQMPnZHg8ALClwiSWlB4cb6HJA
+	 Un+bbSuCxvN7wZpvw91Y/Sh62Xu+bbcL4N7kVh7XTQEyv+CUCREDlBwBH2ibDYZ3WcnUz
+	 ZY1J/7qLkqGIjPGZbXz0iBjVk1n3gXRU5J72tp10WxWW/jA5PIwnypcIqsK1k4e3f3ycc
+	 BbY5d1MlIuPrK5uwuYMP4o344iRtQjCitAZyjQKDJhZSvGVoAEr73ugn4YnG2ANwidtnu
+	 IEkbXPalBD7qtkG0ocFuqAPSlOe50j0TUsONKbR153Q7BqsEFW/sG23fPmrh5SuqRZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798436219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798436231;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=hJ1riyUjmOkfgGyz0KR8btX+Uymhj2FoXejTdJ9nLEE=;
-	b=2kjm5qQE1CRTR9H9e2j5jmjgoDqSPbVYn6bWgp9P17ZCCYQO6VcP57UbjpjjVfbrDzaO
-	 9P13GqMIs9IL3PH6Xr4OmUrBrkRzFMFtpd6qHsA8zSwHKcccfYEGmSM8fSQKfEnADSATs
-	 3twwi2TIUcYrI8yMKT+Ni564H/zKTFoW/rjD/dFNwCOUPEeBdmH04Xq4s64aoaprGmNYp
-	 FM/yt3KVwDEGH7304Or9d8rdICbT948H22iJQQHR0P5jPcg8pr0HxvT8d/YRx4Nzmqhwu
-	 WG71i2MdpWz8+XmCXzxiNI4p2zQq4mlBe7QZOsXWi8OBfEPPI2lM6iHdmZP6Xo2l7hQ==
+	bh=ZP2eHMojbvLgXGnkndB+N23H+ecMA6vZaFR+yD83uck=;
+	b=KDjzxiJ5pHTY6V/6Y18P3WRvVZ6GcQDiWRHRzvEd9raBrrQ/IgWMJpho1xeRDRJVDL08
+	 0apU6mACwgiCmpGhF+fESwpwrmP9b1hlqWdExaT7FTnjVMQYkBs4tFiMVbtZKIG52BNs1
+	 jE0BB0nTPosYYPYJQq54ffeIixMaNy4SejVfWmAanxFSfUFHU4SAAmApHfl61e9jzJ7H1
+	 OdySj65zPZEQcPdk3O4zDO4FIqEsVoMgoQKaTkq91OhKQGojgT3FRvL+F4CuFxGBb0VUt
+	 nWahBaz0Z4C705nXnQ0kMloQPRZRmjMOf1jbl4jqtDMfVXzJCZG0OJcAswWfi2qJcbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fL5vqo6G;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QCQzBCbr;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CvnNnBNc;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aAaDmhvW;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32DC6606A682
-	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 05:36:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32DC6606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98077606A683
+	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 05:37:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98077606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fL5vqo6G;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QCQzBCbr
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3p2JM2712530
-	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 05:36:58 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CvnNnBNc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aAaDmhvW
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3p3cF042035
+	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 05:37:10 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	hJ1riyUjmOkfgGyz0KR8btX+Uymhj2FoXejTdJ9nLEE=; b=fL5vqo6Groz+RCwa
-	6t9YMPC/xt+FU1ecersAkWacPS8vmlJAuhhdGJ2sJtyw3RW6gC/BnoZp+1LgLk7y
-	hHir/zwRMfTlwKcMuKzoyknjfKjkZAyTiBXZrua+3Nj5bLewUv13vz7BxRnujac0
-	0YA2nEkaMXBCvExYCV7vA0EbdEWcbWCWdMSh/mZL+Nq9TTcuJODm6VRCQrlarIEK
-	TX53gLJozTH+EObftGxT4AKc1qEZNq6Bt3PU5C6BXD0u9TlmFxN4Q9fTsaQa0w7M
-	/1ZZt/J0hrIxWW+iIpeX0DrFs2V8S0fWgfRSuJvakquUAfXXtGO+zOK/6v83Irms
-	YbrFAQ==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4hrm504-1
+	ZP2eHMojbvLgXGnkndB+N23H+ecMA6vZaFR+yD83uck=; b=CvnNnBNc36dIFp1d
+	e0+uXBSMbc6j6XQSssQD7dmN2RTdip7l/Y6ZWWBIF77TsZCVLtKU79cnWe8LmPXk
+	/6Ipz84tTat14CbxTkkBJm2U9GF9pJqzCe9Zt/PmBNUS4bNnSS+lEeAC3bCiw8n0
+	n1JVFblyzsoN5BCdH4ZGW883uz5lNx107Fgp6AsmOkWCcC3eIiesF9h5VSP1rhYI
+	8DHy+subm4tjg8kqNa0EnLLB97lhakpPZ08uvcwi670mUoq4U5bfsSOe46bShqqx
+	miGDdCDXXsO21DHEQoXafMWOouTOQk67QiT8ibFkb27z5rpXG8VQ8vcbi2P+2tl3
+	O2oi5A==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt6rjuwp7-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 05:36:58 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bbf18761e5so2981114a91.3
-        for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 21:36:58 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 05:37:09 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b9b67a813aso5750643a91.0
+        for <linux-media@vger.kernel.org>; Sun, 27 Dec 2026 21:37:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798436217; x=1799041017; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798436229; x=1799041029; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hJ1riyUjmOkfgGyz0KR8btX+Uymhj2FoXejTdJ9nLEE=;
-        b=QCQzBCbriCDIxzA5QEFUhlhaiApEDjlkcNQnDMPG6hNRDWKrMxkqb2VFzSX2ctRxcZ
-         MDwZcSQAN7WHmH9//agTQVbMIMCYogpmcvZKdFfsW1zt6HW9QtqGwJriMUrbJ+8q8wu/
-         WBIYMwQ9urJvOG19AKDTE3lza4qMcH8FzhDeroIF6+18uCL9MgujxCMVTSJEceJ1rZlL
-         cko1JZUI/yKwxuTWU8fEi+3GWFlIdpV+lNdHg0p0v3KEO/J8EHgJZu9OU/7qiMw8WwBZ
-         CgLf8k/Col/HbPlXHbMRvLced+maC57dotwKsa4XmoU7NyA/a+tEosja55vyhqNc3rox
-         M6wQ==
+        bh=ZP2eHMojbvLgXGnkndB+N23H+ecMA6vZaFR+yD83uck=;
+        b=aAaDmhvWNvYZF9pAl4gCO0MM0r08j6nMWIphSYZYQw452FcT0i493117gmmKNNaYzm
+         Xf5CUJhhQ7gi+tLRFNOFNktI9OPQS74W5FrMVJHDsVOkLbvSTMQClwwB+yO5t3GXY0Cc
+         1w8u2MihvRFmX5K7v5s3NoGHEIfQ6Js44oLTfE5KK2++ZQ52l8yhAc5yCWLXc2b4fVpA
+         ZtU0vZjk5qgMYogPAFsWi723Qm8BQXr5X9pG3iBDqMQr4fGO9QtivyedAAgSVBpaqoNL
+         JNG2ZBIEUX95FB20uw7VqiM9LJSTedH/kjzk7XrkUVrkQubtH85WeBBCUFf17hDL4IFQ
+         O/AQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798436217; x=1799041017;
+        d=1e100.net; s=20260707; t=1798436229; x=1799041029;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hJ1riyUjmOkfgGyz0KR8btX+Uymhj2FoXejTdJ9nLEE=;
-        b=RVgo3W+Wb6kcTqNF06nvtwkptN4M7xJdCjJ4naaH3eSFJuYouTMzd+axidzkvhPMFN
-         hNBY9LmTX7cruY1UCoIb503StZXx0nBOOvq4mBWguORnWLqbzUKWlYFkzHjafO/S5Kh9
-         Q4p8f0MIB6IacEH71MDrjkr1UsT+fpFT5McxSsxG34SZ8gczSgql0xvRmKd2moqkfqgr
-         Nna6JRT5kVt6/pOg0Z5POm1TS5sfM2P7HqfRXm/uZZe7X8/Liw9stRvDTg1Jw/PA31p6
-         apNV6N5RRfZSZ5Gnkfo2OTpD28qDXJ10EWX7Az4k7fYTKQrkds+rsH2gDCjNtk3sK/Ou
-         LCwQ==
-X-Forwarded-Encrypted: i=1; AL+hErHdb9JQVZA86OlU4SgGZl9UMIfLSKdYDknBpcIDAVeO9olQ/HB9tH2yOgQI+ElEg1YHRZETBZJozinl2w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKn6wOHa+m3rE81ezaBrW+M9ZOkYo2KzcbXZgw6P9Ty7nQBhZY
-	c1W87eTvBDlUQVWRNHjfdg/j4RdsQsac9wXl5taZPG2QgwPLhouSdS/acVA7YqEvHgaicvAPRUm
-	flKCMc7ojTvkRKlv1MqkKVLqn+6/VMNg6/Q19wEyzcjWMn5Icw8Cfd2qclSM3B7VX8w==
-X-Gm-Gg: AZFdTZdcS4kv3/OCLHtcPI4nH3xArzo/R51MLyGjNC0hWrqz8KP94n9sWx9XVp/ICu5
-	lH+/542nmUX2D3yiWqNcr6sf2DvATP31lcVu9YhRFyPOe7cfWbWzXiYqh6qtQY2I1+dexBDOcu0
-	pzyqD/jru/K5FSyQWozzbzR35v4si4bWltTaM5WTqqg3KkAEL9toqWBvKipYpVS5SQgaIAfGGug
-	xkarbU/a1zDrMYY+UyEejxuerv4x1Q3tbGUeRYlPiMRLDLD6zks2GMjCWGLpM5YqG/f911olZMH
-	9Rz52ZQ+sUD6md0LccaU4xmOK/a7I/Ao4pVfx2AbCNUiZ0pjHaT/Dy/XF83FWAk6GTdK2zxJAEh
-	l9SrjUZgX2jcuFWbmWr8CquE91MlC7l4Q+fCkW6LrO3aqirDEqqiWlj58n29i/rUpv/siWKvfhe
-	rn1cymUBDM6ugdAbA=
-X-Received: by 2002:a17:90b:578d:b0:3bc:7388:c1e9 with SMTP id 98e67ed59e1d1-3bc7388c3a7mr3068417a91.2.1798436217349;
-        Sun, 27 Dec 2026 21:36:57 -0800 (PST)
-X-Received: by 2002:a17:90b:578d:b0:3bc:7388:c1e9 with SMTP id 98e67ed59e1d1-3bc7388c3a7mr3068387a91.2.1798436216751;
-        Sun, 27 Dec 2026 21:36:56 -0800 (PST)
+        bh=ZP2eHMojbvLgXGnkndB+N23H+ecMA6vZaFR+yD83uck=;
+        b=gALJUd0hFHLI1dNgKI15pQadJ6F2QXJYNvpoK61D32f3pQaN56y1qxVZYoVkaM/9jY
+         K+bA8DlC1WvRksq84eh9zO3WNeL/62VeqUQpVA2oGnTW5AV/sxTpjmZau5fhTy7Ibx4E
+         Y90u/lXBkZHl1Wo9AwMp6a7hqzoLmqqdusUz7iF8CcED4SbKVeFuXlS3agrKaVC/MZ6Q
+         NT6xoq7L04IlWr9Pwqv2/U/mO4e7H56aNd4Dg9Cu1HGx47IJ231krOIaLEJcNBXrQaWn
+         im2hVtijUxod75JgecpVCmRdz1c8xsyB2iThaJLpHl+pMf9AfXCHauvgcMffxETFsIJ6
+         eeIQ==
+X-Forwarded-Encrypted: i=1; AL+hErGHNWduL8i0Ga5JaiWWYpMQGqXnLitji2tOYU+JSq5Lh2RIShtaWlkjWsnX9o5o3N7TIGislQeMqGYYHA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQPSPMvtvwko2SVjiWTGREixoHnl50qxg87IuIKQdeZJSUoz0g
+	+PQD0D2Li7pTgzG19Gktf0Sj0WhiwTh+xWWDGJpu/v2cBcJ+r3WAPb/JPpqD5gr7M2RlmdEtf0c
+	Tum2LyfDueyEisMMJlObr9dI0fxgDk75pwlTFLWjoIPaFyEzIy8EnxaoyupZBmoO5Dw==
+X-Gm-Gg: AZFdTZfKSzWZzBmnY1/ynwFw9J0OuzA22Uiq2h6Y3SfmwYv76vqDXfMKy8eNWEUq/LM
+	t1D0Mq9A3lwvIQp1JKFwrG5Xkb/UgcHHEen8kySnxjpFuOKLGiK2iP/A7tFmK2OZilIYTjNBOzh
+	RB/kkBe3eezRnnaCTWhiS+CecqVXlyHsbotNlIffJZ2fQPrENGbitTK9WWpK/WBhiV7RqwyEiWq
+	A+3rNNxAJAwZmdTLN/4yYY6EO3KPWOL/JgBogSff+gqeyNB8v+a208d9qKZs13DnbevleHduATj
+	lU8TDSONzbiRxXAmqLPV6Men9o2p0fm+NV6hIKBjd0/9ih4MHW94XAaIMySU77S+XxPRqHporzq
+	PrL41oldqjqwzGQMBkwMg8QbdxhFwwZ7TsxuOyAWUCmPKI47o5GOxFRCvQQdu4yERBiInldTNOR
+	wFn25kWNoYzt/bNrQ=
+X-Received: by 2002:a17:90b:4ad0:b0:3b7:e593:a377 with SMTP id 98e67ed59e1d1-3bbbb6b5d2cmr15396041a91.28.1798436229006;
+        Sun, 27 Dec 2026 21:37:09 -0800 (PST)
+X-Received: by 2002:a17:90b:4ad0:b0:3b7:e593:a377 with SMTP id 98e67ed59e1d1-3bbbb6b5d2cmr15396002a91.28.1798436228426;
+        Sun, 27 Dec 2026 21:37:08 -0800 (PST)
 Received: from hu-ekangupt-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.36.46
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.36.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 21:36:56 -0800 (PST)
+        Sun, 27 Dec 2026 21:37:06 -0800 (PST)
 From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 11:04:40 +0530
-Subject: [PATCH v5 09/26] accel/qda: Add legacy FastRPC shim skeleton
+Date: Mon, 28 Dec 2026 11:04:41 +0530
+Subject: [PATCH v5 10/26] accel/qda: Add FastRPC invocation contexts
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-qda-v2-v5-9-dedb074068b7@oss.qualcomm.com>
+Message-Id: <20261228-qda-v2-v5-10-dedb074068b7@oss.qualcomm.com>
 References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 In-Reply-To: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 To: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
@@ -149,379 +149,288 @@ Cc: Bharath Kumar <bkumar@qti.qualcomm.com>,
         Bharath Kumar <quic_bkumar@quicinc.com>,
         Chenna Kesava Raju <quic_chennak@quicinc.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=10561;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=9016;
  i=ekansh.gupta@oss.qualcomm.com; s=20260223; h=from:subject:message-id;
- bh=u6rOfIm7uJF5eUV7xrQT6Dw7xmWSdpLfCvO6gKB85+8=;
- b=fs0xTreeJgbwehTECjG2iFy2w0HEoNxP4NtGZhh6mSiE3RKgCE1JwQ6KGvsFNiuke7I1bBwRA
- cazmDl74CQrDoqmgcv1K+2zlJxdjlmD4AQVIRS5wmQZRFR2J7ZcbVwz
+ bh=J2ZpCzqUwPiWUW2NNYZcykU1ertU2PSNnI15jTw2HWQ=;
+ b=5GV5RFALG0PZimIRWMLM+HZjbu+Z3l9/qjdVPpt3aHBTlhczrvqceePPmKxLX5kN/MCirncAd
+ 8IpFlJcbiPsB6HhSm27YiI3H04pmRcn3KE0BjnyT84Cd3HH17sNsKOE
 X-Developer-Key: i=ekansh.gupta@oss.qualcomm.com; a=ed25519;
  pk=n0SepARizye+pYjhjg1RA5J+Nq4+IJbyRcBybU+/ERQ=
-X-Authority-Analysis: v=2.4 cv=OfoNnRTY c=1 sm=1 tr=0 ts=6b31f57a cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfXwoiPCFP1ooQ+
+ /9/4ZdHhNA6V+f9rktRcdE/B9XwIQ3ru3JC7YkCuxQzlRp32G+3xOm2AcZa516hiRKwv3kilrqC
+ 1atb3TM6gvxFv7OjN/+NWMC3vv+OEEA=
+X-Proofpoint-ORIG-GUID: dncoOfcl3q0T8Yy2lYeSTN-MNiHvsYwG
+X-Proofpoint-GUID: dncoOfcl3q0T8Yy2lYeSTN-MNiHvsYwG
+X-Authority-Analysis: v=2.4 cv=DYGCOftW c=1 sm=1 tr=0 ts=6b31f585 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=_LhGIrvswYtaaL6YFqAA:9 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-GUID: 7Zb4H6seKfPPoVD3NMi7YqRQj5A7QiuV
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX4NgUGMWHhm0z
- u+bhy5YlwpKk+gwOMDQCuTLtS6JM7olJdCfftTVDHRq3M3SoQuC3SVJ+qNRzur29CXmzJOqrL/+
- FALDuB/BvT6AXkv86x0eO8Jcw1BPTl8=
-X-Proofpoint-ORIG-GUID: 7Zb4H6seKfPPoVD3NMi7YqRQj5A7QiuV
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX4biZidjbuzaq
- 4baAAg6eNyCTPq7WR4qxTuPDYWd8DCAMXoXif/GKAelRHHMyBti1cch6ISXp9N8f9XXl0pqCfNN
- b78ALxq3zQCIf825yQOroAMjtwiJhL3GuQQMOdYkNK5potLpoVNfdpqY8CvdYXzHZVr7tGBiJ8a
- phS3YVijbVZ7G+bS3WSRApGcZm90VroIk1rYUTI2jpfEvAa/vHXKacPnsC7NQssiK+BEVKrP+jS
- p8erRG+nFX2nADPxpHK5V7B3aWtHEk2cIcbsh+Kn9jMChuE3pcdFvb7S4aI0yAsLzn9fi7rBKkW
- 2M94OFpaaRvfgfSWBumRveYedrJ1cUvQ4/beI0qITUMjiCi0j5/HGMiwMYS326Eqf7lpeYw75a1
- 03BYg5E63bSANflMVC3yUxZ4toL0LtRpqCow73VXfZgJTzKWKbO0WgmafSt4K6y20561ZEnxJ/P
- uT6TfiNWzAlha009tpQ==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=pp-U2aTCg7ZuiRvsgaoA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfXw1VXKjJP8TWP
+ 8tTffgBhk5rbfelY67jy1oQk60CBIwoPgcONb13OwghRYEzOtwSQQfIjt3y9aq+eCzPzU/qNbZN
+ 9cLvble6MOOLCBBAv4QSg4CjVHzVNQfRAGayxCYfMLwPzieluLFvpSIBsI++h6/Ofm0dRj9nWAM
+ +nymPazRyCZlmyg5LWtVk5+yNz8qUCWaHPtFq3JeF7WTpg+RBCLzGTTw2WQgtAeDbz1xHOOT0qf
+ K7+6xTZ2Z9rfozXWsSo92+eriiUZSEAzdzh1uddm+BhorBsGTjUw3sI+xA3rwl/mj/S9e6J4XCf
+ tUUsik6hDG6dHozfk2MV+n5gaBpfsZbC7PrXypF5qHbJE8DXcYkLmL0yrSjzkksZVt4bV2mkvh6
+ xKUu97VP84k3dZiheeHJ1Hqc//d6SL8zQolsXeIGHUtCa0rKrjEa9JoX08TCr351rh3FrV1LwdM
+ tJXfIu99RCsg4ze4vuw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 clxscore=1015 impostorscore=0 spamscore=0 adultscore=0
- malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0 phishscore=0
+ suspectscore=0 spamscore=0 clxscore=1015 malwarescore=0 priorityscore=1501
+ phishscore=0 adultscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280021
 
-Existing FastRPC user space talks to /dev/fastrpc-<dsp> through the ioctl
-interface of the driver in drivers/misc/. Add a separate module that
-serves that interface on top of this driver, so such user space keeps
-working while it moves to the accel UAPI. It is separate so that the
-driver itself does not depend on it, and so it can be left out.
+Running something on the DSP means sending it a message and waiting for
+the reply. Add the bookkeeping for an invocation that has been sent and
+not yet answered, before there is anything to send.
 
-The module binds the auxiliary device the driver creates per DSP domain
-and gives that domain its misc node(s). As in the driver it replaces, a
-channel is secure unless its DT node has qcom,non-secure-domain. ADSP,
-MDSP and SDSP get a single node, secure or not according to the channel.
-CDSP and GDSP support unsigned PD offload, so they always get both a
-secure and a non-secure node, letting untrusted applications use the
-latter on a secure channel. Nothing distinguishes the two nodes yet;
-that is applied to the operations that need it as they are added.
+The DSP identifies an invocation by a context value it echoes back in
+its response, so each invocation gets an entry in a per-device lookup
+table and the entry's index is placed in that value. The index is only 8
+bits wide and is reused as soon as its invocation is freed, so a late or
+duplicate response could otherwise name an ID that now belongs to a
+different invocation and complete it early, with its caller then reading
+a buffer the DSP is still writing. To tell the two apart, each context
+also carries a sequence number that does not repeat in practice, for the
+response handler to check.
 
-Each open file gets a session from the driver, which also pins the DRM
-device for as long as the file stays open.
-
-Only FASTRPC_IOCTL_ALLOC_DMA_BUFF is implemented here: it allocates a
-buffer and returns it as a DMA-BUF fd. FASTRPC_IOCTL_FREE_DMA_BUFF
-returns -ENOTTY, as in the driver this replaces; buffers are released by
-closing the fd. The fd is installed only once nothing else can fail.
+An invocation is removed from the table only when its last reference is
+dropped, never when its caller gives up waiting, so an ID cannot be
+reused while the old invocation can still be found and completed. The
+number of invocations in flight on one device is bounded by the size of
+the ID space, which also bounds what they can allocate.
 
 Signed-off-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 ---
- drivers/accel/qda/Kconfig            |  16 +++
- drivers/accel/qda/Makefile           |   2 +
- drivers/accel/qda/qda_fastrpc_shim.c | 268 +++++++++++++++++++++++++++++++++++
- 3 files changed, 286 insertions(+)
+ drivers/accel/qda/Makefile      |  1 +
+ drivers/accel/qda/qda_drv.c     |  4 +++
+ drivers/accel/qda/qda_drv.h     |  8 +++++
+ drivers/accel/qda/qda_fastrpc.c | 73 +++++++++++++++++++++++++++++++++++++++++
+ drivers/accel/qda/qda_fastrpc.h | 67 +++++++++++++++++++++++++++++++++++++
+ 5 files changed, 153 insertions(+)
 
-diff --git a/drivers/accel/qda/Kconfig b/drivers/accel/qda/Kconfig
-index 513835b5c528..640e690a1e03 100644
---- a/drivers/accel/qda/Kconfig
-+++ b/drivers/accel/qda/Kconfig
-@@ -26,3 +26,19 @@ config DRM_ACCEL_QDA
- 
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called qda.
-+
-+config DRM_ACCEL_QDA_FASTRPC_SHIM
-+	tristate "Qualcomm DSP accelerator legacy FastRPC compatibility shim"
-+	depends on DRM_ACCEL_QDA
-+	default DRM_ACCEL_QDA
-+	help
-+	  Exposes a /dev/fastrpc-<dsp> character device per DSP domain, serving
-+	  the ioctl interface of the FastRPC driver in drivers/misc/ on top of
-+	  the QDA driver, so that existing FastRPC user space keeps working.
-+
-+	  This is a compatibility layer for user space that has not moved to
-+	  the native interface in include/uapi/drm/qda_accel.h; new users
-+	  should use that instead.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called qda_fastrpc_shim.
 diff --git a/drivers/accel/qda/Makefile b/drivers/accel/qda/Makefile
-index a867a888c5f5..0996e4ed5798 100644
+index 0996e4ed5798..aee69cd7d150 100644
 --- a/drivers/accel/qda/Makefile
 +++ b/drivers/accel/qda/Makefile
-@@ -16,3 +16,5 @@ qda-y := \
- 	qda_prime.o \
- 	qda_rpmsg.o \
- 	qda_soc.o
-+
-+obj-$(CONFIG_DRM_ACCEL_QDA_FASTRPC_SHIM) += qda_fastrpc_shim.o
-diff --git a/drivers/accel/qda/qda_fastrpc_shim.c b/drivers/accel/qda/qda_fastrpc_shim.c
+@@ -8,6 +8,7 @@ obj-$(CONFIG_DRM_ACCEL_QDA)	:= qda.o
+ qda-y := \
+ 	qda_cb.o \
+ 	qda_drv.o \
++	qda_fastrpc.o \
+ 	qda_gem.o \
+ 	qda_ioctl.o \
+ 	qda_legacy_ops.o \
+diff --git a/drivers/accel/qda/qda_drv.c b/drivers/accel/qda/qda_drv.c
+index 21113deceaad..6955b98e18b0 100644
+--- a/drivers/accel/qda/qda_drv.c
++++ b/drivers/accel/qda/qda_drv.c
+@@ -100,6 +100,9 @@ struct qda_dev *qda_alloc_device(struct device *dev)
+ 
+ 	INIT_LIST_HEAD(&qdev->cb_devs);
+ 	mutex_init(&qdev->import_lock);
++	xa_init_flags(&qdev->ctx_xa, XA_FLAGS_ALLOC1);
++	qdev->ctx_next = 1;
++	atomic64_set(&qdev->ctx_seq, 0);
+ 
+ 	return qdev;
+ }
+@@ -122,6 +125,7 @@ int qda_init_device(struct qda_dev *qdev, int num_cbs)
+ void qda_deinit_device(struct qda_dev *qdev)
+ {
+ 	qda_memory_manager_exit(qdev->iommu_mgr);
++	xa_destroy(&qdev->ctx_xa);
+ 	mutex_destroy(&qdev->import_lock);
+ }
+ 
+diff --git a/drivers/accel/qda/qda_drv.h b/drivers/accel/qda/qda_drv.h
+index 9dc4679e6814..01f79576c84f 100644
+--- a/drivers/accel/qda/qda_drv.h
++++ b/drivers/accel/qda/qda_drv.h
+@@ -6,12 +6,14 @@
+ #ifndef __QDA_DRV_H__
+ #define __QDA_DRV_H__
+ 
++#include <linux/atomic.h>
+ #include <linux/auxiliary_bus.h>
+ #include <linux/device.h>
+ #include <linux/list.h>
+ #include <linux/mutex.h>
+ #include <linux/rpmsg.h>
+ #include <linux/types.h>
++#include <linux/xarray.h>
+ #include <drm/drm_device.h>
+ #include <drm/drm_drv.h>
+ #include <drm/drm_file.h>
+@@ -97,6 +99,12 @@ struct qda_dev {
+ 	 * calling file to.
+ 	 */
+ 	struct qda_session *importing_session;
++	/** @ctx_xa: Invocations in flight, keyed by context ID */
++	struct xarray ctx_xa;
++	/** @ctx_next: Where the next context ID search starts, under @ctx_xa's lock */
++	u32 ctx_next;
++	/** @ctx_seq: Distinguishes invocations that reuse a context ID */
++	atomic64_t ctx_seq;
+ 	/** @soc_data: Per-SoC DSP integration parameters */
+ 	const struct qda_soc_data *soc_data;
+ 	/**
+diff --git a/drivers/accel/qda/qda_fastrpc.c b/drivers/accel/qda/qda_fastrpc.c
 new file mode 100644
-index 000000000000..61ced41107d8
+index 000000000000..5b1bf6a226fa
 --- /dev/null
-+++ b/drivers/accel/qda/qda_fastrpc_shim.c
-@@ -0,0 +1,268 @@
++++ b/drivers/accel/qda/qda_fastrpc.c
+@@ -0,0 +1,73 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+#include <linux/array_size.h>
-+#include <linux/auxiliary_bus.h>
-+#include <linux/dma-buf.h>
-+#include <linux/err.h>
-+#include <linux/fcntl.h>
-+#include <linux/file.h>
-+#include <linux/fs.h>
-+#include <linux/miscdevice.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
++#include <linux/bitfield.h>
 +#include <linux/slab.h>
-+#include <linux/uaccess.h>
-+#include <drm/drm_drv.h>
-+#include <uapi/misc/fastrpc.h>
 +#include "qda_drv.h"
-+#include "qda_legacy_ops.h"
++#include "qda_fastrpc.h"
 +
-+/* State of one open /dev/fastrpc-* file */
-+struct qda_shim_file {
-+	struct qda_session *session;
-+};
-+
-+/* One misc device node */
-+struct qda_shim_node {
-+	struct qda_shim_dev *sdev;
-+	struct miscdevice miscdev;
-+	char *name;
-+	bool registered;
-+};
-+
-+/*
-+ * One per DSP domain, holding up to two misc nodes. As in
-+ * drivers/misc/fastrpc.c, a channel is secure unless its DT node has
-+ * qcom,non-secure-domain. ADSP, MDSP and SDSP get a single node, secure or
-+ * not according to the channel. CDSP and GDSP, which support unsigned PD
-+ * offload, always get both, so that untrusted applications can still reach
-+ * the non-secure node on a secure channel.
++/**
++ * qda_fastrpc_context_free() - Release an invocation
++ * @ref: Reference counter embedded in the invocation
 + *
-+ * The two nodes behave identically for now; what separates them is applied
-+ * to the operations that need it as those are added.
++ * Runs when the last reference goes. The invocation leaves the lookup table
++ * here and not earlier, so that its ID cannot be handed to a new invocation
++ * while this one can still be found and completed.
 + */
-+struct qda_shim_dev {
-+	struct qda_dev *qdev;
-+	struct qda_shim_node nodes[2];
++void qda_fastrpc_context_free(struct kref *ref)
++{
++	struct qda_fastrpc_invoke_ctx *ctx =
++		container_of(ref, struct qda_fastrpc_invoke_ctx, refcount);
++
++	xa_erase(&ctx->qdev->ctx_xa, FIELD_GET(QDA_FASTRPC_CTXID_MASK, ctx->ctxid));
++	kfree(ctx);
++}
++
++/**
++ * qda_fastrpc_context_alloc() - Allocate an invocation and give it an ID
++ * @qdev: Device the invocation is issued on
++ *
++ * The caller holds the initial reference and drops it with
++ * qda_fastrpc_context_free().
++ *
++ * The invocation becomes findable in the lookup table here, before anything
++ * is sent to the DSP, so teardown can see an invocation that is still being
++ * prepared. Only the caller's reference exists at that point, which is why
++ * @send_ref_held starts clear: nothing but the send path may drop a
++ * reference on the response handler's behalf.
++ *
++ * Return: The new invocation, or ERR_PTR on failure
++ */
++struct qda_fastrpc_invoke_ctx *qda_fastrpc_context_alloc(struct qda_dev *qdev)
++{
++	struct qda_fastrpc_invoke_ctx *ctx;
++	u32 id;
++	int ret;
++
++	ctx = kzalloc_obj(*ctx);
++	if (!ctx)
++		return ERR_PTR(-ENOMEM);
++
++	init_completion(&ctx->work);
++	kref_init(&ctx->refcount);
++	ctx->qdev = qdev;
++	/* Anything but a status the DSP could send, until it answers */
++	ctx->retval = -1;
++
 +	/*
-+	 * Whether the channel itself is secure. Kept here rather than as a
-+	 * local in probe() because the operations that tell the two nodes
-+	 * apart need it per open file, not just while the nodes are created.
++	 * ID 0 is never used, so a zeroed context in a response matches
++	 * nothing. Allocated cyclically, so a busy table does not cost a walk
++	 * of the whole range under the xarray lock.
 +	 */
-+	bool secure_channel;
-+};
-+
-+static const struct file_operations qda_shim_fops;
-+
-+static int qda_shim_open(struct inode *inode, struct file *file)
-+{
-+	struct qda_shim_node *snode = container_of(file->private_data, struct qda_shim_node,
-+						   miscdev);
-+	struct qda_shim_file *sf;
-+
-+	sf = kzalloc_obj(*sf);
-+	if (!sf)
-+		return -ENOMEM;
-+
-+	sf->session = qda_legacy_ops_table.session_create(snode->sdev->qdev);
-+	if (IS_ERR(sf->session)) {
-+		int err = PTR_ERR(sf->session);
-+
-+		kfree(sf);
-+		return err;
++	ret = xa_alloc_cyclic(&qdev->ctx_xa, &id, ctx, XA_LIMIT(1, QDA_FASTRPC_CTXID_MAX),
++			      &qdev->ctx_next, GFP_KERNEL);
++	if (ret < 0) {
++		kfree(ctx);
++		return ERR_PTR(ret);
 +	}
 +
-+	file->private_data = sf;
++	ctx->ctxid = FIELD_PREP(QDA_FASTRPC_CTXID_MASK, id) |
++		     FIELD_PREP(QDA_FASTRPC_CTXID_SEQ_MASK,
++				(u64)atomic64_inc_return(&qdev->ctx_seq));
 +
-+	return 0;
++	return ctx;
 +}
+diff --git a/drivers/accel/qda/qda_fastrpc.h b/drivers/accel/qda/qda_fastrpc.h
+new file mode 100644
+index 000000000000..b6daf5b44149
+--- /dev/null
++++ b/drivers/accel/qda/qda_fastrpc.h
+@@ -0,0 +1,67 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
 +
-+static int qda_shim_release(struct inode *inode, struct file *file)
-+{
-+	struct qda_shim_file *sf = file->private_data;
++#ifndef __QDA_FASTRPC_H__
++#define __QDA_FASTRPC_H__
 +
-+	qda_legacy_ops_table.session_destroy(sf->session);
-+	kfree(sf);
++#include <linux/bits.h>
++#include <linux/completion.h>
++#include <linux/kref.h>
++#include <linux/types.h>
 +
-+	return 0;
-+}
-+
-+static long qda_shim_alloc_dma_buf(struct qda_shim_file *sf, void __user *argp)
-+{
-+	struct fastrpc_alloc_dma_buf args;
-+	struct dma_buf *dmabuf;
-+	int fd;
-+
-+	if (copy_from_user(&args, argp, sizeof(args)))
-+		return -EFAULT;
-+
-+	/* args.flags is not used, as in drivers/misc/fastrpc.c */
-+	dmabuf = qda_legacy_ops_table.alloc_dmabuf(sf->session, args.size);
-+	if (IS_ERR(dmabuf))
-+		return PTR_ERR(dmabuf);
-+
-+	fd = get_unused_fd_flags(O_CLOEXEC);
-+	if (fd < 0) {
-+		dma_buf_put(dmabuf);
-+		return fd;
-+	}
-+
-+	args.fd = fd;
-+	if (copy_to_user(argp, &args, sizeof(args))) {
-+		put_unused_fd(fd);
-+		dma_buf_put(dmabuf);
-+		return -EFAULT;
-+	}
-+
-+	/* Publish the fd only once nothing can fail */
-+	fd_install(fd, dmabuf->file);
-+
-+	return 0;
-+}
-+
-+static long qda_shim_dispatch(struct qda_shim_file *sf, unsigned int cmd, void __user *argp)
-+{
-+	switch (cmd) {
-+	case FASTRPC_IOCTL_ALLOC_DMA_BUFF:
-+		return qda_shim_alloc_dma_buf(sf, argp);
-+	default:
-+		/*
-+		 * Includes FASTRPC_IOCTL_FREE_DMA_BUFF, which the driver this
-+		 * replaces never implemented either: buffers are released by
-+		 * closing their fd.
-+		 */
-+		return -ENOTTY;
-+	}
-+}
++struct qda_dev;
 +
 +/*
-+ * Mirrors drm_ioctl()'s unplug check. Not drm_dev_enter(): holding the SRCU
-+ * read side across a wait for the DSP's reply would stall drm_dev_unplug()
-+ * in qda_rpmsg_remove() for as long as the DSP takes to answer.
++ * Layout of the context the DSP echoes back in its response:
++ *   [63:16] sequence number
++ *   [15:8]  context ID, the key in the device's lookup table
++ *   [7:0]   reserved for the protection domain, set when the message is built
++ *
++ * The context ID is narrow and is reused as soon as its invocation is freed,
++ * so a late or duplicate response could name an ID that now belongs to a
++ * newer invocation. The sequence number, which never repeats in practice,
++ * lets the response handler tell the two apart.
 + */
-+static long qda_shim_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
-+{
-+	struct qda_shim_file *sf = file->private_data;
++#define QDA_FASTRPC_CTXID_MASK		GENMASK_ULL(15, 8)
++#define QDA_FASTRPC_CTXID_SEQ_MASK	GENMASK_ULL(63, 16)
++#define QDA_FASTRPC_CTXID_MAX		(QDA_FASTRPC_CTXID_MASK >> 8)
 +
-+	if (drm_dev_is_unplugged(&sf->session->qda_dev->drm_dev))
-+		return -ENODEV;
-+
-+	return qda_shim_dispatch(sf, cmd, (void __user *)arg);
-+}
-+
-+static const struct file_operations qda_shim_fops = {
-+	.owner = THIS_MODULE,
-+	.open = qda_shim_open,
-+	.release = qda_shim_release,
-+	.unlocked_ioctl = qda_shim_ioctl,
-+	.compat_ioctl = compat_ptr_ioctl,
-+};
-+
-+static int qda_shim_node_register(struct qda_shim_dev *sdev, int i, bool secure)
-+{
-+	struct qda_shim_node *snode = &sdev->nodes[i];
-+	int err;
-+
-+	snode->name = kasprintf(GFP_KERNEL, "fastrpc-%s%s", sdev->qdev->dsp_name,
-+				secure ? "-secure" : "");
-+	if (!snode->name)
-+		return -ENOMEM;
-+
-+	snode->sdev = sdev;
-+	snode->miscdev.minor = MISC_DYNAMIC_MINOR;
-+	snode->miscdev.name = snode->name;
-+	snode->miscdev.fops = &qda_shim_fops;
-+
-+	err = misc_register(&snode->miscdev);
-+	if (err) {
-+		kfree(snode->name);
-+		snode->name = NULL;
-+		return err;
-+	}
-+
-+	snode->registered = true;
-+
-+	return 0;
-+}
-+
-+/*
-+ * misc_deregister() takes misc_mtx, which misc_open() holds across the
-+ * lookup and our ->open(). So once it returns no open can still be using
-+ * the node. Files that are already open hold neither the node nor @sdev,
-+ * only their session.
++/**
++ * struct qda_fastrpc_invoke_ctx - One invocation in flight
 + */
-+static void qda_shim_nodes_unregister(struct qda_shim_dev *sdev)
-+{
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(sdev->nodes); i++) {
-+		if (sdev->nodes[i].registered)
-+			misc_deregister(&sdev->nodes[i].miscdev);
-+		kfree(sdev->nodes[i].name);
-+	}
-+}
-+
-+static int qda_shim_probe(struct auxiliary_device *auxdev,
-+			  const struct auxiliary_device_id *id)
-+{
-+	struct qda_dev *qdev = dev_get_platdata(&auxdev->dev);
-+	struct qda_shim_dev *sdev;
-+	int err;
-+
-+	sdev = devm_kzalloc(&auxdev->dev, sizeof(*sdev), GFP_KERNEL);
-+	if (!sdev)
-+		return -ENOMEM;
-+
-+	sdev->qdev = qdev;
-+	sdev->secure_channel = !of_property_read_bool(qdev->dev->of_node,
-+						      "qcom,non-secure-domain");
-+
-+	switch (qdev->domain) {
-+	case QDA_DOMAIN_CDSP:
-+	case QDA_DOMAIN_GDSP:
-+		/* Both nodes, so signed and unsigned PDs are both reachable */
-+		err = qda_shim_node_register(sdev, 0, true);
-+		if (!err)
-+			err = qda_shim_node_register(sdev, 1, false);
-+		break;
-+	default:
-+		err = qda_shim_node_register(sdev, 0, sdev->secure_channel);
-+		break;
-+	}
-+
-+	if (err) {
-+		dev_err(&auxdev->dev, "Failed to create %s node(s): %d\n",
-+			qdev->dsp_name, err);
-+		qda_shim_nodes_unregister(sdev);
-+		return err;
-+	}
-+
-+	auxiliary_set_drvdata(auxdev, sdev);
-+
-+	return 0;
-+}
-+
-+static void qda_shim_remove(struct auxiliary_device *auxdev)
-+{
-+	qda_shim_nodes_unregister(auxiliary_get_drvdata(auxdev));
-+}
-+
-+static const struct auxiliary_device_id qda_shim_id_table[] = {
-+	{ .name = QDA_DRIVER_NAME "." QDA_LEGACY_AUXDEV_NAME },
-+	{},
-+};
-+MODULE_DEVICE_TABLE(auxiliary, qda_shim_id_table);
-+
-+static struct auxiliary_driver qda_shim_driver = {
-+	.name = "fastrpc_shim",
-+	.id_table = qda_shim_id_table,
-+	.probe = qda_shim_probe,
-+	.remove = qda_shim_remove,
++struct qda_fastrpc_invoke_ctx {
++	/** @qdev: Device the invocation was issued on */
++	struct qda_dev *qdev;
++	/** @ctxid: Wire context with the protection domain bits clear */
++	u64 ctxid;
++	/** @retval: Status the DSP reported, or an error if it never answered */
++	int retval;
++	/** @work: Completed once the DSP has answered */
++	struct completion work;
++	/**
++	 * @refcount: Keeps the invocation alive for everyone who may still
++	 * touch it: the caller and, once a message is sent, the response
++	 * handler.
++	 */
++	struct kref refcount;
++	/**
++	 * @send_ref_held: Whether the reference taken on behalf of the
++	 * response handler is still outstanding.
++	 *
++	 * The caller's reference is taken here, before any message is sent,
++	 * while the response handler's is taken only once the message goes
++	 * out. Both the response handler and the teardown path that fails
++	 * outstanding invocations have to drop that second reference, and
++	 * exactly one of them may do so. Each test-and-clears this flag under
++	 * the xarray lock, so whichever gets there first owns the drop and
++	 * the other leaves it alone.
++	 */
++	bool send_ref_held;
 +};
 +
-+module_auxiliary_driver(qda_shim_driver);
++struct qda_fastrpc_invoke_ctx *qda_fastrpc_context_alloc(struct qda_dev *qdev);
++void qda_fastrpc_context_free(struct kref *ref);
 +
-+MODULE_IMPORT_NS("DMA_BUF");
-+MODULE_AUTHOR("Qualcomm AI Infra Team");
-+MODULE_DESCRIPTION("Qualcomm DSP accelerator legacy FastRPC compatibility shim");
-+MODULE_LICENSE("GPL");
++#endif /* __QDA_FASTRPC_H__ */
 
 -- 
 2.34.1
