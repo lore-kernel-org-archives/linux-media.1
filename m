@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798472437;
-	b=Xj9yLIUECFhue3SNDlT73gvP/jAvcq9vlJo3+YVI7cGadbX5YmBqGQjnK5nmO+5MMJRI
-	 CEUF1lzib0JHmYwjZDYjL2r5s5HUVEFpE367wltnviFTRu4ZAQgfm5+5jCfyc/SkCLyuK
-	 DwU28O0NAlqlgzQAXIc8jrD0f6pHqp+v+T2BMi656XAXPkWsAV3w8fOgPb4TYsa0S0PdH
-	 9keQodxCgCHO5ol29koD5cuIZTMi3uEcsNsvG9LIaAqyccDwlfp6QQRJ1K/Pxs21z/R35
-	 WUx6np5X2aOLQyWlUxZxOokTm5tjJWToUUAELAoGKFKTVPrR11nrKrmrpdRaRjKcfhA==
+	t=1798475024;
+	b=2PEomhrkX+JgFmLA1lHjJUSHkLnZsGBXudme464vQrBT0Gdlb6krmunnuVXwjKxjunMG
+	 0NdEhS71BAR+sRM/ieA2kz14omKK17882Fy5jJ6ptNOgQMEur1t1pjuTmYI0NL7oTUWJ/
+	 TbdSqGtXuTdqYuIEZITCF0rduOUbr/3AxcavxcltKc+uA0BGEr8D50H4BhndETI7wanUC
+	 vRayC9MX+W5hvHxq+y1EPVQSjPDS3iToO+nAcED6L2JlKxEr2fB1izn+v4ZzVG9aSYJok
+	 0PmZzMVvBsOavRl4Thw0EaU123+H9dDbWC5v0zvp8iWWH9oKmpfcf8XwXbRcbexyhbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798472437;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zVjn1DnE148et7nCDX2SeeOfZN4zUnFjOIDTT7fBz2Q=;
-	b=nMTDQLfhitKQ+Kyq3pqra71VUV+nuaYkULAR05auQGfH6JPt9vxWHKrMnhSyoHeYJfFX
-	 JBleY09g6wtKTpvjEnksBQMPpMNerKJIme9seYOD4xvDvk9XtV+Bm1rbRnmdjEOupV5Rh
-	 Emo9uxkM1nhWDK1+EIYU1zYVwGX3bs2bp8ji9U7LTUhzK6YvrsopySdwprB2X+Rl/4BaZ
-	 zlnDHLEU4O1kNuqNZ275u6HU35VYbTBOpDOmRDzMVMx75uOoXtSpKCvy7ZpBG2eMu9bmH
-	 tdk3lS15mZtFLppGBd1BXk9/FZKrGEG6HGfSjCZgBVuhWqtAyq1Uw4oNKrVnPPMrodA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475024;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=cYlyP5xiSPp1KHiTjJQF65+KQagJQRmpw98bSBBzBUQ=;
+	b=oELehzQILbG+c9+TAS028QPy22bCsPmx1chhclsEhicf1j7DyJ9KY2EgthoIQBkfS7Nw
+	 J3q8VZaozmBCq4lW/dlNEALut09S/HncjY02H2TASPN9kkg+sddIQnqbWLDW0/cTB7+ei
+	 AXzojgNWcHDQ9cLcgCgTFtpwFaLziL5qLnbygCFgL6T2VbA5GpDgCEQjBZHQxTOVomgDe
+	 knb1A/Y0XFr9ukr9nB2IKZ7y2i6zt7I2k6GhMzCfEw7GpgK1/D6fYVHHRqpglKNe+SWAq
+	 XivpomMRDKj7phkYmUmkYYAa5LvOSV1VKNe24ZQR6zJ/DaRnAb+E/GlfTFzkHYtOwmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQOhI2kT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iS8UbkJO;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 839B5606A682;
-	Mon, 28 Dec 2026 15:40:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E818606A31F;
+	Mon, 28 Dec 2026 16:23:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E818606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQOhI2kT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC9361F000D9;
-	Mon, 28 Dec 2026 15:40:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798472437;
-	bh=zVjn1DnE148et7nCDX2SeeOfZN4zUnFjOIDTT7fBz2Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cQOhI2kTyx7x3mKsneLe78lvVNvS0tFzQ8HSUIEbKg/WOxjoc6mqNP5428Um6wZmf
-	 yMdRPRf9P62coE8rWVPYrbC3qnUnLtzoxrj5JpjYhuFZ0xjO67MTxxXrKx63bvUl+S
-	 1k6aSWSqTZ78xwdIq1GCaLs2Xz0nLSa19rUiWIvLJJSWzvjq20zEgT6K5orFnXHEMb
-	 o9afCA9KarBmKhylAc34142x9kP4A1gwP+IkgI8IU+Mrn2QXx4pUNtx4Lgf2M2plGP
-	 6UiZvwIup54VxDe69CfY5fPKWwx/Lv1f7XTmR+H9WOv6dGr0GZtXYZDVbUYL4PgqSV
-	 M9IITqy0Js6hg==
-Date: Mon, 28 Dec 2026 09:40:35 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Nizat Mikayilli <nacht@dxdmail.cc>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH 1/2] dt-bindings: media: i2c: Add SK Hynix Hi-1337
-Message-ID: <179847243465.409837.13143018946278896333.robh@kernel.org>
-References: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
- <20261226-hi1337-v1-1-0304832682ab@dxdmail.cc>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iS8UbkJO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=cYlyP5xiSPp1KHiTjJQF65+KQagJQRmpw98bSBBzBUQ=;
+	b=iS8UbkJOC3B/TueW3M6+WR9LsfgukDD7Fsaf0/5ITmpZuKDZMjjfCdckebGk5S
+	LqPPaKvDwk+mezoqNnOQAMX5YLQMZHGDSD3vdxYj6wjINL5hlIbJAkSOu/tBjV0H
+	4MkHJcV3pdYDyk83CQTmzSPMPPoo3pduvQlPILEbMKXf4=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3V2X3jDJr7DV0RQ--.25976S2;
+	Tue, 29 Dec 2026 00:23:19 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: vikash.garodia@oss.qualcomm.com
+Cc: dikshita.agarwal@oss.qualcomm.com,
+	abhinav.kumar@linux.dev,
+	bod@kernel.org,
+	mchehab@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 0/1] media: iris fixes for SM8250
+Date: Tue, 29 Dec 2026 00:23:18 +0800
+Message-ID: <river-v2-08-media-cover-20261228@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -62,28 +66,25 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261226-hi1337-v1-1-0304832682ab@dxdmail.cc>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3V2X3jDJr7DV0RQ--.25976S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUcasjUUUUU
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BjIzGsyjPiQaQAA3k
 
+This is v2 of the River-authored series. v1 was missing
+Signed-off-by and had checkpatch issues; v2 adds the
+Signed-off-by, commit descriptions and checkpatch style fixes.
+checkpatch --strict reports no errors, warnings or checks.
+Please disregard v1.
 
-On Sat, 26 Dec 2026 11:39:20 +0100, Nizat Mikayilli wrote:
-> Add the binding for the SK Hynix Hi-1337, a 13 MP image sensor with a
-> 4-lane MIPI CSI-2 output.
-> 
-> It is not compatible with the Hi-846, the registers are different. The
-> Hi-846 also has a shutdown pin and a two-lane mode. Neither is known for
-> the Hi-1337, so it gets its own file.
-> 
-> The Hi-1336 has the same control registers, but another chip ID and other
-> register values, so it is not compatible either.
-> 
-> Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
-> ---
->  .../bindings/media/i2c/hynix,hi1337.yaml           | 100 +++++++++++++++++++++
->  MAINTAINERS                                        |   5 ++
->  2 files changed, 105 insertions(+)
-> 
+This is a corrected series containing only patches authored by River Zhou.
+The earlier mixed-author series was withdrawn.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+media: iris fixes for SM8250
+
+Testing was done on Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
+with Linux 7.3.11 and the corresponding board support.
+---
 
