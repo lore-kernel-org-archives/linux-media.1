@@ -1,49 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798450485;
-	b=iIZ8UJmdZ7Qu8d6ymOxNkEuRda+EsqH8L2wENRQ4y6p/DFw5yZ/+2PMBR9EaDM3qTIIL
-	 0y9UMNr0L1VoAJ9CUllgNPJqj4TdrOtTH2IOtnqNuay78yE5eOf9TmlZcZjWv4o/y5ir8
-	 XMBfdVMej/F5YYz/MuK8pEVxxvd8JYp1aVVEh8InhePeJQeKuuOn6JMdf3HLfN949ynvo
-	 oYwr+zOtlwyO65WKbidHEJWywxdes3xnR6TgVErVBz4tuG+5plkJ2ciG2YYKnSb34tyEu
-	 NbySqhvmdNr4U+O45E7YXbP8ROj1bWuGaG5+UD6QMC80PPj6E+KRKAUNg+M6+Fe4G1g==
+	t=1798450912;
+	b=Ej8P6HemcAfqiHQYreSZ555js+/lGCLnaXKngTPYJ9KtlHiJqHFlZPTqwreWYzP4zo92
+	 Kiu06eI46+73bryyXRw+XrAK+alFiwDWzyyhf4vxkEBtExv1SaKHzYX4CVZS+14mKx3AX
+	 Ro0dK32u5QPoTo0YZnR2fdiYGxThkTT4iCi+BY6OiZMYRxDXBWynpuiI2tY7gnqAffnzB
+	 AWa4ph2C0HAzU1+6BCC6F4J6qyPIgkNvGjNwiNLHRBmPL1y85BFR+Ff0L/UqymPGrXsEw
+	 4j2brYxDRpuZlK/qxyDnSe1upiNPq3mbPIH+Ga1GmD4Wd/y/En4Rj/wdstFCMWIcP7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798450485;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=1cFPrJdf7bSN687nOcuziCLSXGVIcUQaylA3DGX6Awo=;
-	b=AUJJQKofdt/r87H+n4j+bSzG5VsvGy5cVnHcPXYYO5uol2lEPXtaOSkYvCfveVQOAhm5
-	 7QczL2zhhb5V2xEo9bfcbfJZo55HaJpQkNobHSXidjQjZ9uSEtgvB21AyTpAZ09Ss22XV
-	 nBfqGF+aCYBqn+95LD/V+2RQiySHs9icUcSsQ/+BQXw/I8Vnfa2WOHlYVaigz/bFNYH3P
-	 Q/FDGO80PgxzCoeozwPvV/A2tMLyf59qFOJaU8+oKsZYxhaik73VHCxJkdWi/lfWtmr9u
-	 ix3Iearfun2TAdkeaDu30+wC9xr4CMtb991nC3yPPKLNuoR3Dmc3e5++2++haSL71Fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798450912;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=B6+/oeAeq5T7JDArSuegWnQgWdoVdbQpdbhcVq2T/MI=;
+	b=K5OMf4yH6uF3aE1+1OM7GHydmKhQqbgfGot+tupdWK9/Ib8mcXXB0UGjDVS8qtlCPWeJ
+	 Ex5mSnuw3EqstBu/64/mg5f/QdGOsUSeN4AsNju2Kk1HH7nUUIY/VlHgRAqTONLapXhPk
+	 vzmmA9wnbyQW26Y9z6ZLV5vjWqLWB6rizchhpDNIgEp0nYDYZAjVkmthCV3KimplOuej9
+	 9FPo1kjQ8UKAsAUgt2FpdDyfz2+GfUn8qqlka4L9jsADq5XwzNv4K0cucrtw8X9hoB598
+	 nddsyQV7/QM5F+XMvmlm7nIxDtVJuTSi9G6SyBxm2vDQVS/NzBzmnkAagQLjPi5W6qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUyQiaYT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D2h4LDH5;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 03D3C606A31F;
-	Mon, 28 Dec 2026 09:34:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E4F606A31F
+	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 09:41:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04E4F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUyQiaYT
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3FC7A1F000DA;
-	Mon, 28 Dec 2026 09:34:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798450484;
-	bh=1cFPrJdf7bSN687nOcuziCLSXGVIcUQaylA3DGX6Awo=;
-	h=From:To:Cc:Subject:Date;
-	b=jUyQiaYT9LLMhGkvULVvhrrCPMwwpFA6rjQykIfUAuC6ArjyP4Y6itK85V+KKdZgR
-	 oPx5fAKt+Z+mLsjYvfDfwXYDdo9WoaWmgA8eZoSI/IAiw2rBwfjYVz8mV9v5Z4bQNY
-	 zpfKld/FsTiSklGz2CpzivX/1X8FqAz2JNnhKMAkt79H4sdMylCG2j58Ne3kehyTu1
-	 e0OSHkWTSKraRlWdMRQ7COfgSdX7NlqcRjluTxSE4SVj1g5dIWbzgYG3/uPrhZTHDT
-	 ziys3NoJrBRC16Iy4y+p+SNTwsFSW95tgZOf6oGM5fZWsgaFxlkntMi9EoaB1RMv65
-	 U0GVrA8sLFKbQ==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-bugs@googlegroups.com, Krystian Kaniewski <krystianmkaniewski@gmail.com>, <linux-media@vger.kernel.org>, "Mauro Carvalho Chehab" <mchehab@kernel.org>, "Andreas Oberritter" <obi@linuxtv.org>
-Cc: hverkuil@kernel.org, nogikh@google.com, rwarwatkar@gmail.com, syzbot@lists.linux.dev
-Subject: [PATCH] media: dvb-core: fix dangling feed->ts pointer on start failure
-Message-ID: <ea90da6c-3b2d-41fe-b5f5-4716c4cec9c1@mail.kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D2h4LDH5
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so41929605e9.3
+        for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 01:41:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798450910; x=1799055710; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=B6+/oeAeq5T7JDArSuegWnQgWdoVdbQpdbhcVq2T/MI=;
+        b=D2h4LDH571yjRevDPqz1NubfnW+Cwo3OS4fpQyfcb5h2PDJ0QoHObKLoGPm0QWcYB6
+         4a55W4F+T9x+BdBPX3V1FLxTdhXtx1igPljEvgR+eavTJ76ltwBT6Si2quEKMwuzZ71n
+         jToPhjxTMNQS9PSFeCYyrGpnyFov5eF2M1w2LsJZ6VlM4ZvHTQp2bsCLiL2KpJ86Ta5y
+         TymzrDwf4t7GL1LPP2Jcdnlwh48P/V1udNqGBRl/a2RsQk1jmnjfYCbCC0G/whnVQF5S
+         avUSampOXwHTc9wqiKWKdE7jf+J/mR325HSMWYKCLI23Y4MgmV0ufGH9fGhle7PLTDgv
+         1puA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798450910; x=1799055710;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=B6+/oeAeq5T7JDArSuegWnQgWdoVdbQpdbhcVq2T/MI=;
+        b=J8v65HZJ4cmY08zhc5AJPhfHQYurQqBkhhFgqkX+VG1RIL8Z7bNqIDMQjD4AtdhR9s
+         S6K6uDjyhUG8o0P0Yd0EGS0lcTei42GnBqPmOlVRd0gYU3KajTRxsBvHtjD4C/8gO76+
+         L8X62eMexkeA2Pjfw30kK+OfKtREmadP3FH/KI625aIQDm+6BGfXkRQBA4kowud9vh0m
+         lJoaKfw+VNmlHtPe415w8WXG3aHAVenH7qbc6VhUI9U39XS5IjrLOcUMqpjnY2lc2Mdj
+         7Yo8f5nUO4iBpnfIL8IZr6vBYgwmv6KUD42/0cxEyRaQwZ2cy+T+nwKkBoL8FiOU/K+u
+         L0TQ==
+X-Forwarded-Encrypted: i=1; AL+hErGmDjhSr8vtV4rWqQ5GhtNIFBVahMC4XhmuOYSoZgbWh4vny0vuRNcsP+khKNOjRsjhV90n5KfBGcHnMQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnqepfuX844TYk28yKn7xAL9rfOB4uD/QqYEF292LgflBtDHjQ
+	/AGoc71gSrgMe7nIsCACsiKZTPBw516e+y7TwiIod4OjrxZUqDbLjYZ5
+X-Gm-Gg: AZFdTZd/8tbd5MMtDSikwwl5XbSckbNmjB2+sHwOhRYmOLt0o8Ldqzu7XbA1WyoRZgs
+	8JdQ/rj743BypzO590Xs6Su4z2tdibUSJdbgI0nw7xIwZiRsxsy4x2roeMKoMjXgeWRwFfUfcje
+	fveARSE2qNgPuGpWO2aWmbRrfYcsO7WDHMGmSdS9h8RbusAtiEVzqVwzxoJ9Yv3IaHF8szEb1ij
+	flH37Nu1eDXBY/o24ONIZSkqiy+t138fAgwr6C5eQr1YtI0DIJsNe2aQ9Tcs8whjdc4aZF6bGbf
+	acLO+aBIsk6FEd/UseRozOZ0parl1IbnD6viyrVS20pyhiKaMikGDf/2gz6Yiqy2/uEQOBQh5b+
+	EoLhlphvBhxORtM4HeXxlpGM1VByh/fro/5ajSEUonECNgZ0AA3nggGuvih02cXAqPTFAKU2UXI
+	IAfkfnV3BTYeoX5omyUh473O85nR+zaiVuGK4eZO3Nyc+12mYj7eeh5ChsAf7ahLHd7kll2KE+e
+	/ABjCRQ+EffIXK5835YWEBNZf3I7Qhst/rpBl2oGDYcXobkidhSCqVTAGuLNTVkNxOe8K6lSPur
+	9Np4OmyOVUs9Fo4njf1O7/FM2rVWYyEiG5l+mDbZUNz8btXsG+DU75YpwxdeVPd17yOClofj1ni
+	4D+L8SsVcFKE4scawTnqsVLLSF+NtdEiY6Fe+u8c=
+X-Received: by 2002:a05:600c:638f:b0:4bd:cbc9:5205 with SMTP id 5b1f17b1804b1-4bdcf8bea62mr295280775e9.32.1798450910058;
+        Mon, 28 Dec 2026 01:41:50 -0800 (PST)
+Received: from laptop.internal (p5b38bd4f.dip0.t-ipconnect.de. [91.56.189.79])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efc12e8f12sm51680569f8f.37.2026.12.28.01.41.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 01:41:49 -0800 (PST)
+From: Fabian Lippold <fabianlippold1184@gmail.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: i2c: Add OmniVision OV08A10 camera sensor driver
+Date: Mon, 28 Dec 2026 10:41:42 +0100
+Message-ID: <20261228094147.157014-1-fabianlippold1184@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <azIsJcWXmPEXmjfS@monoceros>
+References: <20261224071222.29042-1-fabianlippold1184@gmail.com> <azIsJcWXmPEXmjfS@monoceros>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -55,91 +103,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Mon, 28 Dec 2026 09:34:44 +0000 (UTC)
 
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+On Mon, Dec 28, 2026 at 10:32:47AM +0100, Uwe Kleine-König wrote:
+> On Thu, Dec 24, 2026 at 08:12:17AM +0100, Fabian Lippold wrote:
+> > +#include <linux/i2c.h>
+> > +#include <linux/mod_devicetable.h>
+>
+> Please don't include <linux/mod_devicetable.h>. You're only using
+> acpi_device_id from it and that is already provided by <linux/i2c.h>
+> with introducing less build dependencies.
 
-In dvb_dmxdev_start_feed(), allocate_ts_feed() writes the allocated TS feed
-directly into feed->ts before tsfeed->set() and tsfeed->start_filtering()
-are called. tsfeed->set() can fail not only for a PID above DMX_MAX_PID,
-but also for a valid PID when another feed already holds the decoder slot
-of the requested PES type. When set() or start_filtering() fails,
-release_ts_feed() marks the demux feed slot as DMX_STATE_FREE without
-clearing feed->ts, and dvb_dmxdev_filter_stop() returns immediately because
-filter->state is still DMXDEV_STATE_SET.
+Thanks, I will drop it in v2.
 
-As a result, a failed PES filter start leaves a dangling feed->ts pointer
-on the filter. The released feed slot is handed out again, for example as
-the section feed of another open file. A subsequent DMX_REMOVE_PID ioctl on
-the first filter sees filter->state >= DMXDEV_STATE_SET and feed->ts !=
-NULL, so dvb_dmxdev_remove_pid() stops and releases that active section
-feed. Closing the files later then runs into an empty filter list and
-triggers a NULL-pointer dereference (stack segment fault under KASAN) in
-dmx_section_feed_release_filter().
+> (Orthogonal to that, is it right to not use i2c_device_id in an i2c
+> driver?)
 
-Stage the allocated TS feed in a local tsfeed variable in
-dvb_dmxdev_start_feed() and assign feed->ts only after allocate_ts_feed(),
-set(), and start_filtering() all succeed. Also update
-dvb_dmxdev_remove_pid() to delete and free the matching feed entry even
-when feed->ts is NULL, so DMX_REMOVE_PID now also removes a PID of a filter
-that is set up but not running.
+I left it out on purpose: the sensor is only enumerated through ACPI
+(OVTI08A1), and the driver needs the clock, the reset GPIO and the
+CSI-2 endpoint from the firmware description, so it could not work
+when instantiated by name. The other ACPI-only sensor drivers (ov2740,
+ov13b10, hi556, ...) do the same. If you prefer to have one I can add
+it.
 
-Fixes: 1cb662a31449 ("V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID")
-Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+0529a977539b72cc00f1@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0529a977539b72cc00f1
-Link: https://syzkaller.appspot.com/ai_job?id=0d36254c-ea4d-454f-a4e3-0721940bb14e
-Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-
----
-diff --git a/drivers/media/dvb-core/dmxdev.c b/drivers/media/dvb-core/dmxdev.c
-index 6a825d9ba..768afc615 100644
---- a/drivers/media/dvb-core/dmxdev.c
-+++ b/drivers/media/dvb-core/dmxdev.c
-@@ -641,12 +641,11 @@ static int dvb_dmxdev_start_feed(struct dmxdev *dmxdev,
- 	else if (otype == DMX_OUT_TAP)
- 		ts_type |= TS_PACKET | TS_DEMUX | TS_PAYLOAD_ONLY;
- 
--	ret = dmxdev->demux->allocate_ts_feed(dmxdev->demux, &feed->ts,
-+	ret = dmxdev->demux->allocate_ts_feed(dmxdev->demux, &tsfeed,
- 					      dvb_dmxdev_ts_callback);
- 	if (ret < 0)
- 		return ret;
- 
--	tsfeed = feed->ts;
- 	tsfeed->priv = filter;
- 
- 	ret = tsfeed->set(tsfeed, feed->pid, ts_type, ts_pes, timeout);
-@@ -661,6 +660,7 @@ static int dvb_dmxdev_start_feed(struct dmxdev *dmxdev,
- 		return ret;
- 	}
- 
-+	feed->ts = tsfeed;
- 	return 0;
- }
- 
-@@ -924,10 +924,12 @@ static int dvb_dmxdev_remove_pid(struct dmxdev *dmxdev,
- 		return -EINVAL;
- 
- 	list_for_each_entry_safe(feed, tmp, &filter->feed.ts, next) {
--		if ((feed->pid == pid) && (feed->ts != NULL)) {
--			feed->ts->stop_filtering(feed->ts);
--			filter->dev->demux->release_ts_feed(filter->dev->demux,
--							    feed->ts);
-+		if (feed->pid == pid) {
-+			if (feed->ts) {
-+				feed->ts->stop_filtering(feed->ts);
-+				filter->dev->demux->release_ts_feed(filter->dev->demux,
-+								    feed->ts);
-+			}
- 			list_del(&feed->next);
- 			kfree(feed);
- 		}
-
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-The person who has signed off on the patch is responsible for
-addressing comments.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Regards,
+Fabian
