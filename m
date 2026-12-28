@@ -1,78 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.210.94.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798437245;
-	b=F4hnQU7tf5sDcQbr7H+fF44pzbS1FdyWu+nzV94PTQOHr/FN5vojE6LwQjVmrvZzfbVQ
-	 N/HteDI8UDmAy8iAIy9sRHcnhZAOcnvcZyH0vzMSlEXTnSs0KutKCEo43fKgPlYmBl0Gg
-	 JWAKhQ0v4cjx8NUgq41GESJIu+DbtYsfILqdB+R6RvS0LLJIbVI4qMRcgltSggfMIrGt1
-	 oPkxSinBgFNhDuH4DaemSpEO1NKRd425x5rpgkzpR2/G87fZFma7UoFRPJfkYayeOEeCC
-	 DjSA2zBhvrl7TanX3WFDhFJe/8PWpAR6D7xUBe2//9DrJ5EbBbYckopQN2PtazrDXhQ==
+	t=1798441916;
+	b=wG7UnKNFtH8wYWgtbGFsEAmtybfIddOMywZpdnthp32UULzOL5ppZobxmEXLjGwk0rOw
+	 mntkEkKVoCTcIEqaz5fe5LI+v7EE+kgpKx+6hAnNmUkaDZwhvrMfjAiKkEzoF1876r/W+
+	 iecxIJo1wUOMYbOiGaqo3ZL19G5URBm8zt9DhBjgmsJvBb3+edKY2GPd8owT1MIKAsEhn
+	 VwmUtzP1G+qVkqXmqkkLXspg/XbKZfLqOO3NnWPRBCc95pIwELDSR3FuN1RM7zQYq/nQ6
+	 VXB7eBXQh5YnU90Lv6seg5qY9PTp2mRkJxESSHOPU11AyfiWNijG5tW42gLXsWvqkCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798437245;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=etg/sj0YgAWCXgbS3ToFIuMsAFD6ZqjVd7IjaurghKU=;
-	b=GootBRLUi68FNToV2UfyVWnA5ks5GwYYqOZYIzpdbkee6oUGy0S6si5syc3BWG65eAbj
-	 bAclH3jf/L14rAIz98rK7vqouixtBxABuuZ40Bk5bKzavletKYRDjMYcFuTdHFG8wn/JV
-	 yJfXFE0TRYtm6ZZZj4WLj9iviSRr0MFjYnl+3mw0EkVw7JDEft8K3XEVXLc9kFNzHDMTt
-	 HTydJyDpcx5tNF4kWiPaC2k+veTEeUSgIxAz9RlnsDPCdQRt2LLM9uXCTpkAWywdOpGx4
-	 UQawq0NYdGGwhWdaDp85xWvCGexpGBDJoRLcfHjgKSmjE7OiKCdoWqQiyNwyUrtf95g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798441916;
+	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:x-ovh-tracer-id:
+	 X-VR-SPAMSTATE:X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=pmkzIM/Uso8wTIJGm/NBPYDWaVwjmyHUU6JhOONEaYo=;
+	b=GeUtzRUOSHvblrbh5cxOnx7B14ppA4kQr4wiymkWntHBmZqyng95lMbYRhaQ8cjCXIFS
+	 dSd+MKDEZ1xmjJr8cRzhfT/qlFEVeBDR8qvtO+J24MiDFif0oW/jV+a1J8awB2jYC0pvJ
+	 ZcPiK5w1JmlTV/PDBgrdeHvWwAw37Z8mUKmeo2n8C8arbYRZJrF50Ehde6mgQyI6g1p7+
+	 nTnZca17j4j0kGsW+J5MWv+bD9jygO4LG2Z/Nx/NNvBfcjnd/HHOdW9wYrmyEgZevpJJS
+	 3kebc/StCaUL8nz/VVT0MvVennoRVNVYRvYMY4Z9V910MpWO1qxb9+eUqU4zI/rjReQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pzseL8Aj;
-	arc=none smtp.remote-ip=203.205.221.221
-Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=rapaille.org;
+	spf=pass smtp.mailfrom=rapaille.org;
+	dkim=pass header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=EnY8XdSa;
+	arc=none smtp.remote-ip=51.210.94.140
+Received: from smtpout1.mo534.mail-out.ovh.net (smtpout1.mo534.mail-out.ovh.net [51.210.94.140])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 912C2606A682
-	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 05:54:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 912C2606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B8A8606A31F
+	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 07:11:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B8A8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rapaille.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rapaille.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pzseL8Aj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798437235; bh=etg/sj0YgAWCXgbS3ToFIuMsAFD6ZqjVd7IjaurghKU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pzseL8AjPr4DV/5+P7TqTcP5uNj9lEIHJNJbm6Ttoe5P40kJ/qncwkAf60ePIZATn
-	 J0DQn8dfQ+svirpTbLG8U9Hu3G0WH0fTiDV07NgJz65ZOcz8Wi924sC2vy5G9s+IVf
-	 Nh3a1d9TWm/Ek12udm4jPB6zkcAfAFgZ7e9AYdiM=
-Received: from [127.0.1.1] ([157.119.172.167])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id D751D873; Mon, 28 Dec 2026 13:53:53 +0800
-X-QQ-mid: xmsmtpt1798437233tlmsd09i2
-Message-ID: <tencent_960703EBE3299939F27521A6AFD036E5EC05@qq.com>
-X-QQ-XMAILINFO: NGZp1yYNf7Y+KR6GquPbW3i9zpLa5Ph6cZqCNC+sM6Yft3ihn+owpy5J5A8r6V
-	 ibfm+szCbIIvKRnypsX6wgDPRr2c5UubFXXd70TqpZ11mZ6OCaMkaFhJBP4iL6pAscznvZxHbWar
-	 M9FA/8qdExdvtuJwiii7xcH3pCaefrgvmpAHxogeYFq6yUfw2gu2AxR7PhKLg7JeA/hjMBjvK+n/
-	 4dnpJuVbTEDvagobwQ56DNEBR4Xzz8hNV/I/pYRAzBKumRUoghGMm0E9GdIJecfLToS5WKrmcFdB
-	 Waqb7tKQk8ypDtlGcyTaYE74f+DewvUlNOzc61ixaW0qv0txBjgS0DTJU7PAo9tzE2iy5T0k4e3h
-	 OaGxeXYBM6x/IZx1XKWA3Zp+oH/Guvhm1nTF8VeGYxkATyVG2BHfJ0vcgFBr7vHzZE4880NA8bbZ
-	 lK97C6f9yY7A86deA7ZhDVwarCFYHbJzcLXBp67QmGN56yKXBeTzbLzgDFCgpyIG/cm8+TyMuJoB
-	 1Qj1un8I7pftQlQM1SQBngMT6BrygtjapisD3mUDlaWBUfN+ieCBrmrm3NUBZUyYwZUNSENolTEU
-	 FVi2X4Zh0ucaomXfEkZZF7uJXI8UM7V36ijH3WhBzx9cpaG3qGee1FoVcvVMG89TjdUPTfIz+1NK
-	 8JkE8xS6L/0OwALh12AaC1WFAyaxrAvSS18NvaXcGqLaoCeXn6ZK2x6KdEVMVhg/FCAWTTg+o77z
-	 obf8Uj6Q7pAdQ6pYp5iLKevE3B7ZDkRWR7P5Dvmqj8ATQBRFgF6e8pEN5yuErxiIBi5x0qSrA+Ao
-	 Wk28EQAqtaN/eFDctWti119C0kOXSSvV3ip8fOkbv5QszDnh4YxktcwoyUy669ch3hUSXYhIIzRk
-	 BUMzHMAVL9Zp6Ungfd9XtJ6KbY4V2AKoMmQ2V4WeTWKGxqJor5AbJXoltml/iOJUsm1KEi+Br9gS
-	 4vSVMKb/sofQUsjk6RRshiMuGH3LCA/XQ1DCuGTjIQ2D36UGCIKzUNrGooIPYpr+ImfzoAVBH//E
-	 DcX6lPPJVM6rrPsdD3ycP5Dv+knxwMXLapW/nAdv4RgmIzvykEHIGo2KdZfgPtu0ndD1MJLFENEH
-	 H++Mzh
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-From: Xianzhao Yang <xzyangplus@qq.com>
-To: Hans Verkuil <hverkuil@kernel.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>,
- linux-media@vger.kernel.org, chrome-platform@lists.linux.dev
-Subject: Re: [PATCH] media: platform: cros-ec: Add Kench to the match table
-Date: Mon, 28 Dec 2026 13:53:52 +0800
-X-OQ-MSGID: <179843723291.183490.9076367225088531114@qq.com>
-In-Reply-To: <tencent_368F1916E8D311B3DDEB4FCC6F2157CADC06@qq.com>
-References: <tencent_368F1916E8D311B3DDEB4FCC6F2157CADC06@qq.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=EnY8XdSa
+Received: from director6.derp.mail-out.ovh.net (director6.derp.mail-out.ovh.net [79.137.60.226])
+	by mo534.mail-out.ovh.net (Postfix) with ESMTPS id 4jySFG3d65z600b;
+	Mon, 28 Dec 2026 07:11:46 +0000 (UTC)
+Received: from director6.derp.mail-out.ovh.net (director6.derp.mail-out.ovh.net. [127.0.0.1])
+        by director6.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+        for <bod@kernel.org>; Mon, 28 Dec 2026 07:11:46 +0000 (UTC)
+Received: from mta3.priv.ovhmail-u5.ea.mail.ovh.net (unknown [10.109.231.133])
+	by director6.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jySFG2srLz423m;
+	Mon, 28 Dec 2026 07:11:46 +0000 (UTC)
+Received: from rapaille.org (unknown [10.1.6.2])
+	(Authenticated sender: alexandre@rapaille.org)
+	by mta3.priv.ovhmail-u5.ea.mail.ovh.net (Postfix) with ESMTPSA id CDE16DC3473;
+	Mon, 28 Dec 2026 07:11:45 +0000 (UTC)
+Authentication-Results:garm.ovh; auth=pass (GARM-97G00291f4fefe-97a7-4c6b-b773-3d3e332627c1,
+                    10FC41A218F46BCC672234B1668F161CAAA18011) smtp.auth=alexandre@rapaille.org
+X-OVh-ClientIp:178.51.216.95
+From: Alexandre Rapaille <alexandre@rapaille.org>
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Stefan Schmidt <stefan.schmidt@linaro.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	Alexandre Rapaille <alexandre@rapaille.org>
+Subject: Re: [PATCH v2 0/4] media: iris: fix Gen1 decoder drains and unneeded restarts
+Date: Mon, 28 Dec 2026 08:11:24 +0100
+Message-ID: <20261228071124.2076468-1-alexandre@rapaille.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261224-iris-gen1-seq-unchanged-v2-0-82cafe095ddd@rapaille.org>
+References: <20261224-iris-gen1-seq-unchanged-v2-0-82cafe095ddd@rapaille.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -82,26 +78,22 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 842736083572621609
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTEeGfm9GE4TV92kpWUtJnqUfW/Pa4Z87vW9oxvrFKlHF9Mcq72p4DXqAEjhaSW5lM4F7up6OauWHrPsyFhjhdJK2qO+C+CNvuwq+hAXC9LXjT3Z/BYVJdT22e17dcbavO5W0uvv9vvIKu0TlVxWi8PPRi7TPvWAfsdz9Oen/7JWiqryzCjCof4cO4D40QNKvQO8cJjDqzWPcYfpQXIODAdobO9Ipy+VpwNHpjZHMg78uAExY8YEWKkkKzOIfmH02T+6edvg7ocCDl6zvxhmvBxUvkZJLkf4gNnv3LzJiW4knwRo45SAfakwy+wHWAneyYkuRawiyxmaOqjnET1tPlc3bCGxZX+du+/IPwO7dTHzUiu99AnjWgx4O0pajWMCNX5/JNEyUSXmkEkR6jxHsX0fiyCCLD8jkQUNq3tS6T2xy29CGrO2Evpb5rYFWNmH6CqF1/FT9dv/bzLp3us4a4Dro8/MbUOxEz8OAWL7kVL3t615tQ2IVUnd3sfOaDwPodnUMM563jXjZa+9mL1GkkptXwnj8QqQW8dCATCXa23UmfPbrgYl4RiS7G4PVuwch8AM3Fj8AGtRyWBIFaSRKUfXzPKfGXFSl68g8S+0txxYwIoXD/92HSX5YuI2ewDpn/P8FzjU0EV8nBv9foNbovI2MX1r/KuAfXPcLv2sQAp0Bg
+DKIM-Signature: a=rsa-sha256; bh=pmkzIM/Uso8wTIJGm/NBPYDWaVwjmyHUU6JhOONEaYo=;
+ c=relaxed/relaxed; d=rapaille.org; h=From; s=ovhmo349621-selector1;
+ t=1798441906; v=1;
+ b=EnY8XdSaN5uwbLdtGQ+kGn6JqI6Lq8otyxifAvSu9/eLXUtKdUsyT46g1Cq91qNCNX75s+PB
+ +jaL2Pj4Cu7+Vpyymp7FrXydRQxn0yqeUtTln/VZYZdCtrGv4jDJeIDaY6MmWbIViqeezA/4VEp
+ 8Kj+AxnT7XSyoPk5MFIW+L76O8ApdKoPJ3tGQsTLvDbLVvbrcdZXkwkO7976e12xW1oY+kKDYlh
+ VMapo1/bfhrgIMrfoYZIonjs3WxkWreD2TFlfIpa0I9d9U8df6bYwcfi5JMowBlIJDACqIwu9UD
+ wuYkzTl5wT6e/bQ42RqGtB+hQqrOxoJ4bcnRc3bujm4pw==
 
-Hi all,
+Please skip this version. Further testing found problems in it, I will
+send a v3 once they are fixed and tested.
 
-A quick follow-up on this patch: I should have mentioned the earlier
-attempt by Pedro Nariyoshi when sending it:
-
-https://lore.kernel.org/all/20250628181530.873795-1-pedro.nariyoshi@gmail.com/
-
-That series also added an entry for "Kench" (along with several other
-Fizz variants), but it was not merged and I could not find a v2 after
-the review comments suggesting matching DMI_PRODUCT_FAMILY instead of
-growing the per-product table.
-
-This patch is just for the HP Chromebox G2 (Kench) from Bugzilla
-#222463 and follows the current mainline style of per-product-name
-entries, as used by the recent Kulnex/Moxoe and Dirkson additions.
-
-If you would prefer that we rework this to match DMI_PRODUCT_FAMILY
-and cover the Fizz variants together, I can do that instead.
-
-Thanks,
-Xianzhao Yang
-
+Alexandre
