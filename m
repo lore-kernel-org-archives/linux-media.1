@@ -1,64 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475200;
-	b=FJKaTS9uiK7K2KzbeS9azOHKEiQs3p5cb5KcgcQR3plkLPqfyOAhiRw4QPvNnwhuMcEg
-	 A64SxOkpYu0uAmK6vTU1+axABYdoW9Y6eBpk6IqCDgNf7vu3YFb9/rFplaiS11/dG/h6h
-	 dEj4BuDRJ8uy0t3pWUuZPPKuaE/j0b9gPrXwsMgZjtjpEjtDt08GBbqUxFT2sfoboUZ8J
-	 XaHnlpQejkdIdldvw8Wdqu/o2686jQsURbdx6dFsp6N1rfezbNsoWPcVlVd8QgXWZvnG7
-	 gURXUjkEp2UF6qBe3vnzIViisdy6KRXimFVGqClXjhZb/quQF9eP/WqUY10O5KPq06A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475200;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=ibyTdqKeacECiKzH85JByFcJKaP8lyClRHpm9NwTfpc=;
-	b=PP9hguIR9/WgFfI8+dl6kHZr0AqemfXmiP4biNSdkVk3xek+2YxpL4GthL2YITjFjhJu
-	 897vHKhMIS9abl0lgoerZpTWS/gag5DU/xP6yqgzt1F8b+ovTbnfei+95rSpb4HL/F93g
-	 ktNg74aS9zA/YQQD8F1C7i2QBneF9/wQK9v9R9QcchpGeGUXeSweUVSFQmmNq45oonBvF
-	 4bcOClYdBhvI/aUYH/h8iDxbiaXygmCbBtQjJY97CvldoW8aQ16FItTvDlSHaUoXC+0rM
-	 hYcsPwNopa2qcmmsY7xJ4f1QGLnIaHOcPFDAtABUXkn/2++/HY3TRze6KxWrSwWuasg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LUm1e+bQ;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798477252;
+	b=xTIL6SGTNiP2aFzZmDmPc+MWWdbGOA4uG5DGRO+NzSTm3d6pZba+kda6/zRukzEq+3Vl
+	 CqqRqiNwI/dm/g99d1I+8cZ5sh1IoMYXkxBa93qsXoIG/mflVHqiGdDy0vACtU0Le3EH6
+	 DfDNtjQkOJwAtTxzHTkaFSQeeRf27HGH4n+1qvvnrVW27OceRn2AK0pzE/UEliVVm2kkE
+	 N6WuJHhe5/9DGdLluW1YM8hMTUJRm7gaA2Z/aPSuh43eVl9VLbvKs/IjcNWu69ii40JTW
+	 ZrKm1ktqtKWCJUSVUWJrv/WMGIZJkyrfBx/oq4vkrUtjuKY3w3BddCFN3W7JIUu2Umw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798477252;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:Received:Received:From:
+	 X-Google-Nh-Sender:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Z/PfGo9Og6UCLWnjXUm+vxYMOEEJCUuNK21ud3j3VBU=;
+	b=pmRXX2+US5IJJtSFnGNzBIVjXURw/prIGk/9xaejPPHADgBcd8pV26CJPmRGcZ67tZrb
+	 gcl0DZ7M79YUT3cyUoS+xBB5vGJYYVzxI/DnswZRNZGzRAWUhNmJVBoT9p/XyqDXYYWUQ
+	 MKXlKxpmhaUaC4b5SRxdPiZQiYY9G4/CqoI7ILpEfVPJoM3GxOR6r0YWLmVRVij6ZDe6Z
+	 Zvjg6ZrXp2r1cacPGIQMv/ZkghIPz1ayThet1R6hBmV9XBY79MVrZREdc4Jk1keJfFAjv
+	 APGwYGSu59RX77hCx8Kuws4Y8TUndi/aVxBDWl4M/11tGdTSwtdJDugjuxiXvimp8qA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WHGn4a0Y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5010A606A31F;
-	Mon, 28 Dec 2026 16:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5010A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED2C606A335
+	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 17:00:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ED2C606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LUm1e+bQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ib
-	yTdqKeacECiKzH85JByFcJKaP8lyClRHpm9NwTfpc=; b=LUm1e+bQ2YdqE3Fxaz
-	6QMSOvXTaw5CZqG4epRi2x5tWz5GKrccgSiQr9tYKdF6rhzB2W/HQr8BjCR+fEe2
-	iFlDkNUxkuS0hGu0ZhzIyeT53HT28w90uy5IykDUAkkoNCmgY0THXBeuinx2Wpoo
-	Y9RuSj0GDRugzuxenYgrCyp5o=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wBnRCGTjTJr90+aRw--.26285S2;
-	Tue, 29 Dec 2026 00:25:55 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: mchehab@kernel.org
-Cc: j@metarealtyinc.ca,
-	gregkh@linuxfoundation.org,
-	hverkuil+cisco@kernel.org,
-	arpith99@gmail.com,
-	sakari.ailus@linux.intel.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v2 3/3] media: i2c: y700-camera: add hblank/vblank controls and
-Date: Tue, 29 Dec 2026 00:25:54 +0800
-Message-ID: <20261228162554.6656-1-riverzhou2000@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <river-v2-09-media-camera-cover-20261228@163.com>
-References: <river-v2-09-media-camera-cover-20261228@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WHGn4a0Y
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-9528b562a48so651000585a.1
+        for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 09:00:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798477251; cv=none;
+        d=google.com; s=arc-20260327;
+        b=d1HZJz384hb9qi/a57Z38mNlW5bp1n1kQh3IC5CuzzOpqH9hSXDJmynbPRfzGjrEBZ
+         AD5x4eN/g8TMiZjk6pY44KOYI7jDJbCU9jPXprNXcfzQqp79aiOl3t7no6HqMGcjYl1z
+         QpMlL8o6suNcErJFfgV1msDUkg0jSROr4nNxxuqZOQmiuNE7/g3U01e/2XQ4vLy0d/eR
+         JH1spfn9g0MgRLsMM6U0Novxm6H6Iqp4EbqhsjEar/3Eb1q8VZ84E/D/6AFNm6iQHe+8
+         iLJsRG9cnaDciNSrp59a1ocwbIhyP8kG8PToKbYS++nB6UK9ctsbN3U3fneDeJUV8eBA
+         GJjw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=Z/PfGo9Og6UCLWnjXUm+vxYMOEEJCUuNK21ud3j3VBU=;
+        fh=DU4I8MiVF8dpzM1CxzjxBhh4nC1/JuVIRcwmaLuhido=;
+        b=FDo8/Ku5V5tfjvkFefP+85Gwpzq08rZ/909Ts4XiE28Sq3sBlGzthkPJA6dZ0qgEds
+         Vn32HKKC+Z51Cvim1x/q5cAU9LpNdhZwNICoIQ73rKtivINCENNFrtI2UZnPMyqXzgY6
+         9kOc3bNSrC0L8L+gijKWVaxubg5CoUskvhh059zfaG2I8VwX1QtjdIegm2XFsMZY7TFd
+         AVrI8JRoDwb+ByoaLstgwSsjmou+7pQO+//hsB0tLOepdqftgWam3jLT/1WGVIW1xG++
+         GUcVgwlmpx2I05QH9qmL45wEf49gEw3AhGOdj36c3DoBls1uCoaOUW2olEdEp1+9Ex1G
+         TvEg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798477251; x=1799082051; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Z/PfGo9Og6UCLWnjXUm+vxYMOEEJCUuNK21ud3j3VBU=;
+        b=WHGn4a0YmEu3I/k9dW7RkY3GaT3mKZGUbjiJdY4vlQpq0VjovCUpb/hGAXkthFai8b
+         UAqar9ocVwC2XfE0mh4XP69XyAx4WSWE/4bmKvy117FM/r9IuyJJiAKtvZ3fEDVyO1hy
+         XwqfFkbNqp9UeUuDG2grNd6A4rtuZmMJ+YkRj0kWd8Hy6jTrtPYZe92LvdOAuSldyfVI
+         cXou+w6ZH31Evp3bAgpTyvxJTbPy/VlrQAxjvHqkNTjUAaMc8tZMNM1Z6/gTeUByicU2
+         NpInjPDcM2Jf5GocLVD1/nULAesN6IK6npBGAEsLv9u99jEDsGNxMaxMJqMoo1sFF1lg
+         KHeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798477251; x=1799082051;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Z/PfGo9Og6UCLWnjXUm+vxYMOEEJCUuNK21ud3j3VBU=;
+        b=u4AyLHrR0Y/Upqx/gh7Eg8p+wm5dka+2q+4OVO0RcmuuDfHKqQGBKgw7dIM3lhrewn
+         tYDkPBhTftp7yCK26GsnDnvkihQ/GAU/7ScZnpXEJ+mU+NBdz79Aitr+npl6UyeWbWtt
+         S/aeAhMCFH3l754W/L4dp8ZqixJonRlHCymiGlTvtAdkoAopJ0fmS6qyX6oRhqOymreI
+         Ji+fVB92tkKcKvHhgk0v8fFbrd9eW5JroGdm6A96lO826XQn2tg+dfy9HdhiIH03f7A7
+         lkIR/m257yrVrdxDae6z0Jcllwi3H6xnQ/eabBQ+RaQR/62gZdS9BjDhowOJPg5I9qOd
+         z5Cg==
+X-Forwarded-Encrypted: i=1; AL+hErEftFwTxZfPNlh7wkjBQVsclfxeCgLf919QrlkCrgMVD4ZE1WzH3246plvhsy90KQ4FOV0RfuW3no1qOQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7P8yGUhKR0T+jjF2aboo8gWcrGIcRozNE59Ync/C88Kx/QlSh
+	TrDx1VnNCg0iJJOJcobQcYIb9Rv8g8vP+imDG3JmTHvGkOHXANIzi2NbYoB4mxS88+AOdpTRaCg
+	tme9SgyqDCuG2hgF0OwmY4gk3M/PlyYw=
+X-Gm-Gg: AZFdTZd+TTngJACECtEwRlr//0jHyJFQdYr5WT7ZnJVQaCNcOt6B61chofT7MSeN5jM
+	rRrv/BSN4Z+A/8dxKMfCus53K3bZQOs7HWZwBtx1NmG/mtjRrG2qyx2xRe7JPl075nQamkUofSY
+	9c4enUcV04wrtymDCe2er1ijjPG3LD1sZH6Sw519/fQrdAJ/quT1G8rA4Q7Og8zV5yrbaNU2ESn
+	B3rYjSMss52fjK9veq/x3KfNZ6BG5jlo6WwSUW+QjqneZo4qQseBV1zMdKlcO8JKUJcBqVSfiVF
+	65tLCivC4lbAqS+iHQBJGBCDCXFW94goOBXiC5nILW9jMcV67t+2htkKjeYUvv1Ut165zUOkG8W
+	ns0oYg1fZRXRubM/aiDJIGRZh9+bvmTXWAEQU1ExnWqAbRSuWxq/hRqOnOg==
+X-Received: by 2002:a05:620a:318a:b0:94b:c678:2882 with SMTP id
+ af79cd13be357-9562c5d1e65mr3574861185a.73.1798477251134; Mon, 28 Dec 2026
+ 09:00:51 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 12:00:50 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 11:57:01 -0500
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -68,157 +106,98 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBnRCGTjTJr90+aRw--.26285S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCF45tr17uFWxZw1kAw1kKrg_yoWrZFy3pa
-	1DK345Kr47JFZFqay7Jr4jyr1ag340yF42yry2gay3GasIgryUtF1xtFyfurZ5Crn7Gw43
-	Wr4YvF4UCrWjkr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UKdgAUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BTv82syjZSe-AAA3G
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 11:44:22 -0500
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 11:38:12 -0500
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 11:19:13 -0500
+From: Jiawen Liu <liu1298662399@gmail.com>
+X-Google-Nh-Sender: AW_J_Ur7__6u4oOmYHh3nzNMD4fnNzDZD0tY3CJv2XHIAgvPqSUl4i7E9wBHJJILeW3gGBhwSfErWinYFOnvZ5kuLtNdKMPhtC7noB441I5KhfVQ_7FgYV5yBmZwX7AlG9TTmZRfZlogvPTyD14BusHEc8CwC7S9gXMoUgac78dS33PzBklJPaWNBG91Vzm8FGfgoRTeMXFt6UNz8jKOAAngfJ-NRDsq70dj9IUnldclA4lqit1eA-4IAXvuZFHslwhw2w
+Date: Mon, 28 Dec 2026 12:00:50 -0500
+X-Gm-Features: Aa3M54qOobp2fPBc_phLfp2noaYau2XsG0L3DkGrlz6IrU3O0TmtUQCLEqcI5wI
+Message-ID: <nh-6927f715-bf89-41db-b141-1bc0ae82a919@google.com>
+Subject: [PATCH 6.1.y] media: cec: disable delayed work before freeing an
+ interrupted transmit
+To: stable@vger.kernel.org
+Cc: hverkuil@kernel.org, biren pandya <birenpandya@gmail.com>, dickson.wu@certik.com, 
+	linux-media@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Signed-off-by: River Zhou <riverzhou2000@163.com>
+From: Biren Pandya <birenpandya@gmail.com>
 
+[ Upstream commit 0fbd5c2327020858c45b2d1c65775d64cdeca523 ]
+
+cec_transmit_msg_fh() drops adap->lock to wait for a blocking transmit in
+wait_for_completion_killable(). If that wait is interrupted by a signal,
+cancel_delayed_work_sync() can run before the CEC kthread arms the reply
+timeout via schedule_delayed_work(&data->work) in cec_transmit_done_ts().
+The work is then armed after the cancel, and the data is freed with its
+delayed_work still pending:
+
+  ODEBUG: free active (active state 0) object: ... hint: cec_wait_timeout
+
+Use disable_delayed_work_sync(): it cancels the work and disables it, so
+the later schedule_delayed_work() becomes a no-op and the work cannot be
+re-armed. The data is freed right after, so it need not be re-enabled.
+
+Fixes: 490d84f6d73c ("media: cec: forgot to cancel delayed work")
+Reported-by: syzbot+051024d603432b4ab395@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=051024d603432b4ab395
+Suggested-by: Hillf Danton <hdanton@sina.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Biren Pandya <birenpandya@gmail.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+[ adapted to 6.6.y: detach blocked transmit before draining timeout ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+[ jiawen: 6.1 lacks disable_delayed_work_sync(); use the 6.6.y
+  detach-and-drain backport from commit 37c32a91cd09. ]
+Assisted-by: Codex:GPT-6
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
- drivers/media/i2c/y700-camera.c | 77 ++++++++++++++++++++++++++++++++-
- 1 file changed, 76 insertions(+), 1 deletion(-)
+Backport validation: A 6.1 QEMU test exercised the interrupted CEC
+transmit timeout lifecycle before and after this change.
 
-diff --git a/drivers/media/i2c/y700-camera.c b/drivers/media/i2c/y700-camera.c
-index 95c9b3221..ec535d7e4 100644
---- a/drivers/media/i2c/y700-camera.c
-+++ b/drivers/media/i2c/y700-camera.c
-@@ -37,6 +37,8 @@ struct y700_mode {
- 	u32 height;
- 	u64 link_freq;
- 	u32 pixel_rate;
-+	u32 hblank;
-+	u32 vblank;
- 	const struct y700_reg *regs;
- 	unsigned int num_regs;
- };
-@@ -59,6 +61,9 @@ static const struct y700_mode s5k4h7_mode = {
- 	.height = 2448,
- 	.link_freq = 356000000ULL,
- 	.pixel_rate = 284800000U,
-+	/* Stock mode0 timing: line_length_pclk 3688, frame_length_lines 2530. */
-+	.hblank = 3688 - 3264,
-+	.vblank = 2530 - 2448,
- 	.regs = s5k4h7_mode0,
- 	.num_regs = ARRAY_SIZE(s5k4h7_mode0),
- };
-@@ -68,6 +73,14 @@ static const struct y700_mode ov13b10_mode = {
- 	.height = 3120,
- 	.link_freq = 528000000ULL,
- 	.pixel_rate = 422400000U,
-+	/*
-+	 * Stock mode0 reports frame_length_lines=3196 (VBLANK 76) and
-+	 * pixel_clock=422.4 MHz.  Its saved line_length_pclk (1176) is less
-+	 * than the 4208-pixel width, so derive HTS from the same vendor
-+	 * fields: 422400000 / (30 * 3196) = 4405 lines -> HBLANK 197.
-+	 */
-+	.hblank = 197,
-+	.vblank = 76,
- 	.regs = ov13b10_mode0,
- 	.num_regs = ARRAY_SIZE(ov13b10_mode0),
- };
-@@ -117,6 +130,8 @@ struct y700_sensor {
- 	struct v4l2_ctrl *exposure;
- 	struct v4l2_ctrl *analog_gain;
- 	struct v4l2_ctrl *focus;
-+	struct v4l2_ctrl *hblank;
-+	struct v4l2_ctrl *vblank;
- 	s64 link_freq_menu[1];
- 	struct mutex lock;
- };
-@@ -580,6 +595,54 @@ static int y700_set_fmt(struct v4l2_subdev *sd,
+ drivers/media/cec/core/cec-adap.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/media/cec/core/cec-adap.c
+b/drivers/media/cec/core/cec-adap.c
+index dbaa2b8e5f2c..75ddfe86e36c 100644
+--- a/drivers/media/cec/core/cec-adap.c
++++ b/drivers/media/cec/core/cec-adap.c
+@@ -919,7 +919,6 @@ int cec_transmit_msg_fh(struct cec_adapter *adap,
+struct cec_msg *msg,
+ 	 */
+ 	mutex_unlock(&adap->lock);
+ 	err = wait_for_completion_killable(&data->c);
+-	cancel_delayed_work_sync(&data->work);
+ 	mutex_lock(&adap->lock);
+
+ 	if (err)
+@@ -936,9 +935,12 @@ int cec_transmit_msg_fh(struct cec_adapter *adap,
+struct cec_msg *msg,
+ 	/* The transmit completed (possibly with an error) */
+ 	*msg = data->msg;
+ 	if (WARN_ON(!list_empty(&data->list)))
+-		list_del(&data->list);
++		list_del_init(&data->list);
+ 	if (WARN_ON(!list_empty(&data->xfer_list)))
+-		list_del(&data->xfer_list);
++		list_del_init(&data->xfer_list);
++	mutex_unlock(&adap->lock);
++	cancel_delayed_work_sync(&data->work);
++	mutex_lock(&adap->lock);
+ 	kfree(data);
  	return 0;
  }
- 
-+static void y700_fill_selection(struct y700_sensor *s, struct v4l2_rect *r)
-+{
-+	r->left = 0;
-+	r->top = 0;
-+	r->width = s->mode->width;
-+	r->height = s->mode->height;
-+}
-+
-+static int y700_get_selection(struct v4l2_subdev *sd,
-+			      struct v4l2_subdev_state *state,
-+			      struct v4l2_subdev_selection *sel)
-+{
-+	struct y700_sensor *s = to_y700(sd);
-+
-+	if (sel->pad != 0)
-+		return -EINVAL;
-+
-+	mutex_lock(&s->lock);
-+	switch (sel->target) {
-+	case V4L2_SEL_TGT_CROP:
-+	case V4L2_SEL_TGT_CROP_DEFAULT:
-+	case V4L2_SEL_TGT_CROP_BOUNDS:
-+	case V4L2_SEL_TGT_NATIVE_SIZE:
-+		y700_fill_selection(s, &sel->r);
-+		break;
-+	default:
-+		mutex_unlock(&s->lock);
-+		return -EINVAL;
-+	}
-+	mutex_unlock(&s->lock);
-+	return 0;
-+}
-+
-+static int y700_set_selection(struct v4l2_subdev *sd,
-+			      struct v4l2_subdev_state *state,
-+			      struct v4l2_subdev_selection *sel)
-+{
-+	struct y700_sensor *s = to_y700(sd);
-+
-+	if (sel->pad != 0 || sel->target != V4L2_SEL_TGT_CROP)
-+		return -EINVAL;
-+	if (sel->r.left != 0 || sel->r.top != 0 ||
-+	    sel->r.width != s->mode->width || sel->r.height != s->mode->height)
-+		return -EINVAL;
-+	y700_fill_selection(s, &sel->r);
-+	return 0;
-+}
-+
- static int y700_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
- {
- 	struct y700_sensor *s = to_y700(sd);
-@@ -602,6 +665,8 @@ static const struct v4l2_subdev_pad_ops y700_pad_ops = {
- 	.enum_frame_size = y700_enum_frame_size,
- 	.get_fmt = y700_get_fmt,
- 	.set_fmt = y700_set_fmt,
-+	.get_selection = y700_get_selection,
-+	.set_selection = y700_set_selection,
- };
- 
- static const struct v4l2_subdev_ops y700_subdev_ops = {
-@@ -637,7 +702,7 @@ static int y700_init_controls(struct y700_sensor *s)
- 
- 	s->link_freq_menu[0] = s->mode->link_freq;
- 
--	v4l2_ctrl_handler_init(hdl, 5);
-+	v4l2_ctrl_handler_init(hdl, 7);
- 	s->link_freq = v4l2_ctrl_new_int_menu(hdl, &y700_ctrl_ops,
- 					      V4L2_CID_LINK_FREQ, 0, 0,
- 					      s->link_freq_menu);
-@@ -648,6 +713,16 @@ static int y700_init_controls(struct y700_sensor *s)
- 					  0, INT_MAX, 1, s->mode->pixel_rate);
- 	if (s->pixel_rate)
- 		s->pixel_rate->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+	s->hblank = v4l2_ctrl_new_std(hdl, &y700_ctrl_ops, V4L2_CID_HBLANK,
-+				      s->mode->hblank, s->mode->hblank, 1,
-+				      s->mode->hblank);
-+	if (s->hblank)
-+		s->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+	s->vblank = v4l2_ctrl_new_std(hdl, &y700_ctrl_ops, V4L2_CID_VBLANK,
-+				      s->mode->vblank, s->mode->vblank, 1,
-+				      s->mode->vblank);
-+	if (s->vblank)
-+		s->vblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
- 	if (s->variant->id == Y700_S5K4H7) {
- 		s->analog_gain = v4l2_ctrl_new_std(hdl, &y700_ctrl_ops,
- 						   V4L2_CID_ANALOGUE_GAIN,
--- 
-2.43.0
+@@ -1208,7 +1210,7 @@ void cec_received_msg_ts(struct cec_adapter *adap,
+ 			list_del_init(&data->list);
 
+ 			/* Cancel the pending timeout work */
+-			if (!cancel_delayed_work(&data->work)) {
++			if (!cancel_delayed_work(&data->work) && !data->blocking) {
+ 				mutex_unlock(&adap->lock);
+ 				cancel_delayed_work_sync(&data->work);
+ 				mutex_lock(&adap->lock);
