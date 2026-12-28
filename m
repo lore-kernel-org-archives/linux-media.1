@@ -1,18 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.57.87
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.57.106
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798444492;
-	b=0LbvpP7WYRFYqWGeQn+JjIuZTI0y0txucMXrbv1sLWR5HVhwH5ytK8c97z8wsCZKKDxP
-	 Ck/f2E7FciZ58EKIzK2pPiQiE9gpoHjw4g8NuiM+KkJyf0Bio5W4KLD+HiI62849TbRw3
-	 dE3C+ZX8lVdZV1Ypr7LXZHoOw9X/wWP/6xc5yCkqnF7KQgl2BO7N+jhEDwYJSdTJROuef
-	 M8MAbeKSA4qG5dmf5ZtV6v//Ttm0QNy3R/XiWRvcP7RRggxwJMn37dWrLgW6dgzuVrVBS
-	 xrR9ocRaQBuzvKgbJCVHxDhJxLJTjj1aoichsyIZk+Hjz6XnXVdOA0kGVzEihT1mqXw==
+	t=1798444482;
+	b=GFMW8PT+l9cmwfw8lIyn056L4LKCfWRhLAsvkOilR+U7FHQO3K0OCsAQIVYuDueAEDGw
+	 cCmM9oucdi09q7ze8shNGpSTVlkH0wobJqWovugElbgjsWbtyTpWUtYa+IR4VSOGxHgLE
+	 dyIEYNRdwZczk2T1pyU469K8bEh5xbhkGBY/o6cQCv46KuZBCLkfLcFAefoSrY9GZLq5I
+	 tvdcH/1npnyJe6UxHDhZVk6Jm4vZfswwzpeqnlA7nSqQsJLCkXvfk0apRWRZkOyJ8b7jN
+	 6IDbcAffbjYsQwoGFlZL6p1i6vPZwFNCNbwQ/ORw6Hb5b+e9xHk5dLuTJ/6iGck3L9Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798444492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798444482;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
@@ -24,32 +23,32 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=suLJ93j62JWtc07uE2/6S01JrsmYv427/asKqfaCd1o=;
-	b=WEl893k6Kb3x9aWtJpJHA/RR4sdyzxeH8ZpH4JAIX1/VAgST39lZSXxgY3FuiMYPBop6
-	 RpPMUX2vGskGhdpgPyNJTUT08i9iR/sZOXZw+Z4qo3fml5ehIaFeDl3bYcA/JjGyNqxlQ
-	 dSKq+R+ETK/+TnQS0Aw3RzB0XY146kfRYPTv3PIfm+/mDb9x84RLLswBPbKedLqaDUxRt
-	 oMI1O34dz/icrKhWe6+9GZnpkHYqipNIO6AqpgSmusgPrHBnu7kC3Xkb9J6IZXvWGqJjU
-	 5MFoZeJ0oUqekqU+I4mfI5uowaZ8kVzEEmEDZ/p230Vmuf77JUNjrElCxhDjC6I8JnA==
+	bh=6Kus8JWmaflVx4hXe7E3wjbrRMnEwJP6gHmsD9pkAiU=;
+	b=Q3RL6ZnYApg5tEjt2A0wp1738ARaBJFm9bm4a/VhBjY9DfgVsJLujylCH58PX41KWfbH
+	 HrylQvRq+ZJTtyFq+GRf7FYydWSx8pzQCVfzJq42LY65YeXtdhUG2NB+NQUOroO4+EmUE
+	 R4FcyIxi9SbANcA5WWzDdbj72d65Vtk1qNkHwP83/RN50XBKniOF1NIUNOLoMn0WNsZIX
+	 GSZUy3H7YfMxj8Rfl/4K3hs0yjjQ2aDWBGPmN5O2RN9MkrtieMA9RCTeRiMBIJ25SddOG
+	 vs+h4ZoxoB+cRIOwbAjrDNRHgCVLYwrxBIZqBJnzr3OWnKiU4gS72jBTCh796DeBtPg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siliconsignals.io;
 	spf=pass smtp.mailfrom=siliconsignals.io;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.57.87
-Received: from MA0PR01CU012.outbound.protection.outlook.com (mail-southindiaazon11021087.outbound.protection.outlook.com [40.107.57.87])
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.57.106
+Received: from MA0PR01CU012.outbound.protection.outlook.com (mail-southindiaazon11021106.outbound.protection.outlook.com [40.107.57.106])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C35DF606A683;
-	Mon, 28 Dec 2026 07:54:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C35DF606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0C6606A31F;
+	Mon, 28 Dec 2026 07:54:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F0C6606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=siliconsignals.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siliconsignals.io
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WrdqK1tq1DXm/TNcKU9jQzIOL7BSjSNl+HaWoPvryikknNFaLMxWoNGUSW7SOYHguBQI91+0VyEXPdNO3/eG+Ey8c/TWuMT37X1rdYaWXwwzVJTm/Q6NlJvJqSO9OC9/6ctbEBPS/ooVCKLDUrtbMAkgaKZStW4ICl7d3yU9Mj/wCRRV8aymBxUeK4JngY4Dz7eSOkQAf09WWPaVXQRaBeHGHRFu3mbeJ2x+enzennvps+uYcrSpvvaa6PlbR+cmAdmVI0bHYCv8dDBJEorXxwSWAtbTESZAjOXH1tToekukcoOKr/GbIJZgvg4nmfIYA58Ps8LLn9sRQzmbpwtIjw==
+ b=rqR/5SwFMXt6trR7kN/dpuGytJmpftieoRAofg4ko3S0xs2zg+G4f7A+GC4jTn3Xo7TuaZkCDFQ7hqZlilA4LLD7UcmxD9Wz7ZwryWWFt2SDDGxWQ44peJ37VYDT5M2aqXivEb5wOi7pQqt14rdvnd5FzyBLnXnlIWR6W0PlPwuoBTbDDzDqqQXA8Jw1HNQ3B+UiB8aDNV1I7Bpxf9EtxGOVqypvNOE0/gOj0rNLHtBuVseu6sAmtOZFlh8yCAKBbguU2uuzopY8xdhgYktutHivKpeFXBdS9Jr/rXATcg6eVPMULJMIsYu19AT3H+Nn8CmVQUZc4EK/16bjbuVIsA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=suLJ93j62JWtc07uE2/6S01JrsmYv427/asKqfaCd1o=;
- b=L+B3vnk98Qh8kblT+hG0EzanSEMlr45Zk0Nsym6ffv6+aLg1WO78JNCYTYmKm1RUfxMN1nw2EhW6lr+nicd3iyt7uZO6m3v2ZFQqD35jMZClaWWSuf4E5/5zkG+VPwAJsfMcD9YocReKMLG05uNy9bF9Fxff7pdLcShiTfF7WxY0c2gM+HHkzlujsbD+8ENsIkxdYhVBwh4C0BddO+fNBqoQSe6FyTVK3rvDI5tbIcuWpRIaEpottacdnYBgb3YYkBT3U3g7Mm55gtSLSBfqakGPPiceTGUexx6bWqnIiO3SD32iF8RbcO1GBvIug8AW5wYOO6XU/r5pqj4wEQMOqg==
+ bh=6Kus8JWmaflVx4hXe7E3wjbrRMnEwJP6gHmsD9pkAiU=;
+ b=vy2IoDDm5D49EpkDuQYuU/rvLUNYs4HRdUE3DLpJICYozhEMojH3YdVK5HID7mzODEdRR0BZTXQI9yqBpofmbfrjzrkfVJzuFuOhlAwWWmLsBf+XF0omzC6ls53xwrifhchDwcXSg23hO+P+0bosWmnnx5zxDdBEQs1/zILbLV98OdPFmt87raVWt9UVY/d46DhL3fAGxFenx889OfJbgG4ojFLThzbayIDA818rMlisBVRbqPskGpdb+tJ+xeKMn9Xm0TWECMyJEp61m+Kz4KhXXQbx66e5c6SdvuMXC780DPHl5dgekpJA5Ibswe+zyeQCbXvWPMgM/XT+cjv/JQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siliconsignals.io; dmarc=pass action=none
  header.from=siliconsignals.io; dkim=pass header.d=siliconsignals.io; arc=none
@@ -59,18 +58,18 @@ Received: from MAUP287MB4874.INDP287.PROD.OUTLOOK.COM (2603:1096:a01:17f::5)
  by PN6P287MB4932.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:300::11) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 07:54:48 +0000
+ 2026 07:54:38 +0000
 Received: from MAUP287MB4874.INDP287.PROD.OUTLOOK.COM
  ([fe80::3851:7fee:ea1:3341]) by MAUP287MB4874.INDP287.PROD.OUTLOOK.COM
  ([fe80::3851:7fee:ea1:3341%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 07:54:48 +0000
+ 07:54:38 +0000
 From: Bhavin Sharma <bhavin.sharma@siliconsignals.io>
 To: sakari.ailus@linux.intel.com,
 	krzk+dt@kernel.org,
 	tarang.raval@siliconsignals.io
-Cc: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>,
-	Bhavin Sharma <bhavin.sharma@siliconsignals.io>,
+Cc: Bhavin Sharma <bhavin.sharma@siliconsignals.io>,
 	Himanshu Bhavani <himanshu.bhavani@siliconsignals.io>,
+	Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
@@ -84,16 +83,13 @@ Cc: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>,
 	Walter Werner Schneider <contact@schnwalter.eu>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Hao Yao <hao.yao@intel.com>,
-	Jai Luthra <jai.luthra@ideasonboard.com>,
 	linux-media@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 1/2] dt-bindings: media: i2c: Merge os05e10 into os05b10
-Date: Mon, 28 Dec 2026 13:21:46 +0530
-Message-Id: <20261228075155.26506-2-bhavin.sharma@siliconsignals.io>
+Subject: [PATCH v4 0/2] media: i2c: Add os05e10 camera sensor driver
+Date: Mon, 28 Dec 2026 13:21:45 +0530
+Message-Id: <20261228075155.26506-1-bhavin.sharma@siliconsignals.io>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261228075155.26506-1-bhavin.sharma@siliconsignals.io>
-References: <20261228075155.26506-1-bhavin.sharma@siliconsignals.io>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: PN2PR01CA0059.INDPRD01.PROD.OUTLOOK.COM
@@ -110,111 +106,179 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: MAUP287MB4874:EE_|PN6P287MB4932:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3e7a9451-b3df-4d38-733a-08df64b7d893
-X-LD-Processed: 7ec5089e-a433-4bd1-a638-82ee62e21d37,ExtAddr
+X-MS-Office365-Filtering-Correlation-Id: 7d1a765f-5c63-49f1-99d0-08df64b7d25a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
- BCL:0;ARA:13230040|261223233116899003|1800799024|23010399003|366016|7416014|52116014|376014|18002099003|22082099003|38350700014|10067099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|261022115727099003|261028144727099003|5023799004|56012099006|3023799007;
+	BCL:0;ARA:13230040|261223233116899003|1800799024|23010399003|366016|7416014|52116014|376014|18002099003|38350700014|10067099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|261022115727099003|261028144727099003|261022113327099003|6133799003|5023799004|56012099006|3023799007;
 X-Microsoft-Antispam-Message-Info:
- 3QagTXno2v0/8FNiijDjrZsSYe2UFQ/JjyTWzu1rIBARWNlhvbdi3HSLqo9ZtNwar1tLGNTHNP1k/PtEixIOA8bi6qGNhAuHGkVxbN9vseICmAxbUEePPuPaOLF2PzTP06uj+nEw+rBBv0Y0Py7M37fW94VZDBSjIg0ByBBYLh4JDb3uZE80PXPBN3kd6Aq748bR18m7jk93+a9GfvdfMXapKbvRocPi+gKEeEX77F2VI0dhRba0lG0mCzilDnq3QAwlECJ1SKnKeSrtYXjbLXWDGyf/nTYrRvZSRfNgGvE15rkhK5/cYABfD37G2Bh2oLzJ0DmUrNeE9tD5BhsoOzZTR1Hl4qRU1CGXVL3pOjqq3hXQhCbtzWXPjOZwtEj6Ix0EYwlf4tpw9aAuQ9kJAlPllY34s6CfZImIDQwUFTQoxX59OeFKPPgeFWvQlo7k49o76dGrj2qJOUsqFDAFXggsh2wsYKmxYpC0gAQbc/8il8+pMmlu+FupJ8Vi/GkMSkeQ2ksXaj4sYO+M8BqJHDhzqCgiYIUbPLWPhByVxH0tg8VX6JkbxyUttZQnSh8UzfMsFkhNNAHyyg5o4IJD9mce8NW0fDe5DlYSiqS9X8GJbVCaWmqbz5Gtye2iQ/ev+dF2DXY3fpxkQfSKKEZBRyapzflzOwEdFTb3BJE8s18=
+	fWGtLW6/BU2IPQWMVW0pKNCphcAC2LpqNrRUO2WvXjPqSbFl55tpGVRvkksnIzKB840tYXyQ5QMmH/89cp0i4JpmSuZGTQcbBtxb9Z6hV4KrZ9h+i0rqPhyIskhZNqbl7R9uJWM4fFTakFH3l0pokWypOet6eW1xGrI/mmEDHvtLEwxVu6LjHJrjjOn/2s7chpMhg8cYs3d6n87F2sjUgkUJDQQXjJrzITEYoNQZou24GlbARhYV19Eu9TQiMowFK4sZQ7YlUri4v5oCMZRmOJCYcKZ17DEISbJdrsMKEYjb9eO8+wxe58Rpz+Narqdc1FmuCSTDNVkrerXl0xXc+V0wks29RQHFMI4wxLrV/8SdnZBEvBo91PhXM8J0Gy4Bsb9FM3EISqNkwPvUONLUByHeRvGiOWDLXMTd7HYTk/B60dSyjm154o6iF9ptW26hVxgWG+ioLXDWXTDQJVIDQ8/zVmNh384K1LFQA9zmfvXvMh+7hNMc1a6i3KiXJaMruSYuuxVWLNw48uLWsQBROZ/APltnYSMY1zFR/IfzZh4BzVxQPilm0px5dQe3L2F2WNZZPkXNMJ0ksDNIA1ztgOfvMOw7B7OoVhMlGsy0vGqAzVgFcgJl7Y3qCuyQacY3KYA3a2tFMVjzDJeUfPGPN6lL552UKuKD7Ngvg8Tp2DCJvoIVZw8s2CqPPTl52p/NPuJVW9XwAV7GyP3eYCp52GtYxa0euXwc0rR5VIbb6Gg=
 X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MAUP287MB4874.INDP287.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(1800799024)(23010399003)(366016)(7416014)(52116014)(376014)(18002099003)(22082099003)(38350700014)(10067099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022115727099003)(261028144727099003)(5023799004)(56012099006)(3023799007);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MAUP287MB4874.INDP287.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(1800799024)(23010399003)(366016)(7416014)(52116014)(376014)(18002099003)(38350700014)(10067099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022115727099003)(261028144727099003)(261022113327099003)(6133799003)(5023799004)(56012099006)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
- =?us-ascii?Q?MijZcZp3sUL6w/zoSH9wpyIn4IghvrpyQmh0oS4Z8MYEgx/WvdqBY06ThclG?=
- =?us-ascii?Q?pcE5zAUpIdC1G+Ch+gPxhvVXAGH18nFLHzReH+vHl/cu6gyeA3TpzgiktBGK?=
- =?us-ascii?Q?1PGWU6HwhHTeuvJSOCd9wpFKhqt7MNcdwYm4a1x4oYwoOXfe9//ViASMzrWs?=
- =?us-ascii?Q?7/oTHbIi01oG8mZXFr6OsUoszshlh1fVQbPfzwgj3APJLVjI7qcpQf/c96dL?=
- =?us-ascii?Q?SZRUKBddEpRhoZvaw4YlXZB1UApl24vBWL/KF2Q4JpH1kS30zOBIlVymf9nY?=
- =?us-ascii?Q?9s4x332pvw6IUmvATDLU4SN8kyBd9fsVCmXuEaau34QJYHcBfWR6bIWRLCy2?=
- =?us-ascii?Q?E8ImmWKFeKAIfquye8oHy1PDY09qajqHbF0NM7SgBVbIItXedgkuChy0eYbu?=
- =?us-ascii?Q?N3c76Bk8/n1aQnBAH2L9GRRWD6y2/B5gZs3UD/x1pqeAspKTgqAwKLWLsqPA?=
- =?us-ascii?Q?foBp90VFkpS0Zzn/3xlTtKT3bg6jmrMOg3jLcnleR537pSYwB4gasgp3gvb1?=
- =?us-ascii?Q?NbBbbTTIID9oQ2fKsMrH9G+ncmYWZCLXECgdVR3wGg+o122ZVfBb+acnjSay?=
- =?us-ascii?Q?N/2qP++4hfABuAWfYKzcC1NitQhS7qdCzJmP0ZPO9bHTRlFGLlQoFtFKQX3o?=
- =?us-ascii?Q?zwXGooO5ILTasJ5pHwVDG6J4Hp358mvMwB5KnRt6J6sWGtirz3aTi6kn1CLd?=
- =?us-ascii?Q?uXwB2/DqcavFslF6LJD6bqZfpVPAJniW2LFrrdeZNjOPsc8Syc1J+9vuM+33?=
- =?us-ascii?Q?pEuqaMotJD6QkuhaAMu43omiMq6BLDS4bq5sMVBR0Hodus8I7SwsWAWNi7I6?=
- =?us-ascii?Q?ykb5YHtalkM+0y9m07MWc8rZz1LWGUfd3mMP2f2R8PBT784LMp8gX4ozNeAO?=
- =?us-ascii?Q?UvqgWM+2J7uK/hLkZuJmyPLwPHj0nisjWb6/7XaZUduNYvdDcWp7DfLot0Z5?=
- =?us-ascii?Q?W4PV935e+faoG/H3T2OpBLJPLkFX9riVe1Vgch15uP1DkbVztLcI6L4nAZtK?=
- =?us-ascii?Q?ziNgZ0xVNccMN1xvHG5gfrIXM69cwzOCUQ3JRTI9NEAEiNE7tOfCRFiracRE?=
- =?us-ascii?Q?5xtYBCYOnASyFJsFcToBcgPz8y9ZrlcqDWXwB2xANMhmnXG0UtgF0rbGVIn/?=
- =?us-ascii?Q?Itnf1u2v86GOH6kz+DGdvamofFY6Tr1rBuyB3UsEZaOshR9tSQdVz/G3N+w2?=
- =?us-ascii?Q?F2fHoj64hE8zxqjAZj92OpIzF8AQYC9p4jHb5cbxNgpYrQtL1swtpndCL3fP?=
- =?us-ascii?Q?eZKaSS6WOcNhCHE1EvNto4Opb8TUe/Mk4GES5aSoGlMxeUgQmio3Xfu9782Z?=
- =?us-ascii?Q?lUhe4rCZPp2SpMXHbI5GeZcRze3D/MXIVoFus5Wjzf8xEdrr/bCn284SWpNO?=
- =?us-ascii?Q?KiRB1LHBp7QA3JdcXZz8LaQYeN/tnnLV+kEd8hwn2HsiX5e95afZ410yU+gk?=
- =?us-ascii?Q?B9t9p4m1tjFJ9yZEby9vuGe8fEDnZ5cKFAbyPYB41+A3Z61kdD+4ZEbSvP46?=
- =?us-ascii?Q?Ed7O04euQp9FGh2RQxJwz1O1HCv/1VRTcsD5fhgDYXowS93VKuQvQdTeEztM?=
- =?us-ascii?Q?0FDRffXjQmg6QCIxYS/TfBxW1i13Db+mlRMezT7jEs6LVs6gYApwkEkKx9R8?=
- =?us-ascii?Q?K0ds8lwleVVyOo/FGMUHGjjUu8oEq44rG9wsMJfbYea5xjGDU7RlNn503j4o?=
- =?us-ascii?Q?BOmjC2mhsLixSFxu94ljDUX9v8JkIzZvw5u0SeN5CAoelk28NWxU++y5IvKY?=
- =?us-ascii?Q?/BrKzNjxzUiwCLcpWJOVsMH3340zE/g=3D?=
+	=?us-ascii?Q?Qwj5bZ8mC2BlDte/8xNNg1YvYBq4ut/pUKyIOgyNxpuhuQjvC4DC4Gxwd4iK?=
+ =?us-ascii?Q?vJ9Aa9oppY/iEuS7aGs4ZTbEJBMUGLs4s651Feojr+emqyGnWKQcnkjPI9Y8?=
+ =?us-ascii?Q?+PojfqOhEL0vWxtv6W1LMYXnLZv+jv1tBApFwXvcv8HeWfmz8G3vqmbotOJ2?=
+ =?us-ascii?Q?RBdRBbOlNNLDim7HLWi7t0JYNIJYUSqX2d2kWcHGvhRUmGitjqa2jv5E8KxN?=
+ =?us-ascii?Q?yBMgk8TpX0DCMMZf5Dk0mX4aNGBqSlVvEzfUz6QxfchnCvHcrqYKQ0pta4ZV?=
+ =?us-ascii?Q?YZ5DliwXkO5tVoz2BFVnDto/pskDkoAQQ/Kpp5txbS7rM0OHV6wGoqxiE3g+?=
+ =?us-ascii?Q?aEsSfhsuyRI4UlZGyj5puZz1bNnqmVnmerQ3MWHzSvHMJ7CA3MxVO04VR6aO?=
+ =?us-ascii?Q?7O2GEGbx5H8whlNr0kRD7ZF2KHvY0Z1pPc88ZNfSLF9FjpHFaZWTyISWaPDL?=
+ =?us-ascii?Q?gE3oyMWTWip4qoATXgowu3OUsmLh4NyNSAaHxh2LAh55epv9z3OmQUMMlwJg?=
+ =?us-ascii?Q?/lccQfnQtYYTp5r55xlA+08VMdWamJIRMaCginTujCYwKOp8E0wu17alk+Ll?=
+ =?us-ascii?Q?J/O4/2Rqr1x3mQatObeimO918QR3fNsV/haJZFL8DMF5NVle8BlfBQ4z0mst?=
+ =?us-ascii?Q?MegFsqkAgb3H4t+/gDCrNsedG9MzQWRpbW/KXmG3PQE0Z1CAd1TLo73c5YVA?=
+ =?us-ascii?Q?feKei2VGied10Ea8aTYeoCimb/QKueJH8A+bGVeZ3P3KcittIwvgeCr4cZKL?=
+ =?us-ascii?Q?XxF8bJffSSUSYxlj1Zpjl1bX0tU2Vj2LPuyFh7k6BKYig4jSp2K1prhvBv3v?=
+ =?us-ascii?Q?Xr2wPwHd29qjpmf6YyPv+cvckRAiP4carzdaRc7aZwr3JofJ826nGlp3uGWh?=
+ =?us-ascii?Q?oGnD89Rs4QypdalfVUzoCJEfcT2QoRRw+R9Xh8IuC3KXpzyRtaDODWdCEGZP?=
+ =?us-ascii?Q?JSDcYuoVbSt/bXl44jsBIVH/61xCXvZMZxHSF7ybgJDdPOxlAT1hoPK2U4og?=
+ =?us-ascii?Q?FMF7SovL412osHIQ7jpaliMbfjWQITo/dYBl7T+zkDYzVNQZeR0GyrV50zmr?=
+ =?us-ascii?Q?CVZr00FPgm1swhyewkHt4G5WSp0GzG6Oqash6Q3rG3Ir1+QeXYRqb6jIhCZa?=
+ =?us-ascii?Q?CNP1XPswTcWrC5iyVFkzLuWCWI+fALiSNzP4lON1WPMDOhCLa0Jvac9uB0XX?=
+ =?us-ascii?Q?jESRfq5/zZmeSI3RBhF6fmja1eNzCQKq6/+jhWvdWriVbpMaVIN+JLftqlH3?=
+ =?us-ascii?Q?UE0ykaLEKDwFpuH2GSQt+uSExsN4O9MWlD98lxY4fvrVQJBiyGr05W5gOrRz?=
+ =?us-ascii?Q?8JimVxbE8iF7iIpqYzSWY80ywCxe+ClCKqIEQHZ9opU/0QXdxM7MbrC6j3Ew?=
+ =?us-ascii?Q?xJMZ39CwQCTk6SodjoKadz0G2YcY1LaCtDM3xaCOEgiG0fEoKm3KgfQIl5j7?=
+ =?us-ascii?Q?qrm80jbRHhJGmduGqm8xmzJ/ul70S3KFFfk36t37sEtZ6cnMRr1aw2g9sz6W?=
+ =?us-ascii?Q?0+fAUtWNFNvxuJvr1pHPrqe7nlDSHvwO4qiatuw/kP5mUapsGyus02KyvI6O?=
+ =?us-ascii?Q?5RUaTm/0xkJJ3GT0WWNJqMI+/AwcZVU4Ou5LffEYxLtB2+Libl2q3VbIJY39?=
+ =?us-ascii?Q?Z2u41p5mdiED5fACQQJw6ug9vVVLZM3l5i4MYeLDz4cZUybtsiBVhlJRMe8k?=
+ =?us-ascii?Q?dQ848UltgsYfa6lXz6jeUYA86CgK3qLXekKTKVE2zajdjdLxGhWl/RK1dObg?=
+ =?us-ascii?Q?cX9oLakKpASD0ZTwjpLLI0pu4p7bPSQ=3D?=
 X-OriginatorOrg: siliconsignals.io
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3e7a9451-b3df-4d38-733a-08df64b7d893
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7d1a765f-5c63-49f1-99d0-08df64b7d25a
 X-MS-Exchange-CrossTenant-AuthSource: MAUP287MB4874.INDP287.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 07:54:48.5892
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 07:54:38.2130
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 7ec5089e-a433-4bd1-a638-82ee62e21d37
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7E/gmYoqrY/EzBFg5YMh4IEJVgUB92XzT5GV9tJwnoC5rbfo+g8FZqJyXCDQjpqMX5UBqvXsvefKOCYbumRYIuGzKE28FDWTiaQ1eb9xXUY=
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1JhKTIdwZQCsudcN1T5YpACBPCMZux99H7/C5cPdmOadU5u3lOYaUJqb1Zu8pGfpSvn1bjnwwa5SqRG+Rs6/1CHvikhqDgQBmQ7PTDdBuHQ=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN6P287MB4932
 
-From: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>
+The following features are supported:
+- Manual exposure an gain control support.
+- vblank control support.
+- mode support 2592 x 1944 @ 60 fps, SBGGR10
 
-The OS05E10 and OS05B10 need the same DT properties, so describe both
-in the os05b10 schema instead of adding a new file.
+The driver is tested on mainline branch v7.3.0-rc6 on IMX8MP Verdin Toradex.
 
-The two sensors are not compatible with each other. They have different
-register maps, so each keeps its own compatible string and neither is
-listed as a fallback of the other.
+root@verdin-imx8mp-15445880:~# v4l2-compliance -d /dev/v4l-subdev3
+v4l2-compliance 1.26.1-5142, 64 bits, 64-bit time_t
+v4l2-compliance SHA: 4aee01a02792 2023-12-12 21:40:38
 
-Signed-off-by: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>
-Signed-off-by: Bhavin Sharma <bhavin.sharma@siliconsignals.io>
----
- .../bindings/media/i2c/ovti,os05b10.yaml        | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+Compliance test for device /dev/v4l-subdev3:
 
-diff --git a/Documentation/devicetree/bindings/media/i2c/ovti,os05b10.yaml b/Documentation/devicetree/bindings/media/i2c/ovti,os05b10.yaml
-index b76771d81851..482c88aa78f4 100644
---- a/Documentation/devicetree/bindings/media/i2c/ovti,os05b10.yaml
-+++ b/Documentation/devicetree/bindings/media/i2c/ovti,os05b10.yaml
-@@ -4,19 +4,26 @@
- $id: http://devicetree.org/schemas/media/i2c/ovti,os05b10.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
+Driver Info:
+	Driver version   : 7.3.0
+	Capabilities     : 0x00000000
 
--title: OmniVision OS05B10 Image Sensor
-+title: OmniVision OS05B10 and OS05E10 Image Sensors
+Required ioctls:
+	test VIDIOC_SUDBEV_QUERYCAP: OK
+	test invalid ioctls: OK
 
- maintainers:
-   - Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>
+Allow for multiple opens:
+	test second /dev/v4l-subdev3 open: OK
+	test VIDIOC_SUBDEV_QUERYCAP: OK
+	test for unlimited opens: OK
 
- description:
--  The OmniVision OS05B10 is a 5MP (2592x1944) color CMOS image sensor controlled
--  through an I2C-compatible SCCB bus. it outputs RAW10/RAW12 format and uses a
--  1/2.78" optical format.
-+  The OmniVision OS05B10 and OS05E10 are 5MP (2592x1944) color CMOS image
-+  sensors controlled through an I2C-compatible SCCB bus. They output
-+  RAW10/RAW12 format and use a 1/2.78" optical format.The OS05E10 uses
-+  I2C address 0x3C or 0x3D, depending on the SID pin state.
-+
-+  The two sensors have different register settings, but have the same DT
-+  properties, so they are not compatible with each other and each has its
-+  own compatible string.
+Debug ioctls:
+	test VIDIOC_LOG_STATUS: OK (Not Supported)
 
- properties:
-   compatible:
--    const: ovti,os05b10
-+    enum:
-+      - ovti,os05b10
-+      - ovti,os05e10
+Input ioctls:
+	test VIDIOC_G/S_TUNER/ENUM_FREQ_BANDS: OK (Not Supported)
+	test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+	test VIDIOC_S_HW_FREQ_SEEK: OK (Not Supported)
+	test VIDIOC_ENUMAUDIO: OK (Not Supported)
+	test VIDIOC_G/S/ENUMINPUT: OK (Not Supported)
+	test VIDIOC_G/S_AUDIO: OK (Not Supported)
+	Inputs: 0 Audio Inputs: 0 Tuners: 0
 
-   reg:
-     maxItems: 1
+Output ioctls:
+	test VIDIOC_G/S_MODULATOR: OK (Not Supported)
+	test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+	test VIDIOC_ENUMAUDOUT: OK (Not Supported)
+	test VIDIOC_G/S/ENUMOUTPUT: OK (Not Supported)
+	test VIDIOC_G/S_AUDOUT: OK (Not Supported)
+	Outputs: 0 Audio Outputs: 0 Modulators: 0
+
+Input/Output configuration ioctls:
+	test VIDIOC_ENUM/G/S/QUERY_STD: OK (Not Supported)
+	test VIDIOC_ENUM/G/S/QUERY_DV_TIMINGS: OK (Not Supported)
+	test VIDIOC_DV_TIMINGS_CAP: OK (Not Supported)
+	test VIDIOC_G/S_EDID: OK (Not Supported)
+
+Control ioctls:
+	test VIDIOC_QUERY_EXT_CTRL/QUERYMENU: OK
+	test VIDIOC_QUERYCTRL: OK
+	test VIDIOC_G/S_CTRL: OK
+	test VIDIOC_G/S/TRY_EXT_CTRLS: OK
+	test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: OK
+	test VIDIOC_G/S_JPEGCOMP: OK (Not Supported)
+	Standard Controls: 9 Private Controls: 0
+
+Format ioctls:
+	test VIDIOC_ENUM_FMT/FRAMESIZES/FRAMEINTERVALS: OK (Not Supported)
+	test VIDIOC_G/S_PARM: OK (Not Supported)
+	test VIDIOC_G_FBUF: OK (Not Supported)
+	test VIDIOC_G_FMT: OK (Not Supported)
+	test VIDIOC_TRY_FMT: OK (Not Supported)
+	test VIDIOC_S_FMT: OK (Not Supported)
+	test VIDIOC_G_SLICED_VBI_CAP: OK (Not Supported)
+	test Cropping: OK (Not Supported)
+	test Composing: OK (Not Supported)
+	test Scaling: OK (Not Supported)
+
+Codec ioctls:
+	test VIDIOC_(TRY_)ENCODER_CMD: OK (Not Supported)
+	test VIDIOC_G_ENC_INDEX: OK (Not Supported)
+	test VIDIOC_(TRY_)DECODER_CMD: OK (Not Supported)
+
+Buffer ioctls:
+	test VIDIOC_REQBUFS/CREATE_BUFS/QUERYBUF: OK (Not Supported)
+	test CREATE_BUFS maximum buffers: OK
+	test VIDIOC_EXPBUF: OK (Not Supported)
+	test Requests: OK (Not Supported)
+
+Total for device /dev/v4l-subdev3: 44, Succeeded: 44, Failed: 0, Warnings: 0
+
+v3 -> v4
+
+In Patch 1/2:
+- removed redundant "bindings" from commit
+- Added in description that why both sensors are incompatible.
+
+v2 -> v3
+
+- Dropped the separate OS05E10 binding patch.
+- Added a patch to merge OS05E10 into os05b10.yaml.
+
+v1 -> v2
+
+In Patch 2/2:
+- Fixed the v4l2_ctrl_handler_free handling in init_controls.
+- removed the repeated registers
+- Fixed an typo in commit message
+- Added lane checking validation.
+
+
+Bhavin Sharma (1):
+  media: i2c: add os05e10 image sensor driver
+
+Elgin Perumbilly (1):
+  dt-bindings: media: i2c: Merge os05e10 into os05b10
+
+ .../bindings/media/i2c/ovti,os05b10.yaml      |  17 +-
+ MAINTAINERS                                   |   7 +
+ drivers/media/i2c/Kconfig                     |  10 +
+ drivers/media/i2c/Makefile                    |   1 +
+ drivers/media/i2c/os05e10.c                   | 967 ++++++++++++++++++
+ 5 files changed, 997 insertions(+), 5 deletions(-)
+ create mode 100644 drivers/media/i2c/os05e10.c
+
 --
 2.34.1
 
