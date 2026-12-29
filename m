@@ -1,83 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798569308;
-	b=svKfy2icoRGM4fSvILj+EH+zzxjeqvUXFRvaIskv8fxALNPndonADjjBdywFmiKrg8wF
-	 +5OAKxMw1Yyv5JqOQa2YMw4FRi8IV2qqrk28FCyGMDVvXSUz0YdkbvzzSJijhwC6/92Pr
-	 1hF9D4ATUVnFDCTYZxFbxU5kWfJE93jDAB52Xji04dh7aK/0yRhNkcFNXFb5nl2cEsGQt
-	 Bw91sJRPNrZYqtfhEFS2W6ejtjrpbWsUnGo5zHrsGvlEOJO4Ya+JkurAHX81GUYjKFD+d
-	 FzVnSlhnVBHlaA0uRlO+fZHY5jiXS98HJ+uz1/woztKcT//AySmz3eiRj8/OB9X4DYA==
+	t=1798572205;
+	b=S4HlRevzpOnsEt1lVGOgQVNbUdgiNPw4NU/c0Dexs1Mx0/VELVwLIObjNbHkFMjXX77L
+	 hMXlQENBGVR7uYZTFtK9w84E1uCMKdVEntwPEa3czLWvWkbgtOSuXW0aVbDu0+h/J8VHq
+	 LnOFtRblZtz0LDf8kslsqznACvMMc+udITMtBKHn/+EmIV/daRWZiow3O0MWilzXBYniK
+	 UkDGbsKqM86f/jHChABz42iPXj/TX7ogt/FKOjZsKfxT/R7ksbtWDvVskxEf6DFoxHOzv
+	 xZgH+I4b80FINHOjHDdjnoH3mXkfVfYHWWpCWn8ROnhycV8bWrGtxyR/nuEFp8D+Y4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798569308;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Gj8Hq4zGCJ8CjRab95s5++TtQWmlaZqWnhX7qa9IQKc=;
-	b=tqf0BLReBgLkgGAeNeLrAjoGh7TE5X7ozDNNOXZ6WhFnSPdeTgUNMziytwSl/Pf6kgmH
-	 uwPFz9AQaZzHA9AjhQULRmU3K/5YUaCsY+OY2o9eTAM0y25freOJXe7faWoxXv4QnVjie
-	 C/FmcWp0Ju5TW7yAlRY+0s1P/9bszvQtYbCZPBF7dBp6Nf7YLGtTpED5G/AHc4N/e8EjM
-	 O9AgTi9rz3futmnfsb+5q7PbxmK4w9ucOjlMXaX3FUty9hl/n2mjd3ynrC+xQ5YGETTft
-	 lW92Y0VKMsPEW5AZ0BtheuRhB5Zg65t0Z7xmdnbuREM/pHq2B+8XEbJqYQ5aWIutWeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798572205;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=krLQ7xv72jnuj52r0D680SHXVDJr4X2xhKuYkgvURR8=;
+	b=uolpBPk+2vEkITamFkxvjyFVErLHw2+jmMH+KxblhqTDd3+mLMbPwx3VSfVznlhYMk4c
+	 E93pUD6Uai0+bdW2tg9nj8M42dtdc0I75MwJKh1cw96aduDdCOw1P7kiDmHnP8T5/rJw1
+	 +949qg8R/3Lb5X4cV7fhXmooQ2t1Ls3fjwxGw1K237gNE80yTl/6WSIyRHVb4vo34AwF8
+	 BKsPnBLNNdPkMRIv/4uVqGmcDIlJjWjZkUoTRJWFlr25+vNU4jVUGZOVyfQhte+hetFbk
+	 PNV/aC/UlU0e8MoF4vwEXyv8Rnb9QUlWo4gKbdCkjCF4fZAbK8M3G8DezJsqLS6rIOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T52ibEvZ;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDKmVOZM;
+	arc=none smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221B3606A683;
-	Tue, 29 Dec 2026 18:35:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 221B3606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A36606A69E
+	for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 19:23:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57A36606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T52ibEvZ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDKmVOZM
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-720bbdbdbfbso3457134eaf.3
+        for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 11:23:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798569308; x=1830105308;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Gj8Hq4zGCJ8CjRab95s5++TtQWmlaZqWnhX7qa9IQKc=;
-  b=T52ibEvZfygX2c2yjApBh88EehjXjRP51hkcAumHJHg9CQICiPUsSyET
-   uuWFwHwZ1VP/A2PwV3xlcyYNHt/0iLxH3oK9OPfg2WAGG5YN7p5jFzHqo
-   V8VRJG8i255V7Uq52YI/neUob7NAdLCfHk1gcM75DvprdusDrmyhpbHEz
-   hVHihkiVoxvAtH8puCncAVJ7g2GuWXaeWND3hMmy3/EOnZzBwr06DbCy/
-   488keNSvyBjD1oR5BoNvfDCaWFLepCBEUoWvpuRi0RKpmNwXkMPdYNTgZ
-   WLOO2jIX1lS19/RINB80NkAtoarsCYTHn8oI3ZzRY/pl0y5YhkVnhz0sc
-   w==;
-X-CSE-ConnectionGUID: L9uju8ERT/upNrj0GmrF3g==
-X-CSE-MsgGUID: etiAyLUaQQupyduoAph69Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7511098"
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7511098"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 10:35:08 -0800
-X-CSE-ConnectionGUID: zD29Xtg3TlSKeA8Ph7PCkQ==
-X-CSE-MsgGUID: Ly0/y1KRSb6+Vu3zCiUDqg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="20368781"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 29 Dec 2026 10:35:05 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xic2I-000000004J9-3IVl;
-	Tue, 29 Dec 2026 18:35:02 +0000
-Date: Tue, 29 Dec 2026 19:34:10 +0100
-From: kernel test robot <lkp@intel.com>
-To: Mathesh Velayudan <123v.mathesh@gmail.com>, mchehab@kernel.org,
-	sakari.ailus@linux.intel.com, dan.scally@ideasonboard.com,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, git@apitzsch.eu,
-	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1798572204; x=1799177004; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=krLQ7xv72jnuj52r0D680SHXVDJr4X2xhKuYkgvURR8=;
+        b=rDKmVOZMdoSAtZ2ZrKKEOzJiMI+RcI26nfi6iM5oYDDdI7Dku0tsb3oS77BdqeC7Tg
+         OjHQZVdUxLIIxKyO7EHYQXASFEwChHqdXVVBri92QKK+ZKlFRdwiqQXw2Otn44HwKj3Q
+         RTgJ+vpoV+090h9FseePF41P/r+cK74QRlA6SoFhGFimvpWTNLRaz/CMcM4+vCheD7BN
+         iC6+rEVE8NIzMUp+nC1Xjv03694PjwtefXFROrrae/wI2NB+7nY845cVKGvCT1Ik53sU
+         LYplhGjKZ0evjca9ZPJUbWYn1J4cTp0PlQxyhSvMsW6M/vpfQ+8d9TZU24Mraqt0RUxA
+         ZWig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798572204; x=1799177004;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=krLQ7xv72jnuj52r0D680SHXVDJr4X2xhKuYkgvURR8=;
+        b=J89h4yQ3ItPRaXuA9oSpoxfAMcX74mgCDSwPbkIpMWTuqwZ3Khk9dytwBFwUvsPkv8
+         GwXd22XSaW0Ow579Yl5hZN8NSAi9MwZyeO/ntIvQBCvOQJgQTGFBGfPMgVg+IeRNV3oS
+         0/Ki915CjCNyQn6IM4zqgUIqvIufW4Dh0JyfB4J3Baanrr9q6XDPNxxudMeTcGutjZHC
+         9qCwD61xu6K0zk3WCBNXJ9I9rnBoHiznDdCoZ/oIaUTndwE7m+JldOMr2tdYMfAVFG/0
+         4VF7UuLXczEV0ukKrQCmbOKKB5jb7opC0/jJzN83iKJS0f28HavK70f5bjefEMNUMBOG
+         xd8w==
+X-Forwarded-Encrypted: i=1; AL+hErHK3/aBBnf20EsJ3iDc9sLkQ1Gvf+JooXe0CMuy2/xHPPEdTrZYumEEvHhHsdmP7upFD6Ehv681RPnfDQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFthlxp/CAhgtnJL3e5Yye4s3N6fy4cTAdNsR005rCShitF99Ot
+	29v0x9Jc5bAQcx3UzQo7EHH3s1J90ZbElUhQv7le4YKY4LRjauID6uD3
+X-Gm-Gg: AZFdTZeGEui9qV6F3KINYWrwqTd/lHILw6yYo/XCAIMzRn7QxHuhY9zdVukyTVBVKNN
+	ws22hjdSrWtjxAdALpodxx+Udzix2Frp2/ntx+CUycndmeTD7YgpoBnJnCvSJQ8HwegSKG6zEQC
+	1sqLdFZQf+ckq0rT50jebxJ59/v8AqW0SHlwGNPebc04bkldK5P7IYJkyuwwsMVv1IJx6cWoNhA
+	7ycVYXaD11HpSK8ACuqmBHqzh83RJ7pmdnb8zbrUg2NNC+szZebDDhbJo4IVKdtnGCC3abfLxd/
+	ssOH7ydseyH7KBHgIjo0OUaWYxAFS6MURmKJB0Pi7WFSlM+kynWee7sO1ujWfF2QghD88RDJCz1
+	Wn3uA9go74RtklyGhNpUt553piWDF4b1bEV2BCmen2wBURTNKxJhEopkpJmT5KJIS4VCTwx7vNP
+	3y8JA/9EoIPhxT3XDvNLgQkIWSV1YFurEwQjMoXkcLKaa2wQY1pvi3FdMD4yOue+wSBNmnU76Cr
+	8eC4vLzRuG1GBOqH7Fud8u4O9nj/Kgo47fD6FidryaIZb7anw8+Hi9xjnp7ib7+rE8jFdx78Xqc
+	ASEmriLIhh71xazZESABv+dFlbxs0hzBxmrqw+6sG1m/Y8cRFyCsxa1170+eh/wAyW0vYTZzOqm
+	PCUV664j3eajdMvFL9Mr/TP6A6m40wLjqqjbxT8Phlw==
+X-Received: by 2002:a05:6820:c711:b0:71b:7fa1:c95e with SMTP id 006d021491bc7-73ac79c1a88mr13660395eaf.70.1798572203232;
+        Tue, 29 Dec 2026 11:23:23 -0800 (PST)
+Received: from d1e46e331e6e.manatee-basking.ts.net ([199.85.80.190])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5210143ff85sm15767359fac.17.2026.12.29.11.23.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 11:23:22 -0800 (PST)
+From: James Reilly <jreilly1821@gmail.com>
+To: andersson@kernel.org,
+	bod@kernel.org
+Cc: linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Mathesh Velayudan <123v.mathesh@gmail.com>
-Subject: Re: [PATCH 4/6] media: i2c: ov13855: Add OmniVision OV13855 sensor
- driver
-Message-ID: <20261229193235.XNd2vRos-lkp@intel.com>
-References: <20261229091725.345469-4-123v.mathesh@gmail.com>
+	konradybcio@kernel.org,
+	abelvesa@kernel.org,
+	mchehab@kernel.org,
+	vladimir.zapolskiy@linaro.org,
+	loic.poulain@oss.qualcomm.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	James Reilly <jreilly1821@gmail.com>
+Subject: [PATCH 0/2] arm64: qcom: sc8280xp: Fix reset on first camera capture
+Date: Tue, 29 Dec 2026 19:23:18 +0000
+Message-ID: <20261229192320.30-1-jreilly1821@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -87,55 +107,35 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229091725.345469-4-123v.mathesh@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Mathesh,
+On a ThinkPad X13s the first camera capture hard resets the machine.
+Requiring the nominal level for the CAMSS power domains fixes it. The
+binding patch comes first so that the DTS change passes dtbs_check.
 
-kernel test robot noticed the following build errors:
+Tested on next-20261229: without required-opps the machine resets on the
+first capture, with it six captures with a full power off in between all
+work. 7.3.11 was also tested, together with the separately posted patch
+"clk: qcom: camcc-sc8280xp: Park camnoc_axi_clk_src when disabled".
 
-[auto build test ERROR on robh/for-next]
-[also build test ERROR on linuxtv-media-pending/master linus/master v7.4 next-20261229]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+A fixed level is the simple fix. I do not have the levels needed for each
+VFE clock rate (camcc_ife_0_clk ran at 1.2 GHz in these tests), so I have
+not added an OPP table that scales with the rate. Please tell me if you
+want that instead, or if nominal is too low for any rate.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Mathesh-Velayudan/media-i2c-dw9719-Add-support-for-DW9800W/20261229-144719
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git for-next
-patch link:    https://lore.kernel.org/r/20261229091725.345469-4-123v.mathesh%40gmail.com
-patch subject: [PATCH 4/6] media: i2c: ov13855: Add OmniVision OV13855 sensor driver
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261229/20261229193235.XNd2vRos-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229193235.XNd2vRos-lkp@intel.com/reproduce)
+This series was prepared with an AI assistant (OpenCode with Claude
+Sonnet 5.6), which also ran the tests.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229193235.XNd2vRos-lkp@intel.com/
+James Reilly (2):
+  media: dt-bindings: qcom,sc8280xp-camss: Allow required-opps
+  arm64: dts: qcom: sc8280xp: Require nominal level for CAMSS
 
-All errors (new ones prefixed by >>):
-
->> drivers/media/i2c/ov13855.c:2697:20: error: initialization of 'int (*)(struct v4l2_subdev *, const struct v4l2_subdev_client_info *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' from incompatible pointer type 'int (*)(struct v4l2_subdev *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' [-Wincompatible-pointer-types]
-    2697 |         .set_fmt = ov13855_set_pad_format,
-         |                    ^~~~~~~~~~~~~~~~~~~~~~
-   drivers/media/i2c/ov13855.c:2697:20: note: (near initialization for 'ov13855_pad_ops.set_fmt')
-   drivers/media/i2c/ov13855.c:2456:12: note: 'ov13855_set_pad_format' declared here
-    2456 | static int ov13855_set_pad_format(struct v4l2_subdev *sd,
-         |            ^~~~~~~~~~~~~~~~~~~~~~
+ .../devicetree/bindings/media/qcom,sc8280xp-camss.yaml       | 3 +++
+ arch/arm64/boot/dts/qcom/sc8280xp.dtsi                       | 5 +++++
+ 2 files changed, 8 insertions(+)
 
 
-vim +2697 drivers/media/i2c/ov13855.c
-
-  2693	
-  2694	static const struct v4l2_subdev_pad_ops ov13855_pad_ops = {
-  2695		.enum_mbus_code = ov13855_enum_mbus_code,
-  2696		.get_fmt = ov13855_get_pad_format,
-> 2697		.set_fmt = ov13855_set_pad_format,
-  2698		.enum_frame_size = ov13855_enum_frame_size,
-  2699	};
-  2700	
-
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.0
+
