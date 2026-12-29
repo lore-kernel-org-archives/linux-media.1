@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798539840;
-	b=nzkZixMoZ1WlrWmfQPWqFpyJjzkaxHuLrFw8dtnpdnu+sug8mGvPNvG0NgxSjwXIN2eR
-	 //hvqZCKxIf6SecP2bFl13zzgux07kwDLjGilgE+Js/A4HrK0KFt70xHXVvula1zm/8nR
-	 KU7nkul7NjRCOOo6iN7xs0l01tBrTe/jgL7QE0wmhGWWSDOHZwpBvtzj5dRT1Y5hfXcMr
-	 miRAKqc2aqQB7A5IzFNlg+zVF+QmTTfeBva7B7WWcEZM/hY0TIBNT/AUJgziO70btssN7
-	 NmAxYtHXPqQ8UAHBzp+e7zBVec6ONcImh/ObK7Nwb+Vcb9lPjGsW0QLLxWuwcRMGHnA==
+	t=1798542196;
+	b=A64bNJL+0chbsRnsZp4EgVAYFJTrBejDi9rrBKt+QqfSwJZaqUUeVrbqxJEV+NHnHQQS
+	 4keggHCg5hjpsC7PijP9ttncOJeP6NIfil1azGMrAjhqCfy5MKSpjpfRGLrXGi3tU0sH6
+	 dzdVkyHswuTjjyNZClJEkeIClQSF4naLzX4KjTwLND+qIx84EwHlF3Q6RzpnydEyfXBBk
+	 mvAlo3jAzhBRKV24uOj4n1vH8kptqGGtYy6e0X1rMPlu+xxDZWgjIJYMCiIEL0iPwQkNk
+	 HbfA0RW/UWmcdewzV4UJmz84kRF4/xLI/xf3k3SBUrJt/H/ul2Xej6CfhO/yDv2E/Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798539840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798542196;
 	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=XltF7er0J6pw1fS8Lts7KKuDqdk8MB9ch3LlaxF/njA=;
-	b=CvAGohVByDwebfdhf9Q7lfq6AGm8XzGcpottwUlXzRpFbV4X4HrThu+1lDBt1Yt6jv5B
-	 1SR+7WSH7XTMlKiOzkBZWZscdXhW4FDt3tF7k4ysbRrsnYQv3egHVJqyJt/mmNaWVioU+
-	 tfw04XZl1tugzImhmg8oxrisvbjk7Qf4RA+b5E2cX4GESYCDSVX+0Skq3/qNORZOVJYF/
-	 L0Lw8//ZSUXir096BoTTcGlSPvmzl9hIR/1ENzDWKOSnZA/pMjojzYG7E+99/1oOAAD//
-	 Py+WhCfnn7MyAWb0WVEZy8SEctiyjyavww9HkAqS8WBo2lm/UqcLLxkt5zds6pwkx/g==
+	bh=0ssD1cjz0ZcE4c1OYmwroX6RyHdhDKBEwefUUB/u9HQ=;
+	b=GxW6NOTDcL33SQp6Z5zADi7tl2UabSFXVMVS8OSN1UzB6WJfVXf4qRL745LnwmnjLdXP
+	 CWBp/TlTe/NIdFZ7yjYkBHCnkVPLKAZIvBt/XyV0FtorI4FI18PL/WGCzVLPi0Hu6n9DP
+	 CXLPEHeuf1aPJ8pBfhu/sCSp9/4cT4qJgK36tuvkE+Xms5akQcx5bR9nuMvMHsSvuVauJ
+	 u8qyobDWgFcNAq4ewvnQrGKN9RC5F46oMqHC/sqWiELUAm0sp2SW6IwfDWaWs6m/cr4BP
+	 711CxAy/DzXKshlDZXXOZL83B8Ak0ouZ9fkltAtaolruGzx9GhSBQ1wMSNn1O/Hg6Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=bEiVjhMb;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=NRZh1wJK;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B762606A330
-	for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 10:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B762606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4FC2606A31F
+	for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 11:03:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4FC2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=bEiVjhMb
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=NRZh1wJK
 Received: from ideasonboard.com (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 7ABFFC13;
-	Tue, 29 Dec 2026 11:20:57 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 87BC6FBE;
+	Tue, 29 Dec 2026 12:00:13 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1798539657;
-	bh=A53KTzHXSLAb+Zdr/QOK1QAUW9fGJMVnt6QAK3rGwJQ=;
+	s=mail; t=1798542013;
+	bh=8sQayhdcgvIXfir8gRk4pXtp6JCcF55lVTdYGi62bMg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bEiVjhMbE4bTvZAr7I49wyNpqPJpPxz7ArJFsIpFkhw4NOVByncZh7zEBxipzMvkd
-	 2d9jN4kupr9Yi4MFzBE+gd1cxCcCoYLo0VBOlTPjnXLp3/VLyuFkquVqAVM59b9bgK
-	 BW9yFceqLzAVZ7vPDEDdLvw/jCBr5SQUNaLzeBMk=
-Date: Tue, 29 Dec 2026 11:23:53 +0100
+	b=NRZh1wJK4e6Aa6fPvHRfK2sI33jzGd8cqw4faLlQKCCwDTKgcnbwhE00rwYekGuVN
+	 rzAEaq9mbMgDOTNjQowWC147zcD2mckBEtqKI8faERuhuFNjB8dNool+1MFY9KsuOc
+	 Dki9Sy+7dSRC4BLu4Nx01YGVWjtqzwIX5kZ/7iZY=
+Date: Tue, 29 Dec 2026 12:03:09 +0100
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 To: Hans de Goede <johannes.goede@oss.qualcomm.com>
 Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Hans Verkuil <hverkuil@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	=?utf-8?Q?C=C3=A9dric?= Bellegarde <cedric.bellegarde@adishatz.org>, Kieran Bingham <kieran.bingham@ideasonboard.com>, 
+	Naushir Patuck <naush@raspberrypi.com>, Joonhoe Kim <26rote@gmail.com>, David Heidelberg <david@ixit.cz>, 
 	linux-media@vger.kernel.org
-Subject: Re: [PATCH 0/5] v4l2: Add v4l2 mode-list sensor helper/framework
-Message-ID: <azN2Pbctu2hD81pp@zed>
-References: <20261226114140.45586-1-johannes.goede@oss.qualcomm.com>
- <azJ_MSRnHfCDtwIY@kekkonen.localdomain>
- <342fcd07-3516-4e10-bdf2-f44121633f8b@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/6] media: v4l2-subdev: Add core runtime-pm support
+ for sensors and VCM
+Message-ID: <azONVstLTKajDPlE@zed>
+References: <20261214224030.5039-1-johannes.goede@oss.qualcomm.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -65,216 +66,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <342fcd07-3516-4e10-bdf2-f44121633f8b@oss.qualcomm.com>
+In-Reply-To: <20261214224030.5039-1-johannes.goede@oss.qualcomm.com>
 
 Hi Hans
 
-On Mon, Dec 28, 2026 at 09:41:06PM +0100, Hans de Goede wrote:
-> Hi,
+On Mon, Dec 14, 2026 at 11:40:24PM +0100, Hans de Goede wrote:
+> Hi All,
 >
-> On 28-Dec-26 16:24, Sakari Ailus wrote:
-> > Hi Hans,
-> >
-> > Thank you for the patchset.
-> >
-> > On Sat, Dec 26, 2026 at 12:41:35PM +0100, Hans de Goede wrote:
-> >> Hi All,
-> >>
-> >> Ideally sensor drivers should support arbitrary output resolutions through
-> >> optional binning + setting a crop window. But in pratice most vendor
-> >> written sensor drivers use an approach with a fixed mode list.
-> >>
-> >> Recently we are seeing the community upstream support for more and more
-> >> camera models on phones / tablets / laptops based on out of tree mode-list
-> >> based sensor drivers. This is a good thing, but there is a lot of boiler-
-> >> plate being copy pasted in all these new drivers and often this is gotten
-> >> wrong or deprecated functionality is used.
-> >>
-> >> This series introduces a set of v4l2 mode-list sensor helpers which contain
-> >> all the common/duplicated code between sensors allowing the driver to only
-> >> contain the really hw-specific bits like mode register lists and setting
-> >> controls.
-> >>
-> >> Advantages of this are:
-> >> * Avoid duplication of the same hard-to-get-right boilerplate over and over
-> >> * Making it much easier to review new drivers, since most of the problems
-> >>   are often in the boilerplate code or using deprecated ways to do things
-> >>   which will now all be gone
-> >> * When the new "Common Raw Sensor Model" lands, support for this can be
-> >>   added to the new v4l2-ml-sensor helpers, making all sensor drivers
-> >>   converted to the helpers support the new model in one go
-> >> * Instead of extending drivers to support the new "Common Raw Sensor
-> >>   Model", they can be converted to the new helpers reducing the amount of
-> >>   code and often fixing a bunch of subtle bugs at the same time.
-> >
-> > Some of this is driver specific so code changes would be needed either way.
-> >
-> >> * Sensor drivers based on/moved to this always use the newest v4l2-core
-> >>   functionality, like:
-> >>   * Use sd_state + active-sd-state locking instead of DIY locking
-> >>   * Use [en|dis]able_streams ops instead of the deprecated s_stream op
-> >>   * Proper runtime-pm, with 1 second autosuspend to avoid needless
-> >>     power-cycles on quick stream stop + start
-> >
-> > Most of sensor drivers we have today are indeed mode based, but a number of
-> > mode based drivers have been since improved to allow dynamic configuration
-> > of cropping and PLL, for instance.
+> Here is v2 of my series tries to solve the VCM power-management problem by
+> moving the runtime-pm get() and sync() calls for VCMs into the v4l2-core,
+> as discussed here:
+>
+> https://lore.kernel.org/linux-media/22ff0499-1427-4d2e-8326-4d30262773d4@oss.qualcomm.com/
 
-This all gives me soc-camera vibes.
+Honestly, I would consider using a device_link() with DL_FLAG_PM_RUNTIME
+a superior strategy compared to custom handling in v4l2-async.
 
-It didn't end well :)
+However, if I got it right this this is problematic, because:
+
+1) we want the sensor to be the consumer: resuming the sensor resumes
+the lens first, as the runtime_pm_ calls will only be in the sensor
+driver
+
+2) we want the sensor to be the supplier: because we describe power
+rails and enable gpios that might be shared between the vcm and the
+sensor in the sensor's node and not in VCM
+
+If that's the case, indeed relying on a DL_FLAG_PM_RUNTIME device_link
+is not possible.
 
 >
-> Right, but for every driver improved to add dynamic config, 2-3 mode-list
-> based drivers get submitted in the same time frame.
+> For consistency this also adds runtime-pm management for sensors to
+> the v4l2-core. This is not strictly necessary but this makes the whole
+> runtime-pm story/experience a lot more consistent. This allows removing
+> a bunch of boiler-plate code from the sensor drivers and makes
+> the stream-start error-handling in sensor drivers more straight forward
+> since they no longer need to undo the runtime_pm_get() on stream start
+> errors.
+>
+> This has been tested on a Acer Iconia W4-820 tablet with an ov5693 sensor
+> and an ad5823 VCM. I've included the conversion of another sensor + VCM
+> driver as examples in this set because converting the ov5693 driver is
+> non-trivial and the ad5823 VCM driver is not upstream yet.
+>
+> Note it is not necessary for the sensor driver to be converted for this
+> to work, just converting the VCM driver is enough. On x86 the runtime-pm
+> link from VCM to sensor will then automatically turn on the sensor before
+> the VCM just before the sensor's s_stream() op is called. On non x86
+> the VCM will get turned on first (for unconverted sensor drivers) unless
+> such a runtime-pm link is added there too.
+>
+> We could also move the adding of the runtime-pm link from VCM to sensor
+> currently done on x86 to the v4l2-core to have this done automatically
+> everywhere.
 
-I think the real question is what is the value of having those drivers
-mainline in first place.
+Would this mean the pm_runtime_get() in the sensor's driver effectively
+becomes a nop and its enable_streams() is called with the sensor
+already powered on (not that I think it's bad, just asking for
+confirmations).
 
-I don't want to get into discussing how the code has been generated,
-that's a different discussion. What concerns me is who is behind that
-drivers. Will they be there to do maintainership, grow into community
-members and bring something to us or are they just one offs that will
-have to be maintained by the community without actually getting
-anythig back ?
 
 >
-> In the end a mode-list based approach is what out of tree sensor drivers
-> use and this is the biggest source of new sensor drivers. And there
-> is a lot of copy paste going on there, with all kinda subtle issues.
-
-Now that it's so cheap to generate a functioning mode-based driver
-should we maybe rise the barrier for acceptance, instead of lowering
-it ?
-
-I'm very torn here. LLMs make easy for people to contribute, and that's
-great. LLMs also make easy for people to throw stuff at us without
-growing the knowledge to graduate into community members, and that's awful
-for us as we'll take all the burden without getting anything back.
-
->
-> This series attempts to offer these drivers an upstream path, which
-> reduces maintainer effort to review / maintain these (no more pesky
-> probe-error-path cleanup LLM fixes) while at the same time improving
-> the quality of these drivers by offering a robust framework for them.
->
-> I replied to 4 pending mode-list drivers asking their authors to take
-> a look at this framework as an alternative to base their patches on
-> and that is just the tip of the iceberg.
->
-> > What concerns me most in the approach taken in this set is that it makes
-> > multiple assumptions on how the sensors work. For drivers to gain more
-> > capabilities or that if something in the framework doesn't fit for the
-> > driver (there are often subtle differences here and there), they cannot
-> > use, either right from the beginning, or no longer use the framework. Sure
-> > you could add more capabilities to the framework, but it'd probably become
-> > rather hairy quickly.
->
-> I don't disagree there are certain assumptions in the framework. But in
-> the end 90% of all the drivers do everything the same way. We may need
-> to add some exceptions (flags and/or offer custom callbacks) but I really
-> do believe there is a lot of value in significantly reducing the duplication.
->
-> Also this is all internal API we can always change things or if it turns
-> out necessary for some drivers go back to
->
-> > What I think could be done is
-> >
-> > 1. Add helpers that do not make assumption on features. There may still be
-> > some room for this.
->
-> The problem with this approach is that some of the value of the framework
-> comes from having all the helpers combined in a single place.
->
-> E.g. things like taking care of adjusting the exposure value limits when
-> changing vblank requires using both the ctrls part as well as the mode
-> struct of the framework.
->
-> > 2. Add helpers that work on a single property of sensors, so we could
-> > potentially have multiple such helpers drivers could pick one of to
-> > implement a particular feature.
->
-> For the next version I'll try to separate out various helpers into
-> more standalone helpers, with some data put into separate structs,
-> so that e.g. all the power-sequencing functions can also be used
-> standalone instead. But I plan to also keep the do almost everything
-> helpers as helpers on top of that approach as I still believe there
-> is value there.
->
-> Note I'm working on converting more drivers and I expect most of these
-> to work well with the framework. I hope you can agree that if say
-> 5 different drivers can use this without needing any custom handling
-> that the lines-of-code reduction that gives alone is enough to at least
-> give this a try?
->
-> > As Laurent noted, the metadata series (nor the CRSM in it) do not address
-> > the UAPI issues some mode based sensor drivers have, in particular
-> > selecting a mode when it e.g. assumes certain cropping or binning
-> > configuration. V4L2 API assumes these configurations are independent and
-> > (virtually) always that is the case in hardware, too.
->
-> Right, I was sorta expecting the the CRSM to already take care of this
-> for mode-list based drivers too. When I can make some time I'll take
-> a look at this and see if we can extend the API docs there with how
-> the CRSM will behave for mode-list based sensors.
->
-> I don't see why the CRSM model would not work for mode-list based drivers,
-> mode-list drivers will just only accept certain combo's of crop + binning.
-> I definitely am expecting mode-list drivers to also move to the internal-
-> pads design. As stated I actually want this mode-list based sensor
-> framework to make it easier for existing mode-list drivers to move to
-> supporting the CRSM.
->
-> I expect that even real drivers will not accept any random combos because
-> of hw-limitations.
->
-> I do agree that nailing down a proper userspace API for this is important.
+> Changes in v2:
+> - New patch:
+>   media: v4l2-async: Always put the privacy-LED before subdev unregister
+> - Fix pre_stream_on() / post_stream_off() getting called twice when
+>   sd->ops->video->s_stream == v4l2_subdev_s_stream_helper
+> - Fix post_stream_off() not getting called from v4l2_subdev_disable_streams()
+>   because of calling v4l2_subdev_is_streaming() before
+>   v4l2_subdev_set_streams_enabled(..., false)
+> - Change clearing of sd.vcm pointer on unregister to use a back-pointer
+>   to the sensor to avoid needing to call media_device_for_each_entity()
+>   which causes a bunch of locking problems
+> - Clear sd.vcm (and the new sd.sensor) on media_create_ancillary_link()
+>   errors
+> - Switch dw9719_set_ctrl() to pm_runtime_get_if_active()
 >
 > Regards,
 >
 > Hans
 >
 >
+> Hans de Goede (6):
+>   media: v4l2-async: Always put the privacy-LED before subdev unregister
+>   media: v4l2-subdev: Turn on privacy LED _before_ stream on
+>   media: v4l2-subdev: Add V4L2_SUBDEV_FL_PM_RUNTIME flag
+>   media: v4l2-subdev: Extend V4L2_SUBDEV_FL_PM_RUNTIME flag to cover
+>     VCMs
+>   media: dw9719: Switch to V4L2_SUBDEV_FL_PM_RUNTIME power-management
+>   media: ov02c10: Switch to V4L2_SUBDEV_FL_PM_RUNTIME power-management
 >
-> >> This v1 series only converts the ov2740, which might not be the best choice
-> >> because that is also one of the sensors getting metadata support in the
-> >> "Generic line based metadata support, internal pads" series (1).
-> >>
-> >> For v2 I plan to also convert the ov02c10, ov08x40 and gc0310 drivers.
-> >>
-> >> Eventually I want to also support sensors which support arbitrary output
-> >> sizes though set_selection with the crop-tgt.
-> >>
-> >> But one thing at a time for now I would really like to see the current
-> >> helpers (patches 1-3) landed + a couple of conversions as examples (1),
-> >> so that we can start telling people who submit new drivers to use these
-> >> helpers instead of adding even more duplication of all the boilerplate.
-> >>
-> >> So I hope we can get this reviewed and merged into next during the 7.5
-> >> cycle.
-> >>
-> >> Note this series is based on "Merge tag 'media/v7.5-1' of
-> >> git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media" rather
-> >> than on media-committers/next .
-> >>
-> >> Regards,
-> >>
-> >> Hans
-> >>
-> >>
-> >> 1) I don't want to get in the way of the metadata series making progress,
-> >> so I'm fine with only converting the ov2740 driver over to the helpers
-> >> after that lands. OTOH it might also be interesting to directly add
-> >> metadata support to the helpers as part of that series (behind a flag) to
-> >> make it easier to add support for metadata to more sensors. Either way
-> >> works for me.
-> >>
-> >> Converting the imx219 driver should also be doable and that is one of
-> >> the drivers the design tries to take into account, but that is the other
-> >> driver supported in the metadata series...
-> >
-> > The metadata series makes cropping freely configurable in the imx219 driver
-> > so I understand it's already out of scope here.
-> >
+>  drivers/media/i2c/dw9719.c            | 23 +-------
+>  drivers/media/i2c/ov02c10.c           | 22 ++-----
+>  drivers/media/v4l2-core/v4l2-async.c  | 40 ++++++++++---
+>  drivers/media/v4l2-core/v4l2-subdev.c | 85 ++++++++++++++++++++-------
+>  include/media/v4l2-subdev.h           | 11 ++++
+>  5 files changed, 116 insertions(+), 65 deletions(-)
+>
+>
+> base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+> --
+> 2.56.1
 >
 >
