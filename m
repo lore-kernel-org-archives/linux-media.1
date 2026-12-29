@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551905;
-	b=W94ya4s6blffql/Vsn8lJeY+1s8ES3IJxXv03MoxdwX4jdoDppxWzOvvqaxZ8hEI6t7D
-	 OI76a++5AzNujQNiqAJEnRUlicXXmhR4agxYg38kNZpcbal4KKKSEjFVme514+Fgsyjsp
-	 W37g5S30WebYkzFqK8FNsdS7gjSAdSOq4cFDNjoQwtCqzOLRCvHlUeCgU4486FSpckvDy
-	 XQP8TSE4BjfqtrzbSFg+E38cXIYFzlfb7K0r92LmWknbDPP//O5TxapQ6siaxTMVKuHX2
-	 ld5aYBDPkJ9eakEjsUKheOunpBmlLeWECMA77hnL5FtRmMr84r3xy39mGgnJYIE3YPw==
+	t=1798551907;
+	b=DX7PJB/SuiE8gc2QDnQzNiS73AzKuNB9krULRyDvN92EbKTqhzdsIaBUAGJHxde4+ciB
+	 RXeUb6PWFSZ/h4FtLadHyTAowebZaOlXpkSoUYAswiXi2qyXTHPustKf7wX4HufHTZRLp
+	 K6PhhLQFcBbJtWGg3PPbF4UhiHtFHKBA7T+42+MIYenbJ6uyatQGasu4xZyVv7wI8Nl+Z
+	 CFhpCeo6eZSspSbEuxmuIhq4BUaYq4lN99gt9mjMRZoYKuRkLiFR9LYpNtoccfk0Olipd
+	 gr8LWzYCB7HOpfewL7HSFy1po380Sa78XSsQCuTOCm2AmO72cuQJ+qkjfMfZmXmj8Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551907;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tIPe8PUYXULn2UTJFwIrvT+KczKl4tkx2kA8uC+yFI8=;
-	b=p2GvtfxjtpFS0fKxPgiOGLhTeiFLQ96HH48JRD53ekjzRcUAF964X7OfLUFm6N6ZHnA5
-	 oJGHR5tzVyY3fVHqs/qSu9GDYFKwkMAQRbQMVPzi8U009i1p4L4o8BAAsi+NBaTTTVxJ2
-	 ChvNDxdpRgp2QcFlF+nDi82HV+ulEVrGQLep1J5X0w7LxPmMf5eF4BnBSEcoJe5WAb+lX
-	 kquXRpymcSrzVMDdneMVQrZaW8KUxTDBiVyX5wjK0PNyonr2PZ5fS2HOmOdPWkyLDaS49
-	 ZBWRwKbb4zN+KNXvQyu1kUDpV3eEEy0iDc6nuZ30UNpd9uoSuwMZlxYSr3yI8vbaFrQ==
+	bh=iJWono4OL4sfdgwVkSdWyLBIJAEroUh7fA6p0nv2RCc=;
+	b=4eko8pBOt6H4q0PZt2h0H4Hms23stvVpgcJeMzNm8Mi9w1jB+WWra+of7VfEJ8odjUL8
+	 QDcxba1Qdm0Ax/7cm0p9VuSlwQAXh7N/9V402FM8xflqioNBSzJD1lMMVlfuQOJ+/iv8c
+	 Jt6C5IrpGHv0qXpEdSfbktyOW1e+8tLPt/5Twh2wf8T3D2vb93RdK11rynccFXJURbEPw
+	 CMM7ovh5sYeE/7sTCwy1Gv3Z574R+cWOI27VpzfWvW9VTfZSkSPKVUXVVwnF3LehAexHT
+	 npSp5HbPPDYIjRKYnKKLV74O+HdViSWTJir8U4tGPSqjTd6B0lG1btL7IZoQ6zvm5aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcaBcInU;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KobTE1O9;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67DB7606A682
-	for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 13:45:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67DB7606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F3C606A687
+	for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 13:45:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65F3C606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcaBcInU
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so38680515e9.2
-        for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 05:45:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KobTE1O9
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so51598255e9.2
+        for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 05:45:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798551904; x=1799156704; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798551906; x=1799156706; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tIPe8PUYXULn2UTJFwIrvT+KczKl4tkx2kA8uC+yFI8=;
-        b=gcaBcInUnkmiunpwV5IEFfsNvlW/9Y2iLWeSMjS4VQy3GgUnBp/GBBG95hKZXSHNhM
-         CvrBRrxnTzUicaKwDizHdd/JefOl7uQx08B8T1TewaMJhSH1UnSWS7irx6/lyhA6TUWX
-         macAZHxHMREWnWGrmUEhESwkvRctbY6lML2qyZIJ2Bfp2UAAqQ0cO1ElBfD2XfaoGixv
-         lPaf943fB7T66xnhxYCcv+92BRQO66eIAPSlBebcRRmJwDHef9c154YY6nv/o5bPxKyO
-         eoCdCNxR2xDyZiDLfVZLMgNUn+iyZ+YRK8Ca4f91B2IymwjHYvsW0l+AIbTGDD8Q7Oxd
-         0+SA==
+        bh=iJWono4OL4sfdgwVkSdWyLBIJAEroUh7fA6p0nv2RCc=;
+        b=KobTE1O9QYDTfHCtE/mddxkZfsW0TB8BmNpJq0e3yOLXNVOPueTXph+Sk69SDuvhiW
+         6DSkAu2tbJXIzMLD+MybicuEkMHdwMaUIK5FvVHESDLPGgU21BnWVaZhPOooChgj6aYz
+         i6QZrwLwt7XW0rrW7RIynQrfyyZdryG4uop/JqkInetDRklloZ1yqsRemkz/KGVpVKMS
+         wIYPp+/JA2qzbPOYR2fvRNL/yp4jY2UxgoYyp1glLtyI7AFaZVmQhM/NoV+8H0wepyOC
+         Wce3XCS9t+bA3w3Dc72Jo+qUFRLlC+lgdxsGiODHoSUgx7txryVjaTmXvYCu6ulKyEuW
+         l7Sw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798551904; x=1799156704;
+        d=1e100.net; s=20260707; t=1798551906; x=1799156706;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tIPe8PUYXULn2UTJFwIrvT+KczKl4tkx2kA8uC+yFI8=;
-        b=SEW/JGNUx/PnjxXlVbaeq3pNymMsSfwSAUiE/5HCvdRItx/lZQX6MB+HVB4QsOF3Mu
-         layLqVwjGzkMC+uGTXSsq0O9vV33VHWIXLH3ZGhp0ZqXLYGXlJQ8vC7U2mtqL66upPLl
-         122BmtSwY7VT/ic/1H2M9nENE8VbQetaWjNQctsIdFnYCcHJrKWXdAK6gAtZbdkR7CFI
-         F3TB0h3GO1FBS3SvfnAZOCxlsT7mulfalk4CVQ7i4ImMdBNG2u24SkOWjjo2txnCCNTG
-         fE9VEu0taL0CvKvqapy9HDlZY42k03KzloGIFM+F9el3eBljEg2dAmdqva4rdO7yDkCD
-         IK0g==
-X-Gm-Message-State: AB4q+uEabH38eW+eZMp+rirrp6ay4ob6vsZBHhX5KZ7Mzfw8NBu3K769
-	0Fd0ObJwH8mmV4+clx0Ycva1e34LdwwGXQa/E4qJ9QQrRqCAH/BKc0FZ3qX4c7hb
-X-Gm-Gg: AZFdTZeqRVyI6x+pVyzhIxI4aeMWkjBhlasK2KAtP+CRNBaUG38WiKb7gjVHfInuLsx
-	/d5vkSd/6Y7HH309HsdlnDLbLXL7GsBOmoQxLJ0H+j1Qwh7bKmAzrN933sW+9r7y0o/K5Tjhgp8
-	SI01AS734x2yoaMDrB63a1RgOYBf+Q+HVNDGVjO0Nusp+8K52jshVTHHvfV+qPPcVWyUvhsKeio
-	YoFC/7gXoI0xaMHLWkmI1QDMdi0phHlPH/A3n6JSgu4Q1aM9PwvVkgK00Q/XFmQ8dd4TT8j73wg
-	oopkme7ECC9vEvFFyAlJjJsTs/6ja/PemNo4KaD9WwC6xLCGhJtwBPQS6Fak5nWMIjLArt4Qk1w
-	Pr6tM2NEcJ1JtvEUjj+OwC+hjQBfKq0qgkCwX8yT4wIiwjyxplWjJj/BxmQse4j4D+y2e8Dqh6M
-	7nwS29Yvhbh4E5614LWlSqPRneXT8p415SpEK5nBglGgKKqt+VyGgvXtpCjSBhedwBQPxnpzU8D
-	PD0kYQKYE2T/Jl3+sUDzsNk17i+FeYDXl2ChQGlH08X9zkoLIBfKj9jBXwTn8l6y5poaTZkLk4Z
-	w7JKYDZw6MjGMOprbwpPJBxZcn5eY9k2bH5iKNDDen6Gj//ngZMhyh2kR82uBTIjbHiRHwYNTHR
-	7brjWT+I0sMSK4ANfPkWyylx0WIFCuOr1pfIcFcbK/eVMCgsGK/mGeY8q9BvGJ8d8DpfuF2aM3g
-	S9uw19T/zxWVCGL8qdhYyu5rloBPAmzQvgMznG3KR9YOTMkeFji09Ld+qE7EX3gfs5EpTdqk98P
-	w==
-X-Received: by 2002:a05:600c:c107:b0:4bd:ceae:96c1 with SMTP id 5b1f17b1804b1-4bdcf85bcfamr292400955e9.3.1798551903757;
-        Tue, 29 Dec 2026 05:45:03 -0800 (PST)
+        bh=iJWono4OL4sfdgwVkSdWyLBIJAEroUh7fA6p0nv2RCc=;
+        b=VDsuCbtB2s8gwl5/+PDHEhmTjYGfnwXaWqpVZWNv7OMjQZncqq4dtZ7zA/PXP8EjHd
+         KUUvC9+AJERNoKuIHbUB47GrkrG5lI2ZDDvgfNr7j/c0cubjfmM+KMI90wGdqhj3iPe/
+         LYkfKZz461pYodiTvCrTQUPZ1i7wydpxSUPrw/XxW3vRdhPXXV90Qke1wSj4rgFhH8bE
+         gTM59pQyHjXWq5Vq7Zj86V5IRkeeEA8AcFsiNUdvJwL2C9kxtmm3Qp3uR8bxbMRVXXdL
+         Z8puQGTRNtcG34blAbCiBARuJvJeCKr65+2hgTD//a8EcsEBE9A4Wr+6UCebc9gyTJpE
+         72UQ==
+X-Gm-Message-State: AB4q+uFFE7ECQc5ei/l7XqCYkkAaiSdT2VmBsQ0HYv3OYT6yL3s0rLvD
+	SFCtHk+VQo1c3O8+779SglhqnzfIHUGG+tId/eojY3yM2LzCE8UUkkHIivLlhUfn
+X-Gm-Gg: AZFdTZcX0mPj2bdD6lbqqhSu0FF69GpXWtbgM6OuOXeZYwFMQmCbkN7Aye2b+edHhQF
+	zunvi/LL8vB7Wt8bz/ieei3TcMVbiJmsaQqPWUwlD/LGyDXefbVptIik5xXDwlIrpM6k7TLrrmz
+	eGFfDkbgxOUDCNMsdkQP+Kbv4tN62i+cZmU7hW+leX5f2uQrKbPtg64cWW4TCsg9ObRGY06tP0f
+	IoYV8vqV2oGWAVscsh3bGdBs9/F5a4yuD11ZtRbXHOxY9LOJmbqN7qT4A+ExyFpWk6BeJo9Ks4W
+	twnHXGiN/UTmDQwTNiGVGXnSLZvIRZmN85pHChhND57El4d+k95LXlrVtaz4BiyeIH8+fDYk2Av
+	QYgDwiu1uYStCE7ptN5cEVYTpi8betxrZ1Q+b7Sepq7kdkBTiBc7QGY+ziVNyluKvt4ZUXpcwNh
+	YkEmNt3yu7C7l3rZogZfwK9LoZyNucOyggiPZ5qF5Wm5hs08QAiE1xBKbYsqC2yzBZXK+g7Rzwp
+	dMIDU0aatiypWyj/G474GczDkuezzreNIfC+DSYLO7hKObMioy6b1KksmF7wYzULz+TEo7fGNge
+	jiWq9BJbTMykXpiydRMnz109UEjDtlc3aBucxpWiKAVVbBdIFDLQbbLYzlAPSXbaoMYvLOevFgt
+	YhzBAfi3k616g9NTafh285XOSabJMId2Lr7QltADT4P8pmjGgUyMtBS9p3tVaQ0Gv9lRy7PZdqX
+	e1ih76VEfHcrmm6p0FQnu1/kMNI9nWPWZ+mX/0yD13qB14ZJH+9Q8qLkS5eObGEXmRH+qtLfKUK
+	63sHKyvaWbYEWzeQYaSbsU=
+X-Received: by 2002:a05:600c:4692:b0:4bc:316f:8cac with SMTP id 5b1f17b1804b1-4bdcf8bd5e4mr389642085e9.5.1798551905416;
+        Tue, 29 Dec 2026 05:45:05 -0800 (PST)
 Received: from localhost.localdomain (120.106.67.37.rev.sfr.net. [37.67.106.120])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm764485935e9.3.2026.12.29.05.45.02
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm764485935e9.3.2026.12.29.05.45.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 05:45:02 -0800 (PST)
+        Tue, 29 Dec 2026 05:45:05 -0800 (PST)
 From: Jose Luu <jose.luu@gmail.com>
 To: linux-media@vger.kernel.org
 Cc: Sean Young <sean@mess.org>,
 	jose.luu@gmail.com
-Subject: [PATCH v4l-utils 2/3] keytable: add keymap for Samsung BN59-01385B remote
-Date: Tue, 29 Dec 2026 14:44:20 +0100
-Message-ID: <20261229134421.15170-3-jose.luu@gmail.com>
+Subject: [PATCH v4l-utils 3/3] keytable: add keymap for Samsung AH59-02710A soundbar remote
+Date: Tue, 29 Dec 2026 14:44:21 +0100
+Message-ID: <20261229134421.15170-4-jose.luu@gmail.com>
 X-Mailer: git-send-email 2.47.1.windows.1
 In-Reply-To: <20261229134421.15170-1-jose.luu@gmail.com>
 References: <20261229134421.15170-1-jose.luu@gmail.com>
@@ -101,115 +101,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This is the Samsung Smart Control remote for televisions. Volume, mute,
-power and voice use necx, the other buttons use samsung33.
+It uses the samsung36 protocol. All 17 buttons were tested with
+gpio-ir-recv.
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Signed-off-by: Jose Luu <jose.luu@gmail.com>
 ---
  utils/keytable/rc_keymaps/meson.build         |  1 +
- .../rc_keymaps/samsung_bn59_01385b.toml       | 36 +++++++++++++++++++
- .../samsung_bn59_01385b.toml                  | 36 +++++++++++++++++++
- 3 files changed, 73 insertions(+)
- create mode 100644 utils/keytable/rc_keymaps/samsung_bn59_01385b.toml
- create mode 100644 utils/keytable/rc_keymaps_userspace/samsung_bn59_01385b.toml
+ .../rc_keymaps/samsung_ah59_02710a.toml       | 22 +++++++++++++++++++
+ .../samsung_ah59_02710a.toml                  | 22 +++++++++++++++++++
+ 3 files changed, 45 insertions(+)
+ create mode 100644 utils/keytable/rc_keymaps/samsung_ah59_02710a.toml
+ create mode 100644 utils/keytable/rc_keymaps_userspace/samsung_ah59_02710a.toml
 
 diff --git a/utils/keytable/rc_keymaps/meson.build b/utils/keytable/rc_keymaps/meson.build
-index ce8edc4..51ad2df 100644
+index 51ad2df..eda5722 100644
 --- a/utils/keytable/rc_keymaps/meson.build
 +++ b/utils/keytable/rc_keymaps/meson.build
-@@ -120,6 +120,7 @@ ir_keytable_rc_keymaps = files(
+@@ -119,6 +119,7 @@ ir_keytable_rc_keymaps = files(
+     'rc6_mce.toml',
      'real_audio_220_32_keys.toml',
      'reddo.toml',
++    'samsung_ah59_02710a.toml',
      'samsung_ak59_00125a.toml',
-+    'samsung_bn59_01385b.toml',
+     'samsung_bn59_01385b.toml',
      'siemens_gigaset_rc20.toml',
-     'snapstream_firefly.toml',
-     'streamzap.toml',
-diff --git a/utils/keytable/rc_keymaps/samsung_bn59_01385b.toml b/utils/keytable/rc_keymaps/samsung_bn59_01385b.toml
+diff --git a/utils/keytable/rc_keymaps/samsung_ah59_02710a.toml b/utils/keytable/rc_keymaps/samsung_ah59_02710a.toml
 new file mode 100644
-index 0000000..77f640d
+index 0000000..e044824
 --- /dev/null
-+++ b/utils/keytable/rc_keymaps/samsung_bn59_01385b.toml
-@@ -0,0 +1,36 @@
-+# Samsung Smart Control BN59-01385B (RMCSPB1EP1)
-+#
-+# Power, voice, mute and volume are sent as necx, all other buttons use
-+# samsung33.
++++ b/utils/keytable/rc_keymaps/samsung_ah59_02710a.toml
+@@ -0,0 +1,22 @@
++# Samsung AH59-02710A soundbar remote
 +[[protocols]]
-+name = "samsung_bn59_01385b"
-+protocol = "nec"
-+variant = "necx"
++name = "samsung_ah59_02710a"
++protocol = "samsung36"
 +[protocols.scancodes]
-+0x0707e6 = "KEY_POWER"
-+0x0707fd = "KEY_VOICECOMMAND"
-+0x07070f = "KEY_MUTE"
-+0x070707 = "KEY_VOLUMEUP"
-+0x07070b = "KEY_VOLUMEDOWN"
-+
-+[[protocols]]
-+name = "samsung_bn59_01385b"
-+protocol = "samsung33"
-+[protocols.scancodes]
-+0x0707d2 = "KEY_ONSCREEN_KEYBOARD"  # 123
-+0x0707ef = "KEY_CYCLEWINDOWS"  # multi view
-+0x070768 = "KEY_OK"
-+0x070760 = "KEY_UP"
-+0x070765 = "KEY_LEFT"
-+0x070761 = "KEY_DOWN"
-+0x070762 = "KEY_RIGHT"
-+0x070758 = "KEY_BACK"
-+0x070779 = "KEY_HOMEPAGE"
-+0x0707b9 = "KEY_PLAYPAUSE"
-+0x07074f = "KEY_EPG"
-+0x070712 = "KEY_CHANNELUP"
-+0x070710 = "KEY_CHANNELDOWN"
-+0x0707f3 = "KEY_PROG1"  # Netflix
-+0x0707b4 = "KEY_PROG4"  # Samsung TV Plus
-+0x0707f4 = "KEY_PROG2"  # Prime Video
-+0x0707df = "KEY_PROG3"  # Disney+
-diff --git a/utils/keytable/rc_keymaps_userspace/samsung_bn59_01385b.toml b/utils/keytable/rc_keymaps_userspace/samsung_bn59_01385b.toml
++0xcf000ef1 = "KEY_POWER"
++0xcf008e71 = "KEY_MUTE"
++0xcf00ee11 = "KEY_VOLUMEUP"
++0xcf00c936 = "KEY_PROG1"  # D.IN
++0xcf0041be = "KEY_UP"  # woofer up
++0xcf001ee1 = "KEY_VOLUMEDOWN"
++0xcf0029d6 = "KEY_AUX"
++0xcf00c13e = "KEY_DOWN"  # woofer down
++0xcf006996 = "KEY_BLUETOOTH"
++0xcf00a956 = "KEY_MEDIA"  # USB
++0xcf008976 = "KEY_TV"  # TV SOUND CONNECT
++0xcf00d12e = "KEY_PREVIOUSSONG"
++0xcf0051ae = "KEY_PLAYPAUSE"
++0xcf0031ce = "KEY_NEXTSONG"
++0xcf00b946 = "KEY_PROG2"  # Bluetooth POWER
++0xcf00de21 = "KEY_SOUND"
++0xcf009e61 = "KEY_PROG3"  # AUTO POWER
+diff --git a/utils/keytable/rc_keymaps_userspace/samsung_ah59_02710a.toml b/utils/keytable/rc_keymaps_userspace/samsung_ah59_02710a.toml
 new file mode 100644
-index 0000000..77f640d
+index 0000000..e044824
 --- /dev/null
-+++ b/utils/keytable/rc_keymaps_userspace/samsung_bn59_01385b.toml
-@@ -0,0 +1,36 @@
-+# Samsung Smart Control BN59-01385B (RMCSPB1EP1)
-+#
-+# Power, voice, mute and volume are sent as necx, all other buttons use
-+# samsung33.
++++ b/utils/keytable/rc_keymaps_userspace/samsung_ah59_02710a.toml
+@@ -0,0 +1,22 @@
++# Samsung AH59-02710A soundbar remote
 +[[protocols]]
-+name = "samsung_bn59_01385b"
-+protocol = "nec"
-+variant = "necx"
++name = "samsung_ah59_02710a"
++protocol = "samsung36"
 +[protocols.scancodes]
-+0x0707e6 = "KEY_POWER"
-+0x0707fd = "KEY_VOICECOMMAND"
-+0x07070f = "KEY_MUTE"
-+0x070707 = "KEY_VOLUMEUP"
-+0x07070b = "KEY_VOLUMEDOWN"
-+
-+[[protocols]]
-+name = "samsung_bn59_01385b"
-+protocol = "samsung33"
-+[protocols.scancodes]
-+0x0707d2 = "KEY_ONSCREEN_KEYBOARD"  # 123
-+0x0707ef = "KEY_CYCLEWINDOWS"  # multi view
-+0x070768 = "KEY_OK"
-+0x070760 = "KEY_UP"
-+0x070765 = "KEY_LEFT"
-+0x070761 = "KEY_DOWN"
-+0x070762 = "KEY_RIGHT"
-+0x070758 = "KEY_BACK"
-+0x070779 = "KEY_HOMEPAGE"
-+0x0707b9 = "KEY_PLAYPAUSE"
-+0x07074f = "KEY_EPG"
-+0x070712 = "KEY_CHANNELUP"
-+0x070710 = "KEY_CHANNELDOWN"
-+0x0707f3 = "KEY_PROG1"  # Netflix
-+0x0707b4 = "KEY_PROG4"  # Samsung TV Plus
-+0x0707f4 = "KEY_PROG2"  # Prime Video
-+0x0707df = "KEY_PROG3"  # Disney+
++0xcf000ef1 = "KEY_POWER"
++0xcf008e71 = "KEY_MUTE"
++0xcf00ee11 = "KEY_VOLUMEUP"
++0xcf00c936 = "KEY_PROG1"  # D.IN
++0xcf0041be = "KEY_UP"  # woofer up
++0xcf001ee1 = "KEY_VOLUMEDOWN"
++0xcf0029d6 = "KEY_AUX"
++0xcf00c13e = "KEY_DOWN"  # woofer down
++0xcf006996 = "KEY_BLUETOOTH"
++0xcf00a956 = "KEY_MEDIA"  # USB
++0xcf008976 = "KEY_TV"  # TV SOUND CONNECT
++0xcf00d12e = "KEY_PREVIOUSSONG"
++0xcf0051ae = "KEY_PLAYPAUSE"
++0xcf0031ce = "KEY_NEXTSONG"
++0xcf00b946 = "KEY_PROG2"  # Bluetooth POWER
++0xcf00de21 = "KEY_SOUND"
++0xcf009e61 = "KEY_PROG3"  # AUTO POWER
 -- 
 2.43.0
 
