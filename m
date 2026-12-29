@@ -1,60 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798533305;
-	b=E4UpXtfKhXJ478ODyOUxmZi+hn4wA+kSGd+wX+jAkptgPTppMvjsZReNod0M9400XiYo
-	 Bus1cbsA2ZHyI/SmcvvihRPqAd4pruoTps8/3+5VUJYjKxAzBYFvKhkc5V5O9FDEXxVsP
-	 PL55yFYCU8hUOS5gZ27xvyOQePwo+xP9PPOhC8eUuG6G4XqabJE7WpRTMKokt4MM7BRo1
-	 Ywhk4wioMVf+9oljKYYcmTZ23507I4LuJ7Qa4eu8oCvM+UepuaTkZQwWsrKkGHT0vAPMV
-	 RaZ8LJezIWd/07tSp0ObB8UiPJlrkYNlXsIJhjUf+dm5wiUaO9CEFEZl8qswJ39+PkA==
+	t=1798534980;
+	b=y0liT8krRIjsd12sMScHrIiaDVTD6O6PyFOLAB4qHJtCOqsj6Vo276FdvGNtvgmBs+f8
+	 1wZhWcFJV1pDpSNzVdOiDMu9ZCoSkfSRxdxvx4ozR2aYkm4VvCSHU1MUcCWOrZK33iIkp
+	 KK2TbXu1dit2Xk08GCqTgeiFOUK2SRi+UqZII9C5FTpy3PTeFRPTUqyaQNJMwBbBH1LTs
+	 YMDEbIVTkPhxa690B2kKvaTdnLaTtYeXmBb/zzPMEIOYE+spTzztio7KO1q/wXQ6KN6AR
+	 W5VaSIoe7lWlLlryLy1Sv4eNBgjtl4cqlMPTkEIfGn+0s/+8rDpLmR0gM0fo8l0aF4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533305;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iV/C8z6LhGlZVnCraAgZe9VDWiupUbEH8zSnnFn7eXw=;
-	b=kKnwUCps49/140Qci+nIDwLXFfA1dWbWzvQVQ+mmB9y9cKfUaUiR+6tRMgnLGvUaWdSZ
-	 TZFcQXfDCEKxkBi3Dg93Ug6WbgmunFHx0hxN3lbEJblCpxZHm8dLWEl2hrs7HvS6o9Pyu
-	 wNBjs6lcJJKLn2ZJaNcYw+TqNsqhdPn5Wv4/VFjW+EMiuyz8VPcgc2SqEhUyHiesxee0O
-	 PCr7MNecIKdpggAlAmLyNHH+ahkgxFHuq+G+YaP+xuHR36P0MqQkVEF7OEitHG8GQ9/Qg
-	 9v/xZQzdKn+drAPEb+myYLRVMZxCNo3uyqvKwqTDDa2s+8GKagOlPMiJPXbZI/uBYuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534980;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=A8T+KlmI/g6N8hyb6RFTYfQZlJvEIQWocI+6AvNm8BQ=;
+	b=OGy2bmaYp/CcSiOLl60t5S+mJr26J5aSv8U72ilYgg6halmt/0ptdwJcLiyuskmb+882
+	 PM4CbMqDJsINce/SnamWx40wGNHDdwEkMFZAi8t9zuXafifAFFkwKkAr+FnA6x5kE5QGA
+	 s7YGjvSEuDwWa7jl4AKtxpb1TO2ayi5ftBkrFQU20HPf4J2aZK6P57PQVGsbY7QqXfasY
+	 f5Y8kxPDJnLu++NapWSwS+bHXtOMMmHjB3q9exE2EQqYCcBpQpVmlYTCl+Gx9YxI8n29M
+	 t0yXHkkG3dXT3aJLE6Yo/zQkEIWOBTP+YeDpx5OhUeIVQVXyTXf3QSwpzwXpPY0jr4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKETljXw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YetnOVON;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7052606A31F;
-	Tue, 29 Dec 2026 08:35:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2690606A31F
+	for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 09:02:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2690606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKETljXw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FA671F000DA;
-	Tue, 29 Dec 2026 08:35:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798533305;
-	bh=iV/C8z6LhGlZVnCraAgZe9VDWiupUbEH8zSnnFn7eXw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TKETljXwSAdcxL5blAeMvRHjTHK4DHQx87aLtNheD/kIH2cXKonNXgixBlmzJMA+L
-	 KpR/nq7YED0gqdCegIXeiDW4wufjH81VqRtvci57Il8gx6I/TIxDuowoogZT02f5Vz
-	 JbnsD/moQPcXrtrq2ZVmhdlXbikRMrawZnUAAL2nB+aVNjeQ6h8C4MgFAPZyTOSajA
-	 UFj1IoNN5lU86cXYZ1zzYoTD/xOQpFkoc5lQfNo83Y6wPTwtlMmFqzLtskLr1FyRtk
-	 5tGV8WSjAmmVzOvXmMNSJy/eSObTbj3MhgP11SJc1OsSIosiETJKDxy8oKAOKunYfn
-	 7gwTGuWjM7Q3Q==
-Date: Tue, 29 Dec 2026 09:35:00 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Shuwei Wu <shuwei.wu@mailbox.org>
-Cc: linux-riscv@lists.infradead.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Inochi Amaoto <inochiama@gmail.com>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Paul Walmsley <pjw@kernel.org>, devicetree@vger.kernel.org, 
-	mfd@lists.linux.dev, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Albert Ou <aou@eecs.berkeley.edu>, Chen Wang <chen.wang@linux.dev>, Rob Herring <robh@kernel.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Lee Jones <lee@kernel.org>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, sophgo@lists.linux.dev
-Subject: Re: [PATCH 1/7] dt-bindings: mfd: syscon: Add Sophgo SG2000 VIP
- syscon
-Message-ID: <20261229-lumpy-hoatzin-of-feminism-acbfa3@quoll>
-References: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
- <20261228-sg2000-camera-v1-1-f5e7c5b5377e@mailbox.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YetnOVON
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798534980; x=1830070980;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=A8T+KlmI/g6N8hyb6RFTYfQZlJvEIQWocI+6AvNm8BQ=;
+  b=YetnOVONVuMZ+lc0FYO2zaBK5NedPSz214lsndKcNE9pOeU7cB5sr1VE
+   Du+kJIM03nQ9rSjX3t/w8LkXLSZnZI6ilgpiDGzQRbT9SCSQiT/jyn6Z7
+   V2mmkcVjbF2EBsBj+8YSVOMk48H42WogxpqPgCkC7kQFV85zjquDP8m13
+   I2G7/BIdNaguS/iJmr43Yfl6rkOyaBsWgqgfeUIfBcBSq1KHJaQBcHSpF
+   xJLDZhfjZuPRP/kGCfnXyAOMdamMOhy4unII165nf/PZWhX26axZdvECy
+   bu9LynaC4Vvt4EsG4kZ0ZBnm2hHghPW6QgEOSvVkFdNmvL/MoFcuQtXG2
+   g==;
+X-CSE-ConnectionGUID: 4Ha6qhTaRJyGo/nMRwIeWw==
+X-CSE-MsgGUID: 5p8VIG3PTmihGNxbMpIKwg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7406594"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7406594"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 01:02:59 -0800
+X-CSE-ConnectionGUID: vWJUwJ30RvWIA+xFSY20wg==
+X-CSE-MsgGUID: sUgPwWAERXSYY1+sxt7iHQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="20101492"
+Received: from jimmy-x299-aorus-gaming-7.itwn.intel.com ([10.225.65.17])
+  by orviesa005.jf.intel.com with ESMTP; 29 Dec 2026 01:02:58 -0800
+From: Jimmy Su <jimmy.su@intel.com>
+To: linux-media@vger.kernel.org
+Cc: sakari.ailus@linux.intel.com,
+	jimmy.su@intel.com,
+	serin.yeh@intel.com,
+	vicamo@gmail.com,
+	sarang.sapre@intel.com
+Subject: [PATCH v2 0/2] media: support upside-down camera mounting
+Date: Tue, 29 Dec 2026 17:01:13 +0800
+Message-Id: <20261229090115.834970-1-jimmy.su@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -64,26 +80,29 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261228-sg2000-camera-v1-1-f5e7c5b5377e@mailbox.org>
+Content-Transfer-Encoding: 8bit
 
+Some platforms use camera sensors mounted upside-down. This series adds
+support for handling these sensors to ensure that captured images match the
+device's mechanical orientation.
 
-On Mon, 28 Dec 2026 09:24:56 +0800, Shuwei Wu wrote:
-> Allow sophgo,sg2000-vip-sys as a syscon for the shared video subsystem
-> control registers on SG2000, including the per-MAC CSI-2 resets.
-> 
-> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
-> ---
->  Documentation/devicetree/bindings/mfd/syscon.yaml | 1 +
->  1 file changed, 1 insertion(+)
-> 
+- Extend ipu-bridge upside-down matching with ACPI _DSM module identifiers.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+- Add upside-down quirks for selected Dell products
 
-Best regards,
-Krzysztof
+Changes in v2:
+[1/2]media: ipu-bridge: extend upside-down matching with DSM module IDs
+  - Rebase onto the latest media tree
+[2/2]media: ipu-bridge: add upside-down quirks for Dell PA14260 & DA14260
+  - No change
 
+Jimmy Su (2):
+  media: ipu-bridge: extend upside-down matching with DSM module IDs
+  media: ipu-bridge: add upside-down quirks for Dell PA14260 & DA14260
 
+ drivers/media/pci/intel/ipu-bridge.c | 146 ++++++++++++++++++++++-----
+ 1 file changed, 121 insertions(+), 25 deletions(-)
 
+-- 
+2.34.1
 
