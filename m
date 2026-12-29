@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798535914;
-	b=gOhGE+anyaR4hbvbfIKyaxqWT2+t8mdj/dgwxuo1sBmezEa1ila5rsL0O0pfuDm/nm9h
-	 LPGOJbJtlcje9tUyL1P6IlElzqtnD5IBhfMmV+NCxw/5jJ7H6dZa77mbFLk7Aqx4uh5rL
-	 fn6G5kC6iZQ/lNBGcxt314kW9bVAEhyUukBLp34qQ1M5JNXLNOk5h9kKSSWzIYuGItck6
-	 BNkH5pOBf5R6rvPxyTeHsTb97soUPU3DF5pLpVyCimqDcj/GbcTRViC0v1ZjbUxm8/VJo
-	 EexIvaRogBiGCNgmE1XhIDKPrTI6YjT+XbxBkL/aySfRhoviaOpiyX9Hd4MWRKhj7EQ==
+	t=1798535921;
+	b=nww/tJodN2N3HCZ96WQuU81hTM8uMpeq7dTgjo51iYDLb49reuF3pHTPYC0j2SvzLIp9
+	 YBR7HM81gl98kiOkr6jAeow1Nipk28kFO7fOiz6UC1wbzgXsP+EdWRCm3PlqzfGoQSs15
+	 FxFoaDQs/mR3reS/Fuqnc50hShlLU2fwtFiHzvzPzfJt46LKSkkbyK2gqLqP+6JqeozQV
+	 4wwpXg6E7MXXlCtKVeFkt/PqED0XQlqHCY6FgqZbfIlUDUlI5e8clVdzCiWwd5BIW/4/r
+	 t0vQts4XKXkjwnTPqPWfWqkBAPvFRXA3l2Hzg+HMW+3sHlbKZaNIJNL5sUe23ipksig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798535914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798535921;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EZnU+M9ZhCiTPoOrUNrhlqxNkL5ddCFKpToTXr+TCd4=;
-	b=ihjxME20+YSrHFuH9hc8b9DwR2gbQz6pjjpr/a7acwwD+2xM2B6gRv2gLxBThvEdOnVC
-	 Tr7hSQuctGWrVCGNc4amEaxlAXpSJibfUMoyp6EsBohcgkZz1c7CK0kcA4obFBUogfzFe
-	 ImCeLdgW2udJjyc4CUnUdtUULMycaJxz8osVDgZfHb2I7SjCOcnJZ0lP5C5I5uQpYOgAa
-	 E9/WxZWgMCkdMOGIrO7u7rcS0JH3gihbuDM5BiAdOd0XkqzvrFMeMoB+/bowGtW0c2KyF
-	 6JmgXzIkQC1Q42wXZB4u3H1dbIoz7sI2cuEBuuusIDnljvyWfFMEByf2SRoaRjmJQLQ==
+	bh=Q0SaQnMx+JyeTNYIdTmg/bVbA9HaK09VazT9/3DaBYE=;
+	b=P5ypQ17G7bbUYHWrQyJxp47PGQnYoKk3lujYxcfAlL7bKUeGC7WU2fnqrqCi9P93apC5
+	 URUwllh4Bo0yqjLIuhmZcmI86Eu1CYZpLI97PRvcXptTKPmhHyj7hdpwGkj9kZBRqhOqe
+	 aptzlpsJCNOrdCR9QMMEBruIjTOILeEVsoDCt3/392v09JLTpq/xiPOv3yRkvT9OHZgog
+	 UbPI+37J6ElbdV0TNGhhBATt05ptrPVf1dIj+7dpQS1bmw0GTulfWXRoMqBZCgE3Pj4wp
+	 cIIn6YiFNFoDZHbuXu2Q5mjUfJR5ekssqPHuncklDhfBGGVgbmmYMPX1Y5xB9haXfbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qoBYaikB;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYmh70aA;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B6B606A335
-	for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 09:18:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47B6B606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B5CA606A686
+	for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 09:18:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B5CA606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qoBYaikB
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1d46385cc95so3233198c88.0
-        for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 01:18:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYmh70aA
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38af265f23cso13370266eec.1
+        for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 01:18:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798535913; x=1799140713; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798535918; x=1799140718; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EZnU+M9ZhCiTPoOrUNrhlqxNkL5ddCFKpToTXr+TCd4=;
-        b=qoBYaikB5micBZB/crevWXNQ8DdVYXRBZrTWe+vYaIv53Ud0c19KQZkIX4QXpPNGzA
-         Cb7zxeGLx4XP8Tu1ehsf+DkmyeogHMFGQVqBPlvsSR7nD4un0he1rYU4zhyIBIuBzvkK
-         /Jlkn4r4r1LvSL/M83hJRFVEeF1tOHkErvZsKkfHibLvqpr8qH6cYNBUy1qWJUneanr6
-         EZTra7Erm4JyXsrdUfChjX9+HXk9P/aQiSDkurpHny+pPYwcg8jIzeEgchPOwIgav8bV
-         RKHRuDfX//3+ZWBJRpiMm+WhFkjK/d69HqNt4AGw7Q0Nl/vmQL0VCZz3hvDQFdok1XQ6
-         trmQ==
+        bh=Q0SaQnMx+JyeTNYIdTmg/bVbA9HaK09VazT9/3DaBYE=;
+        b=eYmh70aAvRtGJmLJyOwHR/DUKYLksBd54tZXolxxzuBuZghu+yeFOjB8qHfcjS4mQf
+         v0ddPC6UIDn7ebwnXb3p7TkRWk8ecl3eDqQerXAXZQNzPcsM692sSIxCaIV5Ve3YqXG0
+         AJZYuoOW3zOdisfKlRfBMWnsr6MWzq4kl8qLqKPDmCWf4yOB2YZBp8+9bzcLh+xlKi2+
+         K7Tet1wess+/lmmuboU0QCW72+p7tMr5Pf1w3uSNqiqmkbLXEwmXsQOn8PrQQqK1Pg7u
+         ZnTpny8LXehsxVv9vmlemEwcXeZA3PiXqquDz7PJGUNmlv1DnwDQSgFJEpZ7DuAKAfl5
+         SGMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798535913; x=1799140713;
+        d=1e100.net; s=20260707; t=1798535918; x=1799140718;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EZnU+M9ZhCiTPoOrUNrhlqxNkL5ddCFKpToTXr+TCd4=;
-        b=plE/NLIESCAmGFRuf42dtSiqf3RUPJItk6f0wIw0E2TxkgJk/0cAwnYUiLI9DecFNZ
-         +K+18WIavqVQJsheM7LRn26r4pZUkutyImwHGOlcCB2gG9xJVrPfMIKsPMmMfjHF1/UJ
-         IU6X/kW1LJYKNlXsmF7udDk2+VSGnO6h6U2ZYXjEL4Clqir1D13SEZdtN9Nf8Z/xX4LX
-         +GWoYKW+OVS4LDs6StvDxzmCLe8CEM7lZ5fsUArdl19xZKg8d9J5p1kh5c7MSfoUMQoV
-         MdF9gy8XXbLgCVfmNmDDBEttHJLsuZkXtxIBTDF32CG7p5Ewp8qH+itseJRlzQaQP67d
-         xHWw==
-X-Forwarded-Encrypted: i=1; AL+hErE2paaFa4ml9Dj+VvyV3cWUHMhFljMLsMhVVgjySnHtqg+C5693uvcEB84euDLDV0QIoBCQK3Ebd7tcVw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHaM16nU8/0gGIU+cPit8Ja0W8OC4UV4001e0x85Rx3JXyaqLg+
-	oI9KmmvZrYiyWUgBvT3cDITaOs+moHp7z+JuJU1gHGT7lRmoM9XebN6W
-X-Gm-Gg: AZFdTZfwynIVzeiGp62gtqszkXl2mlIDYTeGWCeWdZqr3dDUxGdtOMTi93wtGfKoZBC
-	ISOIqhqq3soBEJUgRDz9X54BzgBfm//T0AoeWESs76+Ppw8gHdovGoU7GjTwUcJiFaoD4RiLqhy
-	59Cz5kVuugWW4WLTJgGGmLY+1G6IVuKue1nrYflHAr1J8L98OnLS2FvD1bwUQMKhpZpLD5nemJc
-	Xu+arPp0kTH3PDyiSpZ52wuHfbd6hM475CQOkfw1RU/O0pc7jdPZG6teTcKdwydE+exKtRGSx32
-	7PqdmJT8anLiLdg4kjmzLRxKuHF05sjesXff/uJtWJwJj3CAVxEHXu0oSMrRMtfGEBzE8hlqr2d
-	pggqFJ74GBSVBOQY5o6RYaLlPDs11S47PafEJO9csHM3wEJgg4WBaUDH5+TDIvS/Be59OF8iTyx
-	EeqeXpDmCBhWYnerImHcCooL8cTlrfnomfpyhk5B/FgMeIoU0r9y05bGqMfvQw3c/ocoGgduXjH
-	P/NU9WGgXww4oQJfke49Ewp2e2KeARTGHD64QgOJHk0e9B5hcuyndcnyP2e6HTxvANc/JNfeNQ1
-	4hRau8/pnlyk8dn8pYGrHKrXAVAPf7MS7Zc7adRrL61TjcZRTamtkRrutUE=
-X-Received: by 2002:a05:7022:787:b0:1c6:a641:1b77 with SMTP id a92af1059eb24-1c9b8c29458mr34255198c88.25.1798535912990;
-        Tue, 29 Dec 2026 01:18:32 -0800 (PST)
+        bh=Q0SaQnMx+JyeTNYIdTmg/bVbA9HaK09VazT9/3DaBYE=;
+        b=LRgTW5kyZ7OeRF4xzzRGVfijneaTGndPxPkxL9GOrRph6BoP1TysKOAraLBQa3UHCq
+         vQf8E9RRWcEgi4+e+Oz5ZtlJb4H2L+ugfFu//2lagFJy5benc02qnykepXX5CjRsokQp
+         EA3kk6MJslHnSY1SA9NO6sfLzceiOBCBgRKEx07bH5oc0nf6cHl4XPK+MfImYuPAUjQT
+         Ih9VQtDEiLEJYFJpqEL4XXPlRmy/nSuOaz4vzYLb1QRa8cYsEzHi63OJIY6wMauYm2F+
+         YH+v0mhXrNLmsFErkzR7O3dmi/2mHEiINasLzpAzgZ2zI79oLBFzPyEinMHXiHIeuSoA
+         BUBA==
+X-Forwarded-Encrypted: i=1; AL+hErGVz6qzmAxSYquQqINvGsO7xeVelkcxQMVK3cEzViOGoAwwmSrCBQA1FpJ/h2JGq8IKdAcIb6SYolUgrw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfDppbHoARRF2nk7DFAqAk799flW08kxIZYaKgOhcW8dUqAc0t
+	VQAN4Z9Mszi4tCLTkXT2eWu1mC7v+vm4Uv/FoAp7cKDMaviGkqZKBwv2
+X-Gm-Gg: AZFdTZcepnaytfqsDrdwt1ErQ8mdW1etBU9RIxR1MvTh3YKDcPeKKdEliynBD9C3UZ8
+	wrDXMEtzttCuVvID+gw9E5gzEBxionKB5H1gjCJopUCdc6ovNpWZL8A6lYEmncdGajsT4sxNcOg
+	1yFE9oNiF33cXri14UNitlNae6TGNcqZ13eLhRQGSWYvr1yrujLd774OCHnkOW5v8us9pEiW0MC
+	3oNyAsCURjCs/YATFAtw1hOeKaznvph0KT0KBAFs//Bmys+KEbFNvyQRE9D5r8u2pF4Bj5INtTC
+	XKetvTmmp4qlmkudof7blczJNYIsuszjW/79ZsJrwFCDhZEt/7F0SApLY4oHKhKxvEI73vEoaOA
+	qSyTiNA2RLfT5CUcnuWXqrBeV74+FOLD2hqoZkW4Ku5M/RWirtMbpYw+NoIM+PgHj2JRveceTe1
+	gQhbU9LMJeRFrP4xmAiS7NWkMO598yX08JluMihx6+1XLohSgnfSVrJ61mqfSk+mjPc6XoIsl6M
+	ji4TmdRgj5u3E9gS6UGX6QX0psthabGll5d5JvVp3HE7iIAgqhxqTN1rMFoFZMEier0yDW4sO0B
+	xWYzT8nW/+dVonMe33UQiVeCl9Zg+VWsQqHyZAoSm2l7koTg8Dp7P8P+D4Y=
+X-Received: by 2002:a05:7300:cb87:b0:38d:675e:4dab with SMTP id 5a478bee46e88-38d675e4e36mr3515494eec.27.1798535917919;
+        Tue, 29 Dec 2026 01:18:37 -0800 (PST)
 Received: from predatorphn1671 ([124.123.83.182])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm88894516c88.14.2026.12.29.01.18.29
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm88894516c88.14.2026.12.29.01.18.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 01:18:32 -0800 (PST)
+        Tue, 29 Dec 2026 01:18:37 -0800 (PST)
 From: Mathesh Velayudan <123v.mathesh@gmail.com>
 To: mchehab@kernel.org,
 	sakari.ailus@linux.intel.com,
@@ -90,9 +90,9 @@ Cc: git@apitzsch.eu,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Mathesh Velayudan <123v.mathesh@gmail.com>
-Subject: [PATCH 5/6] dt-bindings: media: Add OmniVision OV13358 sensor
-Date: Tue, 29 Dec 2026 14:47:22 +0530
-Message-ID: <20261229091725.345469-5-123v.mathesh@gmail.com>
+Subject: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor driver
+Date: Tue, 29 Dec 2026 14:47:23 +0530
+Message-ID: <20261229091725.345469-6-123v.mathesh@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261229091725.345469-1-123v.mathesh@gmail.com>
 References: <20261229091725.345469-1-123v.mathesh@gmail.com>
@@ -107,134 +107,3075 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add devicetree bindings for the OmniVision OV13358 13MP monochrome CMOS
-image sensor.
+Add a V4L2 subdevice driver for the OmniVision OV13358 monochrome
+image sensor. Tested on the 10or G (Qualcomm MSM8953) capturing
+4160x3120 Y10 frames over 4-lane MIPI CSI-2.
 
 Signed-off-by: Mathesh Velayudan <123v.mathesh@gmail.com>
 ---
-diff --git a/Documentation/devicetree/bindings/media/i2c/ovti,ov13358.yaml b/Documentation/devicetree/bindings/media/i2c/ovti,ov13358.yaml
+diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
+index 111111111111..2da275ff5534 100644
+--- a/drivers/media/i2c/Kconfig
++++ b/drivers/media/i2c/Kconfig
+@@ -489,6 +489,12 @@ config VIDEO_OV13855
+ 	  This is a Video4Linux2 sensor driver for the OmniVision
+ 	  OV13855 camera sensor.
+ 
++config VIDEO_OV13358
++	tristate "OmniVision OV13358 sensor support"
++	help
++	  This is a Video4Linux2 sensor driver for the OmniVision
++	  OV13358 monochrome camera sensor.
++
+ config VIDEO_OV13B10
+ 	tristate "OmniVision OV13B10 sensor support"
+ 	help
+diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
+index 111111111111..85e39e15089e 100644
+--- a/drivers/media/i2c/Makefile
++++ b/drivers/media/i2c/Makefile
+@@ -95,6 +95,7 @@ obj-$(CONFIG_VIDEO_OV08D10) += ov08d10.o
+ obj-$(CONFIG_VIDEO_OV08X40) += ov08x40.o
+ obj-$(CONFIG_VIDEO_OV13858) += ov13858.o
+ obj-$(CONFIG_VIDEO_OV13855) += ov13855.o
++obj-$(CONFIG_VIDEO_OV13358) += ov13358.o
+ obj-$(CONFIG_VIDEO_OV13B10) += ov13b10.o
+ obj-$(CONFIG_VIDEO_OV2640) += ov2640.o
+ obj-$(CONFIG_VIDEO_OV2659) += ov2659.o
+diff --git a/drivers/media/i2c/ov13358.c b/drivers/media/i2c/ov13358.c
 new file mode 100644
-index 000000000000..7875b8d88515
+index 000000000000..ac5ecc0c04f6
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/media/i2c/ovti,ov13358.yaml
-@@ -0,0 +1,119 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+# Copyright (c) 2026, Mathesh Velayudan <123v.mathesh@gmail.com>
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/media/i2c/ovti,ov13358.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/media/i2c/ov13358.c
+@@ -0,0 +1,3030 @@
++// SPDX-License-Identifier: GPL-2.0
++// Copyright (c) 2017 Intel Corporation.
++//
++// Omnivision ov13358 monochrome sensor driver
++//
++// Expects a 24 MHz MCLK input. For 4-lane MIPI CSI-2 at 10 bits per pixel:
++// pixel rate = link frequency * 2 * 4 lanes / 10.
 +
-+title: OmniVision OV13358 CMOS Sensor
++#include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/module.h>
++#include <linux/pm_runtime.h>
++#include <linux/regulator/consumer.h>
++#include <media/v4l2-ctrls.h>
++#include <media/v4l2-device.h>
++#include <media/v4l2-event.h>
++#include <media/v4l2-fwnode.h>
++#include <media/v4l2-subdev.h>
 +
-+maintainers:
-+  - Mathesh Velayudan <123v.mathesh@gmail.com>
++#define OV13358_REG_VALUE_08BIT		1
++#define OV13358_REG_VALUE_16BIT		2
++#define OV13358_REG_VALUE_24BIT		3
 +
-+allOf:
-+  - $ref: /schemas/media/video-interface-devices.yaml#
++#define OV13358_XVCLK_FREQ		24000000
 +
-+description: |
-+  The OmniVision OV13358 is a 13-megapixel monochrome CMOS image sensor (the
-+  mono sibling of the OV13855) that delivers 4160x3120 at reduced frame
-+  rates. It provides full-frame, sub-sampled and windowed 10-bit MIPI CSI-2
-+  images (up to 4 data lanes) via the Serial Camera Control Bus (SCCB / I2C)
-+  interface.
++#define OV13358_REG_MODE_SELECT		0x0100
++#define OV13358_MODE_STANDBY		0x00
++#define OV13358_MODE_STREAMING		0x01
 +
-+properties:
-+  compatible:
-+    const: ovti,ov13358
++#define OV13358_REG_SOFTWARE_RST		0x0103
++#define OV13358_SOFTWARE_RST		0x01
 +
-+  reg:
-+    maxItems: 1
++/* Chip ID: 16-bit read from 0x300b (vendor msm_sensor_id_info_t:
++ * {sensor_id_reg_addr=0x300b, sensor_id, mask=0}; the downstream framework
++ * reads MSM_CAMERA_I2C_WORD_DATA = 2 bytes and compares 16-bit). */
++#define OV13358_REG_CHIP_ID		0x300b
++#define OV13358_CHIP_ID			0xd855
++#define OV13358_REG_VALUE_CHIP_ID	2
 +
-+  clocks:
-+    description:
-+      System input clock (aka XVCLK / MCLK) provided by the SoC.
-+    maxItems: 1
++/* V_TIMING internal */
++#define OV13358_REG_VTS			0x380e
++#define OV13358_VTS_MAX			0x7fff
++#define OV13358_VTS_30FPS		0x0c8e /* 30 fps */
++#define OV13358_VTS_60FPS		0x0648 /* 60 fps */
++#define OV13358_VTS_HFR_90		0x0430
++#define OV13358_VTS_HFR_120		0x0324
 +
-+  clock-frequency:
-+    description:
-+      Frequency of the xvclk clock in Hertz.
++/* Exposure control (register holds lines << 4) */
++#define OV13358_REG_EXPOSURE		0x3500
++#define OV13358_EXPOSURE_MIN		4
++#define OV13358_EXPOSURE_STEP		1
++#define OV13358_EXPOSURE_DEFAULT		2048
 +
-+  avdd-supply:
-+    description:
-+      Analog voltage supply, 2.8 volts.
++/* Analog gain control */
++#define OV13358_REG_ANALOG_GAIN		0x3508
++#define OV13358_ANA_GAIN_MIN		0x80	/* 1x */
++#define OV13358_ANA_GAIN_MAX		0x7c0	/* 15.5x */
++#define OV13358_ANA_GAIN_STEP		1
++#define OV13358_ANA_GAIN_DEFAULT		0x80
 +
-+  dvdd-supply:
-+    description:
-+      Digital core voltage supply, 1.2 volts.
++/* Digital gain control */
++#define OV13358_REG_B_MWB_GAIN		0x5100
++#define OV13358_REG_G_MWB_GAIN		0x5102
++#define OV13358_REG_R_MWB_GAIN		0x5104
++#define OV13358_DGTL_GAIN_MIN		0
++#define OV13358_DGTL_GAIN_MAX		16384	/* Max = 16 X */
++#define OV13358_DGTL_GAIN_DEFAULT		1024	/* Default gain = 1 X */
++#define OV13358_DGTL_GAIN_STEP		1	/* Each step = 1/1024 */
 +
-+  dovdd-supply:
-+    description:
-+      Digital I/O voltage supply, 1.8 volts.
++/* Test Pattern Control */
++#define OV13358_REG_TEST_PATTERN		0x4503
++#define OV13358_TEST_PATTERN_ENABLE	BIT(7)
++#define OV13358_TEST_PATTERN_MASK		0xfc
 +
-+  reset-gpios:
-+    description:
-+      Phandle and specifier for the GPIO controlling sensor reset (XSHUTDN,
-+      physically active low).
-+    maxItems: 1
++/* Number of frames to skip */
++#define OV13358_NUM_OF_SKIP_FRAMES	2
 +
-+  pwdn-gpios:
-+    description:
-+      Phandle and specifier for the GPIO controlling sensor power-down /
-+      standby. Optional; when absent the sensor is taken out of standby via
-+      the mode_select register.
-+    maxItems: 1
++/* Power supplies follow the mainline OV sensor convention (the ov5675
++ * binding requires all three, and the other msm8953 boards -- mido/vince/ysl
++ * -- give their sensors avdd/dvdd/vio from the same pm8953 rails):
++ *   avdd  = analog  (cam_vana, 2.8V)
++ *   dvdd  = core    (cam_vdig, 1.2V)
++ *   dovdd = I/O     (cam_vio,  1.8V = pm8953_l6)
++ * The stock 10or G config lists cam_vio at 0V only because L6 (the 1.8V I/O
++ * rail, also the touchscreens' vcc_i2c) is already initialized at boot; the
++ * mainline i2c-qcom-cci driver carries no regulator supply, so the sensor
++ * enables dovdd itself. L6 is shared with the touchscreens and refcounted by
++ * the regulator framework, so enabling it here is safe. */
++#define OV13358_NUM_SUPPLIES		3
 +
-+  port:
-+    $ref: /schemas/graph.yaml#/$defs/port-base
-+    additionalProperties: false
++static const char * const OV13358_supply_names[] = {
++	"avdd",		/* Analog power (cam_vana, 2.8V) */
++	"dvdd",		/* Digital core power (cam_vdig, 1.2V) */
++	"dovdd",	/* I/O power (cam_vio, 1.8V) */
++};
 +
-+    properties:
-+      endpoint:
-+        $ref: /schemas/media/video-interfaces.yaml#
-+        unevaluatedProperties: false
++static const char * const OV13358_test_pattern_menu[] = {
++	"Disabled",
++	"Vertical Color Bar Type 1",
++	"Vertical Color Bar Type 2",
++	"Vertical Color Bar Type 3",
++	"Vertical Color Bar Type 4"
++};
 +
-+        properties:
-+          data-lanes:
-+            minItems: 1
-+            maxItems: 4
++struct ov13358_reg {
++	u16 address;
++	u8 val;
++};
 +
-+          link-frequencies: true
++struct ov13358_reg_list {
++	u32 num_of_regs;
++	const struct ov13358_reg *regs;
++};
 +
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - avdd-supply
-+  - dvdd-supply
-+  - dovdd-supply
-+  - port
++/* Link frequency config */
++struct ov13358_link_freq_config {
++	u32 pixels_per_line;
++};
 +
-+unevaluatedProperties: false
++/* Mode : resolution and related config&values */
++struct ov13358_mode {
++	/* Frame width */
++	u32 width;
++	/* Frame height */
++	u32 height;
 +
-+examples:
-+  - |
-+    #include <dt-bindings/clock/qcom,gcc-msm8953.h>
-+    #include <dt-bindings/gpio/gpio.h>
++	/* V-timing */
++	u32 vts_def;
++	u32 vts_min;
 +
-+    &cci_i2c1 {
-+        camera-sensor@36 {
-+            compatible = "ovti,ov13358";
-+            reg = <0x36>;
++	/* Index of Link frequency config to be used */
++	u32 link_freq_index;
++	/* Default register values */
++	struct ov13358_reg_list reg_list;
++};
 +
-+            clocks = <&gcc GCC_CAMSS_MCLK0_CLK>;
-+            clock-frequency = <24000000>;
++static const struct ov13358_reg mode_4160x3120_regs[] = {
++	{0x0103, 0x01},
++	{0x0300, 0x06},
++	{0x0301, 0x02},
++	{0x0302, 0x26},
++	{0x0303, 0x00},
++	{0x0304, 0x00},
++	{0x0305, 0x01},
++	{0x0307, 0x01},
++	{0x030b, 0x06},
++	{0x030c, 0x02},
++	{0x030d, 0x88},
++	{0x0312, 0x11},
++	{0x3002, 0x21},
++	{0x3022, 0x01},
++	{0x3013, 0x32},
++	{0x3016, 0x72},
++	{0x301b, 0xf0},
++	{0x301f, 0xd0},
++	{0x3106, 0x15},
++	{0x3107, 0x23},
++	{0x3500, 0x00},
++	{0x3501, 0xc8},
++	{0x3502, 0x60},
++	{0x3508, 0x07},
++	{0x3509, 0x80},
++	{0x3508, 0x02},
++	{0x3509, 0x00},
++	{0x350a, 0x00},
++	{0x350e, 0x00},
++	{0x3510, 0x00},
++	{0x3511, 0x02},
++	{0x3512, 0x00},
++	{0x3600, 0x2b},
++	{0x3601, 0x52},
++	{0x3602, 0x60},
++	{0x3612, 0x05},
++	{0x3613, 0xa4},
++	{0x3620, 0x80},
++	{0x3621, 0x10},
++	{0x3622, 0x30},
++	{0x3624, 0x1c},
++	{0x3640, 0x10},
++	{0x3641, 0x70},
++	{0x3661, 0x80},
++	{0x3662, 0x12},
++	{0x3663, 0x26},
++	{0x3664, 0x73},
++	{0x3665, 0xa7},
++	{0x366e, 0xff},
++	{0x366f, 0xf4},
++	{0x3674, 0x00},
++	{0x3679, 0x0c},
++	{0x367f, 0x01},
++	{0x3680, 0x0c},
++	{0x3681, 0x50},
++	{0x3682, 0x50},
++	{0x3683, 0xa9},
++	{0x3684, 0xa9},
++	{0x3709, 0x5f},
++	{0x3714, 0x24},
++	{0x371a, 0x3e},
++	{0x3737, 0x04},
++	{0x3738, 0xcc},
++	{0x3739, 0x12},
++	{0x373d, 0x26},
++	{0x3764, 0x20},
++	{0x3765, 0x20},
++	{0x37a1, 0x36},
++	{0x37a8, 0x3b},
++	{0x37ab, 0x31},
++	{0x37c2, 0x04},
++	{0x37c3, 0xf1},
++	{0x37c5, 0x00},
++	{0x37d8, 0x03},
++	{0x37d9, 0x0c},
++	{0x37da, 0xc2},
++	{0x37dc, 0x02},
++	{0x37e0, 0x00},
++	{0x37e1, 0x0a},
++	{0x37e2, 0x14},
++	{0x37e3, 0x04},
++	{0x37e4, 0x2a},
++	{0x37e5, 0x03},
++	{0x37e6, 0x04},
++	{0x3800, 0x00},
++	{0x3801, 0x00},
++	{0x3802, 0x00},
++	{0x3803, 0x08},
++	{0x3804, 0x10},
++	{0x3805, 0x9f},
++	{0x3806, 0x0c},
++	{0x3807, 0x57},
++	{0x3808, 0x10},
++	{0x3809, 0x80},
++	{0x380a, 0x0c},
++	{0x380b, 0x40},
++	{0x380c, 0x04},
++	{0x380d, 0x62},
++	{0x380e, 0x0c},
++	{0x380f, 0x8e},
++	{0x3811, 0x18},
++	{0x3813, 0x08},
++	{0x3814, 0x01},
++	{0x3815, 0x01},
++	{0x3816, 0x01},
++	{0x3817, 0x01},
++	{0x3820, 0xb0},
++	{0x3821, 0x00},
++	{0x3822, 0xc2},
++	{0x3823, 0x18},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
++	{0x3829, 0x03},
++	{0x3832, 0x00},
++	{0x3c80, 0x00},
++	{0x3c87, 0x01},
++	{0x3c8c, 0x19},
++	{0x3c8d, 0x1c},
++	{0x3c90, 0x00},
++	{0x3c91, 0x00},
++	{0x3c92, 0x00},
++	{0x3c93, 0x00},
++	{0x3c94, 0x40},
++	{0x3c95, 0x54},
++	{0x3c96, 0x34},
++	{0x3c97, 0x04},
++	{0x3c98, 0x00},
++	{0x3d8c, 0x73},
++	{0x3d8d, 0xc0},
++	{0x3f00, 0x0b},
++	{0x3f03, 0x00},
++	{0x4001, 0xe0},
++	{0x4008, 0x00},
++	{0x4009, 0x0f},
++	{0x4011, 0xf0},
++	{0x4017, 0x08},
++	{0x4050, 0x04},
++	{0x4051, 0x0b},
++	{0x4052, 0x00},
++	{0x4053, 0x80},
++	{0x4054, 0x00},
++	{0x4055, 0x80},
++	{0x4056, 0x00},
++	{0x4057, 0x80},
++	{0x4058, 0x00},
++	{0x4059, 0x80},
++	{0x405e, 0x20},
++	{0x4500, 0x07},
++	{0x4503, 0x00},
++	{0x450a, 0x04},
++	{0x4809, 0x04},
++	{0x480c, 0x12},
++	{0x481f, 0x30},
++	{0x4833, 0x10},
++	{0x4837, 0x0e},
++	{0x4902, 0x01},
++	{0x4d00, 0x03},
++	{0x4d01, 0xc9},
++	{0x4d02, 0xbc},
++	{0x4d03, 0xd7},
++	{0x4d04, 0xf0},
++	{0x4d05, 0xa2},
++	{0x5000, 0xff},
++	{0x5001, 0x07},
++	{0x5040, 0x39},
++	{0x5041, 0x60},
++	{0x5180, 0x00},
++	{0x5181, 0x10},
++	{0x5182, 0x02},
++	{0x5183, 0x0f},
++	{0x5200, 0x1b},
++	{0x520b, 0x07},
++	{0x520c, 0x0f},
++	{0x5300, 0x70},
++	{0x5301, 0x40},
++	{0x5302, 0x40},
++	{0x5303, 0x80},
++	{0x5304, 0x00},
++	{0x5305, 0x40},
++	{0x5306, 0x00},
++	{0x5307, 0x40},
++	{0x5308, 0x00},
++	{0x5309, 0x9d},
++	{0x530a, 0x00},
++	{0x530b, 0xe0},
++	{0x530c, 0x00},
++	{0x530d, 0xf0},
++	{0x530e, 0x01},
++	{0x530f, 0x10},
++	{0x5310, 0x01},
++	{0x5311, 0x20},
++	{0x5312, 0x01},
++	{0x5313, 0x20},
++	{0x5314, 0x01},
++	{0x5315, 0x20},
++	{0x5316, 0x08},
++	{0x5317, 0x08},
++	{0x5318, 0x10},
++	{0x5319, 0xbb},
++	{0x531a, 0xaa},
++	{0x531b, 0xaa},
++	{0x531c, 0xaa},
++	{0x531d, 0x0a},
++	{0x5405, 0x02},
++	{0x5406, 0x67},
++	{0x5407, 0x01},
++	{0x5408, 0x4a},
++	{0x3012, 0x40},
++	{0x3013, 0x72},
++	{0x3021, 0x23},
++	{0x484b, 0x07},
++	{0x3022, 0x01},
++	{0x3013, 0x32},
++	{0x3016, 0x72},
++	{0x301b, 0xf0},
++	{0x301f, 0xd0},
++	{0x3106, 0x15},
++	{0x3107, 0x23},
++	{0x3500, 0x00},
++	{0x3501, 0x80},
++	{0x3502, 0x00},
++	{0x3662, 0x12},
++	{0x3714, 0x24},
++	{0x3737, 0x04},
++	{0x3739, 0x12},
++	{0x37c2, 0x04},
++	{0x37d9, 0x0c},
++	{0x37e1, 0x0a},
++	{0x37e2, 0x14},
++	{0x37e3, 0x04},
++	{0x37e4, 0x2a},
++	{0x37e5, 0x03},
++	{0x37e6, 0x04},
++	{0x3800, 0x00},
++	{0x3801, 0x20},
++	{0x3802, 0x00},
++	{0x3803, 0x10},
++	{0x3804, 0x10},
++	{0x3805, 0x7f},
++	{0x3806, 0x0c},
++	{0x3807, 0x4f},
++	{0x3808, 0x10},
++	{0x3809, 0x40},
++	{0x380a, 0x0c},
++	{0x380b, 0x30},
++	{0x380c, 0x04},
++	{0x380d, 0x62},
++	{0x380e, 0x0c},
++	{0x380f, 0x8e},
++	{0x3810, 0x00},
++	{0x3811, 0x10},
++	{0x3812, 0x00},
++	{0x3813, 0x08},
++	{0x3814, 0x01},
++	{0x3815, 0x01},
++	{0x3816, 0x01},
++	{0x3817, 0x01},
++	{0x3820, 0xb0},
++	{0x3821, 0x00},
++	{0x3829, 0x03},
++	{0x4009, 0x0f},
++	{0x4011, 0xf0},
++	{0x4050, 0x04},
++	{0x4051, 0x0b},
++	{0x4837, 0x0f},
++	{0x4902, 0x01},
++	{0x4d00, 0x02},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
++};
 +
-+            reset-gpios = <&tlmm 40 GPIO_ACTIVE_LOW>;
++static const struct ov13358_reg mode_4224x2376_regs[] = {
++	{0x0103, 0x01},
++	{0x0300, 0x06},
++	{0x0301, 0x02},
++	{0x0302, 0x26},
++	{0x0303, 0x00},
++	{0x0304, 0x00},
++	{0x0305, 0x01},
++	{0x0307, 0x01},
++	{0x030b, 0x06},
++	{0x030c, 0x02},
++	{0x030d, 0x88},
++	{0x0312, 0x11},
++	{0x3002, 0x21},
++	{0x3022, 0x01},
++	{0x3013, 0x32},
++	{0x3016, 0x72},
++	{0x301b, 0xf0},
++	{0x301f, 0xd0},
++	{0x3106, 0x15},
++	{0x3107, 0x23},
++	{0x3500, 0x00},
++	{0x3501, 0xc8},
++	{0x3502, 0x60},
++	{0x3508, 0x07},
++	{0x3509, 0x80},
++	{0x3508, 0x02},
++	{0x3509, 0x00},
++	{0x350a, 0x00},
++	{0x350e, 0x00},
++	{0x3510, 0x00},
++	{0x3511, 0x02},
++	{0x3512, 0x00},
++	{0x3600, 0x2b},
++	{0x3601, 0x52},
++	{0x3602, 0x60},
++	{0x3612, 0x05},
++	{0x3613, 0xa4},
++	{0x3620, 0x80},
++	{0x3621, 0x10},
++	{0x3622, 0x30},
++	{0x3624, 0x1c},
++	{0x3640, 0x10},
++	{0x3641, 0x70},
++	{0x3661, 0x80},
++	{0x3662, 0x12},
++	{0x3663, 0x26},
++	{0x3664, 0x73},
++	{0x3665, 0xa7},
++	{0x366e, 0xff},
++	{0x366f, 0xf4},
++	{0x3674, 0x00},
++	{0x3679, 0x0c},
++	{0x367f, 0x01},
++	{0x3680, 0x0c},
++	{0x3681, 0x50},
++	{0x3682, 0x50},
++	{0x3683, 0xa9},
++	{0x3684, 0xa9},
++	{0x3709, 0x5f},
++	{0x3714, 0x24},
++	{0x371a, 0x3e},
++	{0x3737, 0x04},
++	{0x3738, 0xcc},
++	{0x3739, 0x12},
++	{0x373d, 0x26},
++	{0x3764, 0x20},
++	{0x3765, 0x20},
++	{0x37a1, 0x36},
++	{0x37a8, 0x3b},
++	{0x37ab, 0x31},
++	{0x37c2, 0x04},
++	{0x37c3, 0xf1},
++	{0x37c5, 0x00},
++	{0x37d8, 0x03},
++	{0x37d9, 0x0c},
++	{0x37da, 0xc2},
++	{0x37dc, 0x02},
++	{0x37e0, 0x00},
++	{0x37e1, 0x0a},
++	{0x37e2, 0x14},
++	{0x37e3, 0x04},
++	{0x37e4, 0x2a},
++	{0x37e5, 0x03},
++	{0x37e6, 0x04},
++	{0x3800, 0x00},
++	{0x3801, 0x00},
++	{0x3802, 0x00},
++	{0x3803, 0x08},
++	{0x3804, 0x10},
++	{0x3805, 0x9f},
++	{0x3806, 0x0c},
++	{0x3807, 0x57},
++	{0x3808, 0x10},
++	{0x3809, 0x80},
++	{0x380a, 0x0c},
++	{0x380b, 0x40},
++	{0x380c, 0x04},
++	{0x380d, 0x62},
++	{0x380e, 0x0c},
++	{0x380f, 0x8e},
++	{0x3811, 0x18},
++	{0x3813, 0x08},
++	{0x3814, 0x01},
++	{0x3815, 0x01},
++	{0x3816, 0x01},
++	{0x3817, 0x01},
++	{0x3820, 0xb0},
++	{0x3821, 0x00},
++	{0x3822, 0xc2},
++	{0x3823, 0x18},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
++	{0x3829, 0x03},
++	{0x3832, 0x00},
++	{0x3c80, 0x00},
++	{0x3c87, 0x01},
++	{0x3c8c, 0x19},
++	{0x3c8d, 0x1c},
++	{0x3c90, 0x00},
++	{0x3c91, 0x00},
++	{0x3c92, 0x00},
++	{0x3c93, 0x00},
++	{0x3c94, 0x40},
++	{0x3c95, 0x54},
++	{0x3c96, 0x34},
++	{0x3c97, 0x04},
++	{0x3c98, 0x00},
++	{0x3d8c, 0x73},
++	{0x3d8d, 0xc0},
++	{0x3f00, 0x0b},
++	{0x3f03, 0x00},
++	{0x4001, 0xe0},
++	{0x4008, 0x00},
++	{0x4009, 0x0f},
++	{0x4011, 0xf0},
++	{0x4017, 0x08},
++	{0x4050, 0x04},
++	{0x4051, 0x0b},
++	{0x4052, 0x00},
++	{0x4053, 0x80},
++	{0x4054, 0x00},
++	{0x4055, 0x80},
++	{0x4056, 0x00},
++	{0x4057, 0x80},
++	{0x4058, 0x00},
++	{0x4059, 0x80},
++	{0x405e, 0x20},
++	{0x4500, 0x07},
++	{0x4503, 0x00},
++	{0x450a, 0x04},
++	{0x4809, 0x04},
++	{0x480c, 0x12},
++	{0x481f, 0x30},
++	{0x4833, 0x10},
++	{0x4837, 0x0e},
++	{0x4902, 0x01},
++	{0x4d00, 0x03},
++	{0x4d01, 0xc9},
++	{0x4d02, 0xbc},
++	{0x4d03, 0xd7},
++	{0x4d04, 0xf0},
++	{0x4d05, 0xa2},
++	{0x5000, 0xff},
++	{0x5001, 0x07},
++	{0x5040, 0x39},
++	{0x5041, 0x60},
++	{0x5180, 0x00},
++	{0x5181, 0x10},
++	{0x5182, 0x02},
++	{0x5183, 0x0f},
++	{0x5200, 0x1b},
++	{0x520b, 0x07},
++	{0x520c, 0x0f},
++	{0x5300, 0x70},
++	{0x5301, 0x40},
++	{0x5302, 0x40},
++	{0x5303, 0x80},
++	{0x5304, 0x00},
++	{0x5305, 0x40},
++	{0x5306, 0x00},
++	{0x5307, 0x40},
++	{0x5308, 0x00},
++	{0x5309, 0x9d},
++	{0x530a, 0x00},
++	{0x530b, 0xe0},
++	{0x530c, 0x00},
++	{0x530d, 0xf0},
++	{0x530e, 0x01},
++	{0x530f, 0x10},
++	{0x5310, 0x01},
++	{0x5311, 0x20},
++	{0x5312, 0x01},
++	{0x5313, 0x20},
++	{0x5314, 0x01},
++	{0x5315, 0x20},
++	{0x5316, 0x08},
++	{0x5317, 0x08},
++	{0x5318, 0x10},
++	{0x5319, 0xbb},
++	{0x531a, 0xaa},
++	{0x531b, 0xaa},
++	{0x531c, 0xaa},
++	{0x531d, 0x0a},
++	{0x5405, 0x02},
++	{0x5406, 0x67},
++	{0x5407, 0x01},
++	{0x5408, 0x4a},
++	{0x3012, 0x40},
++	{0x3013, 0x72},
++	{0x3021, 0x23},
++	{0x484b, 0x07},
++	{0x3022, 0x01},
++	{0x3013, 0x32},
++	{0x3016, 0x72},
++	{0x301b, 0xf0},
++	{0x301f, 0xd0},
++	{0x3106, 0x15},
++	{0x3107, 0x23},
++	{0x3500, 0x00},
++	{0x3501, 0x80},
++	{0x3502, 0x00},
++	{0x3662, 0x12},
++	{0x3714, 0x24},
++	{0x3737, 0x04},
++	{0x3739, 0x12},
++	{0x37c2, 0x04},
++	{0x37d9, 0x0c},
++	{0x37e1, 0x0a},
++	{0x37e2, 0x14},
++	{0x37e3, 0x04},
++	{0x37e4, 0x2a},
++	{0x37e5, 0x03},
++	{0x37e6, 0x04},
++	{0x3800, 0x00},
++	{0x3801, 0x00},
++	{0x3802, 0x00},
++	{0x3803, 0x08},
++	{0x3804, 0x10},
++	{0x3805, 0x9f},
++	{0x3806, 0x0c},
++	{0x3807, 0x57},
++	{0x3808, 0x10},
++	{0x3809, 0x80},
++	{0x380a, 0x09},
++	{0x380b, 0x48},
++	{0x380c, 0x04},
++	{0x380d, 0x62},
++	{0x380e, 0x0c},
++	{0x380f, 0x8e},
++	{0x3811, 0x18},
++	{0x3812, 0x01},
++	{0x3813, 0x84},
++	{0x3814, 0x01},
++	{0x3815, 0x01},
++	{0x3816, 0x01},
++	{0x3817, 0x01},
++	{0x3820, 0xb0},
++	{0x3821, 0x00},
++	{0x3829, 0x03},
++	{0x4009, 0x0f},
++	{0x4011, 0xf0},
++	{0x4050, 0x04},
++	{0x4051, 0x0b},
++	{0x4837, 0x0f},
++	{0x4902, 0x01},
++	{0x4d00, 0x02},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
++};
 +
-+            avdd-supply = <&pm8953_l22>;
-+            dvdd-supply = <&pm8953_l2>;
-+            dovdd-supply = <&pm8953_l6>;
++static const struct ov13358_reg mode_2112x1568_regs[] = {
++	{0x0103, 0x01},
++	{0x0300, 0x06},
++	{0x0301, 0x02},
++	{0x0302, 0x26},
++	{0x0303, 0x00},
++	{0x0304, 0x00},
++	{0x0305, 0x01},
++	{0x0307, 0x01},
++	{0x030b, 0x06},
++	{0x030c, 0x02},
++	{0x030d, 0x88},
++	{0x0312, 0x11},
++	{0x3002, 0x21},
++	{0x3022, 0x01},
++	{0x3013, 0x32},
++	{0x3016, 0x72},
++	{0x301b, 0xf0},
++	{0x301f, 0xd0},
++	{0x3106, 0x15},
++	{0x3107, 0x23},
++	{0x3500, 0x00},
++	{0x3501, 0xc8},
++	{0x3502, 0x60},
++	{0x3508, 0x07},
++	{0x3509, 0x80},
++	{0x3508, 0x02},
++	{0x3509, 0x00},
++	{0x350a, 0x00},
++	{0x350e, 0x00},
++	{0x3510, 0x00},
++	{0x3511, 0x02},
++	{0x3512, 0x00},
++	{0x3600, 0x2b},
++	{0x3601, 0x52},
++	{0x3602, 0x60},
++	{0x3612, 0x05},
++	{0x3613, 0xa4},
++	{0x3620, 0x80},
++	{0x3621, 0x10},
++	{0x3622, 0x30},
++	{0x3624, 0x1c},
++	{0x3640, 0x10},
++	{0x3641, 0x70},
++	{0x3661, 0x80},
++	{0x3662, 0x12},
++	{0x3663, 0x26},
++	{0x3664, 0x73},
++	{0x3665, 0xa7},
++	{0x366e, 0xff},
++	{0x366f, 0xf4},
++	{0x3674, 0x00},
++	{0x3679, 0x0c},
++	{0x367f, 0x01},
++	{0x3680, 0x0c},
++	{0x3681, 0x50},
++	{0x3682, 0x50},
++	{0x3683, 0xa9},
++	{0x3684, 0xa9},
++	{0x3709, 0x5f},
++	{0x3714, 0x24},
++	{0x371a, 0x3e},
++	{0x3737, 0x04},
++	{0x3738, 0xcc},
++	{0x3739, 0x12},
++	{0x373d, 0x26},
++	{0x3764, 0x20},
++	{0x3765, 0x20},
++	{0x37a1, 0x36},
++	{0x37a8, 0x3b},
++	{0x37ab, 0x31},
++	{0x37c2, 0x04},
++	{0x37c3, 0xf1},
++	{0x37c5, 0x00},
++	{0x37d8, 0x03},
++	{0x37d9, 0x0c},
++	{0x37da, 0xc2},
++	{0x37dc, 0x02},
++	{0x37e0, 0x00},
++	{0x37e1, 0x0a},
++	{0x37e2, 0x14},
++	{0x37e3, 0x04},
++	{0x37e4, 0x2a},
++	{0x37e5, 0x03},
++	{0x37e6, 0x04},
++	{0x3800, 0x00},
++	{0x3801, 0x00},
++	{0x3802, 0x00},
++	{0x3803, 0x08},
++	{0x3804, 0x10},
++	{0x3805, 0x9f},
++	{0x3806, 0x0c},
++	{0x3807, 0x57},
++	{0x3808, 0x10},
++	{0x3809, 0x80},
++	{0x380a, 0x0c},
++	{0x380b, 0x40},
++	{0x380c, 0x04},
++	{0x380d, 0x62},
++	{0x380e, 0x0c},
++	{0x380f, 0x8e},
++	{0x3811, 0x18},
++	{0x3813, 0x08},
++	{0x3814, 0x01},
++	{0x3815, 0x01},
++	{0x3816, 0x01},
++	{0x3817, 0x01},
++	{0x3820, 0xb0},
++	{0x3821, 0x00},
++	{0x3822, 0xc2},
++	{0x3823, 0x18},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
++	{0x3829, 0x03},
++	{0x3832, 0x00},
++	{0x3c80, 0x00},
++	{0x3c87, 0x01},
++	{0x3c8c, 0x19},
++	{0x3c8d, 0x1c},
++	{0x3c90, 0x00},
++	{0x3c91, 0x00},
++	{0x3c92, 0x00},
++	{0x3c93, 0x00},
++	{0x3c94, 0x40},
++	{0x3c95, 0x54},
++	{0x3c96, 0x34},
++	{0x3c97, 0x04},
++	{0x3c98, 0x00},
++	{0x3d8c, 0x73},
++	{0x3d8d, 0xc0},
++	{0x3f00, 0x0b},
++	{0x3f03, 0x00},
++	{0x4001, 0xe0},
++	{0x4008, 0x00},
++	{0x4009, 0x0f},
++	{0x4011, 0xf0},
++	{0x4017, 0x08},
++	{0x4050, 0x04},
++	{0x4051, 0x0b},
++	{0x4052, 0x00},
++	{0x4053, 0x80},
++	{0x4054, 0x00},
++	{0x4055, 0x80},
++	{0x4056, 0x00},
++	{0x4057, 0x80},
++	{0x4058, 0x00},
++	{0x4059, 0x80},
++	{0x405e, 0x20},
++	{0x4500, 0x07},
++	{0x4503, 0x00},
++	{0x450a, 0x04},
++	{0x4809, 0x04},
++	{0x480c, 0x12},
++	{0x481f, 0x30},
++	{0x4833, 0x10},
++	{0x4837, 0x0e},
++	{0x4902, 0x01},
++	{0x4d00, 0x03},
++	{0x4d01, 0xc9},
++	{0x4d02, 0xbc},
++	{0x4d03, 0xd7},
++	{0x4d04, 0xf0},
++	{0x4d05, 0xa2},
++	{0x5000, 0xff},
++	{0x5001, 0x07},
++	{0x5040, 0x39},
++	{0x5041, 0x60},
++	{0x5180, 0x00},
++	{0x5181, 0x10},
++	{0x5182, 0x02},
++	{0x5183, 0x0f},
++	{0x5200, 0x1b},
++	{0x520b, 0x07},
++	{0x520c, 0x0f},
++	{0x5300, 0x70},
++	{0x5301, 0x40},
++	{0x5302, 0x40},
++	{0x5303, 0x80},
++	{0x5304, 0x00},
++	{0x5305, 0x40},
++	{0x5306, 0x00},
++	{0x5307, 0x40},
++	{0x5308, 0x00},
++	{0x5309, 0x9d},
++	{0x530a, 0x00},
++	{0x530b, 0xe0},
++	{0x530c, 0x00},
++	{0x530d, 0xf0},
++	{0x530e, 0x01},
++	{0x530f, 0x10},
++	{0x5310, 0x01},
++	{0x5311, 0x20},
++	{0x5312, 0x01},
++	{0x5313, 0x20},
++	{0x5314, 0x01},
++	{0x5315, 0x20},
++	{0x5316, 0x08},
++	{0x5317, 0x08},
++	{0x5318, 0x10},
++	{0x5319, 0xbb},
++	{0x531a, 0xaa},
++	{0x531b, 0xaa},
++	{0x531c, 0xaa},
++	{0x531d, 0x0a},
++	{0x5405, 0x02},
++	{0x5406, 0x67},
++	{0x5407, 0x01},
++	{0x5408, 0x4a},
++	{0x3012, 0x40},
++	{0x3013, 0x72},
++	{0x3021, 0x23},
++	{0x484b, 0x07},
++	{0x3022, 0x01},
++	{0x3013, 0x32},
++	{0x3016, 0x72},
++	{0x301b, 0xf0},
++	{0x301f, 0xd0},
++	{0x3106, 0x15},
++	{0x3107, 0x23},
++	{0x3500, 0x00},
++	{0x3501, 0x64},
++	{0x3502, 0x00},
++	{0x3662, 0x10},
++	{0x3714, 0x14},
++	{0x3737, 0x08},
++	{0x3739, 0x20},
++	{0x37c2, 0x14},
++	{0x37d9, 0x0c},
++	{0x37e1, 0x08},
++	{0x37e2, 0x10},
++	{0x37e3, 0x08},
++	{0x37e4, 0x30},
++	{0x37e5, 0x03},
++	{0x37e6, 0x08},
++	{0x3800, 0x00},
++	{0x3801, 0x00},
++	{0x3802, 0x00},
++	{0x3803, 0x08},
++	{0x3804, 0x10},
++	{0x3805, 0x9f},
++	{0x3806, 0x0c},
++	{0x3807, 0x4f},
++	{0x3808, 0x08},
++	{0x3809, 0x40},
++	{0x380a, 0x06},
++	{0x380b, 0x20},
++	{0x380c, 0x04},
++	{0x380d, 0x62},
++	{0x380e, 0x0c},
++	{0x380f, 0x8e},
++	{0x3811, 0x0c},
++	{0x3812, 0x00},
++	{0x3813, 0x02},
++	{0x3814, 0x03},
++	{0x3815, 0x01},
++	{0x3816, 0x03},
++	{0x3817, 0x01},
++	{0x3820, 0xb3},
++	{0x3821, 0x00},
++	{0x3829, 0x07},
++	{0x4009, 0x0d},
++	{0x4011, 0xf0},
++	{0x4050, 0x04},
++	{0x4051, 0x0b},
++	{0x4837, 0x1e},
++	{0x4902, 0x01},
++	{0x4d00, 0x02},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
++};
 +
-+            port {
-+                mono_cam_ep: endpoint {
-+                    data-lanes = <0 1 2 3>;
-+                    remote-endpoint = <&csiphy0_ep>;
-+                    link-frequencies = /bits/ 64 <550000000 275000000>;
-+                };
-+            };
-+        };
-+    };
-+...
++static const struct ov13358_reg mode_2112x1188_regs[] = {
++	{0x0103, 0x01},
++	{0x0300, 0x06},
++	{0x0301, 0x02},
++	{0x0302, 0x26},
++	{0x0303, 0x00},
++	{0x0304, 0x00},
++	{0x0305, 0x01},
++	{0x0307, 0x01},
++	{0x030b, 0x06},
++	{0x030c, 0x02},
++	{0x030d, 0x88},
++	{0x0312, 0x11},
++	{0x3002, 0x21},
++	{0x3022, 0x01},
++	{0x3013, 0x32},
++	{0x3016, 0x72},
++	{0x301b, 0xf0},
++	{0x301f, 0xd0},
++	{0x3106, 0x15},
++	{0x3107, 0x23},
++	{0x3500, 0x00},
++	{0x3501, 0xc8},
++	{0x3502, 0x60},
++	{0x3508, 0x07},
++	{0x3509, 0x80},
++	{0x3508, 0x02},
++	{0x3509, 0x00},
++	{0x350a, 0x00},
++	{0x350e, 0x00},
++	{0x3510, 0x00},
++	{0x3511, 0x02},
++	{0x3512, 0x00},
++	{0x3600, 0x2b},
++	{0x3601, 0x52},
++	{0x3602, 0x60},
++	{0x3612, 0x05},
++	{0x3613, 0xa4},
++	{0x3620, 0x80},
++	{0x3621, 0x10},
++	{0x3622, 0x30},
++	{0x3624, 0x1c},
++	{0x3640, 0x10},
++	{0x3641, 0x70},
++	{0x3661, 0x80},
++	{0x3662, 0x12},
++	{0x3663, 0x26},
++	{0x3664, 0x73},
++	{0x3665, 0xa7},
++	{0x366e, 0xff},
++	{0x366f, 0xf4},
++	{0x3674, 0x00},
++	{0x3679, 0x0c},
++	{0x367f, 0x01},
++	{0x3680, 0x0c},
++	{0x3681, 0x50},
++	{0x3682, 0x50},
++	{0x3683, 0xa9},
++	{0x3684, 0xa9},
++	{0x3709, 0x5f},
++	{0x3714, 0x24},
++	{0x371a, 0x3e},
++	{0x3737, 0x04},
++	{0x3738, 0xcc},
++	{0x3739, 0x12},
++	{0x373d, 0x26},
++	{0x3764, 0x20},
++	{0x3765, 0x20},
++	{0x37a1, 0x36},
++	{0x37a8, 0x3b},
++	{0x37ab, 0x31},
++	{0x37c2, 0x04},
++	{0x37c3, 0xf1},
++	{0x37c5, 0x00},
++	{0x37d8, 0x03},
++	{0x37d9, 0x0c},
++	{0x37da, 0xc2},
++	{0x37dc, 0x02},
++	{0x37e0, 0x00},
++	{0x37e1, 0x0a},
++	{0x37e2, 0x14},
++	{0x37e3, 0x04},
++	{0x37e4, 0x2a},
++	{0x37e5, 0x03},
++	{0x37e6, 0x04},
++	{0x3800, 0x00},
++	{0x3801, 0x00},
++	{0x3802, 0x00},
++	{0x3803, 0x08},
++	{0x3804, 0x10},
++	{0x3805, 0x9f},
++	{0x3806, 0x0c},
++	{0x3807, 0x57},
++	{0x3808, 0x10},
++	{0x3809, 0x80},
++	{0x380a, 0x0c},
++	{0x380b, 0x40},
++	{0x380c, 0x04},
++	{0x380d, 0x62},
++	{0x380e, 0x0c},
++	{0x380f, 0x8e},
++	{0x3811, 0x18},
++	{0x3813, 0x08},
++	{0x3814, 0x01},
++	{0x3815, 0x01},
++	{0x3816, 0x01},
++	{0x3817, 0x01},
++	{0x3820, 0xb0},
++	{0x3821, 0x00},
++	{0x3822, 0xc2},
++	{0x3823, 0x18},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
++	{0x3829, 0x03},
++	{0x3832, 0x00},
++	{0x3c80, 0x00},
++	{0x3c87, 0x01},
++	{0x3c8c, 0x19},
++	{0x3c8d, 0x1c},
++	{0x3c90, 0x00},
++	{0x3c91, 0x00},
++	{0x3c92, 0x00},
++	{0x3c93, 0x00},
++	{0x3c94, 0x40},
++	{0x3c95, 0x54},
++	{0x3c96, 0x34},
++	{0x3c97, 0x04},
++	{0x3c98, 0x00},
++	{0x3d8c, 0x73},
++	{0x3d8d, 0xc0},
++	{0x3f00, 0x0b},
++	{0x3f03, 0x00},
++	{0x4001, 0xe0},
++	{0x4008, 0x00},
++	{0x4009, 0x0f},
++	{0x4011, 0xf0},
++	{0x4017, 0x08},
++	{0x4050, 0x04},
++	{0x4051, 0x0b},
++	{0x4052, 0x00},
++	{0x4053, 0x80},
++	{0x4054, 0x00},
++	{0x4055, 0x80},
++	{0x4056, 0x00},
++	{0x4057, 0x80},
++	{0x4058, 0x00},
++	{0x4059, 0x80},
++	{0x405e, 0x20},
++	{0x4500, 0x07},
++	{0x4503, 0x00},
++	{0x450a, 0x04},
++	{0x4809, 0x04},
++	{0x480c, 0x12},
++	{0x481f, 0x30},
++	{0x4833, 0x10},
++	{0x4837, 0x0e},
++	{0x4902, 0x01},
++	{0x4d00, 0x03},
++	{0x4d01, 0xc9},
++	{0x4d02, 0xbc},
++	{0x4d03, 0xd7},
++	{0x4d04, 0xf0},
++	{0x4d05, 0xa2},
++	{0x5000, 0xff},
++	{0x5001, 0x07},
++	{0x5040, 0x39},
++	{0x5041, 0x60},
++	{0x5180, 0x00},
++	{0x5181, 0x10},
++	{0x5182, 0x02},
++	{0x5183, 0x0f},
++	{0x5200, 0x1b},
++	{0x520b, 0x07},
++	{0x520c, 0x0f},
++	{0x5300, 0x70},
++	{0x5301, 0x40},
++	{0x5302, 0x40},
++	{0x5303, 0x80},
++	{0x5304, 0x00},
++	{0x5305, 0x40},
++	{0x5306, 0x00},
++	{0x5307, 0x40},
++	{0x5308, 0x00},
++	{0x5309, 0x9d},
++	{0x530a, 0x00},
++	{0x530b, 0xe0},
++	{0x530c, 0x00},
++	{0x530d, 0xf0},
++	{0x530e, 0x01},
++	{0x530f, 0x10},
++	{0x5310, 0x01},
++	{0x5311, 0x20},
++	{0x5312, 0x01},
++	{0x5313, 0x20},
++	{0x5314, 0x01},
++	{0x5315, 0x20},
++	{0x5316, 0x08},
++	{0x5317, 0x08},
++	{0x5318, 0x10},
++	{0x5319, 0xbb},
++	{0x531a, 0xaa},
++	{0x531b, 0xaa},
++	{0x531c, 0xaa},
++	{0x531d, 0x0a},
++	{0x5405, 0x02},
++	{0x5406, 0x67},
++	{0x5407, 0x01},
++	{0x5408, 0x4a},
++	{0x3012, 0x40},
++	{0x3013, 0x72},
++	{0x3021, 0x23},
++	{0x484b, 0x07},
++	{0x3022, 0x01},
++	{0x3013, 0x32},
++	{0x3016, 0x72},
++	{0x301b, 0xf0},
++	{0x301f, 0xd0},
++	{0x3106, 0x15},
++	{0x3107, 0x23},
++	{0x3500, 0x00},
++	{0x3501, 0x64},
++	{0x3502, 0x00},
++	{0x3662, 0x10},
++	{0x3714, 0x14},
++	{0x3737, 0x08},
++	{0x3739, 0x20},
++	{0x37c2, 0x14},
++	{0x37d9, 0x0c},
++	{0x37e1, 0x08},
++	{0x37e2, 0x10},
++	{0x37e3, 0x08},
++	{0x37e4, 0x30},
++	{0x37e5, 0x03},
++	{0x37e6, 0x08},
++	{0x3800, 0x00},
++	{0x3801, 0x00},
++	{0x3802, 0x00},
++	{0x3803, 0x08},
++	{0x3804, 0x10},
++	{0x3805, 0x9f},
++	{0x3806, 0x0c},
++	{0x3807, 0x4f},
++	{0x3808, 0x08},
++	{0x3809, 0x40},
++	{0x380a, 0x04},
++	{0x380b, 0xa4},
++	{0x380c, 0x04},
++	{0x380d, 0x62},
++	{0x380e, 0x0c},
++	{0x380f, 0x8e},
++	{0x3811, 0x0c},
++	{0x3812, 0x00},
++	{0x3813, 0xc0},
++	{0x3814, 0x03},
++	{0x3815, 0x01},
++	{0x3816, 0x03},
++	{0x3817, 0x01},
++	{0x3820, 0xb3},
++	{0x3821, 0x00},
++	{0x3829, 0x07},
++	{0x4009, 0x0d},
++	{0x4011, 0xf0},
++	{0x4050, 0x04},
++	{0x4051, 0x0b},
++	{0x4837, 0x1e},
++	{0x4902, 0x01},
++	{0x4d00, 0x02},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
++};
++
++static const struct ov13358_reg mode_2112x1568_60fps_regs[] = {
++	{0x0103, 0x01},
++	{0x0300, 0x06},
++	{0x0301, 0x02},
++	{0x0302, 0x26},
++	{0x0303, 0x00},
++	{0x0304, 0x00},
++	{0x0305, 0x01},
++	{0x0307, 0x01},
++	{0x030b, 0x06},
++	{0x030c, 0x02},
++	{0x030d, 0x88},
++	{0x0312, 0x11},
++	{0x3002, 0x21},
++	{0x3022, 0x01},
++	{0x3013, 0x32},
++	{0x3016, 0x72},
++	{0x301b, 0xf0},
++	{0x301f, 0xd0},
++	{0x3106, 0x15},
++	{0x3107, 0x23},
++	{0x3500, 0x00},
++	{0x3501, 0xc8},
++	{0x3502, 0x60},
++	{0x3508, 0x07},
++	{0x3509, 0x80},
++	{0x3508, 0x02},
++	{0x3509, 0x00},
++	{0x350a, 0x00},
++	{0x350e, 0x00},
++	{0x3510, 0x00},
++	{0x3511, 0x02},
++	{0x3512, 0x00},
++	{0x3600, 0x2b},
++	{0x3601, 0x52},
++	{0x3602, 0x60},
++	{0x3612, 0x05},
++	{0x3613, 0xa4},
++	{0x3620, 0x80},
++	{0x3621, 0x10},
++	{0x3622, 0x30},
++	{0x3624, 0x1c},
++	{0x3640, 0x10},
++	{0x3641, 0x70},
++	{0x3661, 0x80},
++	{0x3662, 0x12},
++	{0x3663, 0x26},
++	{0x3664, 0x73},
++	{0x3665, 0xa7},
++	{0x366e, 0xff},
++	{0x366f, 0xf4},
++	{0x3674, 0x00},
++	{0x3679, 0x0c},
++	{0x367f, 0x01},
++	{0x3680, 0x0c},
++	{0x3681, 0x50},
++	{0x3682, 0x50},
++	{0x3683, 0xa9},
++	{0x3684, 0xa9},
++	{0x3709, 0x5f},
++	{0x3714, 0x24},
++	{0x371a, 0x3e},
++	{0x3737, 0x04},
++	{0x3738, 0xcc},
++	{0x3739, 0x12},
++	{0x373d, 0x26},
++	{0x3764, 0x20},
++	{0x3765, 0x20},
++	{0x37a1, 0x36},
++	{0x37a8, 0x3b},
++	{0x37ab, 0x31},
++	{0x37c2, 0x04},
++	{0x37c3, 0xf1},
++	{0x37c5, 0x00},
++	{0x37d8, 0x03},
++	{0x37d9, 0x0c},
++	{0x37da, 0xc2},
++	{0x37dc, 0x02},
++	{0x37e0, 0x00},
++	{0x37e1, 0x0a},
++	{0x37e2, 0x14},
++	{0x37e3, 0x04},
++	{0x37e4, 0x2a},
++	{0x37e5, 0x03},
++	{0x37e6, 0x04},
++	{0x3800, 0x00},
++	{0x3801, 0x00},
++	{0x3802, 0x00},
++	{0x3803, 0x08},
++	{0x3804, 0x10},
++	{0x3805, 0x9f},
++	{0x3806, 0x0c},
++	{0x3807, 0x57},
++	{0x3808, 0x10},
++	{0x3809, 0x80},
++	{0x380a, 0x0c},
++	{0x380b, 0x40},
++	{0x380c, 0x04},
++	{0x380d, 0x62},
++	{0x380e, 0x0c},
++	{0x380f, 0x8e},
++	{0x3811, 0x18},
++	{0x3813, 0x08},
++	{0x3814, 0x01},
++	{0x3815, 0x01},
++	{0x3816, 0x01},
++	{0x3817, 0x01},
++	{0x3820, 0xb0},
++	{0x3821, 0x00},
++	{0x3822, 0xc2},
++	{0x3823, 0x18},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
++	{0x3829, 0x03},
++	{0x3832, 0x00},
++	{0x3c80, 0x00},
++	{0x3c87, 0x01},
++	{0x3c8c, 0x19},
++	{0x3c8d, 0x1c},
++	{0x3c90, 0x00},
++	{0x3c91, 0x00},
++	{0x3c92, 0x00},
++	{0x3c93, 0x00},
++	{0x3c94, 0x40},
++	{0x3c95, 0x54},
++	{0x3c96, 0x34},
++	{0x3c97, 0x04},
++	{0x3c98, 0x00},
++	{0x3d8c, 0x73},
++	{0x3d8d, 0xc0},
++	{0x3f00, 0x0b},
++	{0x3f03, 0x00},
++	{0x4001, 0xe0},
++	{0x4008, 0x00},
++	{0x4009, 0x0f},
++	{0x4011, 0xf0},
++	{0x4017, 0x08},
++	{0x4050, 0x04},
++	{0x4051, 0x0b},
++	{0x4052, 0x00},
++	{0x4053, 0x80},
++	{0x4054, 0x00},
++	{0x4055, 0x80},
++	{0x4056, 0x00},
++	{0x4057, 0x80},
++	{0x4058, 0x00},
++	{0x4059, 0x80},
++	{0x405e, 0x20},
++	{0x4500, 0x07},
++	{0x4503, 0x00},
++	{0x450a, 0x04},
++	{0x4809, 0x04},
++	{0x480c, 0x12},
++	{0x481f, 0x30},
++	{0x4833, 0x10},
++	{0x4837, 0x0e},
++	{0x4902, 0x01},
++	{0x4d00, 0x03},
++	{0x4d01, 0xc9},
++	{0x4d02, 0xbc},
++	{0x4d03, 0xd7},
++	{0x4d04, 0xf0},
++	{0x4d05, 0xa2},
++	{0x5000, 0xff},
++	{0x5001, 0x07},
++	{0x5040, 0x39},
++	{0x5041, 0x60},
++	{0x5180, 0x00},
++	{0x5181, 0x10},
++	{0x5182, 0x02},
++	{0x5183, 0x0f},
++	{0x5200, 0x1b},
++	{0x520b, 0x07},
++	{0x520c, 0x0f},
++	{0x5300, 0x70},
++	{0x5301, 0x40},
++	{0x5302, 0x40},
++	{0x5303, 0x80},
++	{0x5304, 0x00},
++	{0x5305, 0x40},
++	{0x5306, 0x00},
++	{0x5307, 0x40},
++	{0x5308, 0x00},
++	{0x5309, 0x9d},
++	{0x530a, 0x00},
++	{0x530b, 0xe0},
++	{0x530c, 0x00},
++	{0x530d, 0xf0},
++	{0x530e, 0x01},
++	{0x530f, 0x10},
++	{0x5310, 0x01},
++	{0x5311, 0x20},
++	{0x5312, 0x01},
++	{0x5313, 0x20},
++	{0x5314, 0x01},
++	{0x5315, 0x20},
++	{0x5316, 0x08},
++	{0x5317, 0x08},
++	{0x5318, 0x10},
++	{0x5319, 0xbb},
++	{0x531a, 0xaa},
++	{0x531b, 0xaa},
++	{0x531c, 0xaa},
++	{0x531d, 0x0a},
++	{0x5405, 0x02},
++	{0x5406, 0x67},
++	{0x5407, 0x01},
++	{0x5408, 0x4a},
++	{0x3012, 0x40},
++	{0x3013, 0x72},
++	{0x3021, 0x23},
++	{0x484b, 0x07},
++	{0x3022, 0x01},
++	{0x3013, 0x32},
++	{0x3016, 0x72},
++	{0x301b, 0xd0},
++	{0x301f, 0xf0},
++	{0x3106, 0x15},
++	{0x3107, 0x23},
++	{0x3500, 0x00},
++	{0x3501, 0x64},
++	{0x3502, 0x00},
++	{0x3662, 0x10},
++	{0x3714, 0x14},
++	{0x3737, 0x08},
++	{0x3739, 0x20},
++	{0x37c2, 0x14},
++	{0x37d9, 0x0c},
++	{0x37e1, 0x08},
++	{0x37e2, 0x10},
++	{0x37e3, 0x08},
++	{0x37e4, 0x30},
++	{0x37e5, 0x03},
++	{0x37e6, 0x08},
++	{0x3800, 0x00},
++	{0x3801, 0x00},
++	{0x3802, 0x00},
++	{0x3803, 0x08},
++	{0x3804, 0x10},
++	{0x3805, 0x9f},
++	{0x3806, 0x0c},
++	{0x3807, 0x4f},
++	{0x3808, 0x08},
++	{0x3809, 0x40},
++	{0x380a, 0x06},
++	{0x380b, 0x20},
++	{0x380c, 0x04},
++	{0x380d, 0x62},
++	{0x380e, 0x06},
++	{0x380f, 0x48},
++	{0x3811, 0x0c},
++	{0x3812, 0x00},
++	{0x3813, 0x02},
++	{0x3814, 0x03},
++	{0x3815, 0x01},
++	{0x3816, 0x03},
++	{0x3817, 0x01},
++	{0x3820, 0xb3},
++	{0x3821, 0x00},
++	{0x3826, 0x04},
++	{0x3827, 0x90},
++	{0x3829, 0x07},
++	{0x4009, 0x0d},
++	{0x4011, 0xf0},
++	{0x4050, 0x04},
++	{0x4051, 0x0b},
++	{0x4837, 0x1e},
++	{0x4902, 0x01},
++	{0x4d00, 0x02},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x0c},
++	{0x3827, 0x70},
++};
++
++static const struct ov13358_reg mode_1024x768_90fps_regs[] = {
++	{0x0103, 0x01},
++	{0x0300, 0x06},
++	{0x0301, 0x02},
++	{0x0302, 0x26},
++	{0x0303, 0x00},
++	{0x0304, 0x00},
++	{0x0305, 0x01},
++	{0x0307, 0x01},
++	{0x030b, 0x06},
++	{0x030c, 0x02},
++	{0x030d, 0x88},
++	{0x0312, 0x11},
++	{0x3002, 0x21},
++	{0x3022, 0x01},
++	{0x3013, 0x32},
++	{0x3016, 0x72},
++	{0x301b, 0xf0},
++	{0x301f, 0xd0},
++	{0x3106, 0x15},
++	{0x3107, 0x23},
++	{0x3500, 0x00},
++	{0x3501, 0xc8},
++	{0x3502, 0x60},
++	{0x3508, 0x07},
++	{0x3509, 0x80},
++	{0x3508, 0x02},
++	{0x3509, 0x00},
++	{0x350a, 0x00},
++	{0x350e, 0x00},
++	{0x3510, 0x00},
++	{0x3511, 0x02},
++	{0x3512, 0x00},
++	{0x3600, 0x2b},
++	{0x3601, 0x52},
++	{0x3602, 0x60},
++	{0x3612, 0x05},
++	{0x3613, 0xa4},
++	{0x3620, 0x80},
++	{0x3621, 0x10},
++	{0x3622, 0x30},
++	{0x3624, 0x1c},
++	{0x3640, 0x10},
++	{0x3641, 0x70},
++	{0x3661, 0x80},
++	{0x3662, 0x12},
++	{0x3663, 0x26},
++	{0x3664, 0x73},
++	{0x3665, 0xa7},
++	{0x366e, 0xff},
++	{0x366f, 0xf4},
++	{0x3674, 0x00},
++	{0x3679, 0x0c},
++	{0x367f, 0x01},
++	{0x3680, 0x0c},
++	{0x3681, 0x50},
++	{0x3682, 0x50},
++	{0x3683, 0xa9},
++	{0x3684, 0xa9},
++	{0x3709, 0x5f},
++	{0x3714, 0x24},
++	{0x371a, 0x3e},
++	{0x3737, 0x04},
++	{0x3738, 0xcc},
++	{0x3739, 0x12},
++	{0x373d, 0x26},
++	{0x3764, 0x20},
++	{0x3765, 0x20},
++	{0x37a1, 0x36},
++	{0x37a8, 0x3b},
++	{0x37ab, 0x31},
++	{0x37c2, 0x04},
++	{0x37c3, 0xf1},
++	{0x37c5, 0x00},
++	{0x37d8, 0x03},
++	{0x37d9, 0x0c},
++	{0x37da, 0xc2},
++	{0x37dc, 0x02},
++	{0x37e0, 0x00},
++	{0x37e1, 0x0a},
++	{0x37e2, 0x14},
++	{0x37e3, 0x04},
++	{0x37e4, 0x2a},
++	{0x37e5, 0x03},
++	{0x37e6, 0x04},
++	{0x3800, 0x00},
++	{0x3801, 0x00},
++	{0x3802, 0x00},
++	{0x3803, 0x08},
++	{0x3804, 0x10},
++	{0x3805, 0x9f},
++	{0x3806, 0x0c},
++	{0x3807, 0x57},
++	{0x3808, 0x10},
++	{0x3809, 0x80},
++	{0x380a, 0x0c},
++	{0x380b, 0x40},
++	{0x380c, 0x04},
++	{0x380d, 0x62},
++	{0x380e, 0x0c},
++	{0x380f, 0x8e},
++	{0x3811, 0x18},
++	{0x3813, 0x08},
++	{0x3814, 0x01},
++	{0x3815, 0x01},
++	{0x3816, 0x01},
++	{0x3817, 0x01},
++	{0x3820, 0xb0},
++	{0x3821, 0x00},
++	{0x3822, 0xc2},
++	{0x3823, 0x18},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
++	{0x3829, 0x03},
++	{0x3832, 0x00},
++	{0x3c80, 0x00},
++	{0x3c87, 0x01},
++	{0x3c8c, 0x19},
++	{0x3c8d, 0x1c},
++	{0x3c90, 0x00},
++	{0x3c91, 0x00},
++	{0x3c92, 0x00},
++	{0x3c93, 0x00},
++	{0x3c94, 0x40},
++	{0x3c95, 0x54},
++	{0x3c96, 0x34},
++	{0x3c97, 0x04},
++	{0x3c98, 0x00},
++	{0x3d8c, 0x73},
++	{0x3d8d, 0xc0},
++	{0x3f00, 0x0b},
++	{0x3f03, 0x00},
++	{0x4001, 0xe0},
++	{0x4008, 0x00},
++	{0x4009, 0x0f},
++	{0x4011, 0xf0},
++	{0x4017, 0x08},
++	{0x4050, 0x04},
++	{0x4051, 0x0b},
++	{0x4052, 0x00},
++	{0x4053, 0x80},
++	{0x4054, 0x00},
++	{0x4055, 0x80},
++	{0x4056, 0x00},
++	{0x4057, 0x80},
++	{0x4058, 0x00},
++	{0x4059, 0x80},
++	{0x405e, 0x20},
++	{0x4500, 0x07},
++	{0x4503, 0x00},
++	{0x450a, 0x04},
++	{0x4809, 0x04},
++	{0x480c, 0x12},
++	{0x481f, 0x30},
++	{0x4833, 0x10},
++	{0x4837, 0x0e},
++	{0x4902, 0x01},
++	{0x4d00, 0x03},
++	{0x4d01, 0xc9},
++	{0x4d02, 0xbc},
++	{0x4d03, 0xd7},
++	{0x4d04, 0xf0},
++	{0x4d05, 0xa2},
++	{0x5000, 0xff},
++	{0x5001, 0x07},
++	{0x5040, 0x39},
++	{0x5041, 0x60},
++	{0x5180, 0x00},
++	{0x5181, 0x10},
++	{0x5182, 0x02},
++	{0x5183, 0x0f},
++	{0x5200, 0x1b},
++	{0x520b, 0x07},
++	{0x520c, 0x0f},
++	{0x5300, 0x70},
++	{0x5301, 0x40},
++	{0x5302, 0x40},
++	{0x5303, 0x80},
++	{0x5304, 0x00},
++	{0x5305, 0x40},
++	{0x5306, 0x00},
++	{0x5307, 0x40},
++	{0x5308, 0x00},
++	{0x5309, 0x9d},
++	{0x530a, 0x00},
++	{0x530b, 0xe0},
++	{0x530c, 0x00},
++	{0x530d, 0xf0},
++	{0x530e, 0x01},
++	{0x530f, 0x10},
++	{0x5310, 0x01},
++	{0x5311, 0x20},
++	{0x5312, 0x01},
++	{0x5313, 0x20},
++	{0x5314, 0x01},
++	{0x5315, 0x20},
++	{0x5316, 0x08},
++	{0x5317, 0x08},
++	{0x5318, 0x10},
++	{0x5319, 0xbb},
++	{0x531a, 0xaa},
++	{0x531b, 0xaa},
++	{0x531c, 0xaa},
++	{0x531d, 0x0a},
++	{0x5405, 0x02},
++	{0x5406, 0x67},
++	{0x5407, 0x01},
++	{0x5408, 0x4a},
++	{0x3012, 0x40},
++	{0x3013, 0x72},
++	{0x3021, 0x23},
++	{0x484b, 0x07},
++	{0x3022, 0x01},
++	{0x3013, 0x32},
++	{0x3016, 0x72},
++	{0x301b, 0xf0},
++	{0x301f, 0xd0},
++	{0x3106, 0x15},
++	{0x3107, 0x23},
++	{0x3500, 0x00},
++	{0x3501, 0x31},
++	{0x3502, 0xc0},
++	{0x3662, 0x08},
++	{0x3714, 0x30},
++	{0x3737, 0x08},
++	{0x3739, 0x20},
++	{0x37c2, 0x2c},
++	{0x37d9, 0x06},
++	{0x37e1, 0x08},
++	{0x37e2, 0x10},
++	{0x37e3, 0x08},
++	{0x37e4, 0x30},
++	{0x37e5, 0x03},
++	{0x37e6, 0x08},
++	{0x3800, 0x00},
++	{0x3801, 0x40},
++	{0x3802, 0x00},
++	{0x3803, 0x40},
++	{0x3804, 0x10},
++	{0x3805, 0x5f},
++	{0x3806, 0x0c},
++	{0x3807, 0x5f},
++	{0x3808, 0x04},
++	{0x3809, 0x00},
++	{0x380a, 0x03},
++	{0x380b, 0x00},
++	{0x380c, 0x04},
++	{0x380d, 0x62},
++	{0x380e, 0x04},
++	{0x380f, 0x30},
++	{0x3811, 0x06},
++	{0x3812, 0x00},
++	{0x3813, 0x04},
++	{0x3814, 0x07},
++	{0x3815, 0x01},
++	{0x3816, 0x07},
++	{0x3817, 0x01},
++	{0x3820, 0xb4},
++	{0x3821, 0x00},
++	{0x3826, 0x04},
++	{0x3827, 0x48},
++	{0x3829, 0x03},
++	{0x4009, 0x05},
++	{0x4011, 0xf0},
++	{0x4050, 0x02},
++	{0x4051, 0x05},
++	{0x4837, 0x1e},
++	{0x4902, 0x02},
++	{0x4d00, 0x02},
++	{0x3824, 0x02},
++	{0x3825, 0x30},
++	{0x3826, 0x08},
++	{0x3827, 0x54},
++};
++
++static const struct ov13358_reg mode_1024x768_120fps_regs[] = {
++	{0x0103, 0x01},
++	{0x0300, 0x06},
++	{0x0301, 0x02},
++	{0x0302, 0x26},
++	{0x0303, 0x00},
++	{0x0304, 0x00},
++	{0x0305, 0x01},
++	{0x0307, 0x01},
++	{0x030b, 0x06},
++	{0x030c, 0x02},
++	{0x030d, 0x88},
++	{0x0312, 0x11},
++	{0x3002, 0x21},
++	{0x3022, 0x01},
++	{0x3013, 0x32},
++	{0x3016, 0x72},
++	{0x301b, 0xf0},
++	{0x301f, 0xd0},
++	{0x3106, 0x15},
++	{0x3107, 0x23},
++	{0x3500, 0x00},
++	{0x3501, 0xc8},
++	{0x3502, 0x60},
++	{0x3508, 0x07},
++	{0x3509, 0x80},
++	{0x3508, 0x02},
++	{0x3509, 0x00},
++	{0x350a, 0x00},
++	{0x350e, 0x00},
++	{0x3510, 0x00},
++	{0x3511, 0x02},
++	{0x3512, 0x00},
++	{0x3600, 0x2b},
++	{0x3601, 0x52},
++	{0x3602, 0x60},
++	{0x3612, 0x05},
++	{0x3613, 0xa4},
++	{0x3620, 0x80},
++	{0x3621, 0x10},
++	{0x3622, 0x30},
++	{0x3624, 0x1c},
++	{0x3640, 0x10},
++	{0x3641, 0x70},
++	{0x3661, 0x80},
++	{0x3662, 0x12},
++	{0x3663, 0x26},
++	{0x3664, 0x73},
++	{0x3665, 0xa7},
++	{0x366e, 0xff},
++	{0x366f, 0xf4},
++	{0x3674, 0x00},
++	{0x3679, 0x0c},
++	{0x367f, 0x01},
++	{0x3680, 0x0c},
++	{0x3681, 0x50},
++	{0x3682, 0x50},
++	{0x3683, 0xa9},
++	{0x3684, 0xa9},
++	{0x3709, 0x5f},
++	{0x3714, 0x24},
++	{0x371a, 0x3e},
++	{0x3737, 0x04},
++	{0x3738, 0xcc},
++	{0x3739, 0x12},
++	{0x373d, 0x26},
++	{0x3764, 0x20},
++	{0x3765, 0x20},
++	{0x37a1, 0x36},
++	{0x37a8, 0x3b},
++	{0x37ab, 0x31},
++	{0x37c2, 0x04},
++	{0x37c3, 0xf1},
++	{0x37c5, 0x00},
++	{0x37d8, 0x03},
++	{0x37d9, 0x0c},
++	{0x37da, 0xc2},
++	{0x37dc, 0x02},
++	{0x37e0, 0x00},
++	{0x37e1, 0x0a},
++	{0x37e2, 0x14},
++	{0x37e3, 0x04},
++	{0x37e4, 0x2a},
++	{0x37e5, 0x03},
++	{0x37e6, 0x04},
++	{0x3800, 0x00},
++	{0x3801, 0x00},
++	{0x3802, 0x00},
++	{0x3803, 0x08},
++	{0x3804, 0x10},
++	{0x3805, 0x9f},
++	{0x3806, 0x0c},
++	{0x3807, 0x57},
++	{0x3808, 0x10},
++	{0x3809, 0x80},
++	{0x380a, 0x0c},
++	{0x380b, 0x40},
++	{0x380c, 0x04},
++	{0x380d, 0x62},
++	{0x380e, 0x0c},
++	{0x380f, 0x8e},
++	{0x3811, 0x18},
++	{0x3813, 0x08},
++	{0x3814, 0x01},
++	{0x3815, 0x01},
++	{0x3816, 0x01},
++	{0x3817, 0x01},
++	{0x3820, 0xb0},
++	{0x3821, 0x00},
++	{0x3822, 0xc2},
++	{0x3823, 0x18},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
++	{0x3829, 0x03},
++	{0x3832, 0x00},
++	{0x3c80, 0x00},
++	{0x3c87, 0x01},
++	{0x3c8c, 0x19},
++	{0x3c8d, 0x1c},
++	{0x3c90, 0x00},
++	{0x3c91, 0x00},
++	{0x3c92, 0x00},
++	{0x3c93, 0x00},
++	{0x3c94, 0x40},
++	{0x3c95, 0x54},
++	{0x3c96, 0x34},
++	{0x3c97, 0x04},
++	{0x3c98, 0x00},
++	{0x3d8c, 0x73},
++	{0x3d8d, 0xc0},
++	{0x3f00, 0x0b},
++	{0x3f03, 0x00},
++	{0x4001, 0xe0},
++	{0x4008, 0x00},
++	{0x4009, 0x0f},
++	{0x4011, 0xf0},
++	{0x4017, 0x08},
++	{0x4050, 0x04},
++	{0x4051, 0x0b},
++	{0x4052, 0x00},
++	{0x4053, 0x80},
++	{0x4054, 0x00},
++	{0x4055, 0x80},
++	{0x4056, 0x00},
++	{0x4057, 0x80},
++	{0x4058, 0x00},
++	{0x4059, 0x80},
++	{0x405e, 0x20},
++	{0x4500, 0x07},
++	{0x4503, 0x00},
++	{0x450a, 0x04},
++	{0x4809, 0x04},
++	{0x480c, 0x12},
++	{0x481f, 0x30},
++	{0x4833, 0x10},
++	{0x4837, 0x0e},
++	{0x4902, 0x01},
++	{0x4d00, 0x03},
++	{0x4d01, 0xc9},
++	{0x4d02, 0xbc},
++	{0x4d03, 0xd7},
++	{0x4d04, 0xf0},
++	{0x4d05, 0xa2},
++	{0x5000, 0xff},
++	{0x5001, 0x07},
++	{0x5040, 0x39},
++	{0x5041, 0x60},
++	{0x5180, 0x00},
++	{0x5181, 0x10},
++	{0x5182, 0x02},
++	{0x5183, 0x0f},
++	{0x5200, 0x1b},
++	{0x520b, 0x07},
++	{0x520c, 0x0f},
++	{0x5300, 0x70},
++	{0x5301, 0x40},
++	{0x5302, 0x40},
++	{0x5303, 0x80},
++	{0x5304, 0x00},
++	{0x5305, 0x40},
++	{0x5306, 0x00},
++	{0x5307, 0x40},
++	{0x5308, 0x00},
++	{0x5309, 0x9d},
++	{0x530a, 0x00},
++	{0x530b, 0xe0},
++	{0x530c, 0x00},
++	{0x530d, 0xf0},
++	{0x530e, 0x01},
++	{0x530f, 0x10},
++	{0x5310, 0x01},
++	{0x5311, 0x20},
++	{0x5312, 0x01},
++	{0x5313, 0x20},
++	{0x5314, 0x01},
++	{0x5315, 0x20},
++	{0x5316, 0x08},
++	{0x5317, 0x08},
++	{0x5318, 0x10},
++	{0x5319, 0xbb},
++	{0x531a, 0xaa},
++	{0x531b, 0xaa},
++	{0x531c, 0xaa},
++	{0x531d, 0x0a},
++	{0x5405, 0x02},
++	{0x5406, 0x67},
++	{0x5407, 0x01},
++	{0x5408, 0x4a},
++	{0x3012, 0x40},
++	{0x3013, 0x72},
++	{0x3021, 0x23},
++	{0x484b, 0x07},
++	{0x3022, 0x01},
++	{0x3013, 0x32},
++	{0x3016, 0x72},
++	{0x301b, 0xf0},
++	{0x301f, 0xd0},
++	{0x3106, 0x15},
++	{0x3107, 0x23},
++	{0x3500, 0x00},
++	{0x3501, 0x31},
++	{0x3502, 0xc0},
++	{0x3662, 0x08},
++	{0x3714, 0x30},
++	{0x3737, 0x08},
++	{0x3739, 0x20},
++	{0x37c2, 0x2c},
++	{0x37d9, 0x06},
++	{0x37e1, 0x08},
++	{0x37e2, 0x10},
++	{0x37e3, 0x08},
++	{0x37e4, 0x30},
++	{0x37e5, 0x03},
++	{0x37e6, 0x08},
++	{0x3800, 0x00},
++	{0x3801, 0x40},
++	{0x3802, 0x00},
++	{0x3803, 0x40},
++	{0x3804, 0x10},
++	{0x3805, 0x5f},
++	{0x3806, 0x0c},
++	{0x3807, 0x5f},
++	{0x3808, 0x04},
++	{0x3809, 0x00},
++	{0x380a, 0x03},
++	{0x380b, 0x00},
++	{0x380c, 0x04},
++	{0x380d, 0x62},
++	{0x380e, 0x03},
++	{0x380f, 0x24},
++	{0x3811, 0x06},
++	{0x3812, 0x00},
++	{0x3813, 0x04},
++	{0x3814, 0x07},
++	{0x3815, 0x01},
++	{0x3816, 0x07},
++	{0x3817, 0x01},
++	{0x3820, 0xb4},
++	{0x3821, 0x00},
++	{0x3826, 0x04},
++	{0x3827, 0x48},
++	{0x3829, 0x03},
++	{0x4009, 0x05},
++	{0x4011, 0xf0},
++	{0x4050, 0x02},
++	{0x4051, 0x05},
++	{0x4837, 0x1e},
++	{0x4902, 0x02},
++	{0x4d00, 0x02},
++	{0x3824, 0x02},
++	{0x3825, 0x30},
++	{0x3826, 0x06},
++	{0x3827, 0x3c},
++};
++
++
++/* Configurations for supported link frequencies */
++#define OV13358_NUM_OF_LINK_FREQS	2
++#define OV13358_LINK_FREQ_550MHZ	550000000ULL
++#define OV13358_LINK_FREQ_INDEX_0	0
++#define OV13358_LINK_FREQ_275MHZ	275000000ULL
++#define OV13358_LINK_FREQ_INDEX_1	1
++
++/*
++ * pixel_rate = link_freq * data-rate * nr_of_lanes / bits_per_sample
++ * data rate => double data rate; number of lanes => 4; bits per pixel => 10
++ */
++static u64 ov13358_link_freq_to_pixel_rate(u64 f)
++{
++	f *= 2 * 4;
++	do_div(f, 10);
++
++	return f;
++}
++
++/* Menu items for LINK_FREQ V4L2 control */
++static const s64 link_freq_menu_items[OV13358_NUM_OF_LINK_FREQS] = {
++	OV13358_LINK_FREQ_550MHZ,
++	OV13358_LINK_FREQ_275MHZ
++};
++
++static const struct ov13358_link_freq_config
++			link_freq_configs[OV13358_NUM_OF_LINK_FREQS] = {
++	/* pixels_per_line = pixel_rate * hts / pclk (vendor mode data) */
++	{
++		.pixels_per_line = 4571
++	},
++	{
++		.pixels_per_line = 2286
++	}
++};
++
++/* Mode configs */
++static const struct ov13358_mode supported_modes[] = {
++	{
++		.width = 4160,
++		.height = 3120,
++		.vts_def = OV13358_VTS_30FPS,
++		.vts_min = OV13358_VTS_30FPS,
++		.link_freq_index = OV13358_LINK_FREQ_INDEX_0,
++		.reg_list = {
++			.num_of_regs = ARRAY_SIZE(mode_4160x3120_regs),
++			.regs = mode_4160x3120_regs,
++		},
++	},
++	{
++		.width = 4224,
++		.height = 2376,
++		.vts_def = OV13358_VTS_30FPS,
++		.vts_min = OV13358_VTS_30FPS,
++		.link_freq_index = OV13358_LINK_FREQ_INDEX_0,
++		.reg_list = {
++			.num_of_regs = ARRAY_SIZE(mode_4224x2376_regs),
++			.regs = mode_4224x2376_regs,
++		},
++	},
++	{
++		.width = 2112,
++		.height = 1568,
++		.vts_def = OV13358_VTS_30FPS,
++		.vts_min = OV13358_VTS_30FPS,
++		.link_freq_index = OV13358_LINK_FREQ_INDEX_0,
++		.reg_list = {
++			.num_of_regs = ARRAY_SIZE(mode_2112x1568_regs),
++			.regs = mode_2112x1568_regs,
++		},
++	},
++	{
++		.width = 2112,
++		.height = 1188,
++		.vts_def = OV13358_VTS_30FPS,
++		.vts_min = OV13358_VTS_30FPS,
++		.link_freq_index = OV13358_LINK_FREQ_INDEX_0,
++		.reg_list = {
++			.num_of_regs = ARRAY_SIZE(mode_2112x1188_regs),
++			.regs = mode_2112x1188_regs,
++		},
++	},
++	{
++		.width = 2112,
++		.height = 1568,
++		.vts_def = OV13358_VTS_60FPS,
++		.vts_min = OV13358_VTS_60FPS,
++		.link_freq_index = OV13358_LINK_FREQ_INDEX_0,
++		.reg_list = {
++			.num_of_regs = ARRAY_SIZE(mode_2112x1568_60fps_regs),
++			.regs = mode_2112x1568_60fps_regs,
++		},
++	},
++	{
++		.width = 1024,
++		.height = 768,
++		.vts_def = OV13358_VTS_HFR_90,
++		.vts_min = OV13358_VTS_HFR_90,
++		.link_freq_index = OV13358_LINK_FREQ_INDEX_1,
++		.reg_list = {
++			.num_of_regs = ARRAY_SIZE(mode_1024x768_90fps_regs),
++			.regs = mode_1024x768_90fps_regs,
++		},
++	},
++	{
++		.width = 1024,
++		.height = 768,
++		.vts_def = OV13358_VTS_HFR_120,
++		.vts_min = OV13358_VTS_HFR_120,
++		.link_freq_index = OV13358_LINK_FREQ_INDEX_1,
++		.reg_list = {
++			.num_of_regs = ARRAY_SIZE(mode_1024x768_120fps_regs),
++			.regs = mode_1024x768_120fps_regs,
++		},
++	},
++};
++
++struct ov13358 {
++	struct device *dev;
++	struct clk *clk;
++
++	struct v4l2_subdev sd;
++	struct media_pad pad;
++
++	struct v4l2_ctrl_handler ctrl_handler;
++	/* V4L2 Controls */
++	struct v4l2_ctrl *link_freq;
++	struct v4l2_ctrl *pixel_rate;
++	struct v4l2_ctrl *vblank;
++	struct v4l2_ctrl *hblank;
++	struct v4l2_ctrl *exposure;
++
++	/* Current mode */
++	const struct ov13358_mode *cur_mode;
++
++	struct gpio_desc *reset_gpio;
++	struct gpio_desc *pwdn_gpio;
++
++	struct regulator_bulk_data supplies[OV13358_NUM_SUPPLIES];
++
++	/* Mutex for serialized access */
++	struct mutex mutex;
++};
++
++#define to_ov13358(_sd)	container_of(_sd, struct ov13358, sd)
++
++/* Read registers up to 4 at a time */
++static int ov13358_read_reg(struct ov13358 *ov13358, u16 reg, u32 len, u32 *val)
++{
++	struct i2c_client *client = v4l2_get_subdevdata(&ov13358->sd);
++	struct i2c_msg msgs[2];
++	u8 *data_be_p;
++	int ret;
++	__be32 data_be = 0;
++	__be16 reg_addr_be = cpu_to_be16(reg);
++
++	if (len > 4)
++		return -EINVAL;
++
++	data_be_p = (u8 *)&data_be;
++	/* Write register address */
++	msgs[0].addr = client->addr;
++	msgs[0].flags = 0;
++	msgs[0].len = 2;
++	msgs[0].buf = (u8 *)&reg_addr_be;
++
++	/* Read data from register */
++	msgs[1].addr = client->addr;
++	msgs[1].flags = I2C_M_RD;
++	msgs[1].len = len;
++	msgs[1].buf = &data_be_p[4 - len];
++
++	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
++	if (ret != ARRAY_SIZE(msgs))
++		return ret < 0 ? ret : -EIO;
++
++	*val = be32_to_cpu(data_be);
++
++	return 0;
++}
++
++/* Write registers up to 4 at a time */
++static int ov13358_write_reg(struct ov13358 *ov13358, u16 reg, u32 len, u32 __val)
++{
++	struct i2c_client *client = v4l2_get_subdevdata(&ov13358->sd);
++	int buf_i, val_i;
++	u8 buf[6], *val_p;
++	__be32 val;
++
++	if (len > 4)
++		return -EINVAL;
++
++	buf[0] = reg >> 8;
++	buf[1] = reg & 0xff;
++
++	val = cpu_to_be32(__val);
++	val_p = (u8 *)&val;
++	buf_i = 2;
++	val_i = 4 - len;
++
++	while (val_i < 4)
++		buf[buf_i++] = val_p[val_i++];
++
++	if (i2c_master_send(client, buf, len + 2) != len + 2)
++		return -EIO;
++
++	return 0;
++}
++
++/* Write a list of registers */
++static int ov13358_write_regs(struct ov13358 *ov13358,
++			      const struct ov13358_reg *regs, u32 len)
++{
++	int ret;
++	u32 i;
++
++	for (i = 0; i < len; i++) {
++		ret = ov13358_write_reg(ov13358, regs[i].address, 1, regs[i].val);
++		if (ret) {
++			dev_err_ratelimited(ov13358->dev,
++				"Failed to write reg 0x%4.4x. error = %d\n",
++				regs[i].address, ret);
++
++			return ret;
++		}
++		if (regs[i].address == OV13358_REG_SOFTWARE_RST &&
++		    (regs[i].val & OV13358_SOFTWARE_RST))
++			msleep(5);
++	}
++
++	return 0;
++}
++
++static int ov13358_write_reg_list(struct ov13358 *ov13358,
++				  const struct ov13358_reg_list *r_list)
++{
++	return ov13358_write_regs(ov13358, r_list->regs, r_list->num_of_regs);
++}
++
++/* Open sub-device */
++static int ov13358_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
++{
++	struct ov13358 *ov13358 = to_ov13358(sd);
++	struct v4l2_mbus_framefmt *try_fmt =
++		v4l2_subdev_state_get_format(fh->state, 0);
++
++	mutex_lock(&ov13358->mutex);
++
++	/* Initialize try_fmt */
++	try_fmt->width = ov13358->cur_mode->width;
++	try_fmt->height = ov13358->cur_mode->height;
++	try_fmt->code = MEDIA_BUS_FMT_Y10_1X10;
++	try_fmt->field = V4L2_FIELD_NONE;
++
++	/* No crop or compose */
++	mutex_unlock(&ov13358->mutex);
++
++	return 0;
++}
++
++static int ov13358_update_digital_gain(struct ov13358 *ov13358, u32 d_gain)
++{
++	int ret;
++
++	ret = ov13358_write_reg(ov13358, OV13358_REG_B_MWB_GAIN,
++				OV13358_REG_VALUE_16BIT, d_gain);
++	if (ret)
++		return ret;
++
++	ret = ov13358_write_reg(ov13358, OV13358_REG_G_MWB_GAIN,
++				OV13358_REG_VALUE_16BIT, d_gain);
++	if (ret)
++		return ret;
++
++	ret = ov13358_write_reg(ov13358, OV13358_REG_R_MWB_GAIN,
++				OV13358_REG_VALUE_16BIT, d_gain);
++
++	return ret;
++}
++
++static int ov13358_enable_test_pattern(struct ov13358 *ov13358, u32 pattern)
++{
++	int ret;
++	u32 val;
++
++	ret = ov13358_read_reg(ov13358, OV13358_REG_TEST_PATTERN,
++			     OV13358_REG_VALUE_08BIT, &val);
++	if (ret)
++		return ret;
++
++	if (pattern) {
++		val &= OV13358_TEST_PATTERN_MASK;
++		val |= (pattern - 1) | OV13358_TEST_PATTERN_ENABLE;
++	} else {
++		val &= ~OV13358_TEST_PATTERN_ENABLE;
++	}
++
++	return ov13358_write_reg(ov13358, OV13358_REG_TEST_PATTERN,
++			       OV13358_REG_VALUE_08BIT, val);
++}
++
++static int ov13358_set_ctrl(struct v4l2_ctrl *ctrl)
++{
++	struct ov13358 *ov13358 = container_of(ctrl->handler, struct ov13358,
++					   ctrl_handler);
++	s64 max;
++	int ret;
++
++	/* Propagate change of current control to all related controls */
++	switch (ctrl->id) {
++	case V4L2_CID_VBLANK:
++		/* Update max exposure while meeting expected vblanking */
++		max = ov13358->cur_mode->height + ctrl->val - 8;
++		__v4l2_ctrl_modify_range(ov13358->exposure,
++					 ov13358->exposure->minimum,
++					 max, ov13358->exposure->step, max);
++		break;
++	}
++
++	/*
++	 * Applying V4L2 control value only happens
++	 * when power is up for streaming
++	 */
++	if (!pm_runtime_get_if_in_use(ov13358->dev))
++		return 0;
++
++	ret = 0;
++	switch (ctrl->id) {
++	case V4L2_CID_ANALOGUE_GAIN:
++		ret = ov13358_write_reg(ov13358, OV13358_REG_ANALOG_GAIN,
++					OV13358_REG_VALUE_16BIT, ctrl->val);
++		break;
++	case V4L2_CID_DIGITAL_GAIN:
++		ret = ov13358_update_digital_gain(ov13358, ctrl->val);
++		break;
++	case V4L2_CID_EXPOSURE:
++		ret = ov13358_write_reg(ov13358, OV13358_REG_EXPOSURE,
++					OV13358_REG_VALUE_24BIT,
++					ctrl->val << 4);
++		break;
++	case V4L2_CID_VBLANK:
++		/* Update VTS that meets expected vertical blanking */
++		ret = ov13358_write_reg(ov13358, OV13358_REG_VTS,
++					OV13358_REG_VALUE_16BIT,
++					ov13358->cur_mode->height + ctrl->val);
++		break;
++	case V4L2_CID_TEST_PATTERN:
++		ret = ov13358_enable_test_pattern(ov13358, ctrl->val);
++		break;
++	default:
++		dev_info(ov13358->dev, "ctrl(id:0x%x,val:0x%x) is not handled\n",
++			 ctrl->id, ctrl->val);
++		break;
++	}
++
++	pm_runtime_put(ov13358->dev);
++
++	return ret;
++}
++
++static const struct v4l2_ctrl_ops ov13358_ctrl_ops = {
++	.s_ctrl = ov13358_set_ctrl,
++};
++
++static int ov13358_enum_mbus_code(struct v4l2_subdev *sd,
++				  struct v4l2_subdev_state *sd_state,
++				  struct v4l2_subdev_mbus_code_enum *code)
++{
++	if (code->index > 0)
++		return -EINVAL;
++
++	code->code = MEDIA_BUS_FMT_Y10_1X10;
++
++	return 0;
++}
++
++static int ov13358_enum_frame_size(struct v4l2_subdev *sd,
++				   struct v4l2_subdev_state *sd_state,
++				   struct v4l2_subdev_frame_size_enum *fse)
++{
++	if (fse->index >= ARRAY_SIZE(supported_modes))
++		return -EINVAL;
++
++	if (fse->code != MEDIA_BUS_FMT_Y10_1X10)
++		return -EINVAL;
++
++	fse->min_width = supported_modes[fse->index].width;
++	fse->max_width = fse->min_width;
++	fse->min_height = supported_modes[fse->index].height;
++	fse->max_height = fse->min_height;
++
++	return 0;
++}
++
++static void ov13358_update_pad_format(const struct ov13358_mode *mode,
++				      struct v4l2_subdev_format *fmt)
++{
++	fmt->format.width = mode->width;
++	fmt->format.height = mode->height;
++	fmt->format.code = MEDIA_BUS_FMT_Y10_1X10;
++	fmt->format.field = V4L2_FIELD_NONE;
++}
++
++static int ov13358_do_get_pad_format(struct ov13358 *ov13358,
++				     struct v4l2_subdev_state *sd_state,
++				     struct v4l2_subdev_format *fmt)
++{
++	struct v4l2_mbus_framefmt *framefmt;
++
++	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
++		framefmt = v4l2_subdev_state_get_format(sd_state, fmt->pad);
++		fmt->format = *framefmt;
++	} else {
++		ov13358_update_pad_format(ov13358->cur_mode, fmt);
++	}
++
++	return 0;
++}
++
++static int ov13358_get_pad_format(struct v4l2_subdev *sd,
++				  struct v4l2_subdev_state *sd_state,
++				  struct v4l2_subdev_format *fmt)
++{
++	struct ov13358 *ov13358 = to_ov13358(sd);
++	int ret;
++
++	mutex_lock(&ov13358->mutex);
++	ret = ov13358_do_get_pad_format(ov13358, sd_state, fmt);
++	mutex_unlock(&ov13358->mutex);
++
++	return ret;
++}
++
++static int ov13358_set_pad_format(struct v4l2_subdev *sd,
++				struct v4l2_subdev_state *sd_state,
++				struct v4l2_subdev_format *fmt)
++{
++	struct ov13358 *ov13358 = to_ov13358(sd);
++	const struct ov13358_mode *mode;
++	struct v4l2_mbus_framefmt *framefmt;
++	s32 vblank_def;
++	s32 vblank_min;
++	s64 h_blank;
++	s64 pixel_rate;
++	s64 link_freq;
++
++	mutex_lock(&ov13358->mutex);
++
++	if (fmt->format.code != MEDIA_BUS_FMT_Y10_1X10)
++		fmt->format.code = MEDIA_BUS_FMT_Y10_1X10;
++
++	mode = v4l2_find_nearest_size(supported_modes,
++				      ARRAY_SIZE(supported_modes),
++				      width, height,
++				      fmt->format.width, fmt->format.height);
++	ov13358_update_pad_format(mode, fmt);
++	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
++		framefmt = v4l2_subdev_state_get_format(sd_state, fmt->pad);
++		*framefmt = fmt->format;
++	} else {
++		ov13358->cur_mode = mode;
++		__v4l2_ctrl_s_ctrl(ov13358->link_freq, mode->link_freq_index);
++		link_freq = link_freq_menu_items[mode->link_freq_index];
++		pixel_rate = ov13358_link_freq_to_pixel_rate(link_freq);
++		__v4l2_ctrl_s_ctrl_int64(ov13358->pixel_rate, pixel_rate);
++
++		/* Update limits and set FPS to default */
++		vblank_def = ov13358->cur_mode->vts_def -
++			     ov13358->cur_mode->height;
++		vblank_min = ov13358->cur_mode->vts_min -
++			     ov13358->cur_mode->height;
++		__v4l2_ctrl_modify_range(
++			ov13358->vblank, vblank_min,
++			OV13358_VTS_MAX - ov13358->cur_mode->height, 1,
++			vblank_def);
++		__v4l2_ctrl_s_ctrl(ov13358->vblank, vblank_def);
++		h_blank =
++			link_freq_configs[mode->link_freq_index].pixels_per_line
++			 - ov13358->cur_mode->width;
++		__v4l2_ctrl_modify_range(ov13358->hblank, h_blank,
++					 h_blank, 1, h_blank);
++	}
++
++	mutex_unlock(&ov13358->mutex);
++
++	return 0;
++}
++
++static int ov13358_get_skip_frames(struct v4l2_subdev *sd, u32 *frames)
++{
++	*frames = OV13358_NUM_OF_SKIP_FRAMES;
++
++	return 0;
++}
++
++/* Start streaming */
++static int ov13358_start_streaming(struct ov13358 *ov13358)
++{
++	const struct ov13358_reg_list *reg_list;
++	int ret;
++
++	/*
++	 * Apply the mode register list. It starts with software reset
++	 * (0x0103 = 0x01), after which write_regs() waits 5 ms, and
++	 * contains the complete PLL, analog and MIPI settings.
++	 */
++	reg_list = &ov13358->cur_mode->reg_list;
++	ret = ov13358_write_reg_list(ov13358, reg_list);
++	if (ret) {
++		dev_err(ov13358->dev, "%s failed to set mode\n", __func__);
++		return ret;
++	}
++
++	/* Apply customized values from user */
++	ret = __v4l2_ctrl_handler_setup(ov13358->sd.ctrl_handler);
++	if (ret)
++		return ret;
++
++	return ov13358_write_reg(ov13358, OV13358_REG_MODE_SELECT,
++			       OV13358_REG_VALUE_08BIT, OV13358_MODE_STREAMING);
++}
++
++/* Stop streaming */
++static int ov13358_stop_streaming(struct ov13358 *ov13358)
++{
++	return ov13358_write_reg(ov13358, OV13358_REG_MODE_SELECT,
++			       OV13358_REG_VALUE_08BIT, OV13358_MODE_STANDBY);
++}
++
++static int ov13358_set_stream(struct v4l2_subdev *sd, int enable)
++{
++	struct ov13358 *ov13358 = to_ov13358(sd);
++	int ret = 0;
++
++	mutex_lock(&ov13358->mutex);
++
++	if (enable) {
++		ret = pm_runtime_resume_and_get(ov13358->dev);
++		if (ret < 0)
++			goto err_unlock;
++
++		/*
++		 * Apply default & customized values
++		 * and then start streaming.
++		 */
++		ret = ov13358_start_streaming(ov13358);
++		if (ret)
++			goto err_rpm_put;
++	} else {
++		ov13358_stop_streaming(ov13358);
++		pm_runtime_put(ov13358->dev);
++	}
++
++	mutex_unlock(&ov13358->mutex);
++
++	return ret;
++
++err_rpm_put:
++	pm_runtime_put(ov13358->dev);
++err_unlock:
++	mutex_unlock(&ov13358->mutex);
++
++	return ret;
++}
++
++/* Verify chip ID */
++static int ov13358_identify_module(struct ov13358 *ov13358)
++{
++	int ret;
++	u32 val;
++
++	ret = ov13358_read_reg(ov13358, OV13358_REG_CHIP_ID,
++			       OV13358_REG_VALUE_CHIP_ID, &val);
++	if (ret)
++		return ret;
++
++	if (val != OV13358_CHIP_ID) {
++		dev_err(ov13358->dev, "chip id mismatch: %x!=%x\n",
++			OV13358_CHIP_ID, val);
++		return -EIO;
++	}
++
++	return 0;
++}
++
++/* ------------------------------------------------------------------------
++ * Power management
++ * ------------------------------------------------------------------------
++ */
++
++static int ov13358_power_on(struct ov13358 *ov13358)
++{
++	struct device *dev = ov13358->dev;
++	unsigned long delay_us;
++	int ret;
++
++	ret = clk_prepare_enable(ov13358->clk);
++	if (ret) {
++		dev_err(dev, "Failed to enable xvclk\n");
++		return ret;
++	}
++
++	ret = regulator_bulk_enable(OV13358_NUM_SUPPLIES, ov13358->supplies);
++	if (ret) {
++		dev_err(dev, "Failed to enable regulators\n");
++		goto disable_clk;
++	}
++
++	/*
++	 * The chip manual only suggests 8192 cycles prior to first SCCB
++	 * transaction, but a double sleep between the release of gpios
++	 * helps with sporadic failures observed at probe time.
++	 */
++	delay_us = DIV_ROUND_UP(8192, OV13358_XVCLK_FREQ / 1000 / 1000);
++
++	gpiod_set_value_cansleep(ov13358->reset_gpio, 0);
++	fsleep(delay_us);
++	gpiod_set_value_cansleep(ov13358->pwdn_gpio, 0);
++	msleep(5);
++
++	return 0;
++
++disable_clk:
++	clk_disable_unprepare(ov13358->clk);
++
++	return ret;
++}
++
++static void ov13358_power_off(struct ov13358 *ov13358)
++{
++	gpiod_set_value_cansleep(ov13358->pwdn_gpio, 1);
++	clk_disable_unprepare(ov13358->clk);
++	gpiod_set_value_cansleep(ov13358->reset_gpio, 1);
++
++	regulator_bulk_disable(OV13358_NUM_SUPPLIES, ov13358->supplies);
++}
++
++static int ov13358_runtime_resume(struct device *dev)
++{
++	struct i2c_client *client = to_i2c_client(dev);
++	struct v4l2_subdev *sd = i2c_get_clientdata(client);
++	struct ov13358 *ov13358 = to_ov13358(sd);
++
++	return ov13358_power_on(ov13358);
++}
++
++static int ov13358_runtime_suspend(struct device *dev)
++{
++	struct i2c_client *client = to_i2c_client(dev);
++	struct v4l2_subdev *sd = i2c_get_clientdata(client);
++	struct ov13358 *ov13358 = to_ov13358(sd);
++
++	ov13358_power_off(ov13358);
++
++	return 0;
++}
++
++static const struct dev_pm_ops ov13358_pm_ops = {
++	SET_RUNTIME_PM_OPS(ov13358_runtime_suspend, ov13358_runtime_resume, NULL)
++};
++
++static const struct v4l2_subdev_core_ops ov13358_core_ops = {
++	.log_status = v4l2_ctrl_subdev_log_status,
++	.subscribe_event = v4l2_ctrl_subdev_subscribe_event,
++	.unsubscribe_event = v4l2_event_subdev_unsubscribe,
++};
++
++static const struct v4l2_subdev_video_ops ov13358_video_ops = {
++	.s_stream = ov13358_set_stream,
++};
++
++static const struct v4l2_subdev_pad_ops ov13358_pad_ops = {
++	.enum_mbus_code = ov13358_enum_mbus_code,
++	.get_fmt = ov13358_get_pad_format,
++	.set_fmt = ov13358_set_pad_format,
++	.enum_frame_size = ov13358_enum_frame_size,
++};
++
++static const struct v4l2_subdev_sensor_ops ov13358_sensor_ops = {
++	.g_skip_frames = ov13358_get_skip_frames,
++};
++
++static const struct v4l2_subdev_ops ov13358_subdev_ops = {
++	.core = &ov13358_core_ops,
++	.video = &ov13358_video_ops,
++	.pad = &ov13358_pad_ops,
++	.sensor = &ov13358_sensor_ops,
++};
++
++static const struct media_entity_operations ov13358_subdev_entity_ops = {
++	.link_validate = v4l2_subdev_link_validate,
++};
++
++static const struct v4l2_subdev_internal_ops ov13358_internal_ops = {
++	.open = ov13358_open,
++};
++
++/* Initialize control handlers */
++static int ov13358_init_controls(struct ov13358 *ov13358)
++{
++	struct v4l2_fwnode_device_properties props;
++	struct v4l2_ctrl_handler *ctrl_hdlr;
++	s64 exposure_max;
++	s64 vblank_def;
++	s64 vblank_min;
++	s64 hblank;
++	s64 pixel_rate_min;
++	s64 pixel_rate_max;
++	const struct ov13358_mode *mode;
++	int ret;
++
++	ctrl_hdlr = &ov13358->ctrl_handler;
++	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 10);
++	if (ret)
++		return ret;
++
++	mutex_init(&ov13358->mutex);
++	ctrl_hdlr->lock = &ov13358->mutex;
++	ov13358->link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr,
++				&ov13358_ctrl_ops,
++				V4L2_CID_LINK_FREQ,
++				OV13358_NUM_OF_LINK_FREQS - 1,
++				0,
++				link_freq_menu_items);
++	if (ov13358->link_freq)
++		ov13358->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++
++	pixel_rate_max = ov13358_link_freq_to_pixel_rate(link_freq_menu_items[0]);
++	pixel_rate_min =
++		ov13358_link_freq_to_pixel_rate(link_freq_menu_items[OV13358_NUM_OF_LINK_FREQS - 1]);
++	/* By default, PIXEL_RATE is read only */
++	ov13358->pixel_rate = v4l2_ctrl_new_std(ctrl_hdlr, &ov13358_ctrl_ops,
++					V4L2_CID_PIXEL_RATE,
++					pixel_rate_min, pixel_rate_max,
++					1, pixel_rate_max);
++
++	mode = ov13358->cur_mode;
++	vblank_def = mode->vts_def - mode->height;
++	vblank_min = mode->vts_min - mode->height;
++	ov13358->vblank = v4l2_ctrl_new_std(
++				ctrl_hdlr, &ov13358_ctrl_ops, V4L2_CID_VBLANK,
++				vblank_min, OV13358_VTS_MAX - mode->height, 1,
++				vblank_def);
++
++	hblank = link_freq_configs[mode->link_freq_index].pixels_per_line -
++		 mode->width;
++	ov13358->hblank = v4l2_ctrl_new_std(
++				ctrl_hdlr, &ov13358_ctrl_ops, V4L2_CID_HBLANK,
++				hblank, hblank, 1, hblank);
++	if (ov13358->hblank)
++		ov13358->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++
++	exposure_max = mode->vts_def - 8;
++	ov13358->exposure = v4l2_ctrl_new_std(
++				ctrl_hdlr, &ov13358_ctrl_ops,
++				V4L2_CID_EXPOSURE, OV13358_EXPOSURE_MIN,
++				exposure_max, OV13358_EXPOSURE_STEP,
++				OV13358_EXPOSURE_DEFAULT);
++
++	v4l2_ctrl_new_std(ctrl_hdlr, &ov13358_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
++			  OV13358_ANA_GAIN_MIN, OV13358_ANA_GAIN_MAX,
++			  OV13358_ANA_GAIN_STEP, OV13358_ANA_GAIN_DEFAULT);
++
++	/* Digital gain */
++	v4l2_ctrl_new_std(ctrl_hdlr, &ov13358_ctrl_ops, V4L2_CID_DIGITAL_GAIN,
++			  OV13358_DGTL_GAIN_MIN, OV13358_DGTL_GAIN_MAX,
++			  OV13358_DGTL_GAIN_STEP, OV13358_DGTL_GAIN_DEFAULT);
++
++	v4l2_ctrl_new_std_menu_items(ctrl_hdlr, &ov13358_ctrl_ops,
++				     V4L2_CID_TEST_PATTERN,
++				     ARRAY_SIZE(OV13358_test_pattern_menu) - 1,
++				     0, 0, OV13358_test_pattern_menu);
++	if (ctrl_hdlr->error) {
++		ret = ctrl_hdlr->error;
++		dev_err(ov13358->dev, "%s control init failed (%d)\n",
++			__func__, ret);
++		goto error;
++	}
++
++	ret = v4l2_fwnode_device_parse(ov13358->dev, &props);
++	if (ret)
++		goto error;
++
++	ret = v4l2_ctrl_new_fwnode_properties(ctrl_hdlr, &ov13358_ctrl_ops,
++					      &props);
++	if (ret)
++		goto error;
++
++	ov13358->sd.ctrl_handler = ctrl_hdlr;
++
++	return 0;
++
++error:
++	v4l2_ctrl_handler_free(ctrl_hdlr);
++	mutex_destroy(&ov13358->mutex);
++
++	return ret;
++}
++
++static void ov13358_free_controls(struct ov13358 *ov13358)
++{
++	v4l2_ctrl_handler_free(ov13358->sd.ctrl_handler);
++	mutex_destroy(&ov13358->mutex);
++}
++
++static int ov13358_configure_regulators(struct ov13358 *ov13358)
++{
++	unsigned int i;
++
++	for (i = 0; i < OV13358_NUM_SUPPLIES; i++)
++		ov13358->supplies[i].supply = OV13358_supply_names[i];
++
++	return devm_regulator_bulk_get(ov13358->dev, OV13358_NUM_SUPPLIES,
++				       ov13358->supplies);
++}
++
++static int ov13358_probe(struct i2c_client *client)
++{
++	struct ov13358 *ov13358;
++	unsigned long freq;
++	int ret;
++
++	ov13358 = devm_kzalloc(&client->dev, sizeof(*ov13358), GFP_KERNEL);
++	if (!ov13358)
++		return -ENOMEM;
++
++	ov13358->dev = &client->dev;
++
++	ov13358->clk = devm_v4l2_sensor_clk_get(ov13358->dev, NULL);
++	if (IS_ERR(ov13358->clk))
++		return dev_err_probe(ov13358->dev, PTR_ERR(ov13358->clk),
++				     "failed to get clock\n");
++
++	freq = clk_get_rate(ov13358->clk);
++	if (freq != 24000000)
++		return dev_err_probe(ov13358->dev, -EINVAL,
++				     "external clock %lu is not supported\n",
++				     freq);
++
++	/* Initialize subdev */
++	v4l2_i2c_subdev_init(&ov13358->sd, client, &ov13358_subdev_ops);
++
++	ov13358->reset_gpio = devm_gpiod_get_optional(ov13358->dev, "reset",
++						    GPIOD_OUT_HIGH);
++	if (IS_ERR(ov13358->reset_gpio))
++		return dev_err_probe(ov13358->dev, PTR_ERR(ov13358->reset_gpio),
++				     "failed to get reset gpio\n");
++
++	ov13358->pwdn_gpio = devm_gpiod_get_optional(ov13358->dev, "pwdn",
++						   GPIOD_OUT_HIGH);
++	if (IS_ERR(ov13358->pwdn_gpio))
++		return dev_err_probe(ov13358->dev, PTR_ERR(ov13358->pwdn_gpio),
++				     "failed to get pwdn gpio\n");
++
++	ret = ov13358_configure_regulators(ov13358);
++	if (ret)
++		return dev_err_probe(ov13358->dev, ret,
++				     "failed to get regulators\n");
++
++	/* Check module identity (needs a short power-up) */
++	ret = ov13358_power_on(ov13358);
++	if (ret)
++		return ret;
++
++	ret = ov13358_identify_module(ov13358);
++
++	ov13358_power_off(ov13358);
++
++	if (ret) {
++		dev_err(ov13358->dev, "failed to find sensor: %d\n", ret);
++		return ret;
++	}
++
++	/* Set default mode to max resolution */
++	ov13358->cur_mode = &supported_modes[0];
++
++	ret = ov13358_init_controls(ov13358);
++	if (ret)
++		return ret;
++
++	/* Initialize subdev */
++	ov13358->sd.internal_ops = &ov13358_internal_ops;
++	ov13358->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE |
++			     V4L2_SUBDEV_FL_HAS_EVENTS;
++	ov13358->sd.entity.ops = &ov13358_subdev_entity_ops;
++	ov13358->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
++
++	/* Initialize source pad */
++	ov13358->pad.flags = MEDIA_PAD_FL_SOURCE;
++	ret = media_entity_pads_init(&ov13358->sd.entity, 1, &ov13358->pad);
++	if (ret) {
++		dev_err(ov13358->dev, "%s failed:%d\n", __func__, ret);
++		goto error_handler_free;
++	}
++
++	ret = v4l2_async_register_subdev_sensor(&ov13358->sd);
++	if (ret < 0)
++		goto error_media_entity;
++
++	/*
++	 * The sensor is powered off after the identity check above,
++	 * so start out in the suspended runtime PM state.
++	 */
++	pm_runtime_set_suspended(ov13358->dev);
++	pm_runtime_enable(ov13358->dev);
++
++	return 0;
++
++error_media_entity:
++	media_entity_cleanup(&ov13358->sd.entity);
++
++error_handler_free:
++	ov13358_free_controls(ov13358);
++	dev_err(ov13358->dev, "%s failed:%d\n", __func__, ret);
++
++	return ret;
++}
++
++static void ov13358_remove(struct i2c_client *client)
++{
++	struct v4l2_subdev *sd = i2c_get_clientdata(client);
++	struct ov13358 *ov13358 = to_ov13358(sd);
++
++	v4l2_async_unregister_subdev(sd);
++	media_entity_cleanup(&sd->entity);
++	ov13358_free_controls(ov13358);
++
++	pm_runtime_disable(ov13358->dev);
++}
++
++static const struct i2c_device_id ov13358_id_table[] = {
++	{ .name = "ov13358" },
++	{ }
++};
++
++MODULE_DEVICE_TABLE(i2c, ov13358_id_table);
++
++static const struct of_device_id ov13358_of_match_table[] = {
++	{ .compatible = "ovti,ov13358" },
++	{ }
++};
++
++MODULE_DEVICE_TABLE(of, ov13358_of_match_table);
++
++static struct i2c_driver ov13358_i2c_driver = {
++	.driver = {
++		.name = "ov13358",
++		.of_match_table = ov13358_of_match_table,
++		.pm = &ov13358_pm_ops,
++	},
++	.probe = ov13358_probe,
++	.remove = ov13358_remove,
++	.id_table = ov13358_id_table,
++};
++
++module_i2c_driver(ov13358_i2c_driver);
++
++MODULE_DESCRIPTION("Omnivision ov13358 monochrome sensor driver");
++MODULE_LICENSE("GPL v2");
 \ No newline at end of file
