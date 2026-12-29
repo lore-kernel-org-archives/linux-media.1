@@ -1,75 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798516884;
-	b=ipml9Di59ZJWmN8DilSm5CqlW0jHskVM9Hojq7oNaVp20fNV2giRA5AWqmIs2W3e2e2X
-	 g32qT7Hv9dTMDZAPVjSC2R8lAh0SUnwa1hzIpip7DPc6AnASsO/MVRtnKgQZSITQapBx0
-	 eimJPweSU2pPbjX5MHj8zM0afBSgyn7tvqoyzcx8y3+/Ii4iF6wqTtZwZ+9O4V2yGcoZF
-	 wq1zJmeYksDW1xLCYTO1Lskhpk4RKNs3yIyXlQeAQaxeageFWnlkm4t5nOVsSAyY5pTKe
-	 cLquJgvUwqUrHeKpGx+E+MKgXURlIdR8Fmkp0xtMYamm/LfrYwYHBIBt3UFDVURsEfA==
+	t=1798516901;
+	b=QSBJIsovTPw/ecwilLdeM8wvaHKSbRDsy6n0a0dqG/AizPE68OUqtJxleZKZdyPIRYnP
+	 yamsFy7oE8x2BVbAuX4rNq4I09Tk2aSIiXNgEGdk5wBmLftqFWVvlOAPApv78zbCWF8Do
+	 M3Addww3fkvY5S+gCFgWFO+A7Vs04b25aGVaoONqhL+dl3cbp0rvBoY6JVmGDQplv7ujP
+	 dOXYKurR00RYD7fieVRB+Ap6uXyDH6cYVSV23V7QylDAYUmV01yAfn/Lz6bxApfKv7sF6
+	 eKYAncYP36PJPE+Hn8j4E/woQYT2PvrSOcaTuq7mtEGzpt0qkh6x/2ST+D/6J9JQtcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516901;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=BggUS6tBcsXSk+U9QCuazuv8K1nglrWrUqzZ0I8oCgw=;
-	b=L3Br5VtFb2PGNvcMYID8pOiGowJpPaFdvVBZnOqE/6kR9tOqh3F8qr9zQ4D9fxIDWvU1
-	 dTIxItst9Voi0oEKNSvQbMv2AMTxbg4Dy/eaY6oa/LjYqTv6RB8U9imZLUDFDZUacxojy
-	 qMDTPLOyRGcArexl5QrTIg8o7CXccfiyQ3/cQwTLojbB/i9MN3SYatv34sc5RbZcfPhVC
-	 Lm25N6DpkfC3PeTQCO3eXXz8WkbUZAwJkzpvpiXU/TYw9/RhKa1q2JUSzcwGKvVS7+xy8
-	 h9KiARdV8k4sF6QFHQmuVWeNTb9ic2ji+ULmJzYtZejIpDMyuyoYkc4ItulzvcujNiw==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7wncdOreSJIe/HB9Wf9z1k8mhi2ZZeaTHx2PY4ccbjw=;
+	b=YdaknN7ZqfHy9WKzTsGWpgTxfwuGPYKJhe8Q7vYgU1sBPu4svvuY7AvXgE+1MT9TCGLD
+	 GrIqxHeZg3St1r4S9Y/CYcqZYLHA53y4YhCul4an10mKGz7X9m7+o21zPJIaObKzAEvhh
+	 LrJg/ffXegZpBIUe5AxgLxAHmAC+X4YLIcxYvfB+6BQfUVSV85kYLTLUIRV2NtudPq0Zp
+	 nLh+F+hM9SwbqoR1x2rVz42LgAUbYozUuOH1Fvq45xv59wKHmElWMrMLhByUMt0RrhmE6
+	 dEpHHTfgt3IAYVR2U+eP2ao6OlHQXSNNlL3xgcML1DOJE7gMPYa/b6SJo2jywg4mvvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=aHX7I6lu;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MoWl0ADt;
 	arc=none smtp.remote-ip=162.62.57.210
 Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B49606A31F;
-	Tue, 29 Dec 2026 04:01:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B49606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88030606A31F;
+	Tue, 29 Dec 2026 04:01:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88030606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=aHX7I6lu
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MoWl0ADt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798516877; bh=BggUS6tBcsXSk+U9QCuazuv8K1nglrWrUqzZ0I8oCgw=;
-	h=From:To:Cc:Subject:Date;
-	b=aHX7I6lui95RQUig3ia6e0K90QP3CSYwqe/wEI1U8fO/2Y4aV+03AZbFe0ZYBKFY5
-	 KA3/6Pr6LjyoJCDjfDUcELOi/OrCJ/ANje7YhaFJyY5IlPXb9lYhQVYcZDMYJypNrE
-	 KOTv7wU+auxjJ2Mmy2ifq55CJIgzd2bXen4sczvw=
+	t=1798516895; bh=7wncdOreSJIe/HB9Wf9z1k8mhi2ZZeaTHx2PY4ccbjw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MoWl0ADtvGE252KrkHrpRohc3K16NGpA/GtNbz+NYJgcZlBpy/RY5etbyow2tSAuI
+	 Z6yQTmqj/McchL4AKJqAtpaBCw/7jZo7ziSNuU9a1I11B9EAKCV6MVz2FItIyw/y/J
+	 rX0p0ZNtGLBrf1dVDUXG740dLcl4jLkR6y9btDyo=
 Received: from GuYanjiao-PC ([120.227.56.236])
 	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
 	id EF589CFF; Tue, 29 Dec 2026 11:59:53 +0800
-X-QQ-mid: xmsmtpt1798516793to4kl2zob
-Message-ID: <tencent_622924BFE7BA48AB3E47DEC6CDAE4A794607@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5vtli9vL+mZgGs271p/rc5JLYT3DO8BJfbVpa4Prm/RYZKKeLNW
-	 0S8xVGGrSxgBC8Snwf6ZKgzcE0jygYzo9IbPEtAf4qVOTFY42v6LgtROwIAhFfs5QzsRKxiZVxTV
-	 zn4QO9SvoZO3DpWbjZU2+ovWDYkp4VSFMU9PVv0i//32gMC08NkyITasmSMhJh9P5ulRaL4Q+5/1
-	 unuY8hWfzDiX0QBtZ0a9StwrhCFV4Ox/mwA/Vvq4cjTz42AX3EeDObaJMcnF8gjlH+MYdDfjL9zR
-	 h902XFWzqiO0qRz9tqDwtGpo5H3X5n6ay0ftQ2WxHOkRQgopeyR2EmyNTJ2u1HRVxx0+9g2NjmSZ
-	 DZvVURSVtte4UMBkSFH0gJ9us/sM2+FjFnHP03CIytRKc2/9lpZeNDw36GMqhb7LWi+Pt89mAe8H
-	 m77Cv7NocTXGKTkoSh9RdqgmKb4aA79CSfJ4x3rupDC5aKL/KK9YbkSf6+NYtOCTIw0zTfKsY/df
-	 N42SjUt8LXN/wLEJBKiVucACiw45rODkMOoH/6qSql25i57u0dZq4GagCqon93zS9fAyNFKMGDmn
-	 amtTCCrn014sOAswfDP45zgJ0800nXyNfKaZtvlve6eMvESDau1RxI/D9kGNHhsYa7j7C1umbJHq
-	 8t1yS1AApe7lIUl22BHjxlorRR8PNSUIO3/jIM7ZOXVbamxvXHFKj1nU27yfxbiob2rgzcD8Ppac
-	 6lWIEXx1qPFr7F+ufx8xhNTUgkYqMxZkv47ARr8Ta1ac2kFUlx9D2Ztu30lO45nHr4gKN9ij6N/4
-	 eZKIn75xygsm88r3A6u9pq9N4AnYfpOlKqWJXeN3U7NRv0INSdTn5h8jHYmj/kWAA8cMsdTJY22z
-	 EIWwTbpcbDtWwEyO3PWlealoNJp0jdp01Twfc6cl1J6/c9WBgifWhqRKYCBJK9Vk18LOgGd8GIKK
-	 S1q4E7RBpJ65cOvdOXTpkL6InAIUfWkg92Re7p1Gw8G6B9zoOGTknIgVaJsAyrUgTFmJmDjR//6C
-	 ob9GgXgG3lXEfdTIvitL/eFPsOOJDuESDiVEGRdEvJm5NYla55uuCTCrKKzwbt1efd9sxvag1LN/
-	 VcDAP0
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-mid: xmsmtpt1798516876tq7gygv4r
+Message-ID: <tencent_6C3B37E12AF91841903C9FAB224DFBD67809@qq.com>
+X-QQ-XMAILINFO: NnYhxYSyuBnLv6Sku/ATWnfJ476Yc24tsHmpBQfAho/RvN0ANhVJ83N8WXZbct
+	 SSu9CUO/6BWQr2NHeuzgHsyqAy5k5xMDXXCAvZ3hWB7JQNALYSj8eiObLrUTwKpHYIgoQv2MvCvB
+	 t6fvah7KdxcbBBMgfE+HM9CSOP4Gf08XLmsV5l7olosGI+oPBnMQINBdglD3UZyTheF1r+EIudTn
+	 OZdAbyilmuDwGffDjYXdruQD9hxfBDO3tPBLdidWiznVCGvzSnlNoIYp7/3gD37GRU0BYSqgyxik
+	 BKcHwVifBcYsnW4eniZ970CY9rOiUW31oCHbBOAKXuMb8gtp5qYnsMEwUMG0rjjsShn5AHM71SBK
+	 7f7kB58hsg5+niMSm0/DXb08m7RER8vEMIOMoNJ3q0Yj6aMJjkGRISRRuED3KD8yMJDwHR+tNWE5
+	 dS1uJzElWZxvXL4CQ2JKZjzfdlf1ePvt5zCcewIovcRWtyPC3QRTmMU+x/QwhAAdn3NqmNbkw82n
+	 CcwzSJgpq9BvN8lUKY40KpctxDYOjqRtI3xt+SxyUc2ZZsedVo2/0xMFzXMIThEfxntfoUro1RPq
+	 5m3jwcwLJwc5FpS+XcqUe8VuCBV1dI/2nP9DgZwcxJPRIajWozyOfuMMT3P2rhMZRJd/5REuK2fZ
+	 uTmz6wpYarhhXc38olqnC2iVFVsUCfkBohHSPOJfMvGMWTk03V5teQoFVsZ/0fGfwRteU/Y5UGiC
+	 ajGsaeHqj0XccH4iLhoKsCGxX1X5FaAiM9vtcsyeUr9ZP7YtGpMFs+zHEKfq2MG24tnGPcDTD7cn
+	 dgHTcO1aPZwTECUtvvYHpWFvO1c3eJ2IWUSqKM2JDCdCK0nnHVeYyfWyJRaTjafN1ay+Cvb55lhu
+	 1NbSejyjjg0hMcgVBVKy6sUWHqBUBMqwNC1SHo13OB0jYxxmZ5rU2MkbMmWvYmMIN9i86/0WzkAo
+	 j1WH5WlVW/IKwGpkr1RqCtnKrVFe438JBGXyLR6wxyoqHkxUSS4Efxt7RpHTVLT8E9v9u5MC68Yi
+	 FqO+mURmf7W361Cu85iDmJFs/sIJGEO7Of0eMKleqxvBK6grhT4jD4700X+U0/r7bEx7/mLfI8Gj
+	 n8gvJnryR2Syz9VWo=
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
 From: GuXin <2980440969@qq.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>
 Cc: linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	GuXin <2980440969@qq.com>
-Subject: [PATCH 1/2] media: i2c: ov8856: Preserve configured mbus code in get_fmt
-Date: Tue, 29 Dec 2026 11:59:50 +0800
-X-OQ-MSGID: <20261229035951.1587-1-2980440969@qq.com>
+Subject: [PATCH 2/2] media: i2c: ov8856: Parse and register fwnode properties
+Date: Tue, 29 Dec 2026 11:59:51 +0800
+X-OQ-MSGID: <20261229035951.1587-2-2980440969@qq.com>
 X-Mailer: git-send-email 2.56.0.windows.3
+In-Reply-To: <20261229035951.1587-1-2980440969@qq.com>
+References: <20261229035951.1587-1-2980440969@qq.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -81,50 +84,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When userspace (such as libcamera) configures the OV8856 subdev with a
-non-default media bus format (e.g. MEDIA_BUS_FMT_SBGGR10_1X10 in 2-lane
-mode, where mode->default_mbus_index is SGRBG10_1X10), subsequent link
-validation during media_pipeline_start() invokes ov8856_get_format()
-with a zero-initialized v4l2_subdev_format (fmt->format.code == 0).
+Parse device orientation and rotation properties from firmware nodes via
+v4l2_fwnode_device_parse() and register the corresponding read-only V4L2
+controls (V4L2_CID_CAMERA_ORIENTATION and V4L2_CID_CAMERA_SENSOR_ROTATION)
+in ov8856_init_controls(). Increase the initial control handler hint
+from 8 to 12 to accommodate all existing controls plus the two fwnode
+properties.
 
-Because ov8856_get_format() passes that uninitialized fmt->format
-directly to ov8856_update_pad_format(), the lookup for fmt->format.code
-fails, causing ov8856_update_pad_format() to reset cur_mbus_index back
-to mode->default_mbus_index and return a different mbus code than the
-one configured via set_fmt(). Pipeline link validation then fails with
--EPIPE.
+This allows userspace frameworks such as libcamera to properly identify
+camera location (front/back) and mounting rotation from Device Tree / ACPI.
 
-Populate fmt->format.code from ov8856_mbus_codes[ov8856->cur_mbus_index]
-before calling ov8856_update_pad_format() in the ACTIVE branch of
-ov8856_get_format(), preserving the active configured media bus format.
-
-Tested on Xiaomi Pad 5 Pro (sm8250-xiaomi-elish) with qcom-camss and
-libcamera SimplePipeline + SoftISP (ov8856 2-lane front camera).
+Tested on Xiaomi Pad 5 Pro (sm8250-xiaomi-elish) with libcamera v0.7.0.
 
 Signed-off-by: GuXin <2980440969@qq.com>
 ---
- drivers/media/i2c/ov8856.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/media/i2c/ov8856.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/media/i2c/ov8856.c b/drivers/media/i2c/ov8856.c
-index e2998cfa0..7a4c2d91f 100644
+index 7a4c2d91f..1a101a66e 100644
 --- a/drivers/media/i2c/ov8856.c
 +++ b/drivers/media/i2c/ov8856.c
-@@ -2167,11 +2167,14 @@ static int ov8856_get_format(struct v4l2_subdev *sd,
- 	struct ov8856 *ov8856 = to_ov8856(sd);
+@@ -1887,12 +1887,13 @@ static const struct v4l2_ctrl_ops ov8856_ctrl_ops = {
  
- 	mutex_lock(&ov8856->mutex);
--	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
-+	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
- 		fmt->format = *v4l2_subdev_state_get_format(sd_state,
- 							    fmt->pad);
--	else
-+	} else {
-+		fmt->format.code = ov8856_mbus_codes[ov8856->cur_mbus_index];
- 		ov8856_update_pad_format(ov8856, ov8856->cur_mode, &fmt->format);
-+	}
+ static int ov8856_init_controls(struct ov8856 *ov8856)
+ {
++	struct v4l2_fwnode_device_properties props;
+ 	struct v4l2_ctrl_handler *ctrl_hdlr;
+ 	s64 exposure_max, h_blank;
+ 	int ret;
  
- 	mutex_unlock(&ov8856->mutex);
+ 	ctrl_hdlr = &ov8856->ctrl_handler;
+-	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 8);
++	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 12);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1951,6 +1952,13 @@ static int ov8856_init_controls(struct ov8856 *ov8856)
+ 			  V4L2_CID_HFLIP, 0, 1, 1, 0);
+ 	v4l2_ctrl_new_std(ctrl_hdlr, &ov8856_ctrl_ops,
+ 			  V4L2_CID_VFLIP, 0, 1, 1, 0);
++
++	ret = v4l2_fwnode_device_parse(ov8856->dev, &props);
++	if (ret)
++		return ret;
++
++	v4l2_ctrl_new_fwnode_properties(ctrl_hdlr, &ov8856_ctrl_ops, &props);
++
+ 	if (ctrl_hdlr->error)
+ 		return ctrl_hdlr->error;
  
 -- 
 2.43.0
