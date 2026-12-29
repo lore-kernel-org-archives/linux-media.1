@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548890;
-	b=ea1LYFBPsWHXikSQ/nN/cXOJiPKFtDfXzdx270I2L8pfgHxUMANion1fMteeDtOgPTEa
-	 C4tVx+ZueD/9nxauoIFe4wQS2wJVwktwZ3ti51oJQrGl2AV0xe5h8YhDlyUmzghJvnLG2
-	 1X7bUQZuySPZpBsaea3Zrp5MCZj90IRQIUHOyWqzbGrMEVd9WTFWQs1mxPL68TG81jtok
-	 7BiqoaHeWUNyQSIVbW+Gdz3ZtqKDwMH1b5QEv2WBk4jg+P69vvneejU7qPG0aRVZvgS/Z
-	 MSOagF1LoRSfVLLTkdwXFeySmWnsx0VlKpUL48C+vYb0gbNYTlhXy7M1Ks6Cgwseh0Q==
+	t=1798548892;
+	b=rgrjZPBOfcgO9zrqXoBcMvMO6DntIo3mGryRCqAXM0V2O1YKxI20WlfY+RF6knDr0s2z
+	 UcKnHuhHipmTRWpPaZz/Xlqjfeh6hFx+kdQFYqsaX65CU2vs9IPhJQHZPG8IkmbF2WLGo
+	 hZvlGxiLbJTVsv62nhOIJqNmrYVRBfs3FJHnlXlviyJlxLTrw902sOSNXo/MoNcUDcyil
+	 YzGIr0np8T+A+20dHIhdDzNOYRbwe+qnMBymzMSwhkDDr2GqCrxtIKq3rW8tOv8xTADE5
+	 HL/DEMmZJe3nUYtuHbcnou3SsKWsVYUuM7EvWl0FYQDROPo8HIy+sS2mgCc8cPjY7bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548892;
 	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=VabNEadxytTy17ohqY87TcgzIBNYRR8TfVd7eNwJ9S4=;
-	b=nvuLUvNqclBlNXxgBaWOpdR4oCReYZTupnDyshJetTVgGa3AaFeoZW9YitHEDhy1dAZ4
-	 DsjVD8V9e4TK9jnZ6juT0peB0Qg4PLXT9YkynvfukAZ3kADtHo3tnoDO4wU0w7lq9rCTh
-	 och5DFOhu17pcPMwl6g2nOaXC+KZIEaaeBPVm9mDKIpI0VV1QxVndBkyHanrYZ+qr4li+
-	 HNugMJTfxUhmkjmRIXng/1WVfL0NaH1peo2zw6Lub1IFn/bYEwt9EiixSsAXbHdxLsaiU
-	 XsG8PxNJq1eYn2HWUhRh5f/jKLbjhc1tqOjdduGQnIuYl1Kftogi25wShQeSj4YrnKg==
+	bh=9571ADf6IRN8C8kKUKQPbYQ+hmBDYfgY3/yvsyhayJU=;
+	b=PVCHcCQNebd6B4+HTwakjrKGGlbU9sHokWOkb2Akq40lmxYqagCjK5W+P9VcmjS57QJY
+	 tIuWqhOguF22LAUvbXHYWg8OcQG5PV+pLa/XlobiDTIuNXF+gN3xjuSxuGbfmU9ykBRxn
+	 BPyr41F8vF8YaHzmqMbWVDsR3uzEcN3RQogwB2ZNxT8nT+Zl2B43K2PQ3aZOts8XlHYDU
+	 19IjM9HsukoPwT77ZXzFvco2vLncuXihltlTLxWUGdc+evA+ge6T37zdWP4aRL2QR2UVu
+	 K1n6GmvVTiOEbk8eHMVpgMtriuN3T2lgP6iu+46kwyovnYfdjlx1yEKqmXi4oyHaaJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCxOjbHg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kORg2n5N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3008C606A684;
-	Tue, 29 Dec 2026 12:54:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1597E606A699;
+	Tue, 29 Dec 2026 12:54:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCxOjbHg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D12B1F000E4;
-	Tue, 29 Dec 2026 12:54:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kORg2n5N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16C561F00AE8;
+	Tue, 29 Dec 2026 12:54:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548889;
-	bh=VabNEadxytTy17ohqY87TcgzIBNYRR8TfVd7eNwJ9S4=;
+	s=k20260515; t=1798548891;
+	bh=9571ADf6IRN8C8kKUKQPbYQ+hmBDYfgY3/yvsyhayJU=;
 	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=oCxOjbHgTxrLPSleBHEBXgW+9V1L2yg0o7npEdbq/bIzhsSlM/lyQR9Z2sCBuqIsT
-	 WnowlBRNu2nZhe6zechN8ziMoY1Qs8zCggMAlTd2bn7z54bGU1jUIbjte6V2fTn1SL
-	 2wX8r7rwAF5ENLy5p2gElbvzUZfFFFyzJFd68aAje54o55OUR6rP7bffTtylP/RkIV
-	 kg4ZbewtjOr5o7rnOvs7uhjF2ecSIf4/j01baZ403eVaVjnyqwxVGsfVReAbjXylYE
-	 dUDCD1cOJIeWotuuNsFGv97R9zo4G1PyqFG+1YrdcyDgAIL1jFWaR3XfSzzxSCvX+T
-	 8EN+MJjE78Ppg==
-Date: Tue, 29 Dec 2026 06:54:48 -0600
+	b=kORg2n5N3Tf3VQwhhWJhDmsAjOLGRAMKyw8aXktpnIahsHLhQgyuePMfuBRd+sAbE
+	 SoL2OVMODSKQ3YJlnRkIUfPLJfmoMLHgd7TSw3FGOtmMRPSselNMOs3znyDoWwbuj5
+	 5Oc23KPc+DU15T3WARNzxyqADtr+TCEu35FNCUvWThog062Lj7RA1Bx8H4HWZja4MB
+	 P+MviWWdEMtXau1iOrrj38JC8dhE0H+twPEx5pkWFGMtN77AsK44gDgiaGKpVfl++p
+	 S7bJkj5SCkrZt0/2aOk7cXMGVa/9pXbp+dCgdsH4W1cBUz8G38XvVARd85W+P1KPIF
+	 r3bUGB7/D7Slw==
+Date: Tue, 29 Dec 2026 06:54:50 -0600
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-media@vger.kernel.org
@@ -52,21 +52,21 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: mchehab@kernel.org, dan.scally@ideasonboard.com, krzk+dt@kernel.org, 
- devicetree@vger.kernel.org, git@apitzsch.eu, linux-kernel@vger.kernel.org, 
- sakari.ailus@linux.intel.com, linux-media@vger.kernel.org, 
- conor+dt@kernel.org
+Cc: linux-media@vger.kernel.org, mchehab@kernel.org, 
+ devicetree@vger.kernel.org, krzk+dt@kernel.org, git@apitzsch.eu, 
+ sakari.ailus@linux.intel.com, dan.scally@ideasonboard.com, 
+ conor+dt@kernel.org, linux-kernel@vger.kernel.org
 To: Mathesh Velayudan <123v.mathesh@gmail.com>
-In-Reply-To: <20261229091725.345469-3-123v.mathesh@gmail.com>
+In-Reply-To: <20261229091725.345469-5-123v.mathesh@gmail.com>
 References: <20261229091725.345469-1-123v.mathesh@gmail.com>
- <20261229091725.345469-3-123v.mathesh@gmail.com>
-Message-Id: <179854885178.1458556.9929365502607196628.robh@kernel.org>
-Subject: Re: [PATCH 3/6] dt-bindings: media: Add OmniVision OV13855 sensor
+ <20261229091725.345469-5-123v.mathesh@gmail.com>
+Message-Id: <179854885326.1458633.7611639521334229509.robh@kernel.org>
+Subject: Re: [PATCH 5/6] dt-bindings: media: Add OmniVision OV13358 sensor
 
 
-On Tue, 29 Dec 2026 14:47:20 +0530, Mathesh Velayudan wrote:
-> Add devicetree bindings for the OmniVision OV13855 13MP CMOS image
-> sensor.
+On Tue, 29 Dec 2026 14:47:22 +0530, Mathesh Velayudan wrote:
+> Add devicetree bindings for the OmniVision OV13358 13MP monochrome CMOS
+> image sensor.
 > 
 > Signed-off-by: Mathesh Velayudan <123v.mathesh@gmail.com>
 > ---
@@ -74,19 +74,13 @@ On Tue, 29 Dec 2026 14:47:20 +0530, Mathesh Velayudan wrote:
 My bot found errors running 'make dt_binding_check' on your patch:
 
 yamllint warnings/errors:
-./Documentation/devicetree/bindings/media/i2c/ovti,ov13855.yaml:118:4: [error] no new line character at the end of file (new-line-at-end-of-file)
+./Documentation/devicetree/bindings/media/i2c/ovti,ov13358.yaml:119:4: [error] no new line character at the end of file (new-line-at-end-of-file)
 
 dtschema/dtc warnings/errors:
-Error: Documentation/devicetree/bindings/media/i2c/ovti,ov13855.example.dts:21.9-18 syntax error
-FATAL ERROR: Unable to parse input tree
-make[2]: *** [scripts/Makefile.dtbs:138: Documentation/devicetree/bindings/media/i2c/ovti,ov13855.example.dtb] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[1]: *** [/builds/robherring/linux-dt-review/Makefile:1714: dt_binding_check] Error 2
-make: *** [Makefile:248: __sub-make] Error 2
 
 doc reference errors (make refcheckdocs):
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261229091725.345469-3-123v.mathesh@gmail.com
+See https://patchwork.kernel.org/project/devicetree/patch/20261229091725.345469-5-123v.mathesh@gmail.com
 
 The base for the series is generally the latest rc1. A different dependency
 should be noted in *this* patch.
