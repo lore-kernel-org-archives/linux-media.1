@@ -1,78 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798516901;
-	b=QSBJIsovTPw/ecwilLdeM8wvaHKSbRDsy6n0a0dqG/AizPE68OUqtJxleZKZdyPIRYnP
-	 yamsFy7oE8x2BVbAuX4rNq4I09Tk2aSIiXNgEGdk5wBmLftqFWVvlOAPApv78zbCWF8Do
-	 M3Addww3fkvY5S+gCFgWFO+A7Vs04b25aGVaoONqhL+dl3cbp0rvBoY6JVmGDQplv7ujP
-	 dOXYKurR00RYD7fieVRB+Ap6uXyDH6cYVSV23V7QylDAYUmV01yAfn/Lz6bxApfKv7sF6
-	 eKYAncYP36PJPE+Hn8j4E/woQYT2PvrSOcaTuq7mtEGzpt0qkh6x/2ST+D/6J9JQtcg==
+	t=1798519770;
+	b=vDe/0dcZzaNA3W09tNsNbmLL7GrWdDBAGhXW4aiH9RXoRQpcW7+inpLVhBehCFl2bCEB
+	 pRu2/6dynAvp5vWOQm36mdn7YmlE138/vHuwzQEjp+LenIMPbSbSku89/2CIxcAGrDL3k
+	 e5Lt/kfvX9J80j5Jn5nL9omYPpmKIcGoIc1doDwyaVHgrxJCgUexil3NmNZnlUru8ukHX
+	 j3lniOWtbcl0A7Ig2GNwtjdhzGAV+BPvQNKxeR7t8BbcdrXgM+HmnG1l0YSv6EUbPla3z
+	 Lhou7plyQ/6/egRls2EqkGBLC4Yqte/fbLNPqor5w+DaV/wN0CRF6B2zUOAeF9m1W/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516901;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7wncdOreSJIe/HB9Wf9z1k8mhi2ZZeaTHx2PY4ccbjw=;
-	b=YdaknN7ZqfHy9WKzTsGWpgTxfwuGPYKJhe8Q7vYgU1sBPu4svvuY7AvXgE+1MT9TCGLD
-	 GrIqxHeZg3St1r4S9Y/CYcqZYLHA53y4YhCul4an10mKGz7X9m7+o21zPJIaObKzAEvhh
-	 LrJg/ffXegZpBIUe5AxgLxAHmAC+X4YLIcxYvfB+6BQfUVSV85kYLTLUIRV2NtudPq0Zp
-	 nLh+F+hM9SwbqoR1x2rVz42LgAUbYozUuOH1Fvq45xv59wKHmElWMrMLhByUMt0RrhmE6
-	 dEpHHTfgt3IAYVR2U+eP2ao6OlHQXSNNlL3xgcML1DOJE7gMPYa/b6SJo2jywg4mvvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798519770;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=iZu2C+p1cm6om3do2jMadQ87fXytvCxARtxPCjhS3fY=;
+	b=j4Og4d9s/62LQOmNGZ0ZF+Jd4MgFu/a6apfYTMWokBE7a1idH+XHwTqkZDYSUak8oThO
+	 1ix8vBg3QkSOY/lTRUTbo1dsx9A0g3P7p3ZaxYW7m3xr0zPxAJnA0rbJ8G0+v4F2WiDgk
+	 PvxoFV5JXjxB9ZBHu/afaf4XbgLHqNXyUVEaV1hbDOPTUFli8cE2JZCEZ2KF2P4JeuITu
+	 U4fAVZ8y8kfTpxJl5mHvYDuc4BWQpPTuq+SXSZT4mXoNZMLFUufejO594eix7wCQlCHkN
+	 5crNvVBlDrMgGjua8I7xj4lQAsGuvLhVL2g+QC/6jNpidARNvXiAE3IgsrztMeViSrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MoWl0ADt;
-	arc=none smtp.remote-ip=162.62.57.210
-Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s0evzmME;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88030606A31F;
-	Tue, 29 Dec 2026 04:01:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88030606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 131CC606A682
+	for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 04:49:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 131CC606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MoWl0ADt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798516895; bh=7wncdOreSJIe/HB9Wf9z1k8mhi2ZZeaTHx2PY4ccbjw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MoWl0ADtvGE252KrkHrpRohc3K16NGpA/GtNbz+NYJgcZlBpy/RY5etbyow2tSAuI
-	 Z6yQTmqj/McchL4AKJqAtpaBCw/7jZo7ziSNuU9a1I11B9EAKCV6MVz2FItIyw/y/J
-	 rX0p0ZNtGLBrf1dVDUXG740dLcl4jLkR6y9btDyo=
-Received: from GuYanjiao-PC ([120.227.56.236])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id EF589CFF; Tue, 29 Dec 2026 11:59:53 +0800
-X-QQ-mid: xmsmtpt1798516876tq7gygv4r
-Message-ID: <tencent_6C3B37E12AF91841903C9FAB224DFBD67809@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnLv6Sku/ATWnfJ476Yc24tsHmpBQfAho/RvN0ANhVJ83N8WXZbct
-	 SSu9CUO/6BWQr2NHeuzgHsyqAy5k5xMDXXCAvZ3hWB7JQNALYSj8eiObLrUTwKpHYIgoQv2MvCvB
-	 t6fvah7KdxcbBBMgfE+HM9CSOP4Gf08XLmsV5l7olosGI+oPBnMQINBdglD3UZyTheF1r+EIudTn
-	 OZdAbyilmuDwGffDjYXdruQD9hxfBDO3tPBLdidWiznVCGvzSnlNoIYp7/3gD37GRU0BYSqgyxik
-	 BKcHwVifBcYsnW4eniZ970CY9rOiUW31oCHbBOAKXuMb8gtp5qYnsMEwUMG0rjjsShn5AHM71SBK
-	 7f7kB58hsg5+niMSm0/DXb08m7RER8vEMIOMoNJ3q0Yj6aMJjkGRISRRuED3KD8yMJDwHR+tNWE5
-	 dS1uJzElWZxvXL4CQ2JKZjzfdlf1ePvt5zCcewIovcRWtyPC3QRTmMU+x/QwhAAdn3NqmNbkw82n
-	 CcwzSJgpq9BvN8lUKY40KpctxDYOjqRtI3xt+SxyUc2ZZsedVo2/0xMFzXMIThEfxntfoUro1RPq
-	 5m3jwcwLJwc5FpS+XcqUe8VuCBV1dI/2nP9DgZwcxJPRIajWozyOfuMMT3P2rhMZRJd/5REuK2fZ
-	 uTmz6wpYarhhXc38olqnC2iVFVsUCfkBohHSPOJfMvGMWTk03V5teQoFVsZ/0fGfwRteU/Y5UGiC
-	 ajGsaeHqj0XccH4iLhoKsCGxX1X5FaAiM9vtcsyeUr9ZP7YtGpMFs+zHEKfq2MG24tnGPcDTD7cn
-	 dgHTcO1aPZwTECUtvvYHpWFvO1c3eJ2IWUSqKM2JDCdCK0nnHVeYyfWyJRaTjafN1ay+Cvb55lhu
-	 1NbSejyjjg0hMcgVBVKy6sUWHqBUBMqwNC1SHo13OB0jYxxmZ5rU2MkbMmWvYmMIN9i86/0WzkAo
-	 j1WH5WlVW/IKwGpkr1RqCtnKrVFe438JBGXyLR6wxyoqHkxUSS4Efxt7RpHTVLT8E9v9u5MC68Yi
-	 FqO+mURmf7W361Cu85iDmJFs/sIJGEO7Of0eMKleqxvBK6grhT4jD4700X+U0/r7bEx7/mLfI8Gj
-	 n8gvJnryR2Syz9VWo=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: GuXin <2980440969@qq.com>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s0evzmME
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so2048860b3a.2
+        for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 20:49:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798519769; x=1799124569; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iZu2C+p1cm6om3do2jMadQ87fXytvCxARtxPCjhS3fY=;
+        b=s0evzmMEt27DYgeOMvyeSuHsrbumUboWGE5T78900/CmJJoUWaHP0alrej1KexVDw5
+         VQRCoDsBFaKLL63vFIP2ZbYyrkm4iThyi7IIf7FkefB/5eyxP1mBIe0BAQ6k642IS21R
+         HK7RzdUHX9vLx9IJUfLQt6t97mSWXIB2E7mseKJXX6MRcmt80mAGuqoD7+zfX5bw+y3D
+         yQ89P800CgP0nOLGcNL6YmnlrJK3MR0d2i6Yi+cj2GEAG1dTLxEGlAMYaHlWYfS9/jOg
+         jkunMhWPwLZ1M2jQyQS4KUMIqukS7IRqUbeR+vnRwb0t2lmbTEUtTo8E1bTlWZH99qoi
+         I8pA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798519769; x=1799124569;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iZu2C+p1cm6om3do2jMadQ87fXytvCxARtxPCjhS3fY=;
+        b=lcGJU8Vkeiv7d0lvtLjvSSCYpZvjRrpy1qETDwvv9imn+1/K/CTdcK5Zh1xTwvMAHP
+         wUvHQYsW0SzH08gSLZogRJzPm90nHyUg2jAkphkzag43vYIJ4gRjjqnWRKfKT6YB1EK6
+         wt/HCcwz7tOKEqUkUycJNlD4o7l6Aj1HIUI0hFAwSkrqP8eK+yJxSPBAITwU/M9Zu5bs
+         a3jhyH46h3svK45+gB0eX+9GQ+ogoVnOIIe39BOnFxI8obIt5E56ue6Wpc+g7UfaY/ww
+         dxA6MNSrh8Pb6QRuJfZ0J+RvND9ZU9jvAcV33IZui6u/ZXbOgqREomLSUP238Ej170cW
+         0TtQ==
+X-Gm-Message-State: AB4q+uGKPP04l/N4TdVsxJgEJaOZEtPiOuHDksI4MsY90iagyoA2fWbb
+	NyM3bTDxJ4gJvbOlTzX1fITupizjKrUJOauLyq0xwhPwAykALA9OpmwM
+X-Gm-Gg: AZFdTZeyROgEQjDs2efmy9mhTb6VceISMky7OgRMW+z3To4NGiS3FJR5X0aYzUfNfpI
+	qQZ3aGHMKd2ErJ3waKGe4MG3Ozl//jP/3eD3BBqcXJvtmCQsP2X8Lk4q6jyMPRJMbC3VVZRkn5h
+	m70WSlCbsr8dewl3xvBV9JlrHPj2sON9StufYs/Zu5Dpq/C/KQHvhcwBkkNMpLXl2RIBMBYDBTu
+	D9rNuB2G4cn/ZhLGITJeYNEG30QZGFlj//org/IM6iMdEFTU5sFAL7UOqJG//MK/pJN3IvstmDq
+	gC+mRjSF81iBYBCX/HhxIKhTi/OWZbDJpMdIuzjc9vQarVvaVRBef/gi9oZKYPHN/bv4HmC08yw
+	OCKuhTzFfsp/v1u+tI/HsIS1Reh40UpOkZgwhWS7OQ2vC2SOXMTZ/OHiUKTiwWAuX9ALdYWAHPI
+	CNvL7aQmwML3P7Exf8Irf6clmZjQYfcTuBHDNjM3+CZnRyjea9jf21IqYS9loWdO0muje8CmNow
+	JG5jOSXZyeBT7a3njKekg+MQDHyRnynS8G6qmnZH+vQgFQHe009r2c9BT2rvxzj91S2go9wbxUB
+	oGvKXddCkgrL/8t+qso5ISWabqAgEG/vYriwi9cpTgBlHFdUAqi9HP2DmwR/3UAqZ/A6G+WYTOm
+	B8KNgwFA7bbpmPs6IfI8=
+X-Received: by 2002:a05:6a00:4fd6:b0:8f2:2617:d67e with SMTP id d2e1a72fcca58-8f274de81f3mr17245160b3a.24.1798519769322;
+        Mon, 28 Dec 2026 20:49:29 -0800 (PST)
+Received: from dell (p79656a1e.kngwnt01.ap.so-net.ne.jp. [121.101.106.30])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460984d9sm21122726b3a.5.2026.12.28.20.49.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 20:49:29 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Jean-Christophe Trotin <jean-christophe.trotin@foss.st.com>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>
 Cc: linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	GuXin <2980440969@qq.com>
-Subject: [PATCH 2/2] media: i2c: ov8856: Parse and register fwnode properties
-Date: Tue, 29 Dec 2026 11:59:51 +0800
-X-OQ-MSGID: <20261229035951.1587-2-2980440969@qq.com>
-X-Mailer: git-send-email 2.56.0.windows.3
-In-Reply-To: <20261229035951.1587-1-2980440969@qq.com>
-References: <20261229035951.1587-1-2980440969@qq.com>
+	stable@vger.kernel.org
+Subject: [PATCH] media: sti: hva: unregister video device before releasing m2m_dev
+Date: Tue, 29 Dec 2026 12:49:19 +0800
+Message-ID: <20261229044919.2618443-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,56 +97,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Parse device orientation and rotation properties from firmware nodes via
-v4l2_fwnode_device_parse() and register the corresponding read-only V4L2
-controls (V4L2_CID_CAMERA_ORIENTATION and V4L2_CID_CAMERA_SENSOR_ROTATION)
-in ov8856_init_controls(). Increase the initial control handler hint
-from 8 to 12 to accommodate all existing controls plus the two fwnode
-properties.
+hva_unregister_device() calls v4l2_m2m_release(hva->m2m_dev) before
+video_unregister_device(hva->vdev). Because the video device node
+remains registered in between, a concurrent open() can enter hva_open()
+and store the freed m2m_dev via v4l2_m2m_ctx_init(), causing a
+use-after-free when subsequent m2m operations (such as
+v4l2_m2m_ctx_release() on close) access m2m_dev:
 
-This allows userspace frameworks such as libcamera to properly identify
-camera location (front/back) and mounting rotation from Device Tree / ACPI.
+  BUG: KASAN: slab-use-after-free in do_raw_spin_lock
+  v4l2_m2m_cancel_job
+  v4l2_m2m_ctx_release
+  hva_release
 
-Tested on Xiaomi Pad 5 Pro (sm8250-xiaomi-elish) with libcamera v0.7.0.
+Unregister the video device before releasing hva->m2m_dev to block new
+open() calls from racing with v4l2_m2m_release().
 
-Signed-off-by: GuXin <2980440969@qq.com>
+Note that this minimal fix does not cover file descriptors that were
+already open prior to remove/unbind and closed afterwards; handling that
+case requires converting the devm-allocated hva_dev and its resources to
+a reference-counted V4L2 device release lifetime.
+
+Fixes: 57b2c0628b60 ("[media] st-hva: multi-format video encoder V4L2 driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- drivers/media/i2c/ov8856.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Notes:
+  Compile-tested with `make W=1 drivers/media/platform/st/sti/hva/hva-v4l2.o`
+  (0 warnings). Reproduced the slab-use-after-free in an x86_64 KASAN QEMU
+  guest using an out-of-tree test module with mocked MMIO, and verified
+  10/10 iterations reject post-release opens cleanly with this patch
+  applied. Not tested on physical STi hardware.
 
-diff --git a/drivers/media/i2c/ov8856.c b/drivers/media/i2c/ov8856.c
-index 7a4c2d91f..1a101a66e 100644
---- a/drivers/media/i2c/ov8856.c
-+++ b/drivers/media/i2c/ov8856.c
-@@ -1887,12 +1887,13 @@ static const struct v4l2_ctrl_ops ov8856_ctrl_ops = {
+ drivers/media/platform/st/sti/hva/hva-v4l2.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/st/sti/hva/hva-v4l2.c b/drivers/media/platform/st/sti/hva/hva-v4l2.c
+index 47d84b0dd..b3f0e8a1a 100644
+--- a/drivers/media/platform/st/sti/hva/hva-v4l2.c
++++ b/drivers/media/platform/st/sti/hva/hva-v4l2.c
+@@ -1336,10 +1336,10 @@ static void hva_unregister_device(struct hva_dev *hva)
+ 	if (!hva)
+ 		return;
  
- static int ov8856_init_controls(struct ov8856 *ov8856)
- {
-+	struct v4l2_fwnode_device_properties props;
- 	struct v4l2_ctrl_handler *ctrl_hdlr;
- 	s64 exposure_max, h_blank;
- 	int ret;
- 
- 	ctrl_hdlr = &ov8856->ctrl_handler;
--	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 8);
-+	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 12);
- 	if (ret)
- 		return ret;
- 
-@@ -1951,6 +1952,13 @@ static int ov8856_init_controls(struct ov8856 *ov8856)
- 			  V4L2_CID_HFLIP, 0, 1, 1, 0);
- 	v4l2_ctrl_new_std(ctrl_hdlr, &ov8856_ctrl_ops,
- 			  V4L2_CID_VFLIP, 0, 1, 1, 0);
++	video_unregister_device(hva->vdev);
 +
-+	ret = v4l2_fwnode_device_parse(ov8856->dev, &props);
-+	if (ret)
-+		return ret;
-+
-+	v4l2_ctrl_new_fwnode_properties(ctrl_hdlr, &ov8856_ctrl_ops, &props);
-+
- 	if (ctrl_hdlr->error)
- 		return ctrl_hdlr->error;
+ 	if (hva->m2m_dev)
+ 		v4l2_m2m_release(hva->m2m_dev);
+-
+-	video_unregister_device(hva->vdev);
+ }
  
+ static int hva_probe(struct platform_device *pdev)
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-2.43.0
+2.53.0
 
