@@ -1,86 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561373;
-	b=beOl/WBAGpRWkrM/EuXRWgL7gjqrlViU8hsqXqNLA6Ak/GnuTpX3+nA7QX9tsjEMAYfY
-	 DUF328Ri60A9HMTB8w/cRO1jNKNw0zZIX9XUukHcGJcsSEApOWA6eoYm2FAk4o+pK3LQ2
-	 Uqoy36IEaCcG0s8vFB7Ee5Cidrcs/2rqEM6cr/RMqiNeJxIl7TGdghvjCs1PdOJNy5FsL
-	 a/u4Zm2L+uFuXLjM7ynHxoUtJ+x/gMcGT0Q1zw7vZ57XCKlbheTzHwauxtUtr37RhOMZv
-	 1VW1Te2+q5B/8OmqX8pizJTHe5VxKMYua71pIffGsXxWE6bAFkrD+UPU94QD4e6BGuQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561373;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:Content-Type:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=LLjN70tKVZhYMj04XLy+APLRcrXf9uxbng4nelIC6vs=;
-	b=C6IwDtqkOSOpSpcPeGQR+HTfzPgF23oSrY4Bxm7SiMbC+def+Gao3lGMNo0QqE08BQyQ
-	 Mt8ruYmf34CTDDHAtWd5RuEpSP/cS3wwKusKWJ0kCgtrA69OSenGTVOBOBcIxRu2/89zm
-	 /Dyx32cJ0DF09y1Hte6FZZPmZ4YImCePnjaqiCejHxZuCYuqImcAzVo/O4RKKT7VjIB7h
-	 6wtEKGHjEUdqX2aa0FAe10GfSdl5mkBh6y3yGaGkXUPxfpCxG6BbgJmq2DVH393b27VLv
-	 R7jwqyDucCfzE/b2Pck4H0WDGNc61WztyAb/Uf79h5t28Y1ndFlJDV192Soz7bVeI9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeBIIBiQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F20606FC86;
-	Tue, 29 Dec 2026 16:22:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeBIIBiQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561373;
-	b=x3LrdHCLNLCKV1uYdDmQMIE/GWKOO4qxy74pULPOLDZszNvYvhQG5AuRYpT20/q//Euk
-	 tGhl+iWbRWl7l+3DaBUsFavRdRAdq5zWhjzmyyi3Kvyjc8NlziHVHObmDqqzn6dC8+iLw
-	 MDyxVxn1ZCGQLdVKE4xdz5LUVAH6L8+AjHVZ7QORkX2kuIbVrCWdG2NfkVm0QDXQwbCiQ
-	 7OrF4XzzvWYVheBT/Cv0bMpGeYqrXgWZx98J3hseUhs4jJNEiELVtrN7wI5d+zntWNCf4
-	 1MsVmrmx2RUZU40f+gafyRmUprQDs9qiWU3vRHV2j2gtdklcliwYv9uGoXc+ZkFuxFw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561373;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 Content-Type:MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=LLjN70tKVZhYMj04XLy+APLRcrXf9uxbng4nelIC6vs=;
-	b=dHwc3cXVXpUwaBKLmn9xmUAythJJgPJFLo/Es4pBABiZ7NYK2PEykpUJjcKez8D+HIs2
-	 PR98Wlyp4H6M9VFXRkNU74JJubLudflYQPr6pX2EPTkYsRz7zkw8e3hYLjtpsDfLllNNb
-	 TNPjzDVRBznuh27WLjr1QO08/27PW8s6SnU/Vgr11kVP6/9aHTDOiRiiy5xW1h7Vl+6g9
-	 Q42eKb3KhPLP2UMbwKmLWfey5crw7mFP1SPOU3OEr07tWApneqEY/Dj08cijN+f1vE/0N
-	 bVe1JkeaM3tVwlN8mxH3GD298S5FISVjmnFXaPrtWIKaI1vgNeDMSNQc6+QahWgYTxQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.14.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798563042;
+	b=OS6lu/pDXp7WWdB+vAVGuglO47TiRzN6CyJeBunKYsJluBUPYBSqJSTyJbUj7qZPqo8a
+	 BmlPwlPES5882sb6om4D34b5LwEbz8UnGyHxTC/JO9efnx9O/aLEAbju20bmljmYCCK+S
+	 zy9eare/islKBRF0/367McG13GFcNsUdHv9B69RzGSupg+K2O+9dWGCOq6GhPRl4jH1kT
+	 WK0ialUNJ+kkeLppaBbPBc/Aj7NbZ8UD/fIEcHsh9ypHMd5pUyT6HXv5gcAhSClAWT5Ov
+	 0Ju+HXmIxgCgROSu9iFbWsT742mG1EXRiMQa/f8LElt3dOT/Za8cx7wAXYpX86mASnA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563042;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Reply-To:
+	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=aes+GhO3KMjfumTDOrRiZp7amY18hqK1bX86y1IxRK0=;
+	b=DTFi8WqHFt9tKsbOizp8/zmRR2VHUqoht7jN/+sXB5ACmPJxtyD06uW4qh8b9icZdwkY
+	 QSSZCLH9br1RfttuBa9OToldDi8t2PEPXhAmqIQ0ThgYxM75S2BeKFVwe59ADUTR3PYJ7
+	 5iWBNHHaKUxOuEyKjg1PLWBc8vV6KvQW0l6LcFa0QQTjnsrJHJI/vKIEJN5grxRrQmYy4
+	 0YJciPq4rPBN+Wnfsit3hhWzj9u95GkBQyC8Vl2lDIz4gBTuQmHZPkhl4W7ogV0BP27hQ
+	 CTheOoS9VIKZl4JFhFyq/gZM/r/xskyOxXZccjH7cY9A26acTZ8nN9bLx9VJL+/wVeQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nicolasfalesy.com;
+	spf=pass smtp.mailfrom=send.nicolasfalesy.com;
+	dkim=pass header.d=nicolasfalesy.com header.i=@nicolasfalesy.com header.a=rsa-sha256 header.s=resend header.b=l1FybubQ;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=rcbEkqpL;
+	arc=none smtp.remote-ip=54.240.14.55
+Received: from a14-55.smtp-out.amazonses.com (a14-55.smtp-out.amazonses.com [54.240.14.55])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D9DBE1F000D9;
-	Tue, 29 Dec 2026 16:22:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561373;
-	bh=LLjN70tKVZhYMj04XLy+APLRcrXf9uxbng4nelIC6vs=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=aeBIIBiQudSqIEGIZ8k2bXB2zT77h9OIdm+QqjaFEPE/w2COZj3PB6RJXsVQ0aZPK
-	 wu2pbxXeu4+KTN4HGpv3+UN8mes9gfhgsaVA2cvmdebX7+5npMe22h44ObCzIFOSbX
-	 NohxvnOZThrje4PP1mDjm50HFoEiv3WEsufIeNkRkk1nRUcZOqUvRvrtU/zOHBM2sF
-	 a4oNQH8NbRKnmehPAH0HBB/wugmfMQ+J0tYD47VylKRjb28/ZmTl1rYVts1p35omYy
-	 mlRz8cqRoU8mHMttQiJmS4yXayyJZ7Byy2G87eKKfaTA+lXYWI5WuFSyijc2lcjRPY
-	 XvGKZNN5fKtSg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 68F8458777;
-	Tue, 29 Dec 2026 16:22:52 +0000 (UTC)
-From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, Jialin Yang <zeshimengxin71453@gmail.com>, 
- stable@vger.kernel.org
-Subject: [PATCH] media: i2c: dw9768: guard set_ctrl() with
- pm_runtime_get_if_in_use()
-Date: Wed, 30 Dec 2026 00:22:51 +0800
-Message-Id: <20261229-dw9768-pm-set-ctrl-v1-0-f53e7ef63983@gmail.com>
-X-Mailer: b4 0.16.0
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B2C606A31F;
+	Tue, 29 Dec 2026 16:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B2C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nicolasfalesy.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.nicolasfalesy.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=nicolasfalesy.com header.i=@nicolasfalesy.com header.a=rsa-sha256 header.s=resend header.b=l1FybubQ;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=rcbEkqpL
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=nicolasfalesy.com; t=1798563040;
+	h=From:To:Cc:Reply-To:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=JJP7w5JF4Q7cWqqCwuv1YFa/wGYcbFM92NDXc2l1BAY=;
+	b=l1FybubQUT7dViKvahYNlLf0dNQDJgcsj9LkQPdtu4xKqqHWFlhZVLYpq5tGQubl
+	hZbB8oaddyehnSL3iS0meEqfZcBUggqvZeFIpgkpSxMyajIXqDIhKCp0olsRN+ziS3x
+	XDUUZsqf/dLzS2Jzdwlr1jCae8J8fXCj5qFH23+8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1798563040;
+	h=From:To:Cc:Reply-To:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=JJP7w5JF4Q7cWqqCwuv1YFa/wGYcbFM92NDXc2l1BAY=;
+	b=rcbEkqpL0dIq9NiD72o4+90Zavi0wwgOz9yPPtZh/nX27wjUH8YXukz+VSY6wW6C
+	h17ThGwp5r7Jd76bse4FQazokR/3icIW+Nn14hGLktzZF64tDsXmOt3jJD0G2+VSfc0
+	xogE5sAAGEATS60rzXU+iTVPN7oEPpRxMVG+Ea/Y=
+From: Nicolas Falesy <contact@nicolasfalesy.com>
+To: miguel.vadillo@intel.com, sakari.ailus@linux.intel.com
+Cc: antti.laakso@linux.intel.com, mchehab@kernel.org, 
+	linux-media@vger.kernel.org, stable@vger.kernel.org, 
+	contact@nicolasfalesy.com
+Reply-To: contact@nicolasfalesy.com
+Subject: [PATCH] media: i2c: cvs: Don't fail runtime suspend over a missed
+ hand-back
+Message-ID: <010001a2c2b60dad-0a5a146f-32df-443c-abb1-71c8f39460d3-000000@email.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 29 Dec 2026 16:50:40 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -90,65 +69,90 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798561371; l=1511;
- i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
- bh=m0yQjWL5vZUTzvcuFAOBddwjmfDk6xmIEPjUWluDc/w=;
- b=nlmcGeFklc0g0ZTuoQZBtPDgFSdew34SSD1TnwBV8mMsDr3dETUSCx9zA+BkECdfTfrWCfyeF
- SIZL9QGXD8RCYDxkWlefGvyONhjo+QS1nxzNNL8pI/G3WmUmTpT+X2B
-X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
- pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
-X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
- with auth_id=1923
-X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
-Reply-To: zeshimengxin71453@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.us-east-1.ab+1BOhI2G8lKXniYmrQtu8hqInlQv0hMf7S3fw6DdXZuhPmWRop4As2nYC+PvMCg/MeYgni+TDnIGoO6UR5+695Ups99kH4xr2cW/T33RKlxcJfmzZvDG+/D2zFM008PnQSMHraaQXnsyHltCPK4i0yAdm73tum8YqlC4670Nc=:1.us-east-1.QSNtDRXSTq9sAuvRl56h5mypgasnQ5yDLNpVzTnziu0=:AmazonSES
+X-SES-Outgoing: 2026.12.29-54.240.14.55
 
-From: Jialin Yang <zeshimengxin71453@gmail.com>
+cvs_runtime_suspend() returns an error when the CVS device has not taken
+the CSI-2 link back after 100 ms. The runtime PM core keeps that error in
+power.runtime_error, and from then on every resume of the device fails.
+The IPU is its consumer, so it cannot resume either, and no camera works
+until the next reboot.
 
-dw9768_set_ctrl() writes the VCM DAC register unconditionally whenever
-V4L2_CID_FOCUS_ABSOLUTE is updated. If userspace sets the control while
-the subdev is runtime-suspended, the driver issues an I2C write to an
-unpowered actuator, returning an error.
+Seen on a Dell XPS 16 with a Synaptics SVP7xxx =
+(06cb:0701, firmware
+1.34.129). The same chip feeds the human presence =
+sensor behind the HID
+sensor hub (the "prox" IIO device). After that =
+sensor's buffer was read,
+the chip missed 7 of 7 hand-backs, against 0 of =
+11 before it. With the
+driver as it is, the webcam then gives no frames and=
+ the infrared camera
+fails to open with -EBUSY.
 
-Guard dw9768_set_dac() with pm_runtime_get_if_in_use() and release the
-reference with pm_runtime_put() afterwards, matching the standard V4L2
-sensor/actuator runtime PM pattern. The cached control value is still
-applied later by dw9768_init() on resume.
+Log the failure and let =
+the suspend succeed. The request line stays at
+CVS, so the firmware can =
+still take the link, and the next resume asks for
+it again as usual.
 
-Fixes: 859891228e56 ("media: i2c: dw9768: Add DW9768 VCM driver")
+Tested on the laptop with 7.3.8, as part of a larger change that also
+polled the response line for up to 1 s: the 7 missed hand-backs were only
+logged, and both cameras kept opening. This version was compile-tested on
+mainline (a79543c10b20) and run against a simulated device in userspace,
+not on the laptop.
+
+Claude, an AI assistant by Anthropic, traced the bug, =
+ran the tests on my
+laptop, and wrote the fix and this message.
+
+Fixes: 8e2b43d2c10b ("media: i2c: cvs: Add driver of Intel Computer Vision =
+Sensing Controller(CVS)")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
+Signed-off-by: Nicolas Falesy <contact@nicolasfalesy.com>
 ---
- drivers/media/i2c/dw9768.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ drivers/media/i2c/cvs/core.c | 14 ++++++++++++--
+ 1 file changed, 12 =
+insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/i2c/dw9768.c b/drivers/media/i2c/dw9768.c
---- a/drivers/media/i2c/dw9768.c
-+++ b/drivers/media/i2c/dw9768.c
-@@ -356,11 +356,19 @@
+diff --git a/drivers/media/i2c/cvs/core.c =
+b/drivers/media/i2c/cvs/core.c
+index 991b26656..ab47f6826 100644
+--- a/drivers/media/i2c/cvs/core.c
++++ b/drivers/media/i2c/cvs/core.c
+@@ -1413,13 +1413,23 @@ static int __maybe_unused cvs_runtime_resume(struct=
+ device *dev)
+  * Called when the streaming reference is dropped by =
+cvs_csi_disable_streams
+  * via pm_runtime_put_autosuspend. Returns CSI-2 =
+link ownership to CVS firmware.
+  *
+- * Return: 0 on success or negative =
+errno.
++ * A failure is only logged. Returning it would make the runtime PM=
+ core store
++ * it as runtime_error, after which neither this device nor =
+the IPU, its
++ * consumer, could be resumed again. The request line stays =
+at CVS, so the
++ * firmware can still take the link later.
++ *
++ * Return: 0.
+  */
+ static int __maybe_unused cvs_runtime_suspend(struct =
+device *dev)
  {
- 	struct dw9768 *dw9768 = container_of(ctrl->handler,
- 					     struct dw9768, ctrls);
--
--	if (ctrl->id == V4L2_CID_FOCUS_ABSOLUTE)
--		return dw9768_set_dac(dw9768, ctrl->val);
--
--	return 0;
-+	struct i2c_client *client = v4l2_get_subdevdata(&dw9768->sd);
+ 	struct icvs *ctx =3D dev_get_drvdata(dev);
 +	int ret;
+=20
+-	return cvs_set_link_owner(ctx, ICVS_CSI_LINK_CVS);
++	ret =3D cvs_set_link_owner(ctx, ICVS_CSI_LINK_CVS);
++	if (ret)
++		dev_warn(dev, "failed to return the CSI-2 link: %d\n", ret);
 +
-+	if (ctrl->id != V4L2_CID_FOCUS_ABSOLUTE)
-+		return 0;
-+
-+	if (!pm_runtime_get_if_in_use(&client->dev))
-+		return 0;
-+
-+	ret = dw9768_set_dac(dw9768, ctrl->val);
-+	pm_runtime_put(&client->dev);
-+
-+	return ret;
++	return 0;
  }
- 
- static const struct v4l2_ctrl_ops dw9768_ctrl_ops = {
-
-
+=20
+ static const struct dev_pm_ops __maybe_unused =
+cvs_pm_ops =3D {
