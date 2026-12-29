@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798519798;
-	b=1qyRfMSkG6s0hmDLoTs2nffyTKyzMBGcXXl055uDUjrcpuk+qXPBlONB4B3i6G3F16m6
-	 WBCZQrIBd3+yCR9wzGej+7cryEFLApyPFzo4eQh+wIx8qMOgeFpVi/Zmk2BpSxkc7ePyR
-	 GA20KJnZ2KH186auRS0SH/q1jGWs+ovweDuyWZQaxUPQg9L9jH35vsMvDVAsFPLip3lNX
-	 HFSpOSpYgNnE+WWHC+14a/6qAar34sqznDXSbs0MbPyziPqRAYWAmG/S1BkhDuneCPvCp
-	 oapfLNpepMD4f87Is/c6jbp0vOV9xmmSnugE8vKaCFNOvpisEChEmSJZO85gnSC0S+Q==
+	t=1798521251;
+	b=e0Bxid3gzL9qDdckypYlMmUd9AcckXrVs2NJkmZdFt/TKgT/jRud2GI0z3udbNXvkpGn
+	 7+fOiyhQ1I4Ay44M2ISJWyg+JR25KRBc1nKIZqls/FyXAIANcsCeQtm2+QWHf0tL6m89b
+	 5ufMLyKIr0rr/BmJdlsHQvwN+zPtz2pukGffMPmGC1KTe6y6Uhmi7lW1r5cxbBNjKhYJu
+	 RrI7s1++CH2YAnlwaiAcrzJVg3WlwRsiaQXLXm8ZPEOYJ2KTGcWLJxq6bQtssE/QVT9ZG
+	 KVpN8dOLUh4wmWduD/jVTCJfD6hfzS7TN1epy8KyMI0Df+Am09DE7UTGzx6qZuReAEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798519798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798521251;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=JPTrokyrO1vJ299Gn3wzYKh8nFtgXtN1gxTiRS2/hrA=;
-	b=F9yXFcxzJumorUO5XD7Lh0DJg3w20rrTrttJQnrCl6QMGsOto2H87iIReZ1kjVTE+9v9
-	 R9tZGalbhB9KOigbr65SsfcL57McWYhDCrmBgen5md5+QFXFY01ygeKiMtqoZqTpAVsD6
-	 Rq8IVqRaUzW6PnaA92x3WGYY36ft9voEWkn3c6MoAGVnqjXiw/5PTDVJgx1lA9wCVOaC0
-	 Al+bVZVtn/uUOoE07ezBsSWotbjMKe/g+f8YL1xcfQ5nTw0sp18o1f2JqZYgMyp7RxaLt
-	 bix0QsapMJ5upz7gOCFS5ADZCtUs2YtkG0YNx1ghO5q6PI8O5cm7mSSg+Q7s+erKixQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gN3DfWVT8adCYT/VcTjnqJ1VD4ZgxlH+ulO2kC9u/rw=;
+	b=3lPnmXDvtgU68pilgq2ZSYMDBrqrpZQZwXu2MnEz7Ey4Q8rI6+S59m0osNLT1QOy26ct
+	 hNfG+RKTNEsj4cZUwFYvw8RdFkvp7Xuf1VxA8z18w40wnOQ0/u9Ve3QyPXPUiBMKe07TA
+	 Xg8qOTg7nE3z6xKuphEsjiUAOenlQyuq0NPeJUovP+526QB3AWXDPePjWVkZm0EotalGk
+	 X+AY+uzVnRNjsgS4lPdEmFTKdfYg/ypwrL2h6GzFxm/m5K8B43HxR3spokdEyeBn/OmMM
+	 lxkriv0c93lDVqG8dSDrB+gawgNGGBHZZ4NQMO8KukJQiJCUyV8wjUj/EnRIDnL4p/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ACriKvKd;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aeaW3m+0;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7967606A683
-	for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 04:49:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7967606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77099606A31F
+	for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 05:14:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77099606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ACriKvKd
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so3125564a12.3
-        for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 20:49:57 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aeaW3m+0
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3875618ad88so558778eec.3
+        for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 21:14:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798519797; x=1799124597; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JPTrokyrO1vJ299Gn3wzYKh8nFtgXtN1gxTiRS2/hrA=;
-        b=ACriKvKd35eyOsrK9aDfIExMAlrMtmkUKuh4VSWshAJ9Q8J6AoxumWyrf3yMb2Of6Y
-         FX9HnPP0zokGzjErOC8Ab5V9haqNSYeoBQdZea5thoIHVfYrLWNQw9wH44Ej0Qp5w3yK
-         FFWbfQeV5yJqo1pxzEtQ9vvmWWJ9gF7Hnxmu1l3p2/mo1dU3Ek+0BlOAoK9bATjf/+q2
-         1vm9G5eirtoYZfXHfanrK7s4/c5yiXbiCFIGfJxEsqLySYvcFaBclrlTWc8nrCalVqSp
-         UzyRPw1aMTDSog700Rv3xIvoWjNuFGDGS3D5j6y1Nfs9l1F4jtk79OY4rVepEQGGOAAY
-         xq/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798519797; x=1799124597;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798521250; x=1799126050; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JPTrokyrO1vJ299Gn3wzYKh8nFtgXtN1gxTiRS2/hrA=;
-        b=YudSarAWCNaHwsya/t4TplkFtiEIDxIRxjdy86mzEOCTletVpiiFnMILZCr2AMXaXR
-         diUZi9kNK/jOoHJCJxtH2wwT5SakNHcPZi3MKi1kHwn0RazOiPMEWRsKlFoaX7rschIh
-         GpaovUo05NsyGrjg2tQnHt6f6RjiT006caFUdUPv+3b/s3p9vXCQhG43Rfe0Hsnd/Gbn
-         mz8nvZeAUwgsDgbINhr+UH5eiNCHlAHZb872Qiy91O41UonhTJ9+Kc2NRW0Mwd/z7a3R
-         KRxvPiAyQyjVIR+2IhTFpUj52mXArxFPE3LpIecQwI4CBMAX0RDkQxXmWKVNi/LjX45u
-         jUnA==
-X-Gm-Message-State: AB4q+uF94mvJ41yNMMALpfxAR3XmRfk1x36LG8NL9nGdkCZfKxkQBRa3
-	AvIGST+KvUPJDP1bmstdT+DFlubD9aZjyCEyEGCNUK8EGGBkZFf6S+Ln
-X-Gm-Gg: AZFdTZe3Td2sa0vCtddCCVTdMhL/EFoqxsaoXpKxou8QSJVbgttI26seHuZz5Voq32D
-	d24Ddfm/noYl2Qt7Y00pn1K6kg+YIBbSkD8imywq7BuxdG6IK9QIGAFy3hTgVPmWxn4hN0WMz7K
-	DmojER4rrmcho+DYilPWP6HfazPGb88Gqxs5n+3x2J8mMsfVp5m6CsZhGQbzIZ9cPgcLfwwp3zI
-	CYvDABVEmzrMeEZGR8+e80hxyNijN4fRAiiD0sE+PG8GLs5aVJT5ixCViEhQ34jiD7S2LcTdNt9
-	h1udPHBZgLSMPJQiRib3BJ4c8cNJ97b58Gr88P9TEVB/1LC9nJU+3x1C2KIhai4PFhkTGTz4bQC
-	38Yw56bf7ijxntiWxc5iIoHBT1mhTbF0Ykksu2yjr/V2dMmEPw4S6hmhinWQrT7vbPltJoOU+uT
-	TwyawA8tomyT4fTQtSw/p0sLjPAhbRlXDspZhk8AdeT1lDNBG6CaFSEcNwl+zS/XhdK9OuvMgmF
-	0t8KeVL0MbXmWsjpefFEKB0+rKlCJuE9gSM5XZtZDjg20Bgyk96xTHGBi6FWUPTfpHeTySy6EC2
-	jGLOSA7tG5jAnE65b8etXDvYHzHeg2Bk6Ueuepa/w/rW90cf4Ukwh42YutGAR3rRaWTTBIwtyg=
-	=
-X-Received: by 2002:a05:6a21:e082:b0:424:5f63:c634 with SMTP id adf61e73a8af0-430dce39937mr19981654637.34.1798519797081;
-        Mon, 28 Dec 2026 20:49:57 -0800 (PST)
-Received: from dell (p79656a1e.kngwnt01.ap.so-net.ne.jp. [121.101.106.30])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a0a998f2sm1033250a12.16.2026.12.28.20.49.52
+        bh=gN3DfWVT8adCYT/VcTjnqJ1VD4ZgxlH+ulO2kC9u/rw=;
+        b=aeaW3m+0lIQwLjQVC6iCeJvms4WcviLAYw6e+zs1POt3/R7nCe5Znpl6kHangmCb9V
+         601BttMdVGAGNaHt6PkoGT7GEdWDHlgba04G6ofrIIJExsturAdc7DWKvQBv2PuO3bpR
+         uMLpmdz1+k5SEE1KQ90+o9h+x805sFTLXys/s5wtMha7z80nUE0EwuRTcGF54yTitr0V
+         BoBQmbi/GcE+lv8K7MYMfdhSw+JOkyKIlZMuuslMOcgdlvWDKNnTcE1iTi/HscDJwnO3
+         HWcj/TsTwgZrbpypXo5VXU1iYXbeCjS6U02rfX4kD5kVq8GIqfM8SMcdfR3PmVzXbwuX
+         fY6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798521250; x=1799126050;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gN3DfWVT8adCYT/VcTjnqJ1VD4ZgxlH+ulO2kC9u/rw=;
+        b=GuQYn5Su7nSXXYAgljMcoNGsga3vv+lMtTtfP/lqZm78098CDadZRsHOdsm3wLIAbG
+         oRnArQP3DHTxqwGkJH4TYTZCUr0h2fVsUl/aNEGRObfye1X8jsDLkVpGYxLhSnqACA1a
+         67yYjjIQA3ghfcFOwODRgEMzNU/DsoeDvmxRvClE4mHy7KrkZhDk9akHorm7OR50KPfP
+         LWxgKkJmCEiNSyY1VUhZbTlsKwilozq8r5dotBXYw8h7kiUeLaABfVHSZoHpfGkp3FpS
+         PlnuJXFZUrsqNdiLjupvrgihxDJkSNaxZsaMo5kifaJm7P7uhwLPpAs/ECNXo8Fd4bII
+         i5/g==
+X-Forwarded-Encrypted: i=1; AL+hErGj9j87auQA8Ix6tRA2bUs7q9iBRA4jj3jiOYc6J5Wi8SQjSYGCWApMKvhU18G0Nv62+3r8t8Hpd+ztBg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIHqNujvgkHu1vjW3XA9LcUzcqF89JrZFWdcs2nbA1HGoB8v0w
+	xdL0N+9sLBxqsKJWrj0ggsdal5VK88zs/7oJtlg8DTP1ZF8IIy/1v6M0
+X-Gm-Gg: AZFdTZcUAAPLAfG7ZCkSCGU7HlQQL35YvXTqjn7H6TeV3hBGvWtcquVhlIIzFvTMazf
+	tTFEuXDunvw5EHoMQCArvANO0P0ElaE5kcDXqybDtc5gFtzj8XRRPZ/EbbuQsLwPvsaF5L6H9nz
+	lgL6QkTGuxs+83r/X+/5oL1TmhH1zWzxzI9l16SiRjHdsgx31hT9sH2u5b3F51kKza9os7xD9nZ
+	g5OxTOvIEpNsmemnb/F51pV6/tD+uYO30gRg4DSnc2IgLoA/OyHlTCI8XBSz0h14huh1N4fc5bM
+	OnwUnZjx7mFXfHkUEyHOoBYdGAcEzjc9HqFhiArLHIsoc8ynZkz6vZ/Ho8lRQRvqO+10ee8gmNk
+	SbP7/3xZazKD2jTZuMUKKDHK2SwIG+8CUSJPn7EQl8dXy7ItNDO9/2ob13WPyWuntMigVVa/fr2
+	O4cv+WmvuhqVlfgXiEXbZiZYiUDWLjMlp9MeLOfXsUSIptX7b9uarAfjydYaaJVOoVSpYAPmv1n
+	BN3X2wOLbqymFcFK7yCexa5DE410xf5LvNlpcxPiUK9qEZHf4w3PgUfDqBSlOr3+FRPJ4ZpZlFd
+	Y1K/uRuMbN/TXvKnKeaHM9tcnHv41ByjdOiG+g76J4KCFqGJxW7UE/ZUAH+MxWsFIxD0LMzT8Ak
+	OgXDjaug6IIccvSvE/RvJdB5yoJ5vjdC2IpqoU7fPrDqWMM9e8KQTHDIZ
+X-Received: by 2002:a05:693c:87c2:10b0:38d:33a3:754b with SMTP id 5a478bee46e88-38d33a383edmr16673692eec.2.1798521250445;
+        Mon, 28 Dec 2026 21:14:10 -0800 (PST)
+Received: from localhost.localdomain ([114.205.61.184])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm59257793eec.28.2026.12.28.21.14.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 20:49:56 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Eugen Hristev <ehristev@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Cc: linux-media@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: atmel-isi: stop streaming and free IRQ before freeing DMA descriptors
-Date: Tue, 29 Dec 2026 12:49:47 +0800
-Message-ID: <20261229044947.2618850-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Mon, 28 Dec 2026 21:14:09 -0800 (PST)
+From: Sanghyun Park <z2ad0nam@gmail.com>
+To: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Sumit Semwal <sumits@kernel.org>,
+	Philipp Stanner <phasta@kernel.org>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org
+Subject: Re: [PATCH v6] dma-buf/sync_file: don't truncate the size of the fence info array
+Date: Tue, 29 Dec 2026 14:13:54 +0900
+Message-ID: <20261229051355.2083-1-z2ad0nam@gmail.com>
+X-Mailer: git-send-email 2.52.0.windows.1
+In-Reply-To: <20261210221918.58930-1-z2ad0nam@gmail.com>
+References: <20261210221918.58930-1-z2ad0nam@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -101,101 +103,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-atmel_isi_remove() frees isi->p_fb_descriptors via dma_free_coherent()
-before unregistering the V4L2 async notifier and while the devm-managed
-IRQ handler is still active. Moreover, isi_graph_notify_unbind() calls
-video_unregister_device(), which does not stop active VB2 streaming, so
-hardware capture and callbacks can continue accessing the freed
-descriptors:
+Hi Christian,
 
-  BUG: KASAN: use-after-free in buffer_prepare
-  __buf_prepare
-  vb2_core_qbuf
-  vb2_qbuf
-  vb2_ioctl_qbuf
+Could you take another look at v6 when you have time? The only code
+change from v5 is that I dropped the comment you pointed out.
 
-Use vb2_video_unregister_device() in isi_graph_notify_unbind() so active
-streaming is stopped via vb2_queue_release() before the device is torn
-down. In atmel_isi_remove(), unregister the V4L2 async notifier and
-video/v4l2 devices, disable runtime PM, and free the IRQ before calling
-dma_free_coherent(). Also free the requested IRQ before
-dma_free_coherent() if isi_graph_init() fails in atmel_isi_probe().
+It applies to drm-misc-fixes as is. It no longer applies to
+drm-misc-next after bc1673beace7 ("dma-buf: improve robustness of
+dma_fence_unwrap_for_each v2"), so I can send a rebased version if you
+would rather take it there.
 
-This does not cover a file descriptor opened before unbind and closed
-after remove returns: isi is devm-allocated, so isi_release() can still
-access freed driver state. Fixing that requires a reference-counted
-V4L2 device lifetime.
-
-Fixes: c52c0cbfa70c ("[media] v4l: atmel-isi: Use devm_* managed allocators")
-Fixes: d12c9088c0b2 ("[media] atmel-isi: remove dependency of the soc-camera framework")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Notes:
-  Compile-tested with `make W=1 drivers/media/platform/atmel/atmel-isi.o`
-  (0 warnings). Reproduced the use-after-free in an x86_64 KASAN QEMU
-  guest using an out-of-tree DT overlay test module with a mock sensor,
-  and verified 10/10 iterations pass cleanly with this patch applied. Not
-  tested on physical Atmel ISI hardware.
-
- drivers/media/platform/atmel/atmel-isi.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/media/platform/atmel/atmel-isi.c b/drivers/media/platform/atmel/atmel-isi.c
-index 08c65f68c..1be0139b4 100644
---- a/drivers/media/platform/atmel/atmel-isi.c
-+++ b/drivers/media/platform/atmel/atmel-isi.c
-@@ -1126,7 +1126,7 @@ static void isi_graph_notify_unbind(struct v4l2_async_notifier *notifier,
- 
- 	dev_dbg(isi->dev, "Removing %s\n", video_device_node_name(isi->vdev));
- 
--	video_unregister_device(isi->vdev);
-+	vb2_video_unregister_device(isi->vdev);
- 	isi->vdev = NULL;
- }
- 
-@@ -1293,13 +1293,15 @@ static int atmel_isi_probe(struct platform_device *pdev)
- 
- 	ret = isi_graph_init(isi);
- 	if (ret < 0)
--		goto err_req_irq;
-+		goto err_graph_init;
- 
- 	pm_suspend_ignore_children(&pdev->dev, true);
- 	pm_runtime_enable(&pdev->dev);
- 	platform_set_drvdata(pdev, isi);
- 	return 0;
- 
-+err_graph_init:
-+	devm_free_irq(&pdev->dev, isi->irq, isi);
- err_req_irq:
- err_ioremap:
- 	dma_free_coherent(&pdev->dev,
-@@ -1319,16 +1321,17 @@ static void atmel_isi_remove(struct platform_device *pdev)
- {
- 	struct atmel_isi *isi = platform_get_drvdata(pdev);
- 
--	dma_free_coherent(&pdev->dev,
--			sizeof(struct fbd) * VIDEO_MAX_FRAME,
--			isi->p_fb_descriptors,
--			isi->fb_descriptors_phys);
--	pm_runtime_disable(&pdev->dev);
- 	v4l2_async_nf_unregister(&isi->notifier);
- 	v4l2_async_nf_cleanup(&isi->notifier);
- 	if (isi->vdev)
- 		video_device_release(isi->vdev);
- 	v4l2_device_unregister(&isi->v4l2_dev);
-+	pm_runtime_disable(&pdev->dev);
-+	devm_free_irq(&pdev->dev, isi->irq, isi);
-+	dma_free_coherent(&pdev->dev,
-+			  sizeof(struct fbd) * VIDEO_MAX_FRAME,
-+			  isi->p_fb_descriptors,
-+			  isi->fb_descriptors_phys);
- }
- 
- #ifdef CONFIG_PM
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.53.0
-
+Thanks,
+Sanghyun
