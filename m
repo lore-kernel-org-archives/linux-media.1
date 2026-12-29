@@ -1,52 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.67.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798547318;
-	b=M+UnEbvrSl45kTiURTniHeooGu0dEtASswIdY7ZKhkHtIUmLywxBUbxSQH/FfR9EIXom
-	 KmoXqJ4k2GOFcaUzhy2PWNM4q6F/a2h2pA7SYMU4vL6HZ88Es8qSyZ9iE3M186RVa40XT
-	 7bORVxWvdZKE4/AEUh5gi4dxtLv1iuw3knEZzaBk+SJd4XVCDWdPnwg6NjviEm+AfcogQ
-	 VLhn03K/ZTw+yfJt1V8CPxfvNMq2RKwk9sxNj2fwfVBv5MDJsrVTOcFql2Ghm6nvfW7V/
-	 j6AK4bXQIrqu3mK6HZlz7egjmn3FzVdTxG1UrYxXJH4QsbEfo+ID2dI6HM6Ib2n77NA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547318;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=LrvABZz5QXp2mW3MB7BwAvtfylDbof7M2hLWNu8X7/U=;
-	b=uH/2Pgyy29Hxy5f5w517R8aubUPgLyge1ymCankWP5mhVPAvet8Hc5rwpRQ4ZJ8X3uS4
-	 gSZ/C9NrBPxi97XUTJmyv/a4DMGGALTukzLoCvv+uh5gJZTMS7Hsgl9Hll88oCxqirqkb
-	 ulwdgWFhYMxTFMGpf82ayWgsS1mK+XGrwQdnRnk4Ok20d7Ymql5MIRV2YXQdt/7i5vUBe
-	 BsQGhS9S+tX8s2pfBIgCt4AY6HYvnDpCK/bWQqFzvwntSILkVYCJm1x1uc7PLy5/YOLjb
-	 wCwsock01gX+RcOw15GFA71bTA1hG2kOxYfU7K9V0aI+09kOCrrxT+55L61hJhpCMYQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dxdmail.cc;
-	spf=pass smtp.mailfrom=dxdmail.cc;
-	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=OqH33PZz;
-	arc=none smtp.remote-ip=57.103.67.13
-Received: from outbound.pv.icloud.com (pv-2006k-snip4-11.eps.apple.com [57.103.67.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798548618;
+	b=yqoZr/2irBwNpiAtP3CQ4Xvp2tM4Xrh+vXe/66Y2zoCUYOALsDAQAtCYNXCgFs4bnPtf
+	 K1IRU+oaKfkpzi2+v4xxRJh9cgC6nldRJ2TWdNK5SuIyp47Ej0ocfjJ+3tz7eEiTIKTR6
+	 +sveRYXsQRFKs+JUpCj1Bcv4Xgo68pRRsNushovRg4sHKzOi5lBZ7Tl3yUP+kCDnvCuXg
+	 TrUSTjRaVf4FPydl/NBUh+95rEQXh4r5yZK3k6VPjEdxyNlKQIrrddOshhZeTcw8q5qKX
+	 IlJfEW2pkEwfzLL3VGV0eZrAKc7PfCgcdE8nWmX+Mre57nB0k6ZJrTGZwjhkuQK5O+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548618;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9Nh4oANZyadjJNYwkZmJvrKDlp9aNjBswzmIvIqLllQ=;
+	b=GAfd9y5wbP/mMeSwI4VZp5SptttqQBbC7voQfUZbBdz8OlryhFwyTst8mx+gvEGkgLo4
+	 aw/aJZzXcdWbyNf0/QiE39pGoR4fEJwecE05pbO/qfUkzvuPJzlwJXJ3UlxSttuTc/4W0
+	 aNzcUEC6nI+s8R8SSkRv6QYZjwI+xB+a9FrGOE+xAqpiyra0eVE0hHj3qg/DCirMm2tfP
+	 /E7dfdRKU/BJF0Zf9KscIU+Mi2s+mX8Oax3AcDw3sVWaf0vFQh95K8SL92xyEv2ZPoatu
+	 wj3kqsIjjcVNtI+JqvlcvGLPQedAKPBygmXY1/1dsFrDYeAf/DPHZ7G7SPBdIGyQXEg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cG2fDg49;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA86606A685;
+	Tue, 29 Dec 2026 12:50:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cG2fDg49
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798548617;
+	b=sX3j0zNOBhvfbGzP/T8apRWlHNIt20scKFHr8Tu3J+lt0COK7D8q9pAYd3KIU0WT7hzb
+	 UOvN2Az8ND7hPASkY7zH32HyRcJkpUIoV6+7vxxD1d9FqbMwOELa6wrEru7+NeMGeNUEG
+	 QQepm1NcGt+8jz1uRhQQgTMfVqtrWUB0TKNiRbJ+x+Ldi62k3tySuK+93yatrOiVmjoDi
+	 UxUMhFDVk3cxd5noNm4KQh+nLVEdtLj0lnu7UdN+V1tkmlDBUvBDdfox07OJbIxx4wsWV
+	 a3PPcXCjppFJOGMIbO9UoaWjhIBWGVdZP+Xx+IhWK1FmL4zIeKCnl/9g5LKIiv8Njgw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798548617;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9Nh4oANZyadjJNYwkZmJvrKDlp9aNjBswzmIvIqLllQ=;
+	b=NVOvHWYnYAc1gQtzlt+4EWb9Z+SZqj2xwUdNKc+kWNqJ9ufAiyaUW/KY0VlSeQPFa0Bz
+	 /GFyEdfJyN4qi91qMWe6KRDrUuUM7N1hIZJO00WH1UIqpYRR8u6YPfNbf2KgbbA8pXEzY
+	 ELwQ5XZ4HS0zCTc0FnHHp8kbVy8KbUvaPtTxz/1wNVJhFOaSaLitm/xymXLsE2pNI3e6W
+	 d7sE8ZxKLXy+Ljx+PK+p7IRGBPCZcYxMJQJJ1kyOgiFIfBnISW0d+JilF+djBxWhr3+52
+	 HZe+PP0jELmu0+VhDB623SlvT35vdRJukrOS8sP0NRWJiIvtAk96NTZimW1DBsWmonQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BADD606A335
-	for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 12:28:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BADD606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=OqH33PZz
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-4 (Postfix) with ESMTPS id 2E68718001F4;
-	Tue, 29 Dec 2026 12:28:35 +0000 (UTC)
-X-ICL-RepId: 01a2c1c6-1d11-720b-a703-d87d6ac596b7
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798547317; x=1830083317; bh=LrvABZz5QXp2mW3MB7BwAvtfylDbof7M2hLWNu8X7/U=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=OqH33PZzZYrfyyV+X064BMdpfPkhuQF4LDrE2XyDXQVO3FTbQnAg3V3TiXyA8lMEMUjDx0mVMISlLad+kxOEaHL/CcQLpdH6em17A04EuQnCuSU3/qGOchvMemXs9ecJq32RADju0IpbN1TGqf07tvlccKgaAW/sTCXMbJS1W30hl3dmJgQL5RzraFv9aG495LhLUXCbkHDvzI572AraTzfZoy9WKAkrMlVmgiVxa80190kp6IHY4vCqBmcXV5Jr7+kJtuefdiobfL90nkW2O1nbvPtWo50snPuAfCHbProXOLWAjEdvVhMNczws60U88T+hLCTUN8NrQzkTD5F6zQ==
-mail-alias-created-date: 1790174225171
-Received: from [192.168.178.181] (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-4 (Postfix) with ESMTPSA id C4A1C1800159;
-	Tue, 29 Dec 2026 12:28:33 +0000 (UTC)
-Message-ID: <522c9a37-fd37-49a9-a5a0-90559c581054@dxdmail.cc>
-Date: Tue, 29 Dec 2026 13:28:31 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id ED51A1F000DA;
+	Tue, 29 Dec 2026 12:50:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798548617;
+	bh=9Nh4oANZyadjJNYwkZmJvrKDlp9aNjBswzmIvIqLllQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=cG2fDg49tYsijL9kxZ9+6xS9S2rNkGuyStFZ0iIFNrbAf0MFFDj2lJ3OSzhM2YeFJ
+	 DfMcxzqNPpoSM1W1s59tN1mca+y00JhMI765guM7DO70OF++OdDc+Vg5DwQJE8uXa4
+	 VgRk+B0sBOgeMM2+s7e8l4sRKzGi56aAA9mwzaVouUdp730MOUSuYTpT38r9JQeCvO
+	 FkFEgdUgL+ALkLu/hMwKsRAhW+lYhn/hYGkfvB6z2QBRqQQJUZ1qWhdal7ZdwAq+6f
+	 nFDqBVVPjU0dfX5JS34072ZPJZER95hcGRZRHwtBFlKaMAP7uw1b/PTPknAax+Z/AJ
+	 OLY+5xrdL594g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7D88F58663;
+	Tue, 29 Dec 2026 12:50:16 +0000 (UTC)
+From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
+Date: Tue, 29 Dec 2026 14:50:05 +0200
+Subject: [PATCH] media: vicodec: check capture buffer size before decoding
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -56,67 +82,117 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] media: i2c: Add SK Hynix Hi-1337 image sensor driver
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Sakari Ailus <sakari.ailus@linux.intel.com>, linux-media@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
- <20261227000729.241364-1-venkat.yadlapati@yahoo.com>
-Content-Language: en-US
-From: Nizat Mikayilli <nacht@dxdmail.cc>
-In-Reply-To: <20261227000729.241364-1-venkat.yadlapati@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-p-26-v1-1-1478f28569db@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAHysM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyML3QJdIzNdw6Rkk7SUVHMDQ9NEJaDSgqLUtMwKsDHRsRB+cWlSVmp
+ yCUivUm0tAMrnF9BoAAAA
+X-Change-ID: 20261228-p-26-1bc4fde7015a
+To: Hans Verkuil <hverkuil@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Dafna Hirschfeld <dafna3@gmail.com>
+Cc: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>, 
+ linux-media@vger.kernel.org, Arad Cohen <arcohen@akamai.com>, 
+ stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548604; l=3488;
+ i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
+ bh=1ItiP2if/CfJ5ps6koZ7ciyrmKHk66pflO6C304OZIg=;
+ b=ec0nXX7yfdoaATNkfcFME12032ds8DvF1CXZPGcT/yXL36niVcySisC7ZSZuqAyvwAWoN5O4E
+ nrony+eMwDoCKiUv2/X+sKoO/tAQijPi8VvunNfiWRW8iiRfsTlWITN
+X-Developer-Key: i=smorag@akamai.com; a=ed25519;
+ pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
+X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
+ auth_id=2027
+X-Original-From: Shahak Morag <smorag@akamai.com>
+Reply-To: smorag@akamai.com
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: tWzL6oJijOlMzM2jmLUGzlnFeuzKzYLR
-X-Authority-Info-Out: v=2.4 cv=UNZIjyfy c=1 sm=1 tr=0 ts=6b33a775
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
- a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=c8vfPlyRl1mTKFn8zNL0:22 a=Ov8Tim2OtLt7Q1VHhWno:22 a=vr1T6p2pE82HXza57NEA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfX4kQWj3sbeJAC
- J3QS14VMPXrX6ntFnboZvbt38I7K+ozQGVeL7wJJ4wSiWWGQ9U02LkAN5jywVIx1TY7nGI5mGSF
- ktsQDFbrZX8Z+IDQWvVUPsAIJjWLuU0=
-X-Proofpoint-ORIG-GUID: tWzL6oJijOlMzM2jmLUGzlnFeuzKzYLR
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfX4JA+UCQsvqAr
- AtXWpyPfSDSCmG8Bz8dQS0SZWNWY0T9KE/XhI0xVJtr3BFlCa40M6EjtD0uCwU/G3TOpjwNxSM3
- fLmxkPSgnop8Ju+Y+ZG3H7RX7Kz+ecHEmMlrzAz+CvxEGz0DsAkU+IDJuWgQoQfgGu+zCWIkYTM
- ySPPfrLGunDYhdXJ/KVVLUJ9xiaQHDoMlVXaOJn23mfpJtYtF+/R5o1DXrzPWHftAXmiOrdQzu3
- XC8La+BE9u3BgVcLYcqCoyYqs9ZJhk3JYMPjrioKTbQslFYfA/NVyu8Tk8tuZsP2WUY1TlnnMAF
- NZNVCvDRlbY2T5vDLXA6FefKEbiUhwzc2tKMe4Q/39TpHdNU1/vQIsSqhNRDgk=
-X-JNJ: AAAAAAABEKq/292neP74rx/3Qk4MVolXgUVOuYDTAyrhZZGwziPC9pTthJgdpgBd7HcmIi
- 8i4L0ZGjgjqbBYOR04uGJ+xNhx+BiqPd9SeqGiA1KpKmDLEcN6JItqos78JFAgMOCzojIU
- cgDtDzxsExZa0lGmlnKXohBeppsbRJhQWrH7DgmtqJk6KjpC0fLqyZ5I9HsM7lXqLA0/Ag
- pVws+ef9kavJJA4TVJEQdi4jydTpf1I0Z8Mn4by3c4E9/hYaJm/Ry/qjtv/w9izkPUe+/W
- 6tl6kIHpt7xKjazRtKxNBoPgy2YHFfTr0o9eiSseDFvqSkTEOlmBhfKhXmIA6s4D4JNBFU
- 8R4CtNiU5CPuKbW1S+X+RHrhwpBdeyLXT30t07hNfz09rPoxNYNu97o42R8npB3awymFJl
- njBwCGwUqD802vz/gbgyL6CkNfbZ0rnUTNGdfsSiI+cnshR5oCmkZOg4bccF2S06EpxgBn
- fcsGXBodSLC525/O6rjYnbSBqXWuIOCgbQT8iuYoQf2IfT4U+0VpicUSHccdaip4D3aV1v
- GiUaEOb7cFZCsUQb6ynH5x9lGGXJo3DYYCgfMkfVkI25frWDKKuiyU60GRuV6Aa/MRuc+x
- srMhk07fT/rUplNTGoLs0ahw+MDWgnZ0Q2kTAT3SPXRZpUfUXBQtrpGfZFmAJDqW9lqjYE
- FHbq2Le8jf2zuft6yshuzobYgD0yH4J1E3csnReEPnM2lU3OLHWKSYXdszMq9V00WpJIY5
- 7b1T0x1aRxGkan8+Pua20AEwwvLD8A5wq/WNTsH1XVs1tGKKyX9eTmAlzPj5cA6dZ/u9sX
- c3brYL/pSgf5YZJZalRDV503YjzuKXirO5tlXbFSyz8hGTrViDoT5w0YD71KYKrKPKviND
- jgHNmxCc3h24Tx8xWiHDetJLj0EOr0EhzfA4dH2GlOSVfyY+nVhec3tUD5U3nEoxfrAjcZ
- qRhovqjI+0t3cWCAXethBzmYAVCLxAYOu5La6kkni3Em6Afe50SP1W3uEbiecICTq7L98X
- 28KwW8BzXguPq1Ys5SJhNK+v2C0a1APbyxhYm/XDl6LV75SvPAfziT+A/REeQtH5+GUaFH
- Hst4CyW5S8ATv0lfwAjR+IOoD9J2l+nLq4Hd0AKVdZEf3yzs5cWW2fKLq5FUTn4i5yvfkU
- y9UBDLgWm8HH1Btvy2/uV4eAJP4q3Jo5Y5fLERwnMySiVdYiPMI9gxt/TpuqS9mB6JfdPc
- MNQvM8iyqP6cWdpSelZnlg7VMjfnWBe7ncqFdrZFfPKwgD52FQtC8vQOMF8s2/toQCnLqM
- OFOlHbEGdx2BNzgWpzInntkzm3PuQ=
 
-Hi Venkat,
+From: Shahak Morag <smorag@akamai.com>
 
-thanks for comparing them. One driver is fine with me too, and it's great that
-you can test the Hi-1336.
+The stateful decoder updates the CAPTURE format from the first stream
+header in vicodec_buf_queue(), even when CAPTURE buffers were already
+allocated for a smaller format. start_streaming() then uses the larger
+coded size, and v4l2_fwht_decode() writes a full frame past the end of
+the small capture buffer. The stateless decoder reads the reference
+buffer with the current coded size without checking its size either.
 
-Hans asked me to use the v4l2-ml-sensor helpers. If Sakari wants one driver, I
-can convert mine to them first, and you could then add the Hi-1336 on top with
-your own patch.
+Before decoding, check that the destination buffer and, for stateless
+P-frames, the reference buffer are large enough for the frame, and
+fail the job otherwise.
+
+Found with an AI-assisted code review.
+
+Fixes: 3b15f68e19c2 ("media: vicodec: Add support for resolution change event.")
+Fixes: 997deb811bf5 ("media: vicodec: Add support for stateless decoder.")
+Cc: stable@vger.kernel.org
+Co-developed-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Shahak Morag <smorag@akamai.com>
+---
+Retested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM): the bug
+reproduces without this patch and does not with it.
+A reproducer is available to the maintainers on request.
+Tested on a KASAN kernel in QEMU with the stateful decoder reproducer; the stateless P-frame check was not exercised.
+---
+ drivers/media/test-drivers/vicodec/vicodec-core.c | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/drivers/media/test-drivers/vicodec/vicodec-core.c b/drivers/media/test-drivers/vicodec/vicodec-core.c
+index a6d12ab66a0f..00bc08e20655 100644
+--- a/drivers/media/test-drivers/vicodec/vicodec-core.c
++++ b/drivers/media/test-drivers/vicodec/vicodec-core.c
+@@ -252,6 +252,16 @@ static void update_state_from_header(struct vicodec_ctx *ctx)
+ 	ctx->state.quantization = ntohl(p_hdr->quantization);
+ }
+ 
++/* Bytes written by v4l2_fwht_decode() for the current decoder state */
++static unsigned int vicodec_decoded_size(struct vicodec_ctx *ctx)
++{
++	const struct v4l2_fwht_pixfmt_info *info =
++		get_q_data(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE)->info;
++
++	return ctx->state.coded_width * ctx->state.coded_height *
++	       info->sizeimage_mult / info->sizeimage_div;
++}
++
+ static int device_process(struct vicodec_ctx *ctx,
+ 			  struct vb2_v4l2_buffer *src_vb,
+ 			  struct vb2_v4l2_buffer *dst_vb)
+@@ -291,6 +301,9 @@ static int device_process(struct vicodec_ctx *ctx,
+ 				return -EINVAL;
+ 			if (ref_vb2_buf->state == VB2_BUF_STATE_ERROR)
+ 				ret = -EINVAL;
++			if (vb2_plane_size(ref_vb2_buf, 0) <
++			    vicodec_decoded_size(ctx))
++				return -EINVAL;
+ 			ctx->state.ref_frame.buf =
+ 				vb2_plane_vaddr(ref_vb2_buf, 0);
+ 		} else {
+@@ -322,6 +335,16 @@ static int device_process(struct vicodec_ctx *ctx,
+ 		if (comp_frame_size > ctx->comp_max_size)
+ 			return -EINVAL;
+ 		state->info = q_dst->info;
++		/*
++		 * The decoder writes a full coded_width x coded_height frame
++		 * from the state, but the CAPTURE buffers may have been
++		 * allocated for a smaller format before the coded size was
++		 * updated from a stream header. Do not decode into a buffer
++		 * that cannot hold the frame.
++		 */
++		if (vb2_plane_size(&dst_vb->vb2_buf, 0) <
++		    vicodec_decoded_size(ctx))
++			return -EINVAL;
+ 		ret = v4l2_fwht_decode(state, p_src, p_dst);
+ 		if (ret < 0)
+ 			return ret;
+
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261228-p-26-1bc4fde7015a
 
 Best regards,
-Nizat
+--  
+Shahak Morag <smorag@akamai.com>
+
+
