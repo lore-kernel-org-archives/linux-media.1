@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499011;
-	b=Vjq64xAQ3yj6f9AxpgV/NWDHPP3dzu169Ym/X7ETzNSfJeiP01wgJ/cjOGXn9P6auUs4
-	 Yyc1CSag4yYFkFLbY11FVg6jB2KMYHNE65xHYnHxy5wh04CIHkzbHRAV5uC8e+CedOZxG
-	 HAQTK+SHJlEXdQZK28ov40CI4hyaTIxgqROQ6DUF6Y49gk7Qx8cJ4klKqHmlOpuONlbLl
-	 KhAue0pSdGja/027zy6J8+DTkbodQzRhC+uDLmu6FiUtxF45YRQLeXdEbtU64HIe73LPT
-	 7d5TbXwszC6a4o6P/fDfVuvZXeP2WYlREvkfplhd0P6lrwVmQB+MJ4QoM2almsWmBuA==
+	t=1798516884;
+	b=ipml9Di59ZJWmN8DilSm5CqlW0jHskVM9Hojq7oNaVp20fNV2giRA5AWqmIs2W3e2e2X
+	 g32qT7Hv9dTMDZAPVjSC2R8lAh0SUnwa1hzIpip7DPc6AnASsO/MVRtnKgQZSITQapBx0
+	 eimJPweSU2pPbjX5MHj8zM0afBSgyn7tvqoyzcx8y3+/Ii4iF6wqTtZwZ+9O4V2yGcoZF
+	 wq1zJmeYksDW1xLCYTO1Lskhpk4RKNs3yIyXlQeAQaxeageFWnlkm4t5nOVsSAyY5pTKe
+	 cLquJgvUwqUrHeKpGx+E+MKgXURlIdR8Fmkp0xtMYamm/LfrYwYHBIBt3UFDVURsEfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499011;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=ixg4Pdc29mi1c2oHWeMfRBoDEs+pdPSxZlTcb6msnUg=;
-	b=YQS3TKS7JF5LkoFMG9GuOET0+5Kt6slqYu+3Th2d6eAPSKi8xxSr3frZ8cvHcSfaxrJl
-	 L3wNWM4a1YmDBeZl0yMuba/JEY/ueOypGeU7RxlwcWmyLUKCdNNcj3JiYE5lQGUYm2hN2
-	 OlHBXkUaeXhSlEC4pOrLt8s7CoSIm6IImsDBLQ9THohNCPdQyPly83szuqhzRSWd5ONxI
-	 nUTU6Cgf7ixgNzTpgfsbVYUr5/TnKSijKmJ7lvolLzKG2Q1Ls/NIbTEe47oVOv7jbs3Os
-	 GRcg1R/I55fNq1cwAzAlrqyLsEXjLRMZs9y7f6jyHVRRNLZhi1JjgjnXn4wCARcL9/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516884;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=BggUS6tBcsXSk+U9QCuazuv8K1nglrWrUqzZ0I8oCgw=;
+	b=L3Br5VtFb2PGNvcMYID8pOiGowJpPaFdvVBZnOqE/6kR9tOqh3F8qr9zQ4D9fxIDWvU1
+	 dTIxItst9Voi0oEKNSvQbMv2AMTxbg4Dy/eaY6oa/LjYqTv6RB8U9imZLUDFDZUacxojy
+	 qMDTPLOyRGcArexl5QrTIg8o7CXccfiyQ3/cQwTLojbB/i9MN3SYatv34sc5RbZcfPhVC
+	 Lm25N6DpkfC3PeTQCO3eXXz8WkbUZAwJkzpvpiXU/TYw9/RhKa1q2JUSzcwGKvVS7+xy8
+	 h9KiARdV8k4sF6QFHQmuVWeNTb9ic2ji+ULmJzYtZejIpDMyuyoYkc4ItulzvcujNiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="dmIm8/+L";
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=aHX7I6lu;
+	arc=none smtp.remote-ip=162.62.57.210
+Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7CB606A335
-	for <linux-media@vger.kernel.org>; Mon, 28 Dec 2026 23:03:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF7CB606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B49606A31F;
+	Tue, 29 Dec 2026 04:01:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B49606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=dmIm8/+L
-Received: from killaraus.ideasonboard.com (81-175-209-152.bb.dnainternet.fi [81.175.209.152])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 698612082;
-	Tue, 29 Dec 2026 00:00:29 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1798498829;
-	bh=tWhLNGem7UsHZZKpdI4q20rkZWGYcrflxMjqy0Bzwio=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=dmIm8/+L9VsSkd5+t/G9IURsuAgqnJpCcTIRYOjhJ92/G+w0SxU8zjfN5N5g7YBr/
-	 +TetcS1H6Z+pD6Ywy4cEWqwyuPefwPiDQSWGgRv2FlwJR5YJGVlg3Qx9MJXfOL3KLv
-	 FNaDENDWvfXPJ+gtL0EcC1P6o682wRmG0wfuH1mo=
-Date: Tue, 29 Dec 2026 01:03:26 +0200
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org
-Subject: Re: [PATCH 0/5] v4l2: Add v4l2 mode-list sensor helper/framework
-Message-ID: <20261228230326.GA2438565@killaraus.ideasonboard.com>
-References: <20261226114140.45586-1-johannes.goede@oss.qualcomm.com>
- <azJ_MSRnHfCDtwIY@kekkonen.localdomain>
- <342fcd07-3516-4e10-bdf2-f44121633f8b@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=aHX7I6lu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798516877; bh=BggUS6tBcsXSk+U9QCuazuv8K1nglrWrUqzZ0I8oCgw=;
+	h=From:To:Cc:Subject:Date;
+	b=aHX7I6lui95RQUig3ia6e0K90QP3CSYwqe/wEI1U8fO/2Y4aV+03AZbFe0ZYBKFY5
+	 KA3/6Pr6LjyoJCDjfDUcELOi/OrCJ/ANje7YhaFJyY5IlPXb9lYhQVYcZDMYJypNrE
+	 KOTv7wU+auxjJ2Mmy2ifq55CJIgzd2bXen4sczvw=
+Received: from GuYanjiao-PC ([120.227.56.236])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id EF589CFF; Tue, 29 Dec 2026 11:59:53 +0800
+X-QQ-mid: xmsmtpt1798516793to4kl2zob
+Message-ID: <tencent_622924BFE7BA48AB3E47DEC6CDAE4A794607@qq.com>
+X-QQ-XMAILINFO: MllZffuBkEb5vtli9vL+mZgGs271p/rc5JLYT3DO8BJfbVpa4Prm/RYZKKeLNW
+	 0S8xVGGrSxgBC8Snwf6ZKgzcE0jygYzo9IbPEtAf4qVOTFY42v6LgtROwIAhFfs5QzsRKxiZVxTV
+	 zn4QO9SvoZO3DpWbjZU2+ovWDYkp4VSFMU9PVv0i//32gMC08NkyITasmSMhJh9P5ulRaL4Q+5/1
+	 unuY8hWfzDiX0QBtZ0a9StwrhCFV4Ox/mwA/Vvq4cjTz42AX3EeDObaJMcnF8gjlH+MYdDfjL9zR
+	 h902XFWzqiO0qRz9tqDwtGpo5H3X5n6ay0ftQ2WxHOkRQgopeyR2EmyNTJ2u1HRVxx0+9g2NjmSZ
+	 DZvVURSVtte4UMBkSFH0gJ9us/sM2+FjFnHP03CIytRKc2/9lpZeNDw36GMqhb7LWi+Pt89mAe8H
+	 m77Cv7NocTXGKTkoSh9RdqgmKb4aA79CSfJ4x3rupDC5aKL/KK9YbkSf6+NYtOCTIw0zTfKsY/df
+	 N42SjUt8LXN/wLEJBKiVucACiw45rODkMOoH/6qSql25i57u0dZq4GagCqon93zS9fAyNFKMGDmn
+	 amtTCCrn014sOAswfDP45zgJ0800nXyNfKaZtvlve6eMvESDau1RxI/D9kGNHhsYa7j7C1umbJHq
+	 8t1yS1AApe7lIUl22BHjxlorRR8PNSUIO3/jIM7ZOXVbamxvXHFKj1nU27yfxbiob2rgzcD8Ppac
+	 6lWIEXx1qPFr7F+ufx8xhNTUgkYqMxZkv47ARr8Ta1ac2kFUlx9D2Ztu30lO45nHr4gKN9ij6N/4
+	 eZKIn75xygsm88r3A6u9pq9N4AnYfpOlKqWJXeN3U7NRv0INSdTn5h8jHYmj/kWAA8cMsdTJY22z
+	 EIWwTbpcbDtWwEyO3PWlealoNJp0jdp01Twfc6cl1J6/c9WBgifWhqRKYCBJK9Vk18LOgGd8GIKK
+	 S1q4E7RBpJ65cOvdOXTpkL6InAIUfWkg92Re7p1Gw8G6B9zoOGTknIgVaJsAyrUgTFmJmDjR//6C
+	 ob9GgXgG3lXEfdTIvitL/eFPsOOJDuESDiVEGRdEvJm5NYla55uuCTCrKKzwbt1efd9sxvag1LN/
+	 VcDAP0
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: GuXin <2980440969@qq.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	GuXin <2980440969@qq.com>
+Subject: [PATCH 1/2] media: i2c: ov8856: Preserve configured mbus code in get_fmt
+Date: Tue, 29 Dec 2026 11:59:50 +0800
+X-OQ-MSGID: <20261229035951.1587-1-2980440969@qq.com>
+X-Mailer: git-send-email 2.56.0.windows.3
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -64,218 +79,53 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <342fcd07-3516-4e10-bdf2-f44121633f8b@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 28, 2026 at 09:41:06PM +0100, Hans de Goede wrote:
-> On 28-Dec-26 16:24, Sakari Ailus wrote:
-> > On Sat, Dec 26, 2026 at 12:41:35PM +0100, Hans de Goede wrote:
-> >> Hi All,
-> >>
-> >> Ideally sensor drivers should support arbitrary output resolutions through
-> >> optional binning + setting a crop window. But in pratice most vendor
-> >> written sensor drivers use an approach with a fixed mode list.
-> >>
-> >> Recently we are seeing the community upstream support for more and more
-> >> camera models on phones / tablets / laptops based on out of tree mode-list
-> >> based sensor drivers. This is a good thing, but there is a lot of boiler-
-> >> plate being copy pasted in all these new drivers and often this is gotten
-> >> wrong or deprecated functionality is used.
-> >>
-> >> This series introduces a set of v4l2 mode-list sensor helpers which contain
-> >> all the common/duplicated code between sensors allowing the driver to only
-> >> contain the really hw-specific bits like mode register lists and setting
-> >> controls.
-> >>
-> >> Advantages of this are:
-> >> * Avoid duplication of the same hard-to-get-right boilerplate over and over
-> >> * Making it much easier to review new drivers, since most of the problems
-> >>   are often in the boilerplate code or using deprecated ways to do things
-> >>   which will now all be gone
-> >> * When the new "Common Raw Sensor Model" lands, support for this can be
-> >>   added to the new v4l2-ml-sensor helpers, making all sensor drivers
-> >>   converted to the helpers support the new model in one go
-> >> * Instead of extending drivers to support the new "Common Raw Sensor
-> >>   Model", they can be converted to the new helpers reducing the amount of
-> >>   code and often fixing a bunch of subtle bugs at the same time.
-> > 
-> > Some of this is driver specific so code changes would be needed either way.
-> > 
-> >> * Sensor drivers based on/moved to this always use the newest v4l2-core
-> >>   functionality, like:
-> >>   * Use sd_state + active-sd-state locking instead of DIY locking
-> >>   * Use [en|dis]able_streams ops instead of the deprecated s_stream op
-> >>   * Proper runtime-pm, with 1 second autosuspend to avoid needless
-> >>     power-cycles on quick stream stop + start
-> > 
-> > Most of sensor drivers we have today are indeed mode based, but a number of
-> > mode based drivers have been since improved to allow dynamic configuration
-> > of cropping and PLL, for instance.
-> 
-> Right, but for every driver improved to add dynamic config, 2-3 mode-list
-> based drivers get submitted in the same time frame.
-> 
-> In the end a mode-list based approach is what out of tree sensor drivers
-> use and this is the biggest source of new sensor drivers. And there
-> is a lot of copy paste going on there, with all kinda subtle issues.
-> 
-> This series attempts to offer these drivers an upstream path, which
-> reduces maintainer effort to review / maintain these (no more pesky
-> probe-error-path cleanup LLM fixes) while at the same time improving
-> the quality of these drivers by offering a robust framework for them.
+When userspace (such as libcamera) configures the OV8856 subdev with a
+non-default media bus format (e.g. MEDIA_BUS_FMT_SBGGR10_1X10 in 2-lane
+mode, where mode->default_mbus_index is SGRBG10_1X10), subsequent link
+validation during media_pipeline_start() invokes ov8856_get_format()
+with a zero-initialized v4l2_subdev_format (fmt->format.code == 0).
 
-I'm not sure I agree with that. People taking out-of-tree drivers,
-putting them through a coding agent, and posting the result, isn't great
-for upstream maintenance regardless of whether or not helpers are used.
-There will be nobody with enough knowledge to maintain those drivers.
-The situation is of course not new, there are many mode-based sensor
-drivers upstream that are in practice not maintained. That doesn't mean
-this is a desired path that should be encouraged.
+Because ov8856_get_format() passes that uninitialized fmt->format
+directly to ov8856_update_pad_format(), the lookup for fmt->format.code
+fails, causing ov8856_update_pad_format() to reset cur_mbus_index back
+to mode->default_mbus_index and return a different mbus code than the
+one configured via set_fmt(). Pipeline link validation then fails with
+-EPIPE.
 
-As I wrote separately, efforts to get better drivers are starting to
-bear fruits, and that's the direction I want to take. We can't really
-reject all mode-based drivers yet, but maybe we could restrict
-mode-based support to a single, full resolution mode as a middleground
-approach.
+Populate fmt->format.code from ov8856_mbus_codes[ov8856->cur_mbus_index]
+before calling ov8856_update_pad_format() in the ACTIVE branch of
+ov8856_get_format(), preserving the active configured media bus format.
 
-> I replied to 4 pending mode-list drivers asking their authors to take
-> a look at this framework as an alternative to base their patches on
-> and that is just the tip of the iceberg.
-> 
-> > What concerns me most in the approach taken in this set is that it makes
-> > multiple assumptions on how the sensors work. For drivers to gain more
-> > capabilities or that if something in the framework doesn't fit for the
-> > driver (there are often subtle differences here and there), they cannot
-> > use, either right from the beginning, or no longer use the framework. Sure
-> > you could add more capabilities to the framework, but it'd probably become
-> > rather hairy quickly.
-> 
-> I don't disagree there are certain assumptions in the framework. But in
-> the end 90% of all the drivers do everything the same way. We may need
-> to add some exceptions (flags and/or offer custom callbacks) but I really
-> do believe there is a lot of value in significantly reducing the duplication.
-> 
-> Also this is all internal API we can always change things or if it turns
-> out necessary for some drivers go back to 
-> 
-> > What I think could be done is
-> > 
-> > 1. Add helpers that do not make assumption on features. There may still be
-> > some room for this.
-> 
-> The problem with this approach is that some of the value of the framework
-> comes from having all the helpers combined in a single place.
-> 
-> E.g. things like taking care of adjusting the exposure value limits when
-> changing vblank requires using both the ctrls part as well as the mode
-> struct of the framework.
-> 
-> > 2. Add helpers that work on a single property of sensors, so we could
-> > potentially have multiple such helpers drivers could pick one of to
-> > implement a particular feature.
-> 
-> For the next version I'll try to separate out various helpers into
-> more standalone helpers, with some data put into separate structs,
-> so that e.g. all the power-sequencing functions can also be used
-> standalone instead. But I plan to also keep the do almost everything
-> helpers as helpers on top of that approach as I still believe there
-> is value there.
+Tested on Xiaomi Pad 5 Pro (sm8250-xiaomi-elish) with qcom-camss and
+libcamera SimplePipeline + SoftISP (ov8856 2-lane front camera).
 
-One thing I learnt from DRM/KMS is that helpers are often better than
-midlayers. Instead of trying to standardize a one-size-fits-them-all
-midlayers, a set of helpers that drivers can pick from would be better.
-They can then easily implement custom version of some operation
-handlers, and use helpers for others, depending on the needs of the
-device.
+Signed-off-by: GuXin <2980440969@qq.com>
+---
+ drivers/media/i2c/ov8856.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-There are areas where a midlayer approach makes sense, when we can
-really guarantee that 100% of sensor drivers will behave the same way.
-
-> Note I'm working on converting more drivers and I expect most of these
-> to work well with the framework. I hope you can agree that if say
-> 5 different drivers can use this without needing any custom handling
-> that the lines-of-code reduction that gives alone is enough to at least
-> give this a try?
-
-Please don't put too much time and effort converting many drivers before
-we agree on the architecture, otherwise you may need to redo quite a bit
-of work.
-
-> > As Laurent noted, the metadata series (nor the CRSM in it) do not address
-> > the UAPI issues some mode based sensor drivers have, in particular
-> > selecting a mode when it e.g. assumes certain cropping or binning
-> > configuration. V4L2 API assumes these configurations are independent and
-> > (virtually) always that is the case in hardware, too.
-> 
-> Right, I was sorta expecting the the CRSM to already take care of this
-> for mode-list based drivers too. When I can make some time I'll take
-> a look at this and see if we can extend the API docs there with how
-> the CRSM will behave for mode-list based sensors.
-> 
-> I don't see why the CRSM model would not work for mode-list based drivers,
-> mode-list drivers will just only accept certain combo's of crop + binning.
-> I definitely am expecting mode-list drivers to also move to the internal-
-> pads design. As stated I actually want this mode-list based sensor
-> framework to make it easier for existing mode-list drivers to move to
-> supporting the CRSM.
-
-What really matters to me here is to standardize the userspace API, and
-document it. We don't necessarily need to depend on internal pads if we
-want to merge helpers before Sakari's series gets upstreamed. That being
-said, I think that the last step to get it merged is for Hans Verkuil to
-review the patches, so I have good hopes we'll target v7.6.
-
-> I expect that even real drivers will not accept any random combos because
-> of hw-limitations.
-> 
-> I do agree that nailing down a proper userspace API for this is important.
-> 
-> Regards,
-> 
-> Hans
-> 
-> >> This v1 series only converts the ov2740, which might not be the best choice
-> >> because that is also one of the sensors getting metadata support in the
-> >> "Generic line based metadata support, internal pads" series (1).
-> >>
-> >> For v2 I plan to also convert the ov02c10, ov08x40 and gc0310 drivers.
-> >>
-> >> Eventually I want to also support sensors which support arbitrary output
-> >> sizes though set_selection with the crop-tgt.
-> >>
-> >> But one thing at a time for now I would really like to see the current
-> >> helpers (patches 1-3) landed + a couple of conversions as examples (1),
-> >> so that we can start telling people who submit new drivers to use these
-> >> helpers instead of adding even more duplication of all the boilerplate.
-> >>
-> >> So I hope we can get this reviewed and merged into next during the 7.5
-> >> cycle.
-> >>
-> >> Note this series is based on "Merge tag 'media/v7.5-1' of 
-> >> git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media" rather
-> >> than on media-committers/next .
-> >>
-> >> Regards,
-> >>
-> >> Hans
-> >>
-> >>
-> >> 1) I don't want to get in the way of the metadata series making progress,
-> >> so I'm fine with only converting the ov2740 driver over to the helpers
-> >> after that lands. OTOH it might also be interesting to directly add
-> >> metadata support to the helpers as part of that series (behind a flag) to
-> >> make it easier to add support for metadata to more sensors. Either way
-> >> works for me.
-> >>
-> >> Converting the imx219 driver should also be doable and that is one of
-> >> the drivers the design tries to take into account, but that is the other
-> >> driver supported in the metadata series...
-> > 
-> > The metadata series makes cropping freely configurable in the imx219 driver
-> > so I understand it's already out of scope here.
-
+diff --git a/drivers/media/i2c/ov8856.c b/drivers/media/i2c/ov8856.c
+index e2998cfa0..7a4c2d91f 100644
+--- a/drivers/media/i2c/ov8856.c
++++ b/drivers/media/i2c/ov8856.c
+@@ -2167,11 +2167,14 @@ static int ov8856_get_format(struct v4l2_subdev *sd,
+ 	struct ov8856 *ov8856 = to_ov8856(sd);
+ 
+ 	mutex_lock(&ov8856->mutex);
+-	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
++	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
+ 		fmt->format = *v4l2_subdev_state_get_format(sd_state,
+ 							    fmt->pad);
+-	else
++	} else {
++		fmt->format.code = ov8856_mbus_codes[ov8856->cur_mbus_index];
+ 		ov8856_update_pad_format(ov8856, ov8856->cur_mode, &fmt->format);
++	}
+ 
+ 	mutex_unlock(&ov8856->mutex);
+ 
 -- 
-Regards,
+2.43.0
 
-Laurent Pinchart
