@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798549002;
-	b=vHRodl7x6BXkbtTkNQA/1fq6f8bLISz5x9BgmGgFTaC2orJGhHEeVGugOfxgwMCWtTYm
-	 XAnHg0lKu4snIdqR0XI8azXgttkjn7QM3JydjjwkR6oEaNbbZEdvRjKTb+XxYN96xO15l
-	 JbWdbdMf8NywNiuxs9aIoq9DRPtl/ewintv8UbvmxDs3A1qpaSlkag595JfR/lbhxPXrF
-	 2W0Qa3Xehp2T6fUu9IoiXlYnSP738hZTU28h6NWQolQt5Lit/dIDcE/Yb0Khs+tIVv8dc
-	 A8GEfvy4XRaSRWek9sYRMnGI8c5fYJKzdHx4IosnFTTQ69UPdolqnHU56YJZgIaPEZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549002;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2b6csqXfOMLqCSvOpig0aeVo9HN7l8FV7tOP2Jnm7qY=;
-	b=PUe/yTons1fSNXaH3K1Ri4/ToXljsaO7efO2z8c/3r+Fmg8Mt4pQDdLjssB5VVz3No66
-	 wIquqId4aG9H2hPk1E6N4xsh1WWiRwRBmjAmjZUC2H4yOMyeTeDi8kkkLXAM8NmJsqpE/
-	 ykCApYbo53Lh6rdPFN+Zk8EmSoXr791HNDcuN7M+WTu56V/7yfi6MWsfMH+Bm2lh0sTnT
-	 YP/YSzFr7KoFCwSjowUi0Nifs8KEfKstawMGlDpRNi+ZAa9GRp1oP/t6YcIM4I/0tcf8w
-	 XGgNj0Lm1ZOMMQYBQQbYxWrtAhkR00cbz1Nfc3xJ4Nuao7DN4uAK9aONEF9MOxp/gvw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMftMu+K;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9EC606A31F;
-	Tue, 29 Dec 2026 12:56:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMftMu+K
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798549001;
-	b=oyecXN3f5a4d5NGVYP5vVi1AVK3UXzkVGCFPqqzQ5j5GoLnU+Rb2tc6K6JbfXwp0Z6pm
-	 SRd0yr8TRzVPf2SqQurJfLo+i0YixCBX2EiCvS+CZQyNI/6AvSGBj0vNyes00O8h721R2
-	 llUM6z4P6HBVk5hzXU3JKfwhVMa2/OR4bDObHwAvnOzhymSTF69DAEAZuOoDIJoglExGm
-	 kGUuTmtDRkT+ip1UCC9VmfCXL3woqlivuJCvC8ABttbfh3Ok2ia9Kdyr4YkolDUcYSwEi
-	 cx9H0n/o9Zhl4n9ZJE9I5hcb/kurbO8v6QHRrkEr5/U1J02s3UUIStzSlil4q1k9Z9A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798549001;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2b6csqXfOMLqCSvOpig0aeVo9HN7l8FV7tOP2Jnm7qY=;
-	b=MkMQ6ebSclR7uFIqPKyS2xJa6nH53J3nFkdiBBfLwJJtSaMBPjvTXv8cah9SNQrcTKFT
-	 OnM9eGwzufvp9Bd2L5LPURC66W/DJtvZEA7aoJlk//ciLL3afKgtYDvE5RZVNNmUVRgSK
-	 2bUHS9wv4llfMdk0i4WY1XNALALrPyh4ogzPpTNrIGh6vwvEKCOZdz3joBMy07U94Nsa1
-	 Vd64YiO5SyilZYouJiJ0keqoy/BjylsL+/XAdaT6E5jhsNxRlzwZPJ3xaHd3AQouVWy4r
-	 T8KrvnuNLeK1WECgwLRYwfLPy0qK+qEOvcnBWLUpBgOhntz7ifaUdnN05V36SMdgIyQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798551900;
+	b=X3Phr25TWxHXbs936n618fnRSTvyITZ12iXRJWYywx8PEKX4iM2omXZhWoGi5CpeV0qA
+	 gwsuq3AANffyP6JTDkeQqwVS1So8acTM2gXpiF5mszD55vTqmf/qmoyjHDGXROk1gCvGi
+	 /a+PDInLa/6FzYJ1JJbwJ5Li9IPcKr65CGFoNvbwSmBYI0vkz8rFCSzmyhgHdQbR8YMy+
+	 pHksG//Zwbwksdqvzh60bpAE+z005w3/N2UnN0h69c0gSTVu1FPHeowWGZmvDerCE7fmN
+	 0+zfbDUPm0IKXIPhqks+iV6X1CztLAg6IDt4LCzqYQbFBulSu50qhx9yEQ7gKHpZEaA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551900;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DvO9cFh5QOM6ri8WpP98N6inRw5vgb0UkcDzji8zwNQ=;
+	b=aQLaYoqDf0nUDOJuYELW0ANsgyBEL5BEBCWWgPWgpGri/nYnuJBp8+jyZNkKIwgj5ltW
+	 WcafzA/uT+EEOqfv1yLX+1rflPV/1pNvdvXQAmr2Ylu3IneYgE0HNvXElgIfy65o3Qg2F
+	 doWRzdH3WPchsy3s/ZnHhLFRfRqzMdt61QtuTPo5/r40bHuREm5ZthSpG9gPY07DGSq74
+	 yYax/JMiDs6w2QAFQWNdV8nyBZCrNu7xD3GdJ86MbgB+W8hVAQkd3uNyu7ULakjRZVW3C
+	 HeltEDULeP31v5PPthAYZAb09QJUZ9De4pX04nbf8E5/TpmuASTn1NvEMaJsXTpOkYQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O3DVRo4M;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0E3951F000D9;
-	Tue, 29 Dec 2026 12:56:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798549001;
-	bh=2b6csqXfOMLqCSvOpig0aeVo9HN7l8FV7tOP2Jnm7qY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=lMftMu+K/8CZK2wPA91q0cWMwriRekjpjQwF0U7Vm3DwUgzbbw8qQaCSxpY3gmCDq
-	 3LEG3cawTypZICMDjWr8XlTtNM4F4n9/XlBhG4sldiN7MEaH66GR6bgKS3MJgUx1E2
-	 lPpjtkDu5DL6xGc6dG8wUXXlFH6wUnXxMbZthqnJadiwsLSiLRNkb0ujOIfsXpMbOj
-	 6ja1G0zsfSGz50rQh/DJAGqrlhnKldjEf+PSg392QMPeJM+TddDjXUo4Omb5iwwcR9
-	 TuxMNugYVjIUkszh67iAK1j+vQJdE+GBpZ20xZGxxJbDg9k0ui7Elb6b1rGDztVFeZ
-	 O175bhXZEvaaA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 933325863F;
-	Tue, 29 Dec 2026 12:56:40 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Tue, 29 Dec 2026 14:56:40 +0200
-Subject: [PATCH] accel/ivpu: Check the exported object in
- ivpu_gem_prime_handle_to_fd()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 192CD606A31F
+	for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 13:44:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 192CD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O3DVRo4M
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso55209445e9.3
+        for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 05:44:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798551898; x=1799156698; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DvO9cFh5QOM6ri8WpP98N6inRw5vgb0UkcDzji8zwNQ=;
+        b=O3DVRo4M7wImoM2WZMmp8FbAQxlonMbJv1vS4gHIweC06PMPPh0zX4TxG8ChxnJuFD
+         FkGTARX5De5ii3UqC2l3GqmjQd6U+tm1A6xze/gbs0e3nV/wPupsYddedHM6RZq602BV
+         D8erjyV09Y4Otuox5xfNWcV8wF3ATs36fNOrA98qf8tl5utriWRQTWtFJULKCKxl9CiD
+         gurJmpTjpfHgmYiR5U1nJUOvMivSeAYsUp/Q1rbVRy79KusWnPGNtWsYskDn9NLeOi5h
+         XZJwEukxKtqssw1nf/JmLU9jJjvLx3DcHZMI++jNMQg1GXr98ulp+meUD7oHMNrJsdF1
+         ojtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798551898; x=1799156698;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DvO9cFh5QOM6ri8WpP98N6inRw5vgb0UkcDzji8zwNQ=;
+        b=XCE72kKW2g5BE9cbOjGF7KtaXubwhTeTQG7D9kfJQov6oDcIK4lIgIbvmtuoataCli
+         1fEeQ9wlF5Us5Ys2XhzkSqKwpchdBs3cI6cupDDPygqFhnxj9mVaiHCj91b9xRsylaiC
+         chX2q+98bTyvCgI32l4MugkwTK/Vfd0LiqtotqDV6XW4UQnj/4iyEH6q+goeDEHh5QRH
+         SVrzxdEavjVvK7i2XC9wH3BLbmhI+4zjlgiJhgwWwi7NDA+EQOGEwBz6AcwN+AMfcDV3
+         utAd8nZq/VOriEBFwReut1xytLsu1czDtvl8IIHie8ZqEBk385SbSl9dPO0CrRn0p/7n
+         OkXg==
+X-Gm-Message-State: AB4q+uE8k0bOqqF/PCW9oe1vThvNCjkH/NRm6GLacjLiYDdKygKzpG+k
+	lxqyzUGNJY+46VBlotSY+ZQBpPCsKrC4LlhXDqODlPXNLHqZqQsD5oM4huFvLJLl
+X-Gm-Gg: AZFdTZdSx7Xq3vPQId/3QIzXrAnmwSZH6yjiaU7jb5Y/p8WhHwJUJ4LZo4XwZV9v5Jr
+	zi+t7p0HjzOpS3kGjeSgD5ax/a4UPHyytN/TlgtR43ShdrKeYEenlal5W/gfhuSFRw/UzI2VggV
+	kZTiITta36M9qQIw8kWrfzfAVLoX8xFtpL3qWstAJqytZGcCemj3+nCW9Pve6Pj1pQ4FWxJ/hZE
+	A9IP6R2PFFsMV6riK/xNPhOIwuCWirrD+Uc3YUeXtfshFoefh+3WlhvxWgPTlguqo5jmkSY2DAw
+	722AKfgCKnl1DyChcKDUT65JNeF+NRUsNnMyv6mdrweJEESbTwcylvsWstFtlpikW0DD4vxLlkt
+	LUAaY5SFCkDxIILrgCAxD5IG12RQepzZhO7DVqlZ7pjEdnP0eAklAVUfh211IMQ4/dSV8a03BPx
+	QgRt0ySqRtsvfazHm6v8Kmy4RFWz4tDsgKXah7eQxlQLyY9qEcGRw8IkM40EvuuGfV7H7nl5jMA
+	ghr8DYX2770BLzbS2UBnQ2ci88mjvh9qyY/X5IQBckKMgaa3YPS46PqjwUETtnJ5IOlQqOIRI7t
+	hriqAruU9Ab7UIU9NXLJw9wB671hvmmo2Z3BF6m8t0IwXR3vCmMddj/irh498BUuYJevg3CYOo5
+	bvIfIPNIYTrwlfTHcQa+TNyPpSZkqZ+Hfb4KObxZDk2cekgu63TUPHWkTUhmH7queOAoP5ZFq2N
+	/ZLFjnHVwQyZevQ0t8a5Q9/KzA+T3/LzS9tHfuLn2qYKbeHplJEX7/7IG2DudAtXRdyISAen55
+X-Received: by 2002:a05:600c:3e85:b0:4bb:6f77:1e35 with SMTP id 5b1f17b1804b1-4bdcf8d67e4mr366490045e9.21.1798551898382;
+        Tue, 29 Dec 2026 05:44:58 -0800 (PST)
+Received: from localhost.localdomain (120.106.67.37.rev.sfr.net. [37.67.106.120])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm764485935e9.3.2026.12.29.05.44.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 05:44:58 -0800 (PST)
+From: Jose Luu <jose.luu@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: Sean Young <sean@mess.org>,
+	jose.luu@gmail.com
+Subject: [PATCH v4l-utils 0/3] keytable: add samsung33 decoder and Samsung keymaps
+Date: Tue, 29 Dec 2026 14:44:18 +0100
+Message-ID: <20261229134421.15170-1-jose.luu@gmail.com>
+X-Mailer: git-send-email 2.47.1.windows.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,137 +94,56 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-p-17-v1-1-99fdb2829107@akamai.com>
-X-B4-Tracking: v=1; b=H4sIAAeuM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyML3QJdQ3PdpOQkQ8tEU0MTc8s0JaDSgqLUtMwKsDHRsRB+cWlSVmp
- yCUivUm0tAJWEe1xoAAAA
-X-Change-ID: 20261228-p-17-bcb19a51479f
-To: Karol Wachowski <karol.wachowski@linux.intel.com>, 
- Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>, 
- Dawid Osuchowski <dawid.osuchowski@linux.intel.com>, 
- Oded Gabbay <ogabbay@kernel.org>, Sumit Semwal <sumits@kernel.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, Arad Cohen <arcohen@akamai.com>, 
- stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549000; l=3313;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=PPU4AWRZ61LRhR8e+SefE6iH1HRrmCnhSHGBxtKGI3M=;
- b=T2h79UtC2ktyItendxc0WGziZyvSmA/n3x4WZ4u7KP+7AQoAHj9fvW1gidNJ0J8/uw8wxi174
- KNAbaWSg8YiBfd67zQGaupO4pw1ESFxPar56JrAP7Fhq3JBGiUij274
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Reply-To: smorag@akamai.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Shahak Morag <smorag@akamai.com>
+Recent Samsung TV remotes send most of their buttons in a short 33 bit
+format, for which there is no decoder in the kernel or in v4l-utils. Only a
+few buttons, like volume and mute, still use the classic format (necx).
+This series adds a bpf decoder for it, and keymaps for two Samsung remotes.
 
-ivpu_gem_prime_handle_to_fd() looks up the handle, checks that the
-object is not imported, drops the reference and then calls
-drm_gem_prime_handle_to_fd(), which looks up the handle again. If the
-handle is closed and reused for another object in between, for example
-a userptr buffer (which is an imported object), the dma-buf of that
-object is exported after all. Importing it again creates a buffer
-without the DRM_IVPU_BO_READ_ONLY flag of the userptr buffer.
+I could not find any documentation for this format, so it was worked out
+from captures of a BN59-01385B. The name samsung33 is only a suggestion,
+after samsung36.
 
-Commit 7dd57d7a6350 ("accel/ivpu: Disallow re-exporting imported GEM
-objects") added the check, but it is not done on the object that is
-exported.
+Testing:
+ - On real hardware with gpio-ir-recv on linux 6.12 (arm): all buttons of
+   both remotes, and for samsung33 also held buttons and quick presses.
+ - Replayed the raw signals of the public Flipper-IRDB collection: 64 signals
+   from Samsung remotes decode, and there are no false key presses in more
+   than 130000 other signals. There are 8 spurious repeats, all in one file
+   for a cable box; these do nothing unless a key is already held.
 
-Keep the reference to the checked object, get the dma-buf with
-drm_gem_prime_handle_to_dmabuf() and only install a file descriptor for
-it if it is the dma-buf of that object, which is the case for every
-dma-buf exported through the PRIME helpers. Otherwise the handle now
-refers to another object and the export is rejected.
+One thing I would like advice on: a held button repeats every 200ms, but the
+kernel releases the key 100ms plus the receiver timeout after the last
+message. The default timeout of 125ms is fine, but enabling the nec decoder
+for the necx buttons lowers it to about 16ms, so a held button is released
+too early unless "ir-ctl --timeout 125000" is used after loading the keymap.
+This is documented in the man page. Would it be better to describe the necx
+buttons with pulse_distance, like samsung_ak59_00125a.toml does? The timeout
+then stays at 125ms.
 
-Found with an AI-assisted code review (Claude Code).
-Compile-tested only; not tested on NPU hardware.
+The decoder was developed with the help of an AI assistant (Claude).
 
-Fixes: 7dd57d7a6350 ("accel/ivpu: Disallow re-exporting imported GEM objects")
-Cc: stable@vger.kernel.org
-Co-developed-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
----
- drivers/accel/ivpu/ivpu_drv.c | 35 +++++++++++++++++++++++++++++++----
- 1 file changed, 31 insertions(+), 4 deletions(-)
+Jose Luu (3):
+  keytable: new samsung33 bpf decoder
+  keytable: add keymap for Samsung BN59-01385B remote
+  keytable: add keymap for Samsung AH59-02710A soundbar remote
 
-diff --git a/drivers/accel/ivpu/ivpu_drv.c b/drivers/accel/ivpu/ivpu_drv.c
-index 2c761a6aa6ca..b77b19c79f96 100644
---- a/drivers/accel/ivpu/ivpu_drv.c
-+++ b/drivers/accel/ivpu/ivpu_drv.c
-@@ -3,6 +3,7 @@
-  * Copyright (C) 2020-2026 Intel Corporation
-  */
- 
-+#include <linux/dma-buf.h>
- #include <linux/firmware.h>
- #include <linux/module.h>
- #include <linux/pci.h>
-@@ -617,6 +618,8 @@ static int ivpu_gem_prime_handle_to_fd(struct drm_device *dev, struct drm_file *
- 				       u32 handle, u32 flags, int *prime_fd)
- {
- 	struct drm_gem_object *obj;
-+	struct dma_buf *dmabuf;
-+	int ret;
- 
- 	obj = drm_gem_object_lookup(file_priv, handle);
- 	if (!obj)
-@@ -624,13 +627,37 @@ static int ivpu_gem_prime_handle_to_fd(struct drm_device *dev, struct drm_file *
- 
- 	if (drm_gem_is_imported(obj)) {
- 		/* Do not allow re-exporting */
--		drm_gem_object_put(obj);
--		return -EOPNOTSUPP;
-+		ret = -EOPNOTSUPP;
-+		goto out_put;
- 	}
- 
--	drm_gem_object_put(obj);
-+	dmabuf = drm_gem_prime_handle_to_dmabuf(dev, file_priv, handle, flags);
-+	if (IS_ERR(dmabuf)) {
-+		ret = PTR_ERR(dmabuf);
-+		goto out_put;
-+	}
-+
-+	/*
-+	 * The handle was looked up again and may now refer to another,
-+	 * possibly imported, object. Only export the object checked above.
-+	 */
-+	if (dmabuf->priv != obj) {
-+		dma_buf_put(dmabuf);
-+		ret = -EOPNOTSUPP;
-+		goto out_put;
-+	}
- 
--	return drm_gem_prime_handle_to_fd(dev, file_priv, handle, flags, prime_fd);
-+	ret = dma_buf_fd(dmabuf, flags);
-+	if (ret < 0) {
-+		dma_buf_put(dmabuf);
-+		goto out_put;
-+	}
-+
-+	*prime_fd = ret;
-+	ret = 0;
-+out_put:
-+	drm_gem_object_put(obj);
-+	return ret;
- }
- 
- static const struct drm_driver driver = {
+ utils/keytable/bpf_protocols/meson.build      |   1 +
+ utils/keytable/bpf_protocols/samsung33.c      | 221 ++++++++++++++++++
+ utils/keytable/rc_keymap.5.in                 |  13 ++
+ utils/keytable/rc_keymaps/meson.build         |   2 +
+ .../rc_keymaps/samsung_ah59_02710a.toml       |  22 ++
+ .../rc_keymaps/samsung_bn59_01385b.toml       |  36 +++
+ .../samsung_ah59_02710a.toml                  |  22 ++
+ .../samsung_bn59_01385b.toml                  |  36 +++
+ 8 files changed, 353 insertions(+)
+ create mode 100644 utils/keytable/bpf_protocols/samsung33.c
+ create mode 100644 utils/keytable/rc_keymaps/samsung_ah59_02710a.toml
+ create mode 100644 utils/keytable/rc_keymaps/samsung_bn59_01385b.toml
+ create mode 100644 utils/keytable/rc_keymaps_userspace/samsung_ah59_02710a.toml
+ create mode 100644 utils/keytable/rc_keymaps_userspace/samsung_bn59_01385b.toml
 
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261228-p-17-bcb19a51479f
-
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
-
+-- 
+2.43.0
 
