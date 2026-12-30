@@ -1,83 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584313;
-	b=Dnromi2UTxsXBsL+nw1CbjeQGn9TOtysIalh0n848QWOcqDzNwQPZjQxz2TIXmwBYRgr
-	 fMyRNjq70zvzFkQaFpX1hY51oEsdP2BhkXziOn+72MypiVzo+pVsxcuD0TEiUu50hXLzQ
-	 Wp3ybPB3FiEPjX+IqQ0VF6HQ/AbcrjH5EqfvkR1+Vi4LvF+1B+QTAwtkaMKDZYmUcTFlQ
-	 jIouvQQki/mnqbyc9YLduJ0+EE+QVrgaoI5cYMj50GdLRT1J3u+/HJMd1h3zKRRVMux3Q
-	 FFfOa1g5iPI3ZD0zNwUVp3qDCzf1vAStsZe/m6v0TghQfRGzx7NxSoLYgqGJwX2TdNQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584313;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=0NuxZ/+rl2vW1Q526J2fBSrsqirpQ9gZWCnhcZSEiDw=;
-	b=wWrwzfV1abdjOZAPBaPXV3JqTFdpLlWQK/bV1jd0+UclE4ZyrufrSIrVygA8GAFAPd1/
-	 0pvjTuBXYGZlHebBnncnNyWRfXXFJRI6TZMuMghiCDRkE/3FneBSlb9cp0+TIbaXJ2t5F
-	 LlWD8RlG/SO/yqVyyHfpWhPcsBvKjE5v1LHOa+oEKgGuO5DTbyj4TLi2V8C4NhFypY18M
-	 D+Qtc2bWn7N+ttSw0Aq5Sa/qI0U8/t+XrmL6VJZEU9sWaUKAG95s9SeEbhk5ugD1RTmV3
-	 NGUSNmGoFdIWENKnZwU81El4bFSg1XqJ1W/ii3jpNVejf1iJv+ULJIY3c1c+wMLYV7w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gcl7bGtR;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798592157;
+	b=IcDOZH6GQHZHm6MxoMuqzScbGsMqCepllc+g4r0YrrONSid61goOMlDA/m4PyU5u5lq5
+	 vONG7dl1yyyzzW2TONxSwtx/MA8KKyNOyGAPOKKQPUf5AFFEgr1ysC4qU1oeinrlp33r3
+	 /cJC4IuhAx+kFYvy2XP9mJ8KJHEC/zMQIs+ranvTwVCiVOp6kgHgGbSitbhGtBrfJuvWY
+	 w8PP/VyD800JJ6+ZudXPFr1Cg8Vr62QEMD9eIf3/Fs9VTXB7u9WPOkX9H2Pv0nhNRNgI9
+	 rr6k4h2sEc51939Ee+a1/EClWxDPIELprf9zGld6+QJfHXe+fg0yPe5wFcgBrNE+vDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798592157;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qqN/xO7zLCXOsKzC6j2nepR3+FsQAoRrW+DzYOXArno=;
+	b=MlKV8EJid6KCXuNDWWZPFyg11mW9GXKD99TNz29rA9LH6GCYe6apB458fEYXV7heq/ay
+	 uFjgFSpzV9O4PPvELsHTz9ZJT0j6xzOkyPcFHy5GrUdGrzmXogVDb6QMo4kKd5WY1aR4s
+	 cBq2sIS0Wtt61Qc6VVu4CDeElVM9FD/sKVzCTbYTlCzMVC9RS8Nt6gpNdJxSYDmjQoEYy
+	 B651peLZqegI88s6CBUseUPVsA0IYtWtuRB2Vm5eFAqLLJCEhIH/30si8KhR52r1y+Nek
+	 6jMjiG5gnRndCxNfKGDrp6iy1LHUm73NBzzoHFri4ayYnG/wfX0mrTgyW7C98TmDXFA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WUd/oB8x";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A80B606A31F;
-	Tue, 29 Dec 2026 22:45:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A80B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF10606A31F;
+	Wed, 30 Dec 2026 00:55:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gcl7bGtR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798584312; x=1830120312;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=0NuxZ/+rl2vW1Q526J2fBSrsqirpQ9gZWCnhcZSEiDw=;
-  b=Gcl7bGtRDG8H+x21Zre9DYkBs+k0yPLjKor4Zw7PFsFwlEMWLrez2tld
-   XF177fCgdh18AaC4H222mXTSU7tgAfVOTcxri7MC7IUcGl2V6y0c3TZHR
-   PrykRGwnuUXgu9UHtLS4vSjzsQbSzHxvrHgplmPpxM2rEfEUjSyceqc01
-   Ue6e1EE6Z7aZsw9GRngldvCroPlV2zhHvdZrc5jx1pip8Qx8adEDiFp/w
-   6Y06xRvKADhL+HUkFOaDRDtmD3+76oS+HBL0cgNfbNdzMVD9/+LXhVtzA
-   By3VxRAPH9Qg7DmT7/AS5ILu7oiNmUJsJU7e815a1Z6T7jq/1D4/lYdf1
-   w==;
-X-CSE-ConnectionGUID: 634dk1PoTGeVCotxy4ANsg==
-X-CSE-MsgGUID: 0vHEy9LwRMCbehiruVdp5A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7516576"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7516576"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 14:45:12 -0800
-X-CSE-ConnectionGUID: kaPBMwt0QxSNYYekhmC/Yw==
-X-CSE-MsgGUID: jOwa7G1hQgGAhweVFec8YQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="21074684"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 29 Dec 2026 14:45:09 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xifwI-000000004N9-14cL;
-	Tue, 29 Dec 2026 22:45:06 +0000
-Date: Tue, 29 Dec 2026 23:44:57 +0100
-From: kernel test robot <lkp@intel.com>
-To: Mathesh Velayudan <123v.mathesh@gmail.com>, mchehab@kernel.org,
-	sakari.ailus@linux.intel.com, dan.scally@ideasonboard.com,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, git@apitzsch.eu,
-	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mathesh Velayudan <123v.mathesh@gmail.com>
-Subject: Re: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor
- driver
-Message-ID: <20261229233418.eIGF6wCN-lkp@intel.com>
-References: <20261229091725.345469-6-123v.mathesh@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUd/oB8x
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798592157;
+	b=EIC2MIB4MOnsVi8QUgraqWQC7qsVNaKGWHzdAgkFVrFUrJ7+v2/D+4sSdta+2nhrsQcS
+	 eX8BepgElcFstnmddCKIWSR2aqaez9J6EJJknGJuOnthvT80sA3COWf49JgNLK39aEzMk
+	 cjsBGxpDRpSAexEoWHOKlzNRSegHWW7jRiaTEU7i+g+xP60lY0noNqAHcSMNacKkPKguS
+	 IWCRDw+nmWJL6X9o7VGDooJ+y3s/J09znal3zqFm5zLBn21OR//6I3obUMH3IQ8NzBb/9
+	 DlYYHr2FFWa3w1w8LL3J/FWXHMHN6mbPI3hLyrGr+DcDb37AW/+KGe1G2X8KyaU5wjg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798592157;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qqN/xO7zLCXOsKzC6j2nepR3+FsQAoRrW+DzYOXArno=;
+	b=0kjbS3hGyZkZM0mZ2oivUX39yNhyOlBs7H33oVF1PF2TKUfBF7sCSBRfJRqDXBHHeXbJ
+	 0QLuYQojZA4N8qCgZE+MzzZGELvj/HyOjJFzcpF3XheuRL8eCx+OjG4c28Fa8Z+2kv3mb
+	 CxW2uJuIhbwmGNBLUqEqHSHQ1Skj1TNAGXChSHeD20GtynSdRXoAxeS2wlhMwkxJvl8nT
+	 jUgXIFazO0300f9z4acYbxcnPi/oWx0Oqdfq+QrihhopAkGOpCh6lmV0cwo73dgvV01FE
+	 n8o0EBck89rhivzUOCWUeR8jMNE9GLx1FW0ilZ3iW6Pd0OvvSYPWjGhuockYwG1mEvw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 54BF71F000DA;
+	Wed, 30 Dec 2026 00:55:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798592157;
+	bh=qqN/xO7zLCXOsKzC6j2nepR3+FsQAoRrW+DzYOXArno=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=WUd/oB8xCGERYpaouplGFHtQe9+qTgNdvchdjAesD3A8C2aYODBUCgECM4E4ARghg
+	 UOTgHz2vV6+5UtzWR00mvCkLJmY+riAostOcHFjk7zd3JVxszvd/c7XwQGTpDukWoM
+	 ZZfzZUhrCk5ABHzoEvtZunjHe1OIxA+3/j8U8S0d5mbAwethge8w2C36Ycw5VuWAuB
+	 ABcd/RjC5zUlc+vn8njh8JcrXl98KT5aGnpl1rKxkDWmJSgc5ssu/pSNCDpaH7CKNQ
+	 4PbkI6uHrKGUL0ANmZ8ceedYdrbIDnGt8SjHZelvZ27H6h5LK0Xjav3KkoCgyxTfcQ
+	 +juX68DjFE9TA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C5C4958948;
+	Wed, 30 Dec 2026 00:55:55 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Tue, 29 Dec 2026 18:55:55 -0600
+Subject: [PATCH] media: go7007: only copy audio while the PCM stream is
+ running
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -87,74 +83,215 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229091725.345469-6-123v.mathesh@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-kbug-v058-v1-1-4c3eceab6953@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAJpWNGsC/yXM0QpAMBSA4VfRubaaU4RXkQvbjjkU2kxqeXfD5
+ Vd/fwRPjslDm0VwdLLnbU0o8gz0NKyWBJtkQIlVgdiIRQUrTlnWwihjJKLWo0RI/e5o5Ot7df1
+ vH9RM+ngHcN8PG8Z0+G0AAAA=
+X-Change-ID: 20261229-kbug-v058-dbdd022ccf02
+To: Hans Verkuil <hverkuil@kernel.org>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Takashi Iwai <tiwai@suse.de>, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798592154; l=6689;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=oNhnqpXhNUYziaeL9sWgEPIyN88e7z8Mk/FfSO6Wbg0=;
+ b=+1rLK4LgZJw7OvWuxru03VU8ghEi2e8eqUHrcIcjCdtwo8ZbZysXxJcrcSqwyZJZLjADhMstM
+ aDPHom4N6l/CzHuuc6dY7pQu45To+KnXclh7KRO1HuEZ0b1/Ei4RZUK
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-Hi Mathesh,
+From: Weidong Wang <weidongw@illinois.edu>
 
-kernel test robot noticed the following build warnings:
+parse_audio_stream_data() is installed by hw_params and copies every
+audio URB into the PCM buffer, whether or not the stream is running.
+w_idx is only reset on STOP, so after hw_params with a smaller buffer
+the wrap path passes a negative length to memcpy(). The completion can
+also run while hw_params, hw_free or close reallocates or frees the
+buffer, and before frame_bits is set, causing a use-after-free write
+or a division by zero.
 
-[auto build test WARNING on robh/for-next]
-[also build test WARNING on linuxtv-media-pending/master sailus-media-tree/master linus/master v7.4 next-20261229]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Copy only while the stream is running, checked under the PCM stream
+lock, as the PCM core does not change the buffer of a running stream.
+Make close wait for a completion in progress.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Mathesh-Velayudan/media-i2c-dw9719-Add-support-for-DW9800W/20261229-144719
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git for-next
-patch link:    https://lore.kernel.org/r/20261229091725.345469-6-123v.mathesh%40gmail.com
-patch subject: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor driver
-config: m68k-allmodconfig (https://download.01.org/0day-ci/archive/20261229/20261229233418.eIGF6wCN-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229233418.eIGF6wCN-lkp@intel.com/reproduce)
+Found by a formal verification tool (CN) and AI-assisted code review.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229233418.eIGF6wCN-lkp@intel.com/
+Fixes: 866b8695d67e ("Staging: add the go7007 video driver")
+Cc: stable@vger.kernel.org
+Cc: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+---
+The fix and the changelog were drafted with AI assistance (Claude Code),
+then reviewed by the submitter.
 
-All warnings (new ones prefixed by >>):
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/media/usb/go7007/go7007-usb.o
+  drivers/media/usb/go7007/snd-go7007.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/media/usb/go7007/go7007-usb.c |  6 +++--
+ drivers/media/usb/go7007/snd-go7007.c | 46 ++++++++++++++++++++---------------
+ 2 files changed, 31 insertions(+), 21 deletions(-)
 
-   drivers/media/i2c/ov13358.c:2746:20: error: initialization of 'int (*)(struct v4l2_subdev *, const struct v4l2_subdev_client_info *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' from incompatible pointer type 'int (*)(struct v4l2_subdev *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' [-Wincompatible-pointer-types]
-    2746 |         .set_fmt = ov13358_set_pad_format,
-         |                    ^~~~~~~~~~~~~~~~~~~~~~
-   drivers/media/i2c/ov13358.c:2746:20: note: (near initialization for 'ov13358_pad_ops.set_fmt')
-   drivers/media/i2c/ov13358.c:2505:12: note: 'ov13358_set_pad_format' declared here
-    2505 | static int ov13358_set_pad_format(struct v4l2_subdev *sd,
-         |            ^~~~~~~~~~~~~~~~~~~~~~
->> drivers/media/i2c/ov13358.c:2718:12: warning: 'ov13358_runtime_suspend' defined but not used [-Wunused-function]
-    2718 | static int ov13358_runtime_suspend(struct device *dev)
-         |            ^~~~~~~~~~~~~~~~~~~~~~~
->> drivers/media/i2c/ov13358.c:2709:12: warning: 'ov13358_runtime_resume' defined but not used [-Wunused-function]
-    2709 | static int ov13358_runtime_resume(struct device *dev)
-         |            ^~~~~~~~~~~~~~~~~~~~~~
+diff --git a/drivers/media/usb/go7007/go7007-usb.c b/drivers/media/usb/go7007/go7007-usb.c
+index dc5b8750a110..f6548807e932 100644
+--- a/drivers/media/usb/go7007/go7007-usb.c
++++ b/drivers/media/usb/go7007/go7007-usb.c
+@@ -808,6 +808,7 @@ static void go7007_usb_read_video_pipe_complete(struct urb *urb)
+ static void go7007_usb_read_audio_pipe_complete(struct urb *urb)
+ {
+ 	struct go7007 *go = (struct go7007 *)urb->context;
++	void (*audio_deliver)(struct go7007 *go, u8 *buf, int length);
+ 	int r, status = urb->status;
+ 
+ 	if (!vb2_is_streaming(&go->vidq))
+@@ -821,8 +822,9 @@ static void go7007_usb_read_audio_pipe_complete(struct urb *urb)
+ 		dev_err(go->dev, "short read in audio pipe!\n");
+ 		return;
+ 	}
+-	if (go->audio_deliver != NULL)
+-		go->audio_deliver(go, urb->transfer_buffer, urb->actual_length);
++	audio_deliver = READ_ONCE(go->audio_deliver);
++	if (audio_deliver)
++		audio_deliver(go, urb->transfer_buffer, urb->actual_length);
+ 	r = usb_submit_urb(urb, GFP_ATOMIC);
+ 	if (r < 0)
+ 		dev_err(go->dev, "error in audio pipe: %d\n", r);
+diff --git a/drivers/media/usb/go7007/snd-go7007.c b/drivers/media/usb/go7007/snd-go7007.c
+index 01d547ad678d..5118c3886d60 100644
+--- a/drivers/media/usb/go7007/snd-go7007.c
++++ b/drivers/media/usb/go7007/snd-go7007.c
+@@ -40,7 +40,6 @@ struct go7007_snd {
+ 	int w_idx;
+ 	int hw_ptr;
+ 	int avail;
+-	int capturing;
+ };
+ 
+ static const struct snd_pcm_hardware go7007_snd_capture_hw = {
+@@ -64,16 +63,25 @@ static const struct snd_pcm_hardware go7007_snd_capture_hw = {
+ static void parse_audio_stream_data(struct go7007 *go, u8 *buf, int length)
+ {
+ 	struct go7007_snd *gosnd = go->snd_context;
+-	struct snd_pcm_runtime *runtime = gosnd->substream->runtime;
+-	int frames = bytes_to_frames(runtime, length);
++	struct snd_pcm_substream *substream;
++	struct snd_pcm_runtime *runtime;
+ 	unsigned long flags;
++	int frames;
+ 
+ 	spin_lock_irqsave(&gosnd->lock, flags);
++	substream = gosnd->substream;
++	if (!substream)
++		goto unlock;
++	snd_pcm_stream_lock(substream);
++	spin_unlock(&gosnd->lock);
++	if (!snd_pcm_running(substream))
++		goto unlock_stream;
++	runtime = substream->runtime;
++	frames = bytes_to_frames(runtime, length);
+ 	gosnd->hw_ptr += frames;
+ 	if (gosnd->hw_ptr >= runtime->buffer_size)
+ 		gosnd->hw_ptr -= runtime->buffer_size;
+ 	gosnd->avail += frames;
+-	spin_unlock_irqrestore(&gosnd->lock, flags);
+ 	if (gosnd->w_idx + length > runtime->dma_bytes) {
+ 		int cpy = runtime->dma_bytes - gosnd->w_idx;
+ 
+@@ -84,15 +92,15 @@ static void parse_audio_stream_data(struct go7007 *go, u8 *buf, int length)
+ 	}
+ 	memcpy(runtime->dma_area + gosnd->w_idx, buf, length);
+ 	gosnd->w_idx += length;
+-	spin_lock_irqsave(&gosnd->lock, flags);
+-	if (gosnd->avail < runtime->period_size) {
+-		spin_unlock_irqrestore(&gosnd->lock, flags);
+-		return;
++	if (gosnd->avail >= runtime->period_size) {
++		gosnd->avail -= runtime->period_size;
++		snd_pcm_period_elapsed_under_stream_lock(substream);
+ 	}
+-	gosnd->avail -= runtime->period_size;
++unlock_stream:
++	snd_pcm_stream_unlock_irqrestore(substream, flags);
++	return;
++unlock:
+ 	spin_unlock_irqrestore(&gosnd->lock, flags);
+-	if (gosnd->capturing)
+-		snd_pcm_period_elapsed(gosnd->substream);
+ }
+ 
+ static int go7007_snd_hw_params(struct snd_pcm_substream *substream,
+@@ -100,7 +108,7 @@ static int go7007_snd_hw_params(struct snd_pcm_substream *substream,
+ {
+ 	struct go7007 *go = snd_pcm_substream_chip(substream);
+ 
+-	go->audio_deliver = parse_audio_stream_data;
++	WRITE_ONCE(go->audio_deliver, parse_audio_stream_data);
+ 	return 0;
+ }
+ 
+@@ -108,7 +116,7 @@ static int go7007_snd_hw_free(struct snd_pcm_substream *substream)
+ {
+ 	struct go7007 *go = snd_pcm_substream_chip(substream);
+ 
+-	go->audio_deliver = NULL;
++	WRITE_ONCE(go->audio_deliver, NULL);
+ 	return 0;
+ }
+ 
+@@ -134,8 +142,14 @@ static int go7007_snd_capture_close(struct snd_pcm_substream *substream)
+ {
+ 	struct go7007 *go = snd_pcm_substream_chip(substream);
+ 	struct go7007_snd *gosnd = go->snd_context;
++	unsigned long flags;
+ 
++	spin_lock_irqsave(&gosnd->lock, flags);
+ 	gosnd->substream = NULL;
++	spin_unlock_irqrestore(&gosnd->lock, flags);
++	/* Wait for a completion that still uses the substream */
++	snd_pcm_stream_lock_irq(substream);
++	snd_pcm_stream_unlock_irq(substream);
+ 	return 0;
+ }
+ 
+@@ -151,13 +165,8 @@ static int go7007_snd_pcm_trigger(struct snd_pcm_substream *substream, int cmd)
+ 
+ 	switch (cmd) {
+ 	case SNDRV_PCM_TRIGGER_START:
+-		/* Just set a flag to indicate we should signal ALSA when
+-		 * sound comes in */
+-		gosnd->capturing = 1;
+-		return 0;
+ 	case SNDRV_PCM_TRIGGER_STOP:
+ 		gosnd->hw_ptr = gosnd->w_idx = gosnd->avail = 0;
+-		gosnd->capturing = 0;
+ 		return 0;
+ 	default:
+ 		return -EINVAL;
+@@ -219,7 +228,6 @@ int go7007_snd_init(struct go7007 *go)
+ 		return -ENOMEM;
+ 	spin_lock_init(&gosnd->lock);
+ 	gosnd->hw_ptr = gosnd->w_idx = gosnd->avail = 0;
+-	gosnd->capturing = 0;
+ 	ret = snd_card_new(go->dev, index[dev], id[dev], THIS_MODULE, 0,
+ 			   &gosnd->card);
+ 	if (ret < 0)
+
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+change-id: 20261229-kbug-v058-dbdd022ccf02
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
 
 
-vim +/ov13358_runtime_suspend +2718 drivers/media/i2c/ov13358.c
-
-  2708	
-> 2709	static int ov13358_runtime_resume(struct device *dev)
-  2710	{
-  2711		struct i2c_client *client = to_i2c_client(dev);
-  2712		struct v4l2_subdev *sd = i2c_get_clientdata(client);
-  2713		struct ov13358 *ov13358 = to_ov13358(sd);
-  2714	
-  2715		return ov13358_power_on(ov13358);
-  2716	}
-  2717	
-> 2718	static int ov13358_runtime_suspend(struct device *dev)
-  2719	{
-  2720		struct i2c_client *client = to_i2c_client(dev);
-  2721		struct v4l2_subdev *sd = i2c_get_clientdata(client);
-  2722		struct ov13358 *ov13358 = to_ov13358(sd);
-  2723	
-  2724		ov13358_power_off(ov13358);
-  2725	
-  2726		return 0;
-  2727	}
-  2728	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
