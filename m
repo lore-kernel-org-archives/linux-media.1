@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620491;
-	b=XvE06XF8dnX21ioUfVBKhRpdX+5PCXRKGGNuDlGP9KMhGfeBs6Nct1d/MxIfoFgjWEss
-	 ts6/9ZvzU9SA5jDRYyHUQP+ntggdH7nNbLTaJURRQFGd8rSpWG9jv4CNxuAvfPbZH6oeg
-	 JEKTmc/tO3tgR1XFYCVl+BorpzujEyHFVzQW7FUs2oMUnuzsD/aGg6CtJxLPFPBdcl6BE
-	 817DH2If5DHHJVATIiSu3PNG7cuuLX4JeBC6U31/8cv5Ur0CAkn/qj0O53ovt6C7VDRJp
-	 EHdpLYPPqVTQP+2YTOaWX4WLZBYMjD+aoKIVOgIwP60vvM5yvhevt3xM96ZfNOgzcCg==
+	t=1798621340;
+	b=5TtFV7UoPV2jwvqSVgLUF0wyWQllXMCHQMTksUUcCsmvnwAy+tg4N6Yr2Mn0TY1hfwPx
+	 NXxl7Pt+jm0pgnAzbM1OrQUpNGb2MwJY7ajiM45ldK8BJBNoU2nKoVDgvKl1OyeWEaslG
+	 g7od5QzMoMryBm1XJTYPeFCa3Xwrb+ozEIeVKfY+JRw+/Yn2kcAmBw+781bi9tIq/GI+P
+	 rajbS9UuiCPJvfKLYBvdmKJp/xrd3x3B/KBIoElf2ZX9TRiPa6btSB224vEvVuT55vfuH
+	 /pIo+LrYU89XQsS171jKDFaDEIGGeqS16jvxr3bgoDpP9YvlZ+eTZsvKgYbXSkQa5kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621340;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=GJMhvofl9R3VtjFiP/IHZX+gnSMxK9j+KGGI4iKvncc=;
-	b=NZtGEJLHT9on/KFykFeVmQD4X9+iLHfgiNFuHYRSAu1TmQR1Ul1TDXFTOlnDQp5qoaGp
-	 zre5pnA72eSXdFXd1t2rrWbfI6VXs8QbpM4MsRLFWR4DHbtglBkHG5mlVNi1C5lr5oSiL
-	 fpi4j5wHt7+8RhWJLzWwf/21xs7nMO6zZa/goiL3kTP9QCbbLZICGEW8SegPk25ih9fMt
-	 IZA9s8uum5GC3Ye92N9+5yEjCnF02lCvhnIaFWuvXmcM4hWuPxEtUcfRETXjrdN/C2CE7
-	 uGPxu4AGPexAK+yikbWu3oPmmqB4iTpuWoYppRuMEWTPbCfBYAgcgCAO/VUXSoiwt1w==
+	bh=7xBdVPG3w83pMpcvoKw3Z4boOtPLGuxGBG+EHi1M4cw=;
+	b=L2zva13EI9HOqEQxAKriCwT4BPLr1lgDT+T4wY8Swfuo690uqZaMbU16TtuN+EjPuPIq
+	 kO6SfTnBut7LI38ePVZAmhQ7EWQC8I6+04YVBWg9nEm3KusaZ+Jgr8Sl5YllgmiV+yxkY
+	 6lz55VtKi4a/aaX+Eha9IewSk/wK/OUUR47BIfr56xMvNgU+dwOEPzBllqBXSAkwDFzpa
+	 FXOgJraS8KPAp33RL+C7/hzi6PDAOMZjgHDLm6xn9Bvj1GAhkRxGFT71Adf1hwNFJxBVH
+	 vpnqtKWsY/wSlloiRx4Vi8k73MQVLq9sxyWEVL7p/+iXG9kggGjkIQJQ9OFr9hDo6dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oveZXr9n;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R+rkkQTo;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2523F606A682;
-	Wed, 30 Dec 2026 08:48:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2523F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0CE4606A682;
+	Wed, 30 Dec 2026 09:02:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0CE4606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oveZXr9n
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R+rkkQTo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=GJMhvofl9R3VtjFiP/IHZX+gnSMxK9j+KGGI4iKvncc=;
-	b=oveZXr9nqR1AinDvsCFBdgcyfVvWw8Gvv69Sk6e2rktjtnb98Osqw+/cNDWjui
-	sXsm6/oZePF1H45yKnVAE8j/6Pmnaj0KnBmxWcjNSfKceHBIWYmYrCF1lB1pMAKC
-	MtwdajF9zCnq5GL8KoqE/81C7iZHLn/DjGfyQ+1Zd+XFc=
+	MIME-Version; bh=7xBdVPG3w83pMpcvoKw3Z4boOtPLGuxGBG+EHi1M4cw=;
+	b=R+rkkQToGJbfKoofc8jVp0glvt+QQtiqH0SSJZEVIG9K3hxVzWYul5leF621Jk
+	L3BT/rJnmCum4YB3hv/YCZxunUmAuMJTdtGx3zsSwyA13iTJ/95pFly88ttaG+Pj
+	wvtxqzxBH6UTCwHRYfBx0VrX3UiM0GyA2vcQGKES5CEP0=
 Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDn7xMuxTRrPl9gSQ--.64616S3;
-	Wed, 30 Dec 2026 16:47:44 +0800 (CST)
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgBXN3t+yDRr7MkLNQ--.62633S3;
+	Wed, 30 Dec 2026 17:01:51 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: mchehab@kernel.org
 Cc: sakari.ailus@linux.intel.com, hverkuil+cisco@kernel.org,
@@ -50,11 +50,11 @@ Cc: sakari.ailus@linux.intel.com, hverkuil+cisco@kernel.org,
  linux-kernel@vger.kernel.org, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
  arpith99@gmail.com
 Subject:
- [RFC PATCH v3 1/3] media: i2c: add Y700 S5K4H7 and OV13B10 sensor driver
-Date: Wed, 30 Dec 2026 16:47:43 +0800
-Message-ID: <179862046386.17944.14924618852679726786@163.com>
-In-Reply-To: <179862046336.17944.16775023229569004881@163.com>
-References: <179862046336.17944.16775023229569004881@163.com>
+ [RFC PATCH v4 1/3] media: i2c: add Y700 S5K4H7 and OV13B10 sensor driver
+Date: Wed, 30 Dec 2026 17:01:51 +0800
+Message-ID: <179862131139.2440.625485353130738725@163.com>
+In-Reply-To: <179862131087.2440.5250241404471846995@163.com>
+References: <179862131087.2440.5250241404471846995@163.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-media@vger.kernel.org
@@ -66,12 +66,12 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wDn7xMuxTRrPl9gSQ--.64616S3
-X-Coremail-Antispam: 1Uf129KBjvAXoWfWw47KFyxJF4fuF48Ar1rCrg_yoW5AFyxGo
-	ZrJw45Ja18WF1xuryxtr18Jw4293ykG345Aws5GwsxZFykJayftF47Kw45Xa429F1Ykr1f
+X-CM-TRANSID:PCgvCgBXN3t+yDRr7MkLNQ--.62633S3
+X-Coremail-Antispam: 1Uf129KBjvAXoWfWw47KFyxJF4fuF48Ar1rCrg_yoW5Aw4Uto
+	Z7Jw45Ja18WF1xuryxtr18Jw4293ykG345Aws5GrsxZFykAayftF47Kw45Xa429F1Ykr1f
 	Cw4Iqw1xAFW8ta97n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUxdcTDUUUU
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BBlaWs0xTBhYAAA3b
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUcXo7DUUUU
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7B85PWs0yH8IlgAA3B
 
 The Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) has an S5K4H7 front
 sensor and an OV13B10 rear sensor on the Qualcomm CCI bus. The existing
@@ -83,7 +83,9 @@ Add a DT-based V4L2 sensor driver for the two Y700 camera modules, using
 register tables extracted from the device's stock sensor modules. It
 supports the 24 MHz MCLK, the board power and reset GPIOs, the 356 MHz
 S5K4H7 and 528 MHz OV13B10 links, exposure and gain controls, and the
-3264x2448 front / 4208x3120 rear modes.
+3264x2448 front / 4208x3120 rear modes. The control handler shares the
+sensor mutex, and removal powers off an active sensor before disabling
+runtime PM.
 
 Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
 7.3.11 and the corresponding board support: both sensors probe with the
@@ -95,8 +97,8 @@ Signed-off-by: River Zhou <riverzhou2000@163.com>
  drivers/media/i2c/Kconfig            |   9 +
  drivers/media/i2c/Makefile           |   1 +
  drivers/media/i2c/y700-camera-regs.h | 289 ++++++++++
- drivers/media/i2c/y700-camera.c      | 825 +++++++++++++++++++++++++++
- 5 files changed, 1131 insertions(+)
+ drivers/media/i2c/y700-camera.c      | 831 +++++++++++++++++++++++++++
+ 5 files changed, 1137 insertions(+)
  create mode 100644 drivers/media/i2c/y700-camera-regs.h
  create mode 100644 drivers/media/i2c/y700-camera.c
 
@@ -448,10 +450,10 @@ index 0000000..f7ae6c6
 +#endif /* __Y700_CAMERA_REGS_H */
 diff --git a/drivers/media/i2c/y700-camera.c b/drivers/media/i2c/y700-camera.c
 new file mode 100644
-index 0000000..c2acf44
+index 0000000..b2f74ec
 --- /dev/null
 +++ b/drivers/media/i2c/y700-camera.c
-@@ -0,0 +1,825 @@
+@@ -0,0 +1,831 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Minimal mainline driver for the Lenovo Legion Y700 (TB-9707F) cameras.
@@ -932,6 +934,7 @@ t *fmt)
 +}
 +
 +static int y700_set_fmt(struct v4l2_subdev *sd,
++			const struct v4l2_subdev_client_info *ci,
 +			struct v4l2_subdev_state *state,
 +			struct v4l2_subdev_format *fmt)
 +{
@@ -1007,6 +1010,7 @@ t *fmt)
 +	s->link_freq_menu[0] =3D s->mode->link_freq;
 +
 +	v4l2_ctrl_handler_init(hdl, 4);
++	hdl->lock =3D &s->lock;
 +	s->link_freq =3D v4l2_ctrl_new_int_menu(hdl, &y700_ctrl_ops,
 +					      V4L2_CID_LINK_FREQ, 0, 0,
 +					      s->link_freq_menu);
@@ -1242,6 +1246,10 @@ t *fmt)
 +
 +	v4l2_async_unregister_subdev(sd);
 +	pm_runtime_disable(s->dev);
++	if (!pm_runtime_status_suspended(s->dev)) {
++		y700_power_off(s->dev);
++		pm_runtime_set_suspended(s->dev);
++	}
 +	media_entity_cleanup(&sd->entity);
 +	v4l2_ctrl_handler_free(&s->ctrl_handler);
 +}
