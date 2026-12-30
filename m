@@ -1,89 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613092;
-	b=lEtH40omICBrpDd84isp2An5ZaAykcn0Repl2K8cZB9jUz1RVpAlR6Zec4x0bhY+XGPQ
-	 hmtG8BWAreLzPlneeHnTP9cQ9rxuC73P5l1cfoCfhvmIld29p5PMPYSZvIVN3dpBr89fw
-	 bbIAE0uRoxD/SWQijeshAWjguBCThSniHCpBGSAmfY8AiTZwNG8lvLNUFXdOPrmhK+jjP
-	 ryB6DuB4tYD9ZPFPD4QV4smdUhAISGZqhuTLrnauClnTURFBUj7u7TqcPzpEJ4SD5+A5Z
-	 13EqecpLMOFFtn8ex7nMJ6NcjcWBlU5pQxSOM1PS4hav9e3CmJq0uIuOMkRJ5OprZ6g==
+	t=1798613103;
+	b=iSbm6mUnqwm33elCGGC+tkv0J2j4xwNkIN3d9T7K7OXGM+mtAboKYPuIQeeTAqqb5VsM
+	 ybeR3iM6X35KcA774ghxvEX4HMEbipvem2dPmUNeT8mxld/97ScYV5UDUU+p37Q+xYZNH
+	 x61sNsxvhUo5fSuxyPV16iHhK9wnbKeEIocBUT0rmw7i9eumBqOygDJbcSJKiciJcuMVH
+	 CHKWIbZRjVL57L5W9PSrQsw0BN9YczghGjC7RFMPOoLW2fE8cocZso4SC+lobmP/nxD77
+	 QUe28ULLS1H3q3nvU6rwrWyK/TZZxxhcDLbnjfQjlrTxu+twQ4QkYe1vjTa/2XcKVMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613103;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ksd3G8AuDUIxepGwGGRj87B8YtB7DYlwV5n5n7mvlg4=;
-	b=c0jZu7rEVE34V10coGBMvAgcylzGxYVSEfEfhSjcaBa0Z6yVege3r9LmtRuFdoRdyOXg
-	 LdeQALt9n2Ofh6DSwH5ITr9tdsNGjnir76Le8Fg5jYcDbT6QlzIWXwfcKCgkUfGh5OBUo
-	 M5564lr91zAIjUZVIIStIKQ0k9xIKKzhC25t2Y9/MRZiI3OSP3li7jiUoWLdrLXyb0sNE
-	 GRi/oFHIuwU36r1Bj6S3fk4OQQSRY7jjz14NbRW9eqq0h9ejKQUKHE6rk6+TtqE1s4IJp
-	 ocKiuqnm4eewlE+d0oW1rNAIBMqhNTUWSYJpXUvhqFNXF2at1pgtazDdjoSY31om2Fg==
+	bh=BmCkYFM8VF9dVRCzWfmuTyVFjIFfGFgDfKaH/14xQck=;
+	b=RXb5Qf8cJzTwQjS7qoJX7eJbc6llC/8s3ajNRKA3TzpvnyWRgcyEgWeHhcfkhHXLpoUG
+	 386Pq05uNGMAWYTBH2c6a7Np5+stoSCipuFA3NJXqH/67e4924t90IaiLy/yGn81aZniS
+	 A/s+5+SFfc5rOD4ahSloDTYYIls15cPOo0Jvgqkhd9PZhtZkRqwwCIT+gfpHgsEt9SlDb
+	 uYryZ4Vx5bcQ3QRKYD37aNQLOzbXxjBUSIafWn16GLxhtkGyu9PvQa8+gFcp9CWAijoDs
+	 GbkhAAcdvJLCbYH/M8vDsR7q265orpwA3TWVDoyCg83Fri+ouQJi+8yATm+QJGS2E9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQlYKVOS;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zljPjXhk;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C75F606A68B
-	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 06:44:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C75F606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75502606A687
+	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 06:45:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75502606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQlYKVOS
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bc6a363646so1497616a91.0
-        for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 22:44:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zljPjXhk
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cd69954c755so5295579a12.3
+        for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 22:45:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798613091; x=1799217891; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798613102; x=1799217902; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ksd3G8AuDUIxepGwGGRj87B8YtB7DYlwV5n5n7mvlg4=;
-        b=vQlYKVOS8/XMgoXBAysFSnCGso652TVQ4gJNF1NGZvLQ+pTbRodItd9267vMwYOqqf
-         76CcWxqYosq9PFzCDph4nd/dzaBDpy8LLiT745W0U5Nrgo8IYrYfzIrGmRpC+/+TqSK+
-         ViWFlV3SOpxeGSxNEWitT+mg66ATNP/PAtjgEI8M7/xhmK7794GXu+AK+yHWhRYn2OGy
-         040iC66OWs3MyODsDunc8UeBiAx2jP7HYgHEgvHj4zEljBc48jFIbbHtzjs3JA9xmyiV
-         i7cgXovsC3bflLwRhA/7sesJ3zdZgsQTMj59t/eU1L3d7QxxqnrutjedaFZwEoQDwkH4
-         6Siw==
+        bh=BmCkYFM8VF9dVRCzWfmuTyVFjIFfGFgDfKaH/14xQck=;
+        b=zljPjXhkaCLu4xaDJQ3ZXZoLCg1GH84IKWRSOowunz0rRlH7AzsjZ3jEkgGljQJIQr
+         llf9MaHHKowVIUxHKW42ChELXyTZI+kKaHFEnZLyq/qN727hOxMjpwlVrLMKi0AYhcMW
+         zoQuWRJOGqqxzhp21JHVxDYmMHBWL3QNzF4Xu8RsylC6R+1N52pI5trkCoMQTepszG7V
+         DKwLJ3G7jY0HAqwe33Y6WklFWHdALnq44m1weIZpTXoIyBg1QW7IUnse3pkL60QI/PP9
+         9axdoUH8g3mdzMFRvGa4IHtmKD9m/lk/7d1A8A4whGU4UWivFLJ6YCTB/vU/tmG3jotO
+         jetA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798613091; x=1799217891;
+        d=1e100.net; s=20260707; t=1798613102; x=1799217902;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ksd3G8AuDUIxepGwGGRj87B8YtB7DYlwV5n5n7mvlg4=;
-        b=HXirSvxxXcMldF5GCPXnHDj3OC6ekBFk6rX6GgnkVhnxTCZSbXvF3NC2nnxcWYQjQ7
-         0y82uD+TiDRBJzf5tt4JZuDvC/N9Pb/alY3EO8ljst7EoZc5kRSUNKVf6LR904qkGcyQ
-         mH5vgBhyaPI4dwMkXT0Y1XFUACws3YdHkK0RQjAdkHO+OpiMZqOss4vqfdd0UpvsW6zb
-         ildi/D3SZEsC6bEF0hxAkukt59gST7I8zEACj+5b6/5RrwRL6z0tlmhxdGTsYNfDcDKo
-         6U0Oup9yImuoYKTXbMoBWNmDvbpKK1zSHISeXY0iRF9OA9JTMOn/i3jAPkMkbkgeyoaZ
-         l0Lw==
-X-Gm-Message-State: AB4q+uGpDiQDjCn6us1Tyv8fBMy5sZENl7m3AHLlb3BxKJl1NKg6mTVA
-	QSJd4F72PNqyvBIt/l/PJHaJK/Nl+8v0qWwhCLJR4+ab897ERP8jB65V
-X-Gm-Gg: AZFdTZfzn4VwlLkpVGIfTIGjViTe4wBE2bGXsxh9q7pkoatzAkDmy57wnA+SLYMqw2m
-	4ysApNp48MwyQJuQAxNl3IILqrfWQf/IXpfcQZ9oNMIP72/aL19/WBKW64PTjywsbV+S4FyyBIn
-	utsWb3UVWLT+Qp6fRjG8r1XoIWlSQd7TXPlR98iY2iD5odsURnepQVFDitjcR7wsZOqszFY/lEd
-	/QVoKqTeJnhA4LDGI74rLGvBdccdn9MFTz96ahQhZUVJET6VkVaD+cL7Eqtso94Zr1oIsUvhTaQ
-	cfUF2IkQf/KlgdTsMQcacOhyiOY3sthdiFJg+2OTGHdWepJ2GutFbf0n8CE45SIvDN/QR0/VYI3
-	pXrWv4ngZewYFsZ4HvLRhM8lph2xeR7sdGNNV81C16MNP6crZQ6Nghl4KZyGWy+0d9kFVmnguI4
-	7WoJ2riEECY/fLbsmnCEKHLJ2n12Pomzbuk9z+9CUvKfLsmY45/9lrYvTVaGDJqiOJlJEAsnhad
-	7b8ysqqwagxHTg8WdUghU3AGxA7Q86zqdNf0eMKmxPb0Ekm8W3NSwqgkOZBTTnkEH9RxI4F0/Cv
-	gfKARhtsgKhJGK7tCxM9ap8W+IASvpSdnwA=
-X-Received: by 2002:a17:90b:1b02:b0:3ac:a521:95e with SMTP id 98e67ed59e1d1-3bbbb7c3b32mr20849070a91.47.1798613091282;
-        Tue, 29 Dec 2026 22:44:51 -0800 (PST)
+        bh=BmCkYFM8VF9dVRCzWfmuTyVFjIFfGFgDfKaH/14xQck=;
+        b=W+VO7WuTzTI7b77vppbdUaDTEQjZ0HSSVF9pyvJlrAhW+QqWyBXiTen6doRzblfnH4
+         0jiXxH9fahBN8RwrMOdcDGNQO1vhFEGUQG9zHxTPXChEV9dVIJ3HmQEY0AeUoMIZU8zH
+         N9lhX2d1P28XP2nYoZK1907Sc510QxCnq/zHUiqf1j90fDEgy4hAcP+98RxgR+ewC0ci
+         YaaRghBWUFAUAc9cmyRGK5ML3l2MFcKqZvZZ7ggHZNv/40nrURlaYZ5SuyjipM0fSfyo
+         ypldnFHLNVdHdFeg0slFs93WZMjavjvNi6K4PuRiIvKw/WfoHUc4iQtCjr7RgnMAGA53
+         4ytg==
+X-Gm-Message-State: AB4q+uHQvLwAOxZ5PRN0TRpwHGqrvMRil6sjzQasyeW1L2d+nHwFknS5
+	hLw1hK+FXAEwdaOb5IXY2FvBHXvnRmaxot83/0ThC3er9Vesul9812Gb
+X-Gm-Gg: AZFdTZfJTao5mD4Wm0qvXlRhYqk9Wlimwxh6xLatDs3pYHY1Shi0LTKAMAvA7eiic4k
+	UHSGeIZux/A7FogCTzAa2XiMWikbMuL8zUezKoD8fu/cQfUx1Xji2zkMrDnGUc09aS2X2mX1x7x
+	W0qAKLJXHAf6rUgfi/2E4qWcjTiP51L358/TyumnfpvnQqpacjJDS0CfoOOIBXcOiASE8OgSUG1
+	FWA1/RhM+yjeY6x1xRzymjyupHiklRvAG1QC+IxlLh5Fw7LWt6iMIU4b03hbIXyyaEx3J0Yi+D6
+	KfMsbJ2mwaE2YMVw5hR/KzWqxyxjwr6Ak4q3ubodJPHHyfJ2Shoo3osfCvGxRVDGobGTcTL9FgR
+	Xc+DsOzlfP0FIfB5DO6yLOi2bLPKq/GdroPL9JIdq6LlzE5tg8hG+5fES99LBalJ30XqwRXhBBs
+	j0Qhr3wba8k68+NxPBvRrak/hHoG52gJtq9Q2pO6YTd6QRBFToVW+4IDOOUxuQGRWhUgOQnzphr
+	C3u7tHrXLMNUkKS06tiejmCpXMnw9pGPQrNVOsnNZBPdzkiW2fontM9CjFWLjbSL0JHe9EVhETI
+	KM28BYVLejPeOQVjz7uTCZeuwboP7APpk60=
+X-Received: by 2002:a17:90b:17c2:b0:3bb:9469:3fa3 with SMTP id 98e67ed59e1d1-3bbbb44e530mr23271553a91.11.1798613101686;
+        Tue, 29 Dec 2026 22:45:01 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm52351470a91.17.2026.12.29.22.44.48
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm53088514a91.13.2026.12.29.22.44.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:44:50 -0800 (PST)
+        Tue, 29 Dec 2026 22:45:01 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Hugues Fruchet <hugues.fruchet@foss.st.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Eugen Hristev <ehristev@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>
 Cc: linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2] media: sti: delta: unregister video device before releasing m2m_dev
-Date: Wed, 30 Dec 2026 14:44:46 +0800
-Message-ID: <20261230064446.1396012-1-0xbeac@gmail.com>
+Subject: [PATCH v2] media: atmel-isi: stop streaming and free IRQ before freeing DMA descriptors
+Date: Wed, 30 Dec 2026 14:44:55 +0800
+Message-ID: <20261230064455.1396130-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -96,89 +100,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-delta_unregister_device() calls v4l2_m2m_release(delta->m2m_dev) before
-video_unregister_device(delta->vdev) and without holding delta->lock. A
-concurrent open() can enter delta_open() and pass the freed m2m_dev to
-v4l2_m2m_ctx_init(), causing a use-after-free when subsequent m2m
-operations (such as v4l2_m2m_ctx_release() on close) access m2m_dev:
+atmel_isi_remove() frees isi->p_fb_descriptors via dma_free_coherent()
+before unregistering the V4L2 async notifier and while the devm-managed
+IRQ handler is still active. Moreover, isi_graph_notify_unbind() calls
+video_unregister_device(), which does not stop active VB2 streaming, so
+hardware capture and callbacks can continue accessing the freed
+descriptors:
 
-  BUG: KASAN: slab-use-after-free in do_raw_spin_lock
-  v4l2_m2m_cancel_job
-  v4l2_m2m_ctx_release
-  delta_release
+  BUG: KASAN: use-after-free in buffer_prepare
+  __buf_prepare
+  vb2_core_qbuf
+  vb2_qbuf
+  vb2_ioctl_qbuf
 
-Unregister the video device before tearing down delta->m2m_dev, detach
-and clear delta->m2m_dev under delta->lock, and check
-video_is_registered() and delta->m2m_dev under delta->lock in
-delta_open() so in-flight open() calls past v4l2_open() cannot bind to a
-released m2m_dev.
+Use vb2_video_unregister_device() in isi_graph_notify_unbind() so active
+streaming is stopped via vb2_queue_release() before the device is torn
+down. Switch the IRQ from devm_request_irq() to request_irq() and
+explicitly free_irq() before dma_free_coherent() in both
+atmel_isi_remove() (after unregistering V4L2 devices and disabling
+runtime PM) and the isi_graph_init() error path in atmel_isi_probe().
 
-Note that file descriptors already opened before unregistration (or an
-open() thread delayed until after remove frees the devm-allocated
-delta_dev) still require converting driver state to a reference-counted
-V4L2 release callback.
+This does not cover a file descriptor opened before unbind and closed
+after remove returns: isi is devm-allocated, so isi_release() can still
+access freed driver state. Fixing that requires a reference-counted
+V4L2 device lifetime.
 
-Fixes: f386509e4959 ("[media] st-delta: STiH4xx multi-format video decoder v4l2 driver")
+Fixes: c52c0cbfa70c ("[media] v4l: atmel-isi: Use devm_* managed allocators")
+Fixes: d12c9088c0b2 ("[media] atmel-isi: remove dependency of the soc-camera framework")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
 Changes in v2:
-- Detach and clear delta->m2m_dev under delta->lock in
-  delta_unregister_device(), and check video_is_registered() and
-  delta->m2m_dev under delta->lock in delta_open() to close the race
-  with in-flight v4l2_open() calls.
-- Clarify the remaining devm lifetime limitation in the commit message.
-- v1: https://lore.kernel.org/r/20261229044934.2618673-1-0xbeac@gmail.com
+- Use request_irq() and free_irq() instead of devm_request_irq() and
+  devm_free_irq(), since every exit path now frees the IRQ explicitly
+  before dma_free_coherent().
+- v1: https://lore.kernel.org/r/20261229044947.2618850-1-0xbeac@gmail.com
 
 Notes:
-  Compile-tested with W=1 (`drivers/media/platform/st/sti/delta/delta-v4l2.o`,
-  0 warnings). Reproduced the slab-use-after-free in an x86_64 KASAN
-  QEMU guest using an out-of-tree test module, and verified 10/10
-  iterations pass cleanly with this patch applied. Not tested on
-  physical STi hardware.
+  Compile-tested with `make W=1 drivers/media/platform/atmel/atmel-isi.o`
+  (0 warnings). Reproduced the use-after-free in an x86_64 KASAN QEMU
+  guest using an out-of-tree DT overlay test module with a mock sensor,
+  and verified 10/10 iterations pass cleanly with this patch applied. Not
+  tested on physical Atmel ISI hardware.
 
- .../media/platform/st/sti/delta/delta-v4l2.c    | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ drivers/media/platform/atmel/atmel-isi.c | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/media/platform/st/sti/delta/delta-v4l2.c b/drivers/media/platform/st/sti/delta/delta-v4l2.c
-index f1aeed6..78e82b2 100644
---- a/drivers/media/platform/st/sti/delta/delta-v4l2.c
-+++ b/drivers/media/platform/st/sti/delta/delta-v4l2.c
-@@ -1628,6 +1628,10 @@ static int delta_open(struct file *file)
- 	int ret = 0;
+diff --git a/drivers/media/platform/atmel/atmel-isi.c b/drivers/media/platform/atmel/atmel-isi.c
+index 08c65f6..47cae6c 100644
+--- a/drivers/media/platform/atmel/atmel-isi.c
++++ b/drivers/media/platform/atmel/atmel-isi.c
+@@ -1126,7 +1126,7 @@ static void isi_graph_notify_unbind(struct v4l2_async_notifier *notifier,
  
- 	mutex_lock(&delta->lock);
-+	if (!video_is_registered(video_devdata(file)) || !delta->m2m_dev) {
-+		ret = -ENODEV;
-+		goto err;
-+	}
+ 	dev_dbg(isi->dev, "Removing %s\n", video_device_node_name(isi->vdev));
  
- 	ctx = kzalloc_obj(*ctx);
- 	if (!ctx) {
-@@ -1796,13 +1800,20 @@ err:
- 
- static void delta_unregister_device(struct delta_dev *delta)
- {
-+	struct v4l2_m2m_dev *m2m_dev;
-+
- 	if (!delta)
- 		return;
- 
--	if (delta->m2m_dev)
--		v4l2_m2m_release(delta->m2m_dev);
--
- 	video_unregister_device(delta->vdev);
-+
-+	mutex_lock(&delta->lock);
-+	m2m_dev = delta->m2m_dev;
-+	delta->m2m_dev = NULL;
-+	mutex_unlock(&delta->lock);
-+
-+	if (m2m_dev)
-+		v4l2_m2m_release(m2m_dev);
+-	video_unregister_device(isi->vdev);
++	vb2_video_unregister_device(isi->vdev);
+ 	isi->vdev = NULL;
  }
  
- static int delta_probe(struct platform_device *pdev)
+@@ -1284,7 +1284,7 @@ static int atmel_isi_probe(struct platform_device *pdev)
+ 		goto err_req_irq;
+ 	}
+ 
+-	ret = devm_request_irq(&pdev->dev, irq, isi_interrupt, 0, "isi", isi);
++	ret = request_irq(irq, isi_interrupt, 0, "isi", isi);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Unable to request irq %d\n", irq);
+ 		goto err_req_irq;
+@@ -1293,13 +1293,15 @@ static int atmel_isi_probe(struct platform_device *pdev)
+ 
+ 	ret = isi_graph_init(isi);
+ 	if (ret < 0)
+-		goto err_req_irq;
++		goto err_graph_init;
+ 
+ 	pm_suspend_ignore_children(&pdev->dev, true);
+ 	pm_runtime_enable(&pdev->dev);
+ 	platform_set_drvdata(pdev, isi);
+ 	return 0;
+ 
++err_graph_init:
++	free_irq(isi->irq, isi);
+ err_req_irq:
+ err_ioremap:
+ 	dma_free_coherent(&pdev->dev,
+@@ -1319,16 +1321,17 @@ static void atmel_isi_remove(struct platform_device *pdev)
+ {
+ 	struct atmel_isi *isi = platform_get_drvdata(pdev);
+ 
+-	dma_free_coherent(&pdev->dev,
+-			sizeof(struct fbd) * VIDEO_MAX_FRAME,
+-			isi->p_fb_descriptors,
+-			isi->fb_descriptors_phys);
+-	pm_runtime_disable(&pdev->dev);
+ 	v4l2_async_nf_unregister(&isi->notifier);
+ 	v4l2_async_nf_cleanup(&isi->notifier);
+ 	if (isi->vdev)
+ 		video_device_release(isi->vdev);
+ 	v4l2_device_unregister(&isi->v4l2_dev);
++	pm_runtime_disable(&pdev->dev);
++	free_irq(isi->irq, isi);
++	dma_free_coherent(&pdev->dev,
++			  sizeof(struct fbd) * VIDEO_MAX_FRAME,
++			  isi->p_fb_descriptors,
++			  isi->fb_descriptors_phys);
+ }
+ 
+ #ifdef CONFIG_PM
 base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
 2.53.0
