@@ -1,74 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.32.238
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798634186;
-	b=CP1/IhFVbf0IPRbLr1CXJ+RgTKAAKdmsARcjlE5Iefvu7vBdjFxnqqWJcsdxwqiDx5uq
-	 MpTu0syY5MJbaRBAtxVBKFcA87YPYxdSJZfda3SA8OzNgUA1vECQPaB1mQd7E1tVCN6In
-	 QnDtP6fnYKKFCMLSzUKZKDDzAUzbQpOiDnqy9mfTc9vYghOsC9bkeWRvLK4WMw5Zbii76
-	 0YhXT2Fkgeno8LOr1gCA293iG7KWvz+lWxRT8Jc5MmGBVX56YBHPptt5OH+zC96Oty99c
-	 7jAKtiq+9VM6sXL80fg2oluOmM5/tdOqsI8Sby5I0RJ/qCKq0O4LLaqHb1HR7kZ1hWg==
+	t=1798639472;
+	b=12lYSlBtIN4yfOaCh53VYuMTgBPOAgHyOssz1fDk8iRyf8JdU7foslK1eE/cvUbMhlOH
+	 bS87LvU37YEcMcsHEl4x3ddUp9KZ89Ro55Ob8piI+vzhBtI3hwVNmR9DiHK3h6jGCW88C
+	 UPiUx8zhjaZf2hayvNgOUu0Ff0EHAGZXCNexvrrUgV2JzOX/XjsMELjTINPJELtQSHbUD
+	 LzgIoEqFpQgfEttyO5jv3bvuyTjMwB1tM+pFozLBJG9+YJAix2r17a9GzC8NicewGy04o
+	 80nxh9qtF5KcwagS7E+gBOr79ZzC461tfTBSXbTf1z0DKzK7yEdg3CnTEI1gympBSZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634186;
-	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:x-ovh-tracer-id:
-	 X-VR-SPAMSTATE:X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=VX3lluyqfvZ0fsTt2COiay0EbinXfamuaPDu+Td94OU=;
-	b=OJAwMFPeNr130U8P5iVFQd4iCCcymDYmjRR6YAYy2N4cuuAcwm/NlW/sw1H6sXAhCEoU
-	 fTd2eByasI4l3EOB0WhB5+ezGrIPyAxXmV0rdemf1n1c305RLwwxLaRDvRPUpozL5kpav
-	 vv1Y+bFgePyHESrCLEKf2uvrk2jbyMzLzyC/tRA7FEEft0JU16jI2ecNmjegv8qkSe99/
-	 FHw0V6t/uDWV54vGK/YFZSVfkdfxYl4gAEU4nCy8ujv1uAlj4DA+P7KR2kElFZoCTM5pg
-	 CAg8tZt0azk4V0+/oTY5CpNKUbSeXExew3KpRs5F8rxEm09XNyboovmljORk4yRlawg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639472;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CN9mbyjyE4+xYo8yMcTikWZoP4D97GTZgNtQSO7sZYM=;
+	b=C+o+xSUZsS+vjzCJVtQS/2twoe6eHVd/vvZaA6tUffQ430nwN48nHwYXzgdx7EafPqFj
+	 EBa+J60+JyCohH45nKNJXpzh1JJ9EDESusnkn2bPmJrDo1Ak34bJNw1MNGCv7+J34qck4
+	 RH+U5VAv8hlZmjnMzCQnsaWld1rqLRQlNFOZrMXVLbeU3OFxHF5m1d9u2IZZ8suHj1Xz3
+	 JPJ9mY32wxglrjOXgO0nFUHHuzok47z6lrx//44mpgljpm6vRKSNYdOnM3pMN+92Je/sr
+	 kkmHh73USs6n7QCBGzbwYsHO5dKRiHdsv4VlChewr1Gr6DRnPZhQDrnflyOGB4ddSQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rapaille.org;
-	spf=pass smtp.mailfrom=rapaille.org;
-	dkim=pass header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=N+3UQ5zu;
-	arc=none smtp.remote-ip=46.105.32.238
-Received: from smtpout4.mo533.mail-out.ovh.net (smtpout4.mo533.mail-out.ovh.net [46.105.32.238])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=00Ikxzl3;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C84F606A335
-	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 12:36:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C84F606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rapaille.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rapaille.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2ADF606A68A
+	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 14:04:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2ADF606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=N+3UQ5zu
-Received: from director3.derp.mail-out.ovh.net (director3.derp.mail-out.ovh.net [79.137.60.223])
-	by mo533.mail-out.ovh.net (Postfix) with ESMTPS id 4jzqLn1fKPz5w0g;
-	Wed, 30 Dec 2026 12:36:17 +0000 (UTC)
-Received: from director3.derp.mail-out.ovh.net (director3.derp.mail-out.ovh.net. [127.0.0.1])
-        by director3.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
-        for <bod@kernel.org>; Wed, 30 Dec 2026 12:36:17 +0000 (UTC)
-Received: from mta10.priv.ovhmail-u5.ea.mail.ovh.net (unknown [10.110.168.224])
-	by director3.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jzqLn0fXnz1xrj;
-	Wed, 30 Dec 2026 12:36:17 +0000 (UTC)
-Received: from rapaille.org (unknown [10.1.6.4])
-	(Authenticated sender: alexandre@rapaille.org)
-	by mta10.priv.ovhmail-u5.ea.mail.ovh.net (Postfix) with ESMTPSA id 2692919C3BB0;
-	Wed, 30 Dec 2026 12:36:16 +0000 (UTC)
-Authentication-Results:garm.ovh; auth=pass (GARM-111S00583bbd53a-79a6-4ecf-966b-7637e66a7e06,
-                    A0A9C016383DB96367705D091351FF61A3684383) smtp.auth=alexandre@rapaille.org
-X-OVh-ClientIp:178.51.216.95
-From: Alexandre Rapaille <alexandre@rapaille.org>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Stefan Schmidt <stefan.schmidt@linaro.org>
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=00Ikxzl3
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so42703175e9.3
+        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 06:04:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798639470; x=1799244270; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CN9mbyjyE4+xYo8yMcTikWZoP4D97GTZgNtQSO7sZYM=;
+        b=00Ikxzl3LRa9lrZ36bpd6c3k8qTGLIOMSwR+/fHhdJfXkPALJKakQQu13RnvBqZwOn
+         cZdIqzM/kwvmx6zsSXAggzAElgBpQC1GzabQvWYG0M7T6LIfPV6fuCfcukzQVNfC70V7
+         W4KLv6j67XtXDuToEOUHt292bWaNsL7lV5xGmravavup5jgEaKsjz5khZwSAPXHz5nqR
+         qMvY9TtfQMxcAPcSzmZ426oH/penqTbS43A6sYd4r2r11NkrFkZ2KvTsJBEkDMzxJ5EM
+         Uq1fmq9KwGZcizzij1preU2Cv7sRWcCaNTqbfEWvSHaXAnuUh4GTeQk06hZyf0ugGGvh
+         Ff4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798639470; x=1799244270;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CN9mbyjyE4+xYo8yMcTikWZoP4D97GTZgNtQSO7sZYM=;
+        b=i5cbFeXycDU+QmJKSJSyy2UjNgL+CJwKjSy1v9A2JHgIDBuimVl25LS4cOwFwXGhNc
+         CPlc5KLubjsJk+xDUDEsLUVJsCAWIK2IZRXDPeUPSYpVbvUvYqbxyY6rgGj0ohTQld3N
+         fgrwm552kWExwBCRXC+siQrgBZU3XMCS/mwDBV2MEtFgg0mzWDCKMKNZpOmK9LeTqfg6
+         dkLhooGJsXrsoXHxLHxqfbaFlaPhFyKEBTQoBxLMaN1oID5XB92Ed8sbZseXeJEsmDaF
+         n537eQMMNdEhdbwtdmuhgQV5SuGElHI1jd5Qesv+itcU0B9eE+70ozC/xQWNkuvPcIzk
+         +c2Q==
+X-Forwarded-Encrypted: i=1; AL+hErGYbFs6yzMFLGGE7KLHo5QNjZgmmQ/xy03d5gIpOTIyaFPaD7HzSf13ke4xaovjim6Vp1uCP6F0egaFLw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOz9FSP+QC4Za/fEWiFG9mwu5NfFH8qgIjBpddhoMXpx3qaAHK
+	K5yKb1ocLgcva61Jx1tre/noMsZgJmYrWZCqYweP1e6j7xI2qUaFPT6K
+X-Gm-Gg: AZFdTZcX9jNYY/+tF3M5gt1GvURXqH657/MWJQw2W9uJvS3zRgeuj9ECY3ofy4rEUK5
+	Opv7O7zIvg4MFs4g/BeHe0/TpDjP67w/5fncwVLZtcJR1u9DrUMn4XTts1pXFHVYzpmUfI9iRtm
+	pwpoOF3dO3fRzGUCX0v00BNFMPhUoAbpYmdvV/030gTj7ePGkoIwHVki++nSmqoQQr7nTSTJ2Zq
+	bFV5M08ySF28FFYjnHjTYQ1YyZg67s++5fw1JGgVStU/+4cXXVLfjbZqAHV+Qu82mOLyXPfkosJ
+	dc9y1xNy0hp6yRXAvFnrl5fhY+BniOVqmXhnWbR20D2GoXhyRqM6a3srJy0Gx77UOVLVWGiIJyX
+	gY/YAIH2Q7LvKaTxf+ty6paW8GtPfEflrEEFt/W9kVJvld2o7QIJ9a2ceJyFwmAPJHd14vg6A2h
+	MNDoga75VoiE4YrTaepjWPQlYDAbY3Rr7G6jhlcVCZbSDC4pL9u5EajTAI99GQHv6bwu48Oayan
+	mYY+xYWparg3EEPZXJaWckJJwj8PsXUrJJ/n/g6Ie0M7WjQ0W81xr1TGDNBzshU4rSr/99S7SJJ
+	u2GYfjbYenCInE4ypOGZlYgul4NwOxfH5EGMoFqapA==
+X-Received: by 2002:a05:600c:e552:b0:4bd:d2be:c881 with SMTP id 5b1f17b1804b1-4bdd2becdc3mr332898945e9.0.1798639469871;
+        Wed, 30 Dec 2026 06:04:29 -0800 (PST)
+Received: from pipa ([109.166.136.56])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm598063475e9.4.2026.12.30.06.04.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 06:04:29 -0800 (PST)
+From: Illia Novikov <illania22@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Arec Kao <arec.kao@intel.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
 	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	Alexandre Rapaille <alexandre@rapaille.org>
-Subject: Re: [PATCH v3 0/5] media: iris: fix Gen1 decoder drains and unneeded restarts
-Date: Wed, 30 Dec 2026 13:35:58 +0100
-Message-ID: <20261230123558.3189195-1-alexandre@rapaille.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230-iris-gen1-seq-unchanged-v3-0-789b0ff1effa@rapaille.org>
-References: <20261230-iris-gen1-seq-unchanged-v3-0-789b0ff1effa@rapaille.org>
+	linux-kernel@vger.kernel.org,
+	Illia Novikov <illania22@gmail.com>
+Subject: [PATCH 1/3] media: dt-bindings: Add OmniVision OV13B10 sensor
+Date: Wed, 30 Dec 2026 14:04:05 +0000
+Message-ID: <20261230140407.72041-2-illania22@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261230140407.72041-1-illania22@gmail.com>
+References: <20261230140407.72041-1-illania22@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -78,34 +108,147 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 18068723182160511273
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGb5bfn0JPZz2QafcTrEduZMFQhxb2NlZx6kXFg7odCX6W4IzhCksTNd+zai++YjWN5tuz4Q55sMHGeJ7YMXaATLclxUjbHZUxgAh1adKLQqnt8DFKg0u8RnVrNQAepcLwVWI9RW9FLnwvGtu80fH4FcG/CoZzp91t4HgNgfmh6Mu3WWBjJ3DtY764T+Zx0YeAZ6Mdi/DtXCgAFJTixTblw5f0+9Hxx4guMX2Ue+GX5rOg6OvlYJIYLQKx5KXrxVyiy77y0VyBx8DD7pFdnDXIheBmpUSQaaGoV9wOmyHOsryhw6oOSCUxqjxPLsdhdkWZq31x5nSrmz0BRHP/2dm6NRIUf0aG4XWOlhCRawJexBygsT2aK87AS01aMLEsfO7oHrC3GcibCjBNdfpXkDbgIWIZTIb/exAjxKkH+lq6/4jyA5KJd6aLnOzi0UanvzQta3A6uwWKd6BebGuqbMTQ+DhZX8kKTUM/sdknO+DKXczfmdpCXXNB1Um3m7eQ4XbnINCwi0+fBz/2Mu3CIxqK5i6wYSJwzDMxrTb1Q/2NKKuayUxvWkNgqnUokl6x6E6EqilT4NNHtqikuK1Auf9Q4zPwNJWNcarOr+c4OViqHYXxOJBDY/+oUHUkt7C3y/hf5Y6T+yqohu6gDTf5QoQpSYvBPQsmruOt7b9oTZEFkRQ
-DKIM-Signature: a=rsa-sha256; bh=VX3lluyqfvZ0fsTt2COiay0EbinXfamuaPDu+Td94OU=;
- c=relaxed/relaxed; d=rapaille.org; h=From; s=ovhmo349621-selector1;
- t=1798634177; v=1;
- b=N+3UQ5zuhdNJZIRV6pe1unOFTSdFT3HKp20GQ/oS5BdZSmea9PQK2xapOxu9vdqlkTCNMNyc
- S6L1xwPfFOMIQe5Loas3LljarOphSSbqH1Y4wSZjMsgk87BWBdly2QDdQsHuefzQSuusYICiTr1
- mWvjEXR+x/JsRhZGHr2XzC51dPqhJkFhUTcbEaeMMU9TaRBGN4qMhsD61MmnMzh7//WCtsTsXyu
- xXNehZVDWNyE+FwuA+FAz2OThlAP9O1ULOqYMbR2AOcx17pEfiBu7QPSJa/xpRrKxrZgL4ool0W
- DeJ0TIvG6g6NNidVz3/yuL+OXg/Tef30mBINZlUWya6kw==
 
-I tested the Sashiko remarks on the UNO Q by forcing each case.
+Add Device Tree bindings for the OmniVision OV13B10 13MP CMOS image sensor.
 
-Confirmed, I will fix these in v4:
-- patch 2: match the buffer address for the encoder and the DPBs too
-- patch 3: set hold_input before sending the drain
-- patch 4: return -EIO after a session error, not -EBUSY
+Signed-off-by: Illia Novikov <illania22@gmail.com>
+---
+ .../bindings/media/i2c/ovti,ov13b10.yaml      | 125 ++++++++++++++++++
+ 1 file changed, 125 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov13b10.yaml
 
-The use-after-free on close in patch 3 is real too, but only if the
-firmware crashes and the power-up fails during close. Dmitry's 04/26 [1]
-fixes it, tested on top of this series with KASAN.
+diff --git a/Documentation/devicetree/bindings/media/i2c/ovti,ov13b10.yaml b/Documentation/devicetree/bindings/media/i2c/ovti,ov13b10.yaml
+new file mode 100644
+index 000000000..eb909f6af
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/i2c/ovti,ov13b10.yaml
+@@ -0,0 +1,125 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/i2c/ovti,ov13b10.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: OmniVision OV13B10 Image Sensor
++
++maintainers:
++  - Arec Kao <arec.kao@intel.com>
++
++description: |
++  The OmniVision OV13B10 is a 13 megapixel color CMOS image sensor controlled
++  through an I2C-compatible SCCB bus. It outputs RAW10 Bayer data over a MIPI
++  CSI-2 interface using either two or four data lanes.
++
++allOf:
++  - $ref: /schemas/media/video-interface-devices.yaml#
++
++properties:
++  compatible:
++    const: ovti,ov13b10
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description: External clock (XCLK/MCLK) input, 19.2 MHz.
++
++  clock-frequency:
++    description: Frequency of the external clock in Hz.
++
++  reset-gpios:
++    maxItems: 1
++    description:
++      Reference to the GPIO connected to the active-low XSHUTDOWN/reset pin,
++      if any.
++
++  avdd-supply:
++    description: Analog power supply (2.8 V).
++
++  dvdd-supply:
++    description: Digital core power supply (1.2 V).
++
++  dovdd-supply:
++    description: Digital I/O power supply (1.8 V).
++
++  port:
++    description: MIPI CSI-2 output port.
++    $ref: /schemas/graph.yaml#/$defs/port-base
++    additionalProperties: false
++
++    properties:
++      endpoint:
++        $ref: /schemas/media/video-interfaces.yaml#
++        unevaluatedProperties: false
++
++        properties:
++          data-lanes:
++            oneOf:
++              - items:
++                  - const: 1
++                  - const: 2
++              - items:
++                  - const: 1
++                  - const: 2
++                  - const: 3
++                  - const: 4
++
++          link-frequencies: true
++
++        required:
++          - data-lanes
++          - link-frequencies
++
++    required:
++      - endpoint
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - avdd-supply
++  - dvdd-supply
++  - dovdd-supply
++  - port
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/media/video-interface-devices.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        camera@10 {
++            compatible = "ovti,ov13b10";
++            reg = <0x10>;
++
++            clocks = <&ov13b10_clk>;
++            clock-frequency = <19200000>;
++
++            reset-gpios = <&gpio 93 GPIO_ACTIVE_LOW>;
++
++            avdd-supply = <&ov13b10_avdd_2v8>;
++            dvdd-supply = <&ov13b10_dvdd_1v2>;
++            dovdd-supply = <&ov13b10_dovdd_1v8>;
++
++            orientation = <MEDIA_ORIENTATION_BACK>;
++            rotation = <270>;
++
++            port {
++                ov13b10_ep: endpoint {
++                    data-lanes = <1 2 3 4>;
++                    link-frequencies = /bits/ 64 <560000000>;
++                    remote-endpoint = <&csiphy1_ep>;
++                };
++            };
++        };
++    };
++...
+-- 
+2.98.0
 
-I found no problem with the two cases in patch 5.
-
-[1] https://lore.kernel.org/r/20261218-iris-gen1-fixes-v2-0-5eaaf1d8b652@oss.qualcomm.com
-
-Alexandre
