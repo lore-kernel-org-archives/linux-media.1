@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621391;
-	b=WuYdPgPe87c3EOneX1P/WvWUDYcDr6zZkgFd8+HpfadksAlNJfLQQ0E+J7ZHyoancWb9
-	 nWBsJ/N8KoNEF1T6d8hZXsfbeaVJ8eGq4iVO5BVqtJm0oSxByi75Lgk22k0mXLVqDuVVI
-	 o59waVMe5zUOaEHnVJdH3+hdSlZpVIGB5iAjq9v7HlAfFpVmqqjK0He0eRcbK4h30IHJ9
-	 +20swMYI/wMQPUaqiKp/QdCGUlVFa1F/WLooxc6N+xA+OwW93o0kzUrAb4+crqFz4mXG4
-	 GHnoG0NENDw74CPvE8QSG5bcHGIgHNs29XZouBSDqdjYcOtTbWDJFdvCiZDXKs4QEdg==
+	t=1798622094;
+	b=dXCGTHWhezNOW/V79xKAHa8VrJxTdqljsR3NCjWZaa3v7LS2B/O39QD5oJAadKzInkQz
+	 kH9MFo/bCoXVjl2MtNkm2jch/M+8OLrbguvCQEPs5ThlvQiUeDeUDcVMwlxvui0WH8SgX
+	 urCOZ1EXYZqWIn+9is9XVu95Uu/7lRHslJhlkT7Onoh0K+/Vzb7xEJrutnaysahmZRLP6
+	 Y+lqsms9pKzm47gMxP9LaVNoJp//wsGEFr0jev4nOldO7vJbTinX41PWgxpXNmRU3ZpJ8
+	 HGb/UoWwLAXGcXIQi//MLFeOpmPY3CrygJka4qdv1XzVYJlzbqnPUJss0pdZheHYygw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622094;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=6uadD2D33hK/0xMQQdaUyvhXAfBFngO/fZ1m5EjzXqY=;
-	b=pSy8bZs2rkHgSb0h2FI5kUpKoF9cDFeq/ddKDfst5ZKtCZzFbVo3ulSqLK153YNDzELW
-	 E2IevBkvjPu5URT36YBsvakwj/TWHju/XZ88xB4izOp4nT4NTgXyYESRFTMdGwqRj5fX/
-	 IHo7aVGsGCieX3RgV88JiI3qqx+a9RRMmpq8gYG5W1rgjv5yFetmmg+ZL6o8j+sXB8Idy
-	 kjy3/kK1Quvsppbbp3bXL4dEUdl4r/wAtZttwQvGlPmm/78fmLWTJcN8EQfa3ApLECTSp
-	 mkUN2HgJlU/FBbPAsyRiQz9SXCo5QYGuRCwXOfLL0HojbsmEY8eFFgIOJyIkDIEroTQ==
+	bh=xMHsU7Kig3GPbLmFe1kwcoCXGRnAbpGRXgLq/R7lGNg=;
+	b=xv9ZnkVwmi/AIUT/QNUByFJwklOZXyRVeSUxsddSZtKiN8lhNJyjecLK8RDsPbCYkmuS
+	 haueOCAfZDnRn0l7tSsp9BRPRX3pUVrV9wvOlcUS/nFb0XpZBlWHEajdaqdsaGnGqiua1
+	 BDIk+ZPI7kAdGY5jkc/0AC6qAhgCQTVTa2MKXDWZ3HxHsnHcqVhsB+IF+Wjz6uAFTrI+i
+	 tndcp4Dk1yJfElTPKyocIBt9bz1PvATyBq2otuwfk2s/KtraDD4o+VbfEEXyka+yeSvCv
+	 0o75b5tTE9WhDAP4ucRBpHJ9nTDuMyQWjSVNeV06R+QmSI/LS7DIhEVjQamYM0pxVpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SrY9T84D;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F6KMicOE;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFC6D60A2604;
-	Wed, 30 Dec 2026 09:03:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFC6D60A2604
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A453F606A687;
+	Wed, 30 Dec 2026 09:14:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A453F606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SrY9T84D
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F6KMicOE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=6uadD2D33hK/0xMQQdaUyvhXAfBFngO/fZ1m5EjzXqY=;
-	b=SrY9T84DcRINlEBJRGM1GvbXUl7bj5PtB/lZ6/ZKccDBsnIs6rPYCQmef68cj/
-	DLd+rXKAUEz3lGPf73XYxNIj8aev0q1r16fkOB519zvqfOwXbKdmMElyj7nhJVIc
-	B4G3cQtcHvNIeD+bXrcstR0kiZJX1Hp1sJ/DefF1qAMho=
+	MIME-Version; bh=xMHsU7Kig3GPbLmFe1kwcoCXGRnAbpGRXgLq/R7lGNg=;
+	b=F6KMicOEXl/tRz9+Pa5ucRyRYXrdNouo5SAwYJ/iX5qoSvruZ9+Aik/R5Jw9eR
+	0EqRS+DueVhinmSST8GVWX5qLl/jeGPKMnIOfjfu1nq132V6qdSin2hxA4CrIhPP
+	gKuspUoatVUo/QUPDgmGVFVsgicTCwKrH0PgcBy40XO5o=
 Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wBXHMy2yDRrVtpWSA--.47517S2;
-	Wed, 30 Dec 2026 17:02:46 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgDX30l7yzRrd7rxOw--.55931S2;
+	Wed, 30 Dec 2026 17:14:35 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
-To: mchehab@kernel.org
-Cc: sakari.ailus@linux.intel.com, hverkuil+cisco@kernel.org,
+To: dmitry.baryshkov@oss.qualcomm.com
+Cc: vikash.garodia@oss.qualcomm.com, dikshita.agarwal@oss.qualcomm.com,
+ abhinav.kumar@linux.dev, bod@kernel.org, mchehab@kernel.org,
  linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
- arpith99@gmail.com
-Subject: Re: [RFC PATCH v4 0/3] media: i2c: Y700 camera sensors and VCM (RFC)
-Date: Wed, 30 Dec 2026 17:02:46 +0800
-Message-ID: <179862136605.19048.14815296317518305847@163.com>
-In-Reply-To: <179862131087.2440.5250241404471846995@163.com>
-References: <179862131087.2440.5250241404471846995@163.com>
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject:
+ Re: [PATCH v2 1/1] media: iris: fix SM8250 HFI Gen1 decode EOS and add VA-API
+Date: Wed, 30 Dec 2026 17:14:35 +0800
+Message-ID: <179862207524.18980.11438632794213979815@163.com>
+In-Reply-To: <lvbrzf4dhbqshivswqyc2j3rleyutcntxcvlpyjrs2kjwwkefs@okt7yzzfwqqb>
+References: <river-v2-08-media-cover-20261228@163.com>
+ <20261228162350.6602-1-riverzhou2000@163.com>
+ <lvbrzf4dhbqshivswqyc2j3rleyutcntxcvlpyjrs2kjwwkefs@okt7yzzfwqqb>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-media@vger.kernel.org
@@ -65,35 +68,22 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wBXHMy2yDRrVtpWSA--.47517S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Wr18tw15XryUCFW5Wr1DAwb_yoWkWwb_u3
-	95Xr93J3W8Cr1UZFnYyr4DZF1kKFWUCr9YyF97tFW3W34UZrs5AF4kWr9xuFyxta13AryD
-	Grn5trWxGFnxWjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xRR0tCDUUUUU==
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xZHS2s0yLYV5AAA3h
+X-CM-TRANSID:PigvCgDX30l7yzRrd7rxOw--.55931S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU8yCGUUUUU
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7Bz5-Ws0y3yjsQAA3O
 
-Hi all,
+Hi Dmitry,
 
-I'm withdrawing this v4 series. Following the v3 review, it's clear that
-the board-specific y700-camera driver is not the right upstream shape.
-The remaining issues include:
+Thanks again for the review. I split the iris changes into logical patches
+with full commit messages and sent v3/v4/v5. The VA-API/10-bit patch and
+the EOS/drain patch have since been withdrawn pending rework: sashiko
+found firmware-version/platform gating issues for the NULL EOS quirk, FTB
+buffer matching and duplicate-EOS flush problems, and other state-machine
+edge cases. I will rework them separately once the firmware-version
+handling and state machine are solid.
 
-- it duplicates the existing ov13b10 driver and claims the generic
-  ovti,ov13b10 / samsung,s5k4h7 compatibles without DT bindings;
-- it embeds the GT9768 VCM in the sensor instead of using a standard lens
-  driver;
-- it uses the deprecated .s_stream path and omits the modern sensor APIs
-  (enable_streams/disable_streams, v4l2_fwnode_device_parse,
-  v4l2_ctrl_new_fwnode_properties, v4l2_async_register_subdev_sensor);
-- it has several lifetime, power-management and control-path issues
-  (devm sensor UAF on unbind, CONFIG_PM=n, staging ctrl->val, atomic
-  writes, etc.).
-
-I'll rework this properly: add a DT-capable S5K4H7 sensor driver, extend
-the existing ov13b10 driver for DT and the Y700 module, move the GT9768
-VCM to a standard lens driver (or extend dw9768), add DT bindings, and
-rework the control/power/streaming paths to current V4L2 APIs. I won't
-resubmit the board-specific combined driver.
+The media series is withdrawn for now.
 
 Thanks,
 River
