@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618316;
-	b=lYFjhnKdAQG5G4S3d21NHXDua8/NxsGK4Nc2Oo1TIw3IM4RNqspA970xNjH4kOwFiPuv
-	 Yzi7YgFx5FEYQwG2IfnXxtvU04KRE0Es4T3RAMfwjwphBZbY3+pbxmu/zV42qUH8eIGst
-	 7PdMFRnNwwgAHyr7AjIOBzSBJYl14umNWPm8yDwcZKtrzSZev69ZTFWMWbwiHrVJVAnd3
-	 wfACe2h7Uh6/mT9VUW/1O7fanmT9/XbkJRTx78mYpeoOfzI08eztSBjWscE/9K3fbnEhf
-	 H3y4aOK1Rq8DvEB2jSRC5CeVuMUGkTkaBowp8i7nFAtLhbt/BenRgnrqLH61j2t6E/Q==
+	t=1798619218;
+	b=ro2cZzVBOhjNo16ZcZQV7uYy+rRuxqeaWYcnbp+n8tZa00DfxjRHrsb4/5aHGelV/4jY
+	 M2brR+Vn/y0bGkjyIDahWcAWMAh3Lh325Ikv4hh22gLpt4BYb4efm0QQmNo8FPZw3+rfo
+	 zwxWxWMySPRA3SGIxi4ubgSAL4yVd9zGS1cS9iE46qhXj5+xUyewjxJ/MQGlkUfci4SlK
+	 skbUFqm74WeAot/HAcf7ycsqlnqw/UOPeiQ3IuMs01WKzzBIhUH54Y0hSaLrARuSMECjZ
+	 QOK7wjaJ7WDxHd9j1LvoZfh75oqpuFabkDTQYzHJuuiJ5iws2Tox21z143U1vn36mcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619218;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
 	bh=4YwmoxdVn4ki++BHbaTbQbHxafJe6GofTrAk6Twrksk=;
-	b=VzIjF9vS5AQV1P0JllB1MtpDXKVxCq6oNvjsDuBNQYK47X0t5wTAcGIFPH9VWvDK2VUe
-	 tdY6jHxLnE22okapEQk6I1Bgmbc0uxpSQIGu+VE93fKH+Ownes04UWE6oT9pwuWxt31XS
-	 R9l4tnIFuXqqxcYWjQc4Czhu0V2tCHDQOYAWyW2ao6o5DIB3oswV6bMQIuQ1dohwkLAK0
-	 eOWFYiJBubQEHEwI2s2oihAqtb+2Qu29zX3bMY3y3bAV2Ro6arbyMTsoq/ecwH3XAXKjZ
-	 WIrp6rK7ERLT0BJ7jMMG1hwNRdhAAzf5EZIj7PH2tR7uAW3WCgn5JufFnoT0COdxnqw==
+	b=fJJx5uoBD3+oWF26uhw3rlz6febMEise09uNoG0u41CBwHTF1Td8zYdKWgn+b8eXLpVb
+	 ZnwcobQYdFNPZrd8wJb/Ul3QUidQBngS4HTeBTH3/jH0c2CP0TgJkP7ZhqKNy7Yv0jZRt
+	 +vQumbNVbGbYzr8Qh2YFgS8IWurJBLVaNfW6pMi1uj0wnR+oWxRuAethYEfp5DaAlR7N4
+	 kHehRuk0n1Nw83obGd1MMnf/v7cSDJXV2VHcqK+sb74f0xGazK57n47UFTT0hZHTYJQts
+	 NdYmQW7isHZJAmyrkLTTDb6/Ge02xSwvJHaKczHExf/hUoUsFWi/QJuINZDYneaM6hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AsCOwmig;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PtP5G8SK;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B24FE606A682;
-	Wed, 30 Dec 2026 08:11:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B24FE606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7971606A31F;
+	Wed, 30 Dec 2026 08:26:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7971606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AsCOwmig
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PtP5G8SK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
 	MIME-Version; bh=4YwmoxdVn4ki++BHbaTbQbHxafJe6GofTrAk6Twrksk=;
-	b=AsCOwmigKGy9lK9E4WVTtI0q945ydKwV7GbWhA4eDGUU7r8sNx2XMAcbN7LUv6
-	hQFLqZzbGsbgCt7dJkdUKjPBBddZNhleJMhxlLqaAbxWVqMQLqqy0xS6+a4931YQ
-	adXOIJdjilF0I68o59DfYfDdEBmLsIsu2IOXG8M86aHeY=
+	b=PtP5G8SK4J2jX4X2iYuZBhQTRl3oI0ICl/kjkT1SB8grlbW4o2b/gGUDHJ/ZxU
+	BUHpouN+qt/goNHiZvxOWerf8tFfMz90n3nrLuAoJaAsh1yjdNqWxLR7uxJv3B++
+	7RSkuB91K8tFE7ODiQIrb0kQDiDpFp7rxcy9pGPT6vMSs=
 Received: from NUCI9.lan (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgD3P6OxvDRr7J5aOw--.47759S3;
-	Wed, 30 Dec 2026 16:11:30 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3P1I7wDRr4GpQSA--.25926S3;
+	Wed, 30 Dec 2026 16:26:36 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: vikash.garodia@oss.qualcomm.com
 Cc: dikshita.agarwal@oss.qualcomm.com, abhinav.kumar@linux.dev, bod@kernel.org,
@@ -50,11 +50,11 @@ Cc: dikshita.agarwal@oss.qualcomm.com, abhinav.kumar@linux.dev, bod@kernel.org,
  linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org
 Subject:
- [PATCH v4 1/2] media: iris: fix SM8250 HFI Gen1 decode EOS and drain handling
-Date: Wed, 30 Dec 2026 16:11:29 +0800
-Message-ID: <179861828972.16808.2520638837629133446@163.com>
-In-Reply-To: <179861828923.16808.2897437674128774030@163.com>
-References: <179861828923.16808.2897437674128774030@163.com>
+ [PATCH v5 1/1] media: iris: fix SM8250 HFI Gen1 decode EOS and drain handling
+Date: Wed, 30 Dec 2026 16:26:35 +0800
+Message-ID: <179861919574.6276.15289203165597266442@163.com>
+In-Reply-To: <179861919524.6276.1601401174261651784@163.com>
+References: <179861919524.6276.1601401174261651784@163.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-media@vger.kernel.org
@@ -66,12 +66,12 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:PygvCgD3P6OxvDRr7J5aOw--.47759S3
+X-CM-TRANSID:_____wD3P1I7wDRr4GpQSA--.25926S3
 X-Coremail-Antispam: 1Uf129KBjvJXoWxur4ktrW3Kr17Gr4xXryDGFg_yoW5uFW7pF
 	90krZxCr1kGF109rn2v3WUXF90ywsY9FWUKF9rZ34ayr18Gw429rnYk3WrZw1xAFZFq3W3
 	Cr1UXwsxur45Zw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jweOLUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xJDR2s0vLLeIwAA3R
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jr-B_UUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xwnK2s0wDyAlgAA3O
 
 The SM8250 Venus firmware used by the Lenovo Legion Y700 needs a NULL EOS
 input address for H.264/HEVC decode. It can also report the drain EOS
