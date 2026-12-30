@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798611230;
-	b=XuFX3qruRozTOGOILcYeRFyYdRL2B+C07tUqmcmMrFZFzycXX/xnOYaHwk4dzDPYM2Rg
-	 uryOdq2LWGPhaQG1+O4JD+bB/KvbACGG2bHTm9CBNfF5hd9neqYTZLbvpbMqeLX34hWYx
-	 4HOFRd6UHqirSxVwdJLDVEL/AJkG6qfDkPHFSohQBh7BuEnRN9NUfAA88PT+kE09vhvRi
-	 JE9DD805dbQdJ0/QuTFUzUDbigjhd2InLJzWHUAH8pU8cVO+S7ZPEudeebTnswxaF9oS6
-	 6tnxGgXxirIaWycfryH6R/YYb+En5M2uZovGWObcAEHMKLYkhef6dbc1ZT3338Iez+g==
+	t=1798611242;
+	b=0wiSrB90GJ4Ghh3kIukgGuePm3lEg8wfO3Xx1d3jemz2DlKQkVnRx5J5SnilSMfy+G94
+	 9aw6kBSgecXfnfP3RMx6y3HRXa94NO6AhinjRLaa3VFE2kftTPP1HicLMADimQ16pNMnx
+	 aDjEGXYuOPFMcITIlbjEusSeV5WrcCugAaaze+IoxT3+MHnTIetwyR2NYeEIs5EXQxCA2
+	 US3AWdl1+qKbu1cQEM7MrgzPIYAfRmE5iCgb5nb1sx+PMCUSiKOZ7BNfV2fFxodLCwWS4
+	 qwUkMA6Z4+rGy/zhULUvnOISLzkEyh8NEWyHb4ZU8wOy8/F1WNZTv51PrKK2hoeivkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798611230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798611242;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=8t/qs3H/Gx+gEznKLaxWvq5kGguCOu7JAS9GW2JxgHg=;
-	b=R9xMv3VFz0wyUCeo1B+N/PjLRZXNl5NAX9U/uU0BN7uLWTuxQgWYrW/sjoduK3dAWQKK
-	 0LzJz5WlKG2lTYjC8+Gm+IkDLcb57GoiCHyA8fjJB1QhFhE8Mw6TonrXJouTMB2wiz7pA
-	 iD3tPsDsY8R5a8LpArwXTv9loCkeMDZa3vaKShM+WzDLXoAtlkpSmvrhZ03YBRzENSIT+
-	 6D1emzgJEKk0vHzC77Rz32y1JRYeXEWvM9cR4dvhfWl2UiCYHOUWT712jyttJN5clH7JE
-	 VP8lwHYtSyRFX2ly0KFo+5SwXMKyfODxfS7yYE8vTqnOcQZuqG54di2QbmLtUcYOh4w==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=MG7GMhjEGgsK1hZ5owEUaxPSm+peL6oVdIqsKC+K8UI=;
+	b=ABWYS4vClFVRPi6fMzWPLxP3z1Yw7J5mf9e4p8AK/LzzXUemsSFhLTT796G+tuUah+rC
+	 y8pvN2uvFov1sVS3oLrSyAR+sERQLAVfGjHKhtECI64kixYvr8WnqoE3AgiBVs6h20nAx
+	 AV5iqoAJU41P2y/66lWrXofzjIAlDxVfyDfAQhIOXt3QE4KZt85iTbixaodm4EMyn62i+
+	 HzMa5nkZoyLIqM/C580vzvo6SgX/1VmmuGDnURM+H4nyz05Mriw6Ov2QAClau9MzjF3ee
+	 24YkYfkpsZFOMFlSpqfY8z/dRf1/pufqTaKsSlfycotztjZHNcQNx2FEPzoTpS7KWlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pm9j8sFb;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="ZwN/dKSw";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W3Yy+zt6;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hZueTyqZ;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79274606A686
-	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 06:13:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79274606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C09606A335
+	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 06:14:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C09606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pm9j8sFb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZwN/dKSw
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNbCUL1617294
-	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 06:13:48 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W3Yy+zt6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hZueTyqZ
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNc7xC277856
+	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 06:14:00 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	8t/qs3H/Gx+gEznKLaxWvq5kGguCOu7JAS9GW2JxgHg=; b=pm9j8sFbXqiFWEUX
-	l8YFlDPQ0bbe0ohgfGx5KqC/LhOsSY1cylqgz2FnP+dKY1xJUyr4kuKcsdR8vSIZ
-	qH2ulaThHlXjVEOYvUGJIId0hXU1ohkq8+T8JYqNc3bW53yqs9eNTp8FLobUBVzg
-	097qHibnZDG2fX77wkRWcr1R3plLoq0Qefx7Tb1GdZE/4gF1+lRCQrqk6GLHcHhN
-	bMgESp5TiDIdavEJcrQb3At3Q4n1ZxTgyZWzwdiH1RTj5h2ydTHmruz82lNf+jkm
-	jcxSK4HSK8dRQcMifN7oOwOSFMVslGpiUR9cnT+Z86ajHl4uTEzO3iQWAdLFddRf
-	zpRPIg==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jve9xaf1f-1
+	MG7GMhjEGgsK1hZ5owEUaxPSm+peL6oVdIqsKC+K8UI=; b=W3Yy+zt6S5Op8AsB
+	1p09RuxtFE/TbBKRFnZIh8oPstSayFTBJRtXA+qbwDJ4zr2uVOmsfXWX7tykR3Qs
+	e8tUPj2gM2kpKyqh2F2I78dT78ZQNnI2DVmQbEUJRk1h9PhytXUGayTxN5b//Yz/
+	mTlpUq3hsyprURQ5gRVWof94WZSZKdO9ClYMst06C09FDTqwp4AuxBZ8u+HJOTzX
+	Eijox9ddgi0dc4lP+NLwu4Gb7NQT6v23Piav3YMnPasCXsjSiiaae7IZAWi1fzkq
+	OSUS0vxcWTYFA30vck/toE0XPG5hwTyItpKwYBchfNwTmWex5CMf83CDP9oz/tCG
+	AnfSWw==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjn89mj4-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 06:13:48 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bcb14c6035so1325803a91.0
-        for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 22:13:48 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 06:13:59 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bba79ca13cso6310975a91.1
+        for <linux-media@vger.kernel.org>; Tue, 29 Dec 2026 22:13:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798611227; x=1799216027; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798611239; x=1799216039; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8t/qs3H/Gx+gEznKLaxWvq5kGguCOu7JAS9GW2JxgHg=;
-        b=ZwN/dKSwoeGrKyENznWtF224C4k0C/XmCF32K8LZDgkGUyOFh31bp39QPBMMUcAQHk
-         trVhLCaQG3ZpqC+3qdfIm25mn+qUJ7koEI6gEne8YE9nWb1/YoDXvvOQOUBipPjfW1w2
-         iM8FvCgZQQZYx1VRl/7uAYqXImQpzaKmRHXp79Rz+WRbf4QXPqdv69qjUi7aoO7TDlIr
-         8E0p+Ehk9fRyf1JpVKvqBxOczgYElUdo+EzGi5OzlxDX9PXVhRlJIQqdsHg5RwTVmInR
-         DYgL6hzqqOweZ1hl/zCz8AlOrOt5ji8n7qPYqAJUzgVesjAYqLmNtx+qnmsIHinmexHS
-         3RWg==
+        bh=MG7GMhjEGgsK1hZ5owEUaxPSm+peL6oVdIqsKC+K8UI=;
+        b=hZueTyqZDgnFiVISG22Nk97R4j0mjmON1F551sN4T4K7ccOUp3PHF+IukzDI6GvD76
+         9mYd745hNOp9kixii2nuzA6EO19ketRODIReUFgxZLJy4QDYGctY2nCh31jV5IkiDlJ5
+         gSgD21T5dDQPy7t6whjbHgnG/NXDvbAW5VCWiBni++Gjvj94fV0g6FPDX5PWe/WEzr2v
+         LI5tovBFVjQ/s659s0TBVAAKgfFjjh6z5wJx9Z2FT5s7x4bkbdt5qb7psGHuY/V8Jdag
+         qBV8i34Eq++vnJanPAZnLOJEgyG/b8MMGq40OdLqUWnzeCaPlT7b+Euv1zb9unnjQK8J
+         KIbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798611227; x=1799216027;
+        d=1e100.net; s=20260707; t=1798611239; x=1799216039;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8t/qs3H/Gx+gEznKLaxWvq5kGguCOu7JAS9GW2JxgHg=;
-        b=1WvOyTY1rAGtF1ikKzdS9CCPxO48DrFuwRE2dA3ZT5FrJ0VQxF45amhoM7RYFd4CD9
-         P1oP/P/yLNXxt1F91Rjh3/R4LCAEHHOGgzEnBg3tHNe5oyqJVsiTpT5v4vY9Ha5/KBVl
-         RDeZLDnVOsCVMRQZUoRMeYlePbfkwtA1aN/xp9+bKn5yZiGJxFjxVdxxNEmTXq8WETV1
-         TTkDHgit6q8QuVZ2SGFexS+xWJ+B6QPk1OPqZ3I+FGKpLT/02CEPSOddizGODkWoB0Tc
-         qrhTsq8xxrrGrM0w9VzYX1+ZEmfAfyyEevPFwLDMIhC6fv+2aPnRVk+Pa6kcS08ExyUR
-         YwKQ==
-X-Forwarded-Encrypted: i=1; AL+hErG/ujAu+rCbg8F9IowtR9/ZlET/zqQGz5Z8Fm9J1w8888IDbwiJJItpehuCMsUFZDmh9JbPfsc1GtfCoA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdH0Nd+zEDyAVrkfpri3LXr2KGKx/yHUxiEDPOOO579A+QO0Xw
-	Rba2H4fB1eUjiD6Dn+1K/OMtCOsb1ViIdb8V5dh0RSV9rcmzFkGaLSd2szll970q6sslpZ98G9q
-	LAKDrSRLS9p/Qd9RZA89fRWZVbVwRfE9h1gWVXQaQw9Pwj/MobPBx2VrhHaQaqg+BWA==
-X-Gm-Gg: AZFdTZenIwurbgx9jv/Ezy1Mgk+a2ILhe4AmV5kdoHIVk71IqiFvKCM/9aTLWJkcVyQ
-	EETS+aQY1ACxuzHQmvz5qLSIjxcZgk50GZvwd/3VmRnRvUmdltBhMW0/zYb18F1xF992UXTbDXd
-	m82EIyNvMHieMmuUmQYS2tApB8EyOlWiBMnmYCXwPTb3XWMlYsdGsFoeiHwysi4lkELzwvxuz8E
-	HTbCNILt/tbnTwC2npVMIpxf+v9Rk0WPhMKonQmwdmo4D4lirqDkg+GoSS0S3WnyIIkAQsCWDMF
-	EfRuuKphsgxbm/ZWnlV0bsdOCf1RUDokwNugK4O53wzhXKugYnIEMTEHC/QJPp29AGNxfgVV4gY
-	VF598FrghqxuOm/IFTWCEXWK8Ygx0iWnYTC4IXN5H6dRANW2pbT1qKNnaeEqqUbF3TWjvgkeWDl
-	xa46u8ik26H+auDR2a3k0=
-X-Received: by 2002:a17:90b:4407:b0:3b0:a511:fb75 with SMTP id 98e67ed59e1d1-3bbbb7d1fb9mr19305292a91.40.1798611227168;
-        Tue, 29 Dec 2026 22:13:47 -0800 (PST)
-X-Received: by 2002:a17:90b:4407:b0:3b0:a511:fb75 with SMTP id 98e67ed59e1d1-3bbbb7d1fb9mr19305276a91.40.1798611226604;
-        Tue, 29 Dec 2026 22:13:46 -0800 (PST)
+        bh=MG7GMhjEGgsK1hZ5owEUaxPSm+peL6oVdIqsKC+K8UI=;
+        b=EkjDIJhDduhY1awkNkV+06rIedt9Ado5CcL57YKSE2NaGmYH38AOdTM1m2Ycqc0h0y
+         1n0WfG8G/ew7ZGQiTq13Tw8xbNWO6L7kWKAfMcUAV/704aVIaZNoXxAfKMcTyn8+1Azw
+         lPPeka5MsSGMnmCZwrhbXRnyJN77ORqoHHCN20p0TATekSXWOoDoyuwNM066kiyvb91T
+         02q66Q/r+t66opiMlZ1eWSDB6pXCi+ei0xyfJczkd9nz6Q0kKCG7hNCBW0EuqgbiTAfe
+         aZtxsBrdv1Pwx9aSRDW6eJ8R67gKX2Qlpy2yHP/l8S9UmglPcxIVT56Y6wjLTw8hGS1q
+         cl1g==
+X-Forwarded-Encrypted: i=1; AL+hErFSxQIGlmV2oPvDnAf+h6/Nc80vsExiYnhDdm/JZQouNZac3+Ab0jISOZzQ3Pu/fzTCDvtuvZoy69cbFQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYkBgsbjJlzKtfNbEAwMlDmyNSJW9KOFaGV4D6dJ76O0n209y9
+	xYuUWtwuiXtKUdkYjlcpu8QV6cmsLPXJfeJtzdQVdFVGPKWxaaffb2AKBacG+VbmPHjYtY2066X
+	rVW2TNfo9hir9VOJnW5txdwyGgRnIxSzQPFOl3lpR3uo/0ebpEEjjVWNpnWyeVsl/gw==
+X-Gm-Gg: AZFdTZcvMrbfg3ITm5EhIJLcfUhCnxjJvRdMwtkPoL5e0qJUtQ154fIrZlnZABVsNgR
+	DJWmZG3gxP7cD7rrjoyE8veu/zKQhRlfFk2meAgGBcCi+XppfnESGrldnQVunQSXjxirrdsBH8a
+	z4l/2/nunmHq/w62DZBhcwyRPlAFRvh55b3K51I2dMzJYbxhC8DghkAemGjxx94IYWMpbealqLM
+	Cs6TR7iR8Zdk7p4v/UQO5R34E11rFzAeDviA/sDtODtFAMYKVrSzo8Xifo+ZlIS6FxQNivhiS1F
+	18ioAr0n66H4H+cIad9UTTaRRxWL9V6/zPJHGyLFWohs+3DuQhz63bgndtnt/j5SXbOaDPjgLj3
+	ku+BlV9wDXgKSWhlYzYqOUwEX/rYDE1XfuhAwad9F3A1/P/FEd1Be2Q0NalfRISpXcTx759tKHX
+	aTWOfnZZWMf4WCtaOio+0=
+X-Received: by 2002:a17:90b:3d8e:b0:3bc:d970:fb54 with SMTP id 98e67ed59e1d1-3bcd970fdedmr1924291a91.10.1798611238444;
+        Tue, 29 Dec 2026 22:13:58 -0800 (PST)
+X-Received: by 2002:a17:90b:3d8e:b0:3bc:d970:fb54 with SMTP id 98e67ed59e1d1-3bcd970fdedmr1924262a91.10.1798611237614;
+        Tue, 29 Dec 2026 22:13:57 -0800 (PST)
 Received: from hu-jshekhar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm53063060a91.8.2026.12.29.22.13.36
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm53063060a91.8.2026.12.29.22.13.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:13:46 -0800 (PST)
+        Tue, 29 Dec 2026 22:13:57 -0800 (PST)
 From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Date: Wed, 30 Dec 2026 11:42:39 +0530
-Subject: [PATCH v5 05/25] drm/msm/dcp: Add HFI device definitions
+Date: Wed, 30 Dec 2026 11:42:40 +0530
+Subject: [PATCH v5 06/25] drm/msm/dcp: Add HFI display definitions
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-jshekhar-dcp-v4-v5-5-a036104d5bbf@oss.qualcomm.com>
+Message-Id: <20261230-jshekhar-dcp-v4-v5-6-a036104d5bbf@oss.qualcomm.com>
 References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
 In-Reply-To: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
 To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
@@ -154,315 +154,1474 @@ Cc: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
         linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
         iommu@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798611161; l=10543;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798611161; l=46995;
  i=jayant.shekhar@oss.qualcomm.com; s=20260925; h=from:subject:message-id;
- bh=YXe6JL4TeUz0jIal2V/EeGJhyjTijrvRRrHlVvRcNJI=;
- b=9ELCJ4xoE8MTgrOXXN8nqROBG//MrE2rUqSkokaIPCMwzPVQV44F5eov084fwDxrMkDyu8L8R
- 94ywfo806aABCYYizcyZlLG9fMtiaRva0sw013KzhF/Xsw61bIk8und
+ bh=PEb3O7O1IFXPaeoBfMFe1TWWiUQAO+SByLZBsLygKiE=;
+ b=STa0Z+i8dXrNVi0x3fYRGTy3M+gPIRcTNjmCtyU8nkjGF1LOpoY3k6izhw6tlkVyNPvArvdTc
+ Mhz6QTa0p2YCZA2KfN6M64Ne+C0nBD9dlaZgR6JQtWYdAHDXAko7ouZ
 X-Developer-Key: i=jayant.shekhar@oss.qualcomm.com; a=ed25519;
  pk=saYTwtCCpug4b0Hz0jHFoATgDtdhFVicwMzDJo2z5ZE=
-X-Proofpoint-GUID: N7nWEJCAub7x6rp9yJpmC6Q8B9vRy3xy
-X-Proofpoint-ORIG-GUID: N7nWEJCAub7x6rp9yJpmC6Q8B9vRy3xy
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfX78QE1SbtHFoL
- VBDhj0wQfxqBtQIcJQEqO4Rvq2nNUAPQcqQSPhLppHJIBmFyd6xbaelFaZhHIPTP9BTJ9ngpVfm
- GKvDlXCAPvrmtQgDmh0plXp1ufPSLyS4fe1aaOz4je6iJ2XWESAGar+bxyIjjeT7wmLpweRXbEh
- pSUjks9sSxblRRuGzPGauE0GExrwOqAjqDyraobkucHLI+5u4E1c+l82ZHxa/yhATfmpDj6qt/7
- kJBxcINPGO2IvxRrUG6kzruWyTPZhO0pcvEk6GnZRJXFM6bJ0AOp1BWrOhnK9DqPxhO5B8rE2kB
- ehTfVnW7/Eo9RohUu4B9noq5TLxLO/WQIhfztzkkJrr5JbDzzXON+MWUpQdBKXcK8OkyUTIN7at
- CZCBnZlYFEYCcwB+27Q38k5AlsMyvR+HCYyQ3e7BwoQyEiqJbJ/T8QbIubOy/xpfAO1XhFxsX30
- wpC/BAeKmOn92YV4v1g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfX4rEsbI7YbSuw
- HgEYe9f5bmTopO+j7FBGKBc+0u93DgITEquiA7wbetvtYJu6THRcC6ZpAQlHKM0A8zcf8bYlE0u
- 9s6gvQWTFrnd3EpnUq5G5SwsnJPcsHk=
-X-Authority-Analysis: v=2.4 cv=KYxHIgYD c=1 sm=1 tr=0 ts=6b34a11c cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfX1kqIpySps394
+ UYBjL6s+DM1DzqYECGrGb1rzuABTdYNcTcdQFTsfkKZAj4f69nyVef5Yf2yPNKfV6ZrLO69b5x2
+ tnMJkoxI7OEhEW//ytqnaG4RdXadUVeA62rOR3EiFO3/YwEvVrRe6/Zi6nuyA5A5/l8zcD7ZGcW
+ gUDBLsIu6gXDz3Yo90RjowDxGLvkUHLzoB7UFL3APeefgLAEYEtsv5C86aoNtVtWiHGyTofj2UR
+ ZKpOgPsnHIIXuTIwnU1rgTSAcFx3Jc81aWKxf8E0p1XtJcM+pQh5K3DM1EiPq+gLw8NGKmtvBVM
+ 229WjpCsaw0d8MVmcc2TCVTZkNUC+iNLKXV1ChVeW+KUw0LQUSx9n3N3ZJvRTvg2BoEwkosWpO0
+ REiYhF3696ujKOE0ewh9eKkOoB96Hk0vHP0rkeXi7ziCtGtFg9Zb1zGIENpm73LoSd3p6/rtXGP
+ Ck+ciQcplQwujF2GHwA==
+X-Proofpoint-ORIG-GUID: oqHO2clplQxHFD9NDs0imxMK1OsuNxKc
+X-Authority-Analysis: v=2.4 cv=Vru2kO2n c=1 sm=1 tr=0 ts=6b34a127 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=9hKN-LdXriKJwKJ2pKYA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=OHF3rh-K3CxaddEARscA:9 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-GUID: oqHO2clplQxHFD9NDs0imxMK1OsuNxKc
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfXxHZ6kwAQacTS
+ LT87y4KG7Xe7GOTk6snyheEp7AtY9t/sex8AIMHVjj2jRfcgZPwPv1r59EmGPszebPNPp+qRQtC
+ RJRZBcBGH69SISGxFOOXwrvmTrG8TCc=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 adultscore=0 malwarescore=0
- lowpriorityscore=0 clxscore=1015 impostorscore=0 bulkscore=0 phishscore=0
+ bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0 clxscore=1015
+ impostorscore=0 suspectscore=0 malwarescore=0 adultscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300024
 
-Define the HFI device commands and properties needed to discover DCP
-capabilities and register display resources. The KMS backend cannot
-size or allocate the firmware-owned pipeline without these protocol
-definitions.
+Define the HFI display protocol used to configure the firmware-owned
+display pipeline. DCP does not expose host-visible display registers,
+so DRM state must be represented by display commands and properties.
 
-Describe device commands, resource data, and capability property
-identifiers used by the DCP device and KMS layers.
+Describe display commands, events, data structures, color-management
+data, and property identifiers consumed by the DCP KMS and command
+layers.
 
 Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/dcp/hfi/hfi_commands_device.h  |  78 ++++++++++++++++
- drivers/gpu/drm/msm/dcp/hfi/hfi_defs_device.h      |  61 ++++++++++++
- .../gpu/drm/msm/dcp/hfi/hfi_properties_device.h    | 102 +++++++++++++++++++++
- 3 files changed, 241 insertions(+)
+ drivers/gpu/drm/msm/dcp/hfi/hfi_commands_display.h | 105 +++++
+ .../drm/msm/dcp/hfi/hfi_commands_display_events.h  |  90 ++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_defs_display.h     | 464 ++++++++++++++++++++
+ .../gpu/drm/msm/dcp/hfi/hfi_defs_display_color.h   | 247 +++++++++++
+ .../gpu/drm/msm/dcp/hfi/hfi_properties_display.h   | 480 +++++++++++++++++++++
+ 5 files changed, 1386 insertions(+)
 
-diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_commands_device.h b/drivers/gpu/drm/msm/dcp/hfi/hfi_commands_device.h
+diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_commands_display.h b/drivers/gpu/drm/msm/dcp/hfi/hfi_commands_display.h
 new file mode 100644
-index 000000000000..abf15e6ceaec
+index 000000000000..5f24b45e67b1
 --- /dev/null
-+++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_commands_device.h
-@@ -0,0 +1,78 @@
++++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_commands_display.h
+@@ -0,0 +1,105 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + */
 +
-+#ifndef __H_HFI_COMMANDS_DEVICE_H__
-+#define __H_HFI_COMMANDS_DEVICE_H__
++#ifndef __H_HFI_COMMANDS_DISPLAY_H__
++#define __H_HFI_COMMANDS_DISPLAY_H__
 +
-+/* Device-level command range. */
-+#define HFI_COMMAND_DEVICE_BEGIN                                     0x01000000
++/* Display-command range. */
++#define HFI_COMMAND_DISPLAY_BEGIN                                     0x02000000
 +
-+/* Initialize the device and return firmware capabilities. */
-+#define HFI_COMMAND_DEVICE_INIT                                      0x01000001
++/* Set display properties. */
++#define HFI_COMMAND_DISPLAY_SET_PROPERTY                              0x02000001
 +
-+/* Device, display, and pipeline capability response. */
-+#define HFI_COMMAND_DEVICE_INIT_DEVICE_CAPS                          0x01000002
++/* Read display or layer properties. */
++#define HFI_COMMAND_DISPLAY_GET_PROPERTY                              0x02000002
 +
-+/* VIG pipeline capability response. */
-+#define HFI_COMMAND_DEVICE_INIT_VIG_CAPS                             0x01000003
++/* Commit previously submitted display state. */
++#define HFI_COMMAND_DISPLAY_FRAME_TRIGGER                             0x02000003
 +
-+/* DMA pipeline capability response. */
-+#define HFI_COMMAND_DEVICE_INIT_DMA_CAPS                             0x01000004
++/* Register a display event. */
++#define HFI_COMMAND_DISPLAY_EVENT_REGISTER                            0x02000004
 +
-+/* Common VIG/DMA capability response. */
-+#define HFI_COMMAND_DEVICE_INIT_COMMON_LAYER_CAPS                    0x01000005
++/* Unregister a display event. */
++#define HFI_COMMAND_DISPLAY_EVENT_DEREGISTER                          0x02000005
 +
-+/* Display capability response. */
-+#define HFI_COMMAND_DEVICE_INIT_DISPLAY_CAPS                         0x01000006
++/* Enable the display session. */
++#define HFI_COMMAND_DISPLAY_ENABLE                                    0x02000006
 +
-+/* Writeback capability response. */
-+#define HFI_COMMAND_DEVICE_INIT_DISPLAY_WB_CAPS                      0x01000007
++/* Send post-enable panel commands. */
++#define HFI_COMMAND_DISPLAY_POST_ENABLE                               0x02000007
 +
-+/* Register clocks and bandwidth resources with firmware. */
-+#define HFI_COMMAND_DEVICE_RESOURCE_REGISTER                         0x01000008
++/* Disable the display stream. */
++#define HFI_COMMAND_DISPLAY_DISABLE                                   0x02000008
 +
-+/* Firmware requests a resource vote from the host. */
-+#define HFI_COMMAND_DEVICE_CALLBACK_RESOURCE_VOTE                    0x01000009
++/* Release post-disable display resources. */
++#define HFI_COMMAND_DISPLAY_POST_DISABLE                              0x02000009
 +
-+/* VIG rect-1 capability response. */
-+#define HFI_COMMAND_DEVICE_INIT_VIG_R1_CAPS                          0x0100000a
++/* Set a previously validated display mode. */
++#define HFI_COMMAND_DISPLAY_SET_MODE                                  0x0200000a
 +
-+/* DMA rect-1 capability response. */
-+#define HFI_COMMAND_DEVICE_INIT_DMA_R1_CAPS                          0x0100000b
++/* Validate a display mode in firmware. */
++#define HFI_COMMAND_DISPLAY_MODE_VALIDATE                             0x0200000b
 +
-+/* Provide the last-command buffer to firmware. */
-+#define HFI_COMMAND_DEVICE_LUT_DMA_LAST_CMD                          0x0100000c
++/* Request host-side display power control. */
++#define HFI_COMMAND_DISPLAY_POWER_CONTROL                             0x0200000c
 +
-+/* Deinitialize the device. */
-+#define HFI_COMMAND_DEVICE_DEINIT                                    0x0100000d
++/* Register display power-control handling. */
++#define HFI_COMMAND_DISPLAY_POWER_REGISTER                            0x0200000d
 +
-+/* LSR writeback CSC layer capability response. */
-+#define HFI_COMMAND_DEVICE_INIT_LSR_WB_CSC_LAYER_CAPS                0x0100000e
++/* Transfer one DCS command. */
++#define HFI_COMMAND_DISPLAY_TRANSFER_DCS_CMD                          0x0200000e
 +
-+/* LSR writeback reprojection layer capability response. */
-+#define HFI_COMMAND_DEVICE_INIT_LSR_WB_REPROJ_LAYER_CAPS             0x0100000f
++/* Transfer a DCS command set. */
++#define HFI_COMMAND_DISPLAY_TRANSFER_DCS_CMD_SET                      0x0200001d
 +
-+/* LSR writeback CSC output capability response. */
-+#define HFI_COMMAND_DEVICE_INIT_DISPLAY_LSR_WB_CSC_CAPS              0x01000010
++/* Configure the display idle timer. */
++#define HFI_COMMAND_DISPLAY_IDLE_TIMER_CONTROL                        0x0200000f
 +
-+/* LSR writeback reprojection output capability response. */
-+#define HFI_COMMAND_DEVICE_INIT_DISPLAY_LSR_WB_REPROJ_CAPS           0x01000011
++/* Configure DisplayPort transfer units. */
++#define HFI_COMMAND_DISPLAY_SET_DP_TU                                 0x02000010
 +
-+/* Configure the hardware-fence HFI queue. */
-+#define HFI_COMMAND_DEVICE_HWFENCE_HFI_CONFIG                        0x01000012
++/* Configure HDR display properties. */
++#define HFI_COMMAND_DISPLAY_CONFIG_HDR                                0x02000011
 +
-+/* Update hotplug state and provide EDID/mode buffers. */
-+#define HFI_COMMAND_DEVICE_HOT_PLUG_DETECT                           0x01000013
++/* Configure display audio. */
++#define HFI_COMMAND_DISPLAY_AUDIO_CONFIG                              0x02000012
 +
-+/* Configure resources shared across virtual machines. */
-+#define HFI_COMMAND_DEVICE_RESOURCE_CTRL                             0x01000014
++/* Control display audio. */
++#define HFI_COMMAND_DISPLAY_AUDIO_CONTROL                             0x02000013
 +
-+/* Notify firmware of a subsystem restart. */
-+#define HFI_COMMAND_DEVICE_SUBSYSTEM_RESTART_NOTIFY                  0x01000015
++/* Set the display color space. */
++#define HFI_COMMAND_DISPLAY_SET_COLORSPACE                            0x02000014
 +
-+/* End of device-level command range. */
-+#define HFI_COMMAND_DEVICE_END                                       0x01ffffff
++/* Provide the HDCP 1.x AKSV. */
++#define HFI_COMMAND_DISPLAY_HDCP1X_AKSV                               0x02000015
 +
-+#endif /* __H_HFI_COMMANDS_DEVICE_H__ */
-diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_device.h b/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_device.h
++/* Provide an HDCP 2.x response. */
++#define HFI_COMMAND_DISPLAY_HDCP2X_RESPONSE                           0x02000016
++
++/* Report sink HDCP capabilities. */
++#define HFI_COMMAND_DISPLAY_HDCP_FEATURE_SUPPORTED                    0x02000017
++
++/* Configure DSI DCS command remapping. */
++#define HFI_COMMAND_DISPLAY_DSI_CUSTOM_DCS_CMDS_SET_REMAP             0x02000018
++
++/* Configure DSI DCS command replacement. */
++#define HFI_COMMAND_DISPLAY_DSI_CUSTOM_DCS_CMDS_SET_REPLACE           0x02000019
++
++/* Configure display batch mode. */
++#define HFI_COMMAND_DISPLAY_BATCH_MODE                                0x0200001a
++
++/* Configure the display HFI subsystem. */
++#define HFI_COMMAND_DISPLAY_HFI_SUBSYSTEM_CONFIG                      0x0200001b
++
++/* Execute a DCS low-power command type. */
++#define HFI_COMMAND_DISPLAY_EXEC_DCS_CMD_TYPE                         0x0200001c
++
++/* End of display-command range. */
++#define HFI_COMMAND_DISPLAY_END                                       0x02ffffff
++
++/* Alias for the display-command range end. */
++#define HFI_COMMAND_DISPLAY_CLOSE                                     HFI_COMMAND_DISPLAY_END
++
++#endif /* __H_HFI_COMMANDS_DISPLAY_H__ */
+diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_commands_display_events.h b/drivers/gpu/drm/msm/dcp/hfi/hfi_commands_display_events.h
 new file mode 100644
-index 000000000000..c6c8fb556c3e
+index 000000000000..48d9c936b672
 --- /dev/null
-+++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_device.h
-@@ -0,0 +1,61 @@
++++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_commands_display_events.h
+@@ -0,0 +1,90 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + */
 +
-+#ifndef __H_HFI_DEFS_DEVICE_H__
-+#define __H_HFI_DEFS_DEVICE_H__
++#ifndef __H_HFI_COMMANDS_DISPLAY_EVENTS_H
++#define __H_HFI_COMMANDS_DISPLAY_EVENTS_H
++
++/* Display-event command range. */
++#define HFI_COMMAND_DISPLAY_EVENT_BEGIN                                         0x04000000
++
++/* Report vertical sync and its index. */
++#define HFI_COMMAND_DISPLAY_EVENT_VSYNC                                         0x04000001
++
++/* Report frame-scan start and sequence ID. */
++#define HFI_COMMAND_DISPLAY_EVENT_FRAME_SCAN_START                              0x04000002
++
++/* Report frame-scan completion. */
++#define HFI_COMMAND_DISPLAY_EVENT_FRAME_SCAN_COMPLETE                           0x04000003
++
++/* Report display idle state. */
++#define HFI_COMMAND_DISPLAY_EVENT_IDLE                                          0x04000004
++
++/* Report display power-state changes. */
++#define HFI_COMMAND_DISPLAY_EVENT_POWER                                         0x04000005
++
++/* Report display hardware recovery. */
++#define HFI_COMMAND_DISPLAY_EVENT_HW_RECOVERY                                   0x04000006
++
++/* Report frame-capture completion. */
++#define HFI_COMMAND_DISPLAY_EVENT_FRAME_CAPTURE_COMPLETE                        0x04000007
++
++/* Report an unrecoverable panel failure. */
++#define HFI_COMMAND_DISPLAY_EVENT_PANEL_DEAD                                    0x04000008
++
++/* Report LTM statistics events. */
++#define HFI_COMMAND_DISPLAY_EVENT_LTM                                           0x04000009
++
++/* Report RGB histogram events. */
++#define HFI_COMMAND_DISPLAY_EVENT_RGB_HIST                                      0x0400000a
++
++/* Report PA histogram events. */
++#define HFI_COMMAND_DISPLAY_EVENT_PA_HIST                                       0x0400000b
++
++/* Report hotplug status. */
++#define HFI_COMMAND_DISPLAY_EVENT_HPD_STATUS                                    0x0400000c
++
++/* Report EDID and supported modes. */
++#define HFI_COMMAND_DISPLAY_EVENT_EDID_INFO                                     0x0400000d
++
++/* Report SPR/OPR values at frame scan. */
++#define HFI_COMMAND_DISPLAY_EVENT_SPR_OPR                                       0x0400000e
++
++/* Report interface MISR values at frame scan. */
++#define HFI_COMMAND_DISPLAY_EVENT_INTERFACE_MISR                                0x0400000f
++
++/* Request HDCP 1.x authentication start. */
++#define HFI_COMMAND_DISPLAY_EVENT_HDCP1X_START                                  0x04000010
++
++/* Request HDCP 1.x authentication stop. */
++#define HFI_COMMAND_DISPLAY_EVENT_HDCP1X_STOP                                   0x04000011
++
++/* Update HDCP 1.x encryption state. */
++#define HFI_COMMAND_DISPLAY_EVENT_HDCP1X_ENC                                    0x04000012
++
++/* Update HDCP 1.x repeater topology. */
++#define HFI_COMMAND_DISPLAY_EVENT_HDCP1X_TOPOLOGY_UPDATE                        0x04000013
++
++/* Start the HDCP 2.x sequence. */
++#define HFI_COMMAND_DISPLAY_EVENT_HDCP2X_START                                  0x04000014
++
++/* Process an HDCP 2.x message. */
++#define HFI_COMMAND_DISPLAY_EVENT_HDCP2X_PROCESS_MSG                            0x04000015
++
++/* Report an HDCP 2.x message timeout. */
++#define HFI_COMMAND_DISPLAY_EVENT_HDCP2X_TIMEOUT                                0x04000016
++
++/* Report sink HDCP capabilities. */
++#define HFI_COMMAND_DISPLAY_EVENT_HDCP_FEATURE_SUPPORTED                        0x04000017
++
++/* Report COPR status data. */
++#define HFI_COMMAND_DISPLAY_EVENT_AIQE_COPR_READ                                0x04000018
++
++/* Report programmable-line events. */
++#define HFI_COMMAND_DISPLAY_EVENT_PROG_LINE                                     0x04000019
++
++/* End of display-event command range. */
++#define HFI_COMMAND_DISPLAY_EVENT_END                                           0x04ffffff
++
++#endif /* __H_HFI_COMMANDS_DISPLAY_EVENTS_H */
+diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_display.h b/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_display.h
+new file mode 100644
+index 000000000000..c01a001409ce
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_display.h
+@@ -0,0 +1,464 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __H_HFI_DEFS_DISPLAY_H__
++#define __H_HFI_DEFS_DISPLAY_H__
 +
 +#include "hfi_defs_common.h"
 +
-+/* Hotplug state for dynamic display interfaces. */
-+struct hfi_device_hotplug_config {
-+	u32 orientation;
-+	u32 port_index;
-+	u32 pin_config;
-+	u32 hpd_state;
-+	u32 hpd_irq;
++/* Display blending and power controls. */
++enum hfi_display_blend_ops {
++	HFI_BLEND_OP_NOT_DEFINED        = 0x0,
++	HFI_BLEND_OP_OPAQUE             = 0x1,
++	HFI_BLEND_OP_PREMULTIPLIED      = 0x2,
++	HFI_BLEND_OP_COVERAGE           = 0x3,
++	HFI_BLEND_OP_SKIP               = 0x4,
++	HFI_BLEND_OP_MAX                = 0x5,
 +};
 +
-+/* Display resource ownership state. */
-+enum hfi_device_res_state {
-+	HFI_DEVICE_RESOURCE_ACQUIRE = 0x0,
-+	HFI_DEVICE_RESOURCE_RELEASE = 0x1,
-+	HFI_DEVICE_RESOURCE_SHARED  = 0x2,
-+	HFI_DEVICE_RESOURCE_PRE_RELEASE = 0x3,
++enum hfi_display_power_mode {
++	HFI_MODE_DPMS_INVALID   = 0,
++	HFI_MODE_DPMS_OFF       = 0x1,
++	HFI_MODE_DPMS_ON        = 0x2,
++	HFI_MODE_DPMS_LP1       = 0x3,
++	HFI_MODE_DPMS_LP2       = 0x4,
++	HFI_MODE_DPMS_NOLP      = 0x5,
 +};
 +
-+/* Virtualized display-resource types. */
-+enum hfi_device_resource_type {
-+	HFI_DEVICE_RESOURCE_DISPLAY,
++enum hfi_display_power_control {
++	HFI_PANEL_POWER      = 0x1,
++	HFI_CTRL_POWER       = 0x2,
++	HFI_PHY_POWER        = 0x4,
 +};
 +
-+/* Virtualized display-resource configuration. */
-+struct hfi_device_resource_config {
-+	u32 disp_mask;
-+	enum hfi_device_res_state vm_state;
-+	u32 resource_type;
-+	u32 reserved[2];
++enum hfi_display_commit_flag {
++	HFI_VALIDATE           = 0x1,
++	HFI_COMMIT             = 0x2,
 +};
 +
-+/* Subsystem-restart event. */
-+enum hfi_device_ssr_event {
-+	HFI_DEVICE_SSR_EVENT_START  = 0,
-+	HFI_DEVICE_SSR_EVENT_END  = 1,
++enum hfi_display_res_type {
++	HFI_RESOURCE_LM = 0x1,
 +};
 +
-+/* Subsystem-restart information. */
-+struct hfi_device_ssr_info {
-+	enum hfi_subsystem_type subsystem_type;
-+	enum hfi_device_ssr_event ssr_event;
++/* Firmware resource configuration. */
++struct hfi_resource_cfg {
++	u32 res_type;
++	u32 resource_idx;
++	u32 width;
++	u32 height;
++	u32 reserved;
++};
++
++/* Display region of interest. */
++struct hfi_display_roi {
++	u32 x_pos;
++	u32 y_pos;
++	u32 width;
++	u32 height;
++};
++
++enum hfi_display_roi_type {
++	PANEL_ROI = 0x0,
++};
++
++/* VSync event payload. */
++struct hfi_display_vsync_data {
++	u32 timestamp_lo;
++	u32 timestamp_hi;
++	u32 vsync_index;
++};
++
++/* Frame-scan event payload. */
++struct hfi_display_frame_event_data {
++	u32 timestamp_lo;
++	u32 timestamp_hi;
++	u32 bufferflip_index;
++};
++
++struct hfi_display_color {
++	u16 color_0;
++	u16 color_1;
++	u16 color_2;
++	u16 color_3;
++};
++
++enum hfi_display_dim_layer_flag {
++	HFI_DIM_LAYER_INCLUSIVE = 0x1,
++	HFI_DIM_LAYER_EXCLUSIVE = 0x2,
++};
++
++/* Dim-layer configuration. */
++struct hfi_display_dim_layer {
++	enum hfi_display_dim_layer_flag flags;
++	u32 stage;
++	struct hfi_display_color color_fill;
++	struct hfi_display_roi rect;
++};
++
++enum hfi_layer_cache_state {
++	HFI_CACHE_STATE_DISABLE = 0x0,
++	HFI_CACHE_STATE_READ = 0x1,
++	HFI_CACHE_STATE_WRITE = 0x2,
++};
++
++enum hfi_layer_cache_op_type {
++	HFI_CACHE_OP_TYPE_NONE = 0x0,
++	HFI_CACHE_NORMAL_CACHEABLE_READ = 0x1,
++	HFI_CACHE_READ_INVALIDATE = 0x2,
++	HFI_CACHE_READ_EVICT = 0x3,
++	HFI_CACHE_PREFETCH_READ = 0x4,
++};
++
++/* Autorefresh configuration. */
++struct hfi_display_autorefresh_cfg {
++	u32 enable;
++	u32 frame_count;
++};
++
++struct hfi_display_idle_event_data {
++	u32 timestamp_lo;
++	u32 timestamp_hi;
++	u32 idle_index;
++};
++
++struct hfi_display_power_event_data {
++	u32 timestamp_lo;
++	u32 timestamp_hi;
++	enum hfi_display_power_mode power_state;
++};
++
++struct hfi_display_prog_line_event_data {
++	u32 timestamp_lo;
++	u32 timestamp_hi;
++	u32 prog_line_index;
++};
++
++enum hfi_display_idle_timer_control {
++	HFI_DEFAULT          = 0x0,
++	HFI_WAKEUP           = 0x1,
++	HFI_BLOCK_TIMER      = 0x2,
++	HFI_UNBLOCK_TIMER    = 0x3,
++};
++
++/* Display event identifiers. */
++enum hfi_display_event_id {
++	HFI_EVENT_VSYNC               = 0x1,
++	HFI_EVENT_FRAME_SCAN_START    = 0x2,
++	HFI_EVENT_FRAME_SCAN_COMPLETE = 0x3,
++	HFI_EVENT_FRAME_IDLE          = 0x4,
++	HFI_EVENT_DISPLAY_POWER       = 0x5,
++	HFI_EVENT_HW_RECOVERY         = 0x6,
++	HFI_EVENT_FRAME_CAPTURE_COMPLETE = 0x7,
++	HFI_EVENT_PANEL_DEAD          = 0x8,
++	HFI_EVENT_LTM                 = 0x9,
++	HFI_EVENT_RGB_HIST            = 0xa,
++	HFI_EVENT_PA_HIST             = 0xb,
++	HFI_EVENT_HPD_STATUS          = 0xc,
++	HFI_EVENT_DISPLAY_EDID_INFO   = 0xd,
++	HFI_EVENT_SPR_OPR             = 0xe,
++	HFI_EVENT_INTF_MISR           = 0xf,
++	HFI_EVENT_HDCP1X_START        = 0x10,
++	HFI_EVENT_HDCP1X_STOP         = 0x11,
++	HFI_EVENT_HDCP1X_ENC          = 0x12,
++	HFI_EVENT_HDCP1X_TOPOLOGY_UPDATE = 0x13,
++	HFI_EVENT_HDCP2X_START        = 0x14,
++	HFI_EVENT_HDCP2X_PROCESS_MSG  = 0x15,
++	HFI_EVENT_HDCP2X_TIMEOUT      = 0x16,
++	HFI_EVENT_HDCP_FEATURE_SUPPORTED = 0x17,
++	HFI_EVENT_AIQE_COPR           = 0x18,
++	HFI_EVENT_PROG_LINE_INTR      = 0x19,
++};
++
++enum hfi_display_dp_event {
++	HFI_DP_EVENT_NONE         = 0x0,
++	HFI_DP_EVENT_HPD_PLUGGED  = 0x1,
++	HFI_DP_EVENT_IRQ_HPD      = 0x2,
++	HFI_DP_EVENT_SET_MODE     = 0x3,
++	HFI_DP_EVENT_HPD_UNPLUGGED = 0x4,
++};
++
++enum hfi_display_dp_state {
++	HFI_DP_STATE_DISCONNECTED = 0x0,
++	HFI_DP_STATE_HPD_IN       = 0x1,
++	HFI_DP_STATE_CONNECTED    = 0x2,
++	HFI_DP_STATE_HPD_OUT      = 0x3,
++};
++
++struct hfi_display_hpd_status {
++	enum hfi_display_dp_event dp_evt;
++	enum hfi_display_dp_state dp_state;
++};
++
++/* Display mode sent to firmware. */
++struct hfi_display_mode_info {
++	u32 size;
++	u32 h_active;
++	u32 h_back_porch;
++	u32 h_sync_width;
++	u32 h_front_porch;
++	u32 h_skew;
++	u32 h_sync_polarity;
++	u32 v_active;
++	u32 v_back_porch;
++	u32 v_sync_width;
++	u32 v_front_porch;
++	u32 v_sync_polarity;
++	u32 refresh_rate;
++	u32 clk_rate_hz_lo;
++	u32 clk_rate_hz_hi;
++	u32 flags_lo;
++	u32 flags_hi;
 +	u32 reserved1;
 +	u32 reserved2;
 +};
 +
-+/* Active layer mask for a display. */
-+struct hfi_device_active_layers_info {
-+	u32 display_id;
-+	u32 layers_mask;
++/* DSI command descriptor. */
++struct hfi_dsi_cmd_desc {
++	u32 size;
++
++	u8 channel;
++	u8 type;
++	u16 flags;
++
++		u32 tx_len;
++	u32 tx_buff_addr_lsb;
++	u32 tx_buff_addr_msb;
++
++		u32 rx_len;
++	u32 rx_buff_addr_lsb;
++	u32 rx_buff_addr_msb;
++
++		u32 ctrl_idx;
++	u32 ctrl_flags;
++	u32 last_command;
++	u32 post_wait_ms;
++
++	u32 seq_no;
++
++		u32 reserved2;
 +};
 +
-+#endif /* __H_HFI_DEFS_DEVICE_H__ */
-diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_properties_device.h b/drivers/gpu/drm/msm/dcp/hfi/hfi_properties_device.h
++/* DSI command descriptor. */
++struct hfi_dsi_cmd_desc_set {
++	u32 size;
++	u32 type;
++	u32 count;
++	u32 state;
++	u32 seq_no;
++	u32 reserved2;
++	struct hfi_dsi_cmd_desc cmds[];
++};
++
++enum hfi_display_blend_stage {
++	HFI_BLEND_STAGE_BASE,
++	HFI_BLEND_STAGE_0,
++	HFI_BLEND_STAGE_1,
++	HFI_BLEND_STAGE_2,
++	HFI_BLEND_STAGE_3,
++	HFI_BLEND_STAGE_4,
++	HFI_BLEND_STAGE_5,
++	HFI_BLEND_STAGE_6,
++	HFI_BLEND_STAGE_7,
++	HFI_BLEND_STAGE_8,
++	HFI_BLEND_STAGE_9,
++	HFI_BLEND_STAGE_10,
++};
++
++enum hfi_layer_fetch_mode {
++	HFI_PARALLEL_FETCH        = 0x0,
++	HFI_TIME_MULTIPLEX_FETCH  = 0x1,
++};
++
++enum hfi_layer_security_policy {
++	HFI_LAYER_SECURITY_POLICY_NON_SECURE                  = 0x0,
++	HFI_LAYER_SECURITY_POLICY_SECURE                      = 0x1,
++	HFI_LAYER_SECURITY_POLICY_SECURE_DIR_TRANSLATION      = 0x2,
++	HFI_LAYER_SECURITY_POLICY_MAX
++};
++
++#define HFI_DISPLAY_ROTATION_0   BIT(0)
++
++#define HFI_DISPLAY_ROTATION_90   BIT(1)
++
++#define HFI_DISPLAY_ROTATION_180     BIT(2)
++
++#define HFI_DISPLAY_ROTATION_270   BIT(3)
++
++#define HFI_DISPLAY_REFLECT_X   BIT(4)
++
++#define HFI_DISPLAY_REFLECT_Y   BIT(5)
++
++enum hfi_cwb_tap_points {
++	HFI_TAP_POINT_NONE,
++	HFI_TAP_POINT_LM,
++	HFI_TAP_POINT_DSPP,
++	HFI_TAP_POINT_DEMURA,
++	HFI_TAP_POINT_MAX,
++};
++
++enum hfi_fence_type {
++	HFI_FENCE_SCAN_START,
++	HFI_FENCE_SCAN_COMPLETE,
++};
++
++enum hfi_dp_sink_capability_flags {
++	HFI_DP_SINK_CAP_MST,
++	HFI_DP_SINK_CAP_DSC,
++	HFI_DP_SINK_CAP_FEC,
++};
++
++/* EDID and mode information. */
++struct hfi_display_event_edid_info {
++	u32 controller_id;
++	u32 stream_id;
++	u32 link_rate;
++	u32 lane_count;
++	u32 bits_per_pixel;
++	u32 flags;
++	struct hfi_buff edid_modes_buf;
++};
++
++struct hfi_display_dp_tu {
++	u32 dp_tu;
++	u32 valid_boundary;
++	u32 valid_boundary2;
++};
++
++/* Display audio configuration. */
++struct hfi_audio_config {
++	u32 sample_rate;
++	u32 num_of_channels;
++	u32 channel_allocation;
++	u32 level_shift;
++	u32 down_mix;
++	u32 sample_present;
++	u32 stream_id;
++};
++
++struct hfi_hdr_metadata {
++		u32 hdr_state;
++	u32 eotf;
++	u32 hdr_supported;
++	u32 display_primaries_x[HFI_MAX_COLOR_COMPONENTS];
++	u32 display_primaries_y[HFI_MAX_COLOR_COMPONENTS];
++	u32 white_point_x;
++	u32 white_point_y;
++	u32 max_luminance;
++	u32 min_luminance;
++	u32 max_content_light_level;
++	u32 max_average_light_level;
++};
++
++/* HDR display configuration. */
++struct hfi_display_hdr_cfg {
++	struct hfi_hdr_metadata hdr_meta;
++	u32 dynamic_hdr_payload_size;
++	u8 dynamic_hdr_payload[HFI_DHDR_PAYLOAD_MAX_SIZE];
++};
++
++enum hfi_colorimetry {
++	HFI_COLORIMETRY_DEFAULT            = 0,
++	HFI_COLORIMETRY_SMPTE_170M_YCC     = 1,
++	HFI_COLORIMETRY_BT709_YCC          = 2,
++	HFI_COLORIMETRY_XVYCC_601          = 3,
++	HFI_COLORIMETRY_XVYCC_709          = 4,
++	HFI_COLORIMETRY_SYCC_601           = 5,
++	HFI_COLORIMETRY_OPYCC_601          = 6,
++	HFI_COLORIMETRY_OPRGB              = 7,
++	HFI_COLORIMETRY_BT2020_CYCC        = 8,
++	HFI_COLORIMETRY_BT2020_RGB         = 9,
++	HFI_COLORIMETRY_BT2020_YCC         = 10,
++	HFI_COLORIMETRY_DCI_P3_RGB_D65     = 11,
++	HFI_COLORIMETRY_DCI_P3_RGB_THEATER = 12,
++};
++
++enum hfi_misr_block {
++	HFI_MISR_DSI   = 0x0,
++	HFI_MISR_MIXER = 0x1,
++	HFI_MISR_INTF  = 0x2,
++};
++
++enum hfi_batch_mode {
++	HFI_BATCH_MODE_NONE   = 0x0,
++	HFI_BATCH_MODE_START  = 0x1,
++	HFI_BATCH_MODE_END    = 0x2,
++	HFI_BATCH_MODE_CANCEL = 0x3,
++};
++
++enum hfi_batch_usecase_id {
++	HFI_BATCH_USECASE_NONE = 0,
++	HFI_BATCH_USECASE_GMU_REPROJ,
++};
++
++struct hfi_misr_config {
++	u32 enable;
++	u32 frame_count;
++	enum hfi_misr_block block;
++};
++
++/* HDCP 1.x topology. */
++struct hfi_hdcp1x_topology_data {
++	u32 depth;
++	u32 device_count;
++	u32 max_devices_exceeded;
++	u32 max_cascade_exceeded;
++};
++
++/* HDCP 2.x message payload. */
++struct hfi_hdcp2_message {
++	u32 timeout_ms;
++	u32 repeater_flag;
++	struct hfi_buff request;
++	struct hfi_buff response;
++};
++
++struct hfi_display_mode_extended_info {
++	u32 size;
++	struct hfi_display_mode_info base;
++	u32 mixer_count;
++	u32 cmpr_count;
++	u32 cmpr_enabled;
++	u32 cmpr_bpp;
++	u32 cmpr_slice_count;
++	u8  test_pattern;
++	u8  reserved[7];
++};
++
++struct hfi_cmd_set_remap {
++	u32 cmd_type;
++	u32 custom_cmd_type;
++	u32 flag;
++	u32 reserved;
++};
++
++struct hfi_dsi_dcs_cmd_set_replace_entry {
++	u32 dpu_buff_type_offset;
++	u32 cmd_type;
++	u32 count_cmds;
++	u32 hfi_buff_struct_offset;
++	u32 reserved;
++};
++
++struct hfi_custom_wd_te_params {
++	u32 wd_te_enabled;
++	u32 custom_fps;
++};
++
++/* Display batch-mode configuration. */
++struct hfi_batch_mode_info {
++	enum hfi_batch_mode mode;
++	enum hfi_batch_usecase_id usecase_id;
++	u32 reserved[2];
++};
++
++#define HFI_WB_DNSC_CFG_DISABLE	BIT(0)
++
++struct hfi_dnsc_cfg {
++	u32 flags;
++	u32 dst_width;
++	u32 dst_height;
++};
++
++#endif /* __H_HFI_DEFS_DISPLAY_H__ */
+diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_display_color.h b/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_display_color.h
 new file mode 100644
-index 000000000000..790fcca6ac0a
+index 000000000000..7a474e0c55b7
 --- /dev/null
-+++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_properties_device.h
-@@ -0,0 +1,102 @@
++++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_display_color.h
+@@ -0,0 +1,247 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + */
 +
-+#ifndef __H_HFI_PROPERTIES_DEVICE_H__
-+#define __H_HFI_PROPERTIES_DEVICE_H__
++#ifndef __H_HFI_DEFS_DISPLAY_COLOR_H__
++#define __H_HFI_DEFS_DISPLAY_COLOR_H__
 +
-+/* Device-property range. */
-+#define HFI_PROPERTY_DEVICE_BEGIN                                    0x00010000
++#include <linux/types.h>
 +
-+/* DCP hardware version. */
-+#define HFI_PROPERTY_DEVICE_INIT_DCP_HW_VERSION                      0x00010001
++#include "hfi_defs_common.h"
 +
-+/* MDSS hardware version. */
-+#define HFI_PROPERTY_DEVICE_INIT_MDSS_HW_VERSION                      0x00010002
++#define HFI_DISPLAY_COLOR_FLAGS_FEATURE_ENABLE         BIT(0)
 +
-+/* VIG layer indices; the high byte identifies the rectangle. */
-+#define HFI_PROPERTY_DEVICE_INIT_VIG_INDICES                         0x00010004
++#define HFI_DISPLAY_COLOR_FLAGS_FEATURE_BROADCAST      BIT(1)
 +
-+/* DMA layer indices; the high byte identifies the rectangle. */
-+#define HFI_PROPERTY_DEVICE_INIT_DMA_INDICES                         0x00010005
++#define HFI_DISPLAY_COLOR_HW_BLK_INDEX_0_FLAG    BIT(2)
++#define HFI_DISPLAY_COLOR_HW_BLK_INDEX_1_FLAG    BIT(3)
++#define HFI_DISPLAY_COLOR_HW_BLK_INDEX_2_FLAG    BIT(4)
++#define HFI_DISPLAY_COLOR_HW_BLK_INDEX_3_FLAG    BIT(5)
 +
-+/* DCP firmware version. */
-+#define HFI_PROPERTY_DEVICE_INIT_DCP_FW_VERSION                      0x00010003
++#define HFI_DITHER_MATRIX_SZ                16
++#define HFI_DITHER_LUMA_MODE                BIT(0)
++#define HFI_DITHER_OFFSET_ENABLE            BIT(1)
 +
-+/* Maximum display count. */
-+#define HFI_PROPERTY_DEVICE_INIT_MAX_DISPLAY_COUNT                   0x00010006
++#define HFI_DITHER_MATRIX_SZ_EXTENDED       256
++#define HFI_DITHER_MATRIX_SELECT_4_4        0
++#define HFI_DITHER_MATRIX_SELECT_6_6        1
++#define HFI_DITHER_MATRIX_SELECT_8_8        2
++#define HFI_DITHER_MATRIX_SELECT_16_16      3
 +
-+/* Writeback block indices. */
-+#define HFI_PROPERTY_DEVICE_INIT_WB_INDICES                          0x00010007
++/* Dither configuration. */
++struct hfi_display_dither {
++	u32 flags;
++	u32 feature_flags;
++	u32 temporal_en;
++	u32 c0_bitdepth;
++	u32 c1_bitdepth;
++	u32 c2_bitdepth;
++	u32 c3_bitdepth;
++	u32 dither_matrix_select;
++	s32 matrix[HFI_DITHER_MATRIX_SZ_EXTENDED];
++};
 +
-+/* Maximum linear writeback size: width [31:16], height [15:0]. */
-+#define HFI_PROPERTY_DEVICE_INIT_MAX_WB_LINEAR_RESOLUTION            0x00010008
++/* PA dither configuration. */
++struct hfi_display_pa_dither {
++	u32 flags;
++	u32 strength;
++	u32 offset_en;
++	u32 matrix[HFI_DITHER_MATRIX_SZ];
++};
 +
-+/* Maximum UBWC writeback size: width [31:16], height [15:0]. */
-+#define HFI_PROPERTY_DEVICE_INIT_MAX_WB_UBWC_RESOLUTION              0x00010009
++#define HFI_QRTC_LUT_SIZE 81        /* Each LUT is 9x9 */
++#define HFI_QRTC_NUM_LUTS 3         /* Number of LPF/HPF tables */
 +
-+/* DSI interface indices. */
-+#define HFI_PROPERTY_DEVICE_INIT_DSI_INDICES                         0x0001000a
++/* QRTC subsampling modes. */
++#define HFI_QRTC_SUBSAMPLE_1x1 0x0  /* Horizontal: 1, Vertical: 1 */
++#define HFI_QRTC_SUBSAMPLE_2x1 0x1  /* Horizontal: 2, Vertical: 1 */
++#define HFI_QRTC_SUBSAMPLE_2x2 0x2  /* Horizontal: 2, Vertical: 2 */
++#define HFI_QRTC_SUBSAMPLE_3x3 0x3  /* Horizontal: 3, Vertical: 3 */
 +
-+/* Maximum DSI size: width [31:16], height [15:0]. */
-+#define HFI_PROPERTY_DEVICE_INIT_MAX_DSI_RESOLUTION                  0x0001000b
++/* QRTC DMA selections. */
++#define HFI_QRTC_DMA_1 0x1
++#define HFI_QRTC_DMA_3 0x3
 +
-+/* DisplayPort interface indices. */
-+#define HFI_PROPERTY_DEVICE_INIT_DP_INDICES                          0x0001000c
++/* QRTC rectangle selections. */
++#define HFI_QRTC_RECT0 0x0  /* Select Rectangle 0 */
++#define HFI_QRTC_RECT1 0x1  /* Select Rectangle 1 */
++#define HFI_WRITE_BACK_0 0x0
++#define HFI_WRITE_BACK_1 0x1
++#define HFI_WRITE_BACK_2 0x2
++#define HFI_CWB_BLOCK_0 0x0
++#define HFI_CWB_BLOCK_1 0x1
++#define HFI_CWB_BLOCK_2 0x2
++#define HFI_CWB_BLOCK_3 0x3
++#define HFI_CWB_BLOCK_4 0x4
++#define HFI_CWB_BLOCK_5 0x5
++#define HFI_CWB_BLOCK_6 0x6
++#define HFI_CWB_BLOCK_7 0x7
 +
-+/* Maximum DisplayPort size: width [31:16], height [15:0]. */
-+#define HFI_PROPERTY_DEVICE_INIT_MAX_DP_RESOLUTION                   0x0001000d
++/* Bit 16 marks a secure QRTC buffer. */
++#define HFI_QRTC_SECURE_BUFF BIT(16)
 +
-+/* Downscaler indices. */
-+#define HFI_PROPERTY_DEVICE_INIT_DS_INDICES                          0x0001000e
++/* QRTC configuration and capture-buffer selection. */
++struct hfi_qrtc_config {
++	u32 flags;
++	u32 lut_dma_flags;
++	u32 iova_l;
++	u32 iova_h;
++	u32 len;
++	u32 coring_en;
++	u32 coring_pos;
++	u32 coring_neg;
++	u32 lpf_en;
++	u32 subsample_mode;
++	u32 dma_sel;
++	u32 rect_sel;
++	u32 wb_sel;
++	u32 cwb_sel;
++	u32 cwb_tap_point;
++	u32 cwb_iova_l;
++	u32 cwb_iova_h;
++	u32 cwb_len;
++	u32 cwb_height;
++	u32 cwb_width;
++	u32 format;
++	u32 aligned_cwb_height;
++	u32 aligned_cwb_width;
++};
 +
-+/* Maximum downscaler size: width [31:16], height [15:0]. */
-+#define HFI_PROPERTY_DEVICE_INIT_MAX_DS_RESOLUTION                   0x0001000f
++#define HFI_LTM_DATA_SIZE_0        32
++#define HFI_LTM_DATA_SIZE_1        128
++#define HFI_LTM_DATA_SIZE_2        256
++#define HFI_LTM_BLOCK_MAX          4
 +
-+/* Core average-bandwidth vote. */
-+#define HFI_PROPERTY_DEVICE_CORE_AB                                  0x00010010
++#define HFI_LTM_STATS_SAT          BIT(1)
++#define HFI_LTM_STATS_MERGE_SAT    BIT(2)
 +
-+/* Core instantaneous-bandwidth vote. */
-+#define HFI_PROPERTY_DEVICE_CORE_IB                                  0x00010011
++#define HFI_LTM_HIST_DONE                   BIT(0)
++#define HFI_LTM_WB_PB                       BIT(1)
++#define HFI_LTM_HIST_OFF                    BIT(2)
 +
-+/* Core power-rail vote. */
-+#define HFI_PROPERTY_DEVICE_CORE_POWER_RAIL                          0x00010012
++struct hfi_display_ltm_init_param {
++	u32 flags;
++	u32 init_param_01;
++	u32 init_param_02;
++	u32 init_param_03;
++	u32 init_param_04;
++};
 +
-+/* LLCC average-bandwidth vote. */
-+#define HFI_PROPERTY_DEVICE_LLCC_AB                                  0x00010013
++struct hfi_display_ltm_cfg_param {
++	u32 flags;
++	u32 cfg_param_01;
++	u32 cfg_param_02;
++	u32 cfg_param_03;
++	u32 cfg_param_04;
++	u32 cfg_param_05;
++	u32 cfg_param_06;
++};
 +
-+/* LLCC instantaneous-bandwidth vote. */
-+#define HFI_PROPERTY_DEVICE_LLCC_IB                                  0x00010014
++/* Shared LTM statistics buffer descriptor. */
++struct hfi_display_ltm_buffer {
++	u32 flags;
++	u32 dpu_iova_l;
++	u32 dpu_iova_h;
++	u32 dcp_addr_l;
++	u32 dcp_addr_h;
++	u32 size;
++};
 +
-+/* DRAM average-bandwidth vote. */
-+#define HFI_PROPERTY_DEVICE_DRAM_AB                                  0x00010015
++struct hfi_display_ltm_stats_data {
++	u32 stats_01[HFI_LTM_DATA_SIZE_0][HFI_LTM_DATA_SIZE_1];
++	u32 stats_02[HFI_LTM_DATA_SIZE_2];
++	u32 stats_03[HFI_LTM_DATA_SIZE_0];
++	u32 stats_04[HFI_LTM_DATA_SIZE_0];
++	u32 stats_05[HFI_LTM_DATA_SIZE_0];
++	u32 status_flag;
++	u32 display_h;
++	u32 display_v;
++	u32 init_h[HFI_LTM_BLOCK_MAX];
++	u32 init_v;
++	u32 inc_h;
++	u32 inc_v;
++	u32 portrait_en;
++	u32 merge_en;
++	u32 cfg_param_01;
++	u32 cfg_param_02;
++	u32 cfg_param_03;
++	u32 cfg_param_04;
++	u32 feature_flag;
++	u32 checksum;
++};
 +
-+/* DRAM instantaneous-bandwidth vote. */
-+#define HFI_PROPERTY_DEVICE_DRAM_IB                                  0x00010016
++struct hfi_display_ltm_event_resp {
++	u32 event_type;
++	u32 dcp_addr_h;
++	u32 dcp_addr_l;
++};
 +
-+/* LSR writeback CSC indices. */
-+#define HFI_PROPERTY_DEVICE_INIT_LSR_WB_CSC_INDICES                  0x00010017
++#define HFI_RGB_HISTOGRAM_BIN_COUNT 1024
++#define HFI_RGB_COMPONENT_SIZE 3
 +
-+/* LSR writeback reprojection indices. */
-+#define HFI_PROPERTY_DEVICE_INIT_LSR_WB_REPROJ_INDICES               0x00010018
++#define HFI_RGB_HIST_ROI_ENABLE BIT(1)
 +
-+/* LSR writeback CSC layer indices. */
-+#define HFI_PROPERTY_DEVICE_INIT_LSR_WB_CSC_LAYER_INDICES            0x00010019
++#define HFI_RGB_HIST_DONE BIT(0)
++#define HFI_RGB_HIST_WB_ERR BIT(1)
++#define HFI_RGB_HIST_OFF BIT(2)
 +
-+/* LSR writeback reprojection layer indices. */
-+#define HFI_PROPERTY_DEVICE_INIT_LSR_WB_REPROJ_LAYER_INDICES         0x0001001a
++struct hfi_display_rgb_hist_ctrl {
++	u32 flags;
++	u32 roi_mode;
++	u32 roi_x;
++	u32 roi_y;
++	u32 roi_width;
++	u32 roi_height;
++	u32 tap_point;
++	u32 colorspace_mode;
++};
 +
-+/* System-cache staling configuration. */
-+#define HFI_PROPERTY_DEVICE_INIT_SYS_CACHE_STALING                   0x0001001b
++struct hfi_display_rgb_hist_stats_data {
++	u32 hist[HFI_RGB_HISTOGRAM_BIN_COUNT];
++	u32 hist_min;
++	u32 hist_max;
++	u32 hist_sum_lsb;
++	u32 hist_sum_msb;
++	u32 hcount;
++	u32 crc;
++	u32 status_flags;
++	u32 roi_mode;
++	u32 roi_x;
++	u32 roi_y;
++	u32 roi_width;
++	u32 roi_height;
++	u32 tap_point;
++	u32 colorspace_mode;
++};
 +
-+/* Active layers per display. */
-+#define HFI_PROPERTY_DEVICE_INIT_ACTIVE_LAYERS                        0x0001001c
++/* Shared RGB histogram buffer descriptor. */
++struct hfi_display_rgb_hist_buffer {
++	u32 flags;
++	u32 dpu_iova_lo[HFI_RGB_COMPONENT_SIZE];
++	u32 dpu_iova_hi[HFI_RGB_COMPONENT_SIZE];
++	u32 dcp_addr_lo[HFI_RGB_COMPONENT_SIZE];
++	u32 dcp_addr_hi[HFI_RGB_COMPONENT_SIZE];
++	u32 size;
++};
 +
-+/* Writeback DNSC support indices. */
-+#define HFI_PROPERTY_DEVICE_INIT_WB_DNSC_SUPPORT_INDICES             0x0001001d
++struct hfi_display_rgb_hist_event_resp {
++	u32 event_type;
++	u32 dcp_addr_lo[HFI_RGB_COMPONENT_SIZE];
++	u32 dcp_addr_hi[HFI_RGB_COMPONENT_SIZE];
++};
 +
-+/* End of device-property range. */
-+#define HFI_PROPERTY_DEVICE_END                                      0x0001ffff
++/* Shared PA histogram buffer descriptor. */
++struct hfi_display_pa_hist_buffer {
++	u32 flags;
++	u32 dcp_addr_lo;
++	u32 dcp_addr_hi;
++	u32 size;
++};
 +
-+#endif /* __H_HFI_PROPERTIES_DEVICE_H__ */
++struct hfi_display_pa_hist_event_resp {
++	u32 dcp_addr_lo;
++	u32 dcp_addr_hi;
++};
++
++#endif /* __H_HFI_DEFS_DISPLAY_COLOR_H__ */
+diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_properties_display.h b/drivers/gpu/drm/msm/dcp/hfi/hfi_properties_display.h
+new file mode 100644
+index 000000000000..34a4220393f4
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_properties_display.h
+@@ -0,0 +1,480 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __H_HFI_PROPERTIES_DISPLAY_H__
++#define __H_HFI_PROPERTIES_DISPLAY_H__
++
++/* Display-property range. */
++#define HFI_PROPERTY_DISPLAY_BEGIN                                   0x00020000
++
++/* Whether DIM layer is supported. */
++#define HFI_PROPERTY_DISPLAY_HAS_DIM_LAYER                           0x00020001
++
++/* Whether Idle PC is supported. */
++#define HFI_PROPERTY_DISPLAY_HAS_IDLE_PC                             0x00020002
++
++/* Whether LM Noise is supported. */
++#define HFI_PROPERTY_DISPLAY_LM_NOISE                                0x00020003
++
++/* Noise layer version. */
++#define HFI_PROPERTY_DISPLAY_NOISE_VERSION                           0x00020004
++
++/* Whether dedicated CWB is supported. */
++#define HFI_PROPERTY_DISPLAY_FEATURE_DEDICATED_CWB                   0x00020005
++
++/* Whether CWB feature is supported. */
++#define HFI_PROPERTY_DISPLAY_FEATURE_CWB                             0x00020006
++
++/* Whether system cache is used for static display traffic. */
++#define HFI_PROPERTY_DISPLAY_SYS_CACHE_DISP                          0x00020007
++
++/* Whether trusted-display mode is supported. */
++#define HFI_PROPERTY_DISPLAY_FEATURE_TRUSTED_DISPLAY_MODE            0x00020008
++
++/* Whether UBWC Statistics is supported. */
++#define HFI_PROPERTY_DISPLAY_UBWC_STATS                              0x00020009
++
++/* Whether dynamic clock control is supported. */
++#define HFI_PROPERTY_DISPLAY_DYN_CLK_SUPPORT                         0x0002000a
++
++/* Whether qsync mode is supported. */
++#define HFI_PROPERTY_DISPLAY_QSYNC                                   0x0002000b
++
++/* Whether AVR Step is supported. */
++#define HFI_PROPERTY_DISPLAY_AVR_STEP                                0x0002000c
++
++/* Whether CWB Dither is supported. */
++#define HFI_PROPERTY_DISPLAY_WB_CWB_DITHER                           0x0002000d
++
++/* Whether system cache is used for writeback. */
++#define HFI_PROPERTY_DISPLAY_WB_SYS_CACHE_DISP                       0x0002000e
++
++/* Whether writeback supports linear rotation. */
++#define HFI_PROPERTY_DISPLAY_WB_LINEAR_ROTATION                      0x0002000f
++
++/* The extended power modes supported by the Display. */
++#define HFI_PROPERTY_DISPLAY_POWER_MODE                              0x00020010
++
++/* The DPU DRAM IB vote for DRAM(LLCC(SDE)->DDR) in Kbps. */
++#define HFI_PROPERTY_DISPLAY_DRAM_IB                                 0x00020011
++
++/* The DPU DRAM AB vote for DRAM(LLCC(SDE)->DDR) in Kbps. */
++#define HFI_PROPERTY_DISPLAY_DRAM_AB                                 0x00020012
++
++/* The DPU LLCC IB vote for LLCC(SDE_master_on_MNOC->LLCC). */
++#define HFI_PROPERTY_DISPLAY_LLCC_IB                                 0x00020013
++
++/* The DPU LLCC IB vote for LLCC(SDE_master_on_MNOC->LLCC). */
++#define HFI_PROPERTY_DISPLAY_LLCC_AB                                 0x00020014
++
++/* The DPU IB vote for MNOC(virt_master-> virt_slave(NOC)). */
++#define HFI_PROPERTY_DISPLAY_CORE_IB                                 0x00020015
++
++/* The DPU AB vote for MNOC(virt_master-> virt_slave(NOC)). */
++#define HFI_PROPERTY_DISPLAY_CORE_AB                                 0x00020016
++
++/* The Mdp core clock in hertz. */
++#define HFI_PROPERTY_DISPLAY_CORE_CLK                                0x00020017
++
++/* Associates a layer before its properties are programmed. */
++#define HFI_PROPERTY_DISPLAY_ATTACH_LAYER                            0x00020018
++
++/* Removes a layer from the display. */
++#define HFI_PROPERTY_DISPLAY_DETACH_LAYER                            0x00020019
++
++/* Commit sequence returned with frame-scan events. */
++#define HFI_PROPERTY_DISPLAY_SCAN_SEQUENCE_ID                        0x0002001a
++
++/* Enables or disables interface auto-refresh. */
++#define HFI_PROPERTY_DISPLAY_AUTOREFRESH_CFG                         0x0002001b
++
++/* Configure the HFI queue. */
++#define HFI_PROPERTY_DISPLAY_LSR_WB_HFI_CONFIG                       0x0002001c
++
++/* Reports scratch-memory size required by LSR writeback. */
++#define HFI_PROPERTY_DISPLAY_LSR_WB_NEEDS_SCRATCH_MEM            0x0002001d
++
++/* Configure the scratch memory. */
++#define HFI_PROPERTY_DISPLAY_SET_SCRATCH_MEM                         0x0002001e
++
++/* Configure the sync display. */
++#define HFI_PROPERTY_DISPLAY_LSR_WB_REPROJ_SYNC_TO                   0x0002001f
++
++/* Configure the LSR. */
++#define HFI_PROPERTY_DISPLAY_LSR_WB_REPROJ_CONFIG_MATRIX                0x00020020
++
++/* Configure. */
++#define HFI_PROPERTY_DISPLAY_LSR_WB_REPROJ_CONFIG_EXT                0x00020021
++
++/* Configure. */
++#define HFI_PROPERTY_DISPLAY_INPUT_FENCE                             0x00020022
++
++/* Provide a reusable fence. */
++#define HFI_PROPERTY_DISPLAY_REUSABLE_FENCE                          0x00020023
++
++/* Configure the HFI queue. */
++#define HFI_PROPERTY_DISPLAY_LSR_WB_CVP_BUFF                       0x00020025
++
++/* Configure the output buffers. */
++#define HFI_PROPERTY_DISPLAY_LSR_WB_OUT_BUFFERS                       0x00020026
++
++/* Configure the LSR. */
++#define HFI_PROPERTY_DISPLAY_LSR_MAPPED_HFI_BASE_ADDR                  0x00020027
++
++/* Configure the shared memory. */
++#define HFI_PROPERTY_DISPLAY_HRP_HFI_CONFIG                            0x00020028
++
++/* Attach output layer before. */
++#define HFI_PROPERTY_DISPLAY_ATTACH_OUTPUT_LAYER                     0x00020029
++
++/* Removes an output layer from the display. */
++#define HFI_PROPERTY_DISPLAY_DETACH_OUTPUT_LAYER                     0x0002002a
++
++/* Set destination ROI for display. */
++#define HFI_PROPERTY_DISPLAY_DEST_ROI                                0x0002002b
++
++/* Configures output fence. */
++#define HFI_PROPERTY_DISPLAY_OUTPUT_FENCE                            0x0002002c
++
++/* The dim layer parameters for display output. */
++#define HFI_PROPERTY_DISPLAY_DIM_LAYER                               0x0002002d
++
++/* The dim layer parameters for display output. */
++#define HFI_PROPERTY_DISPLAY_MISR_CONFIG                             0x0002002e
++
++/* QSYNC mode for video/command mode panels. */
++#define HFI_PROPERTY_DISPLAY_QSYNC_MODE                              0x0002002f
++
++/* Configure resource output. */
++#define HFI_PROPERTY_DISPLAY_SET_RESOURCE_DATA                       0x00020030
++
++/* Set VRR (Variable Refresh Rate). */
++#define HFI_PROPERTY_DISPLAY_VRR_FRAME_PARAMS                        0x00020031
++
++/* The Expected Preset Time which is used. */
++#define HFI_PROPERTY_DISPLAY_EPT                                     0x00020032
++
++/* This property sets line pointer offset time in nanoseconds. */
++#define HFI_PROPERTY_DISPLAY_VSYNC_OFFSET                            0x00020033
++
++/* Update the panel brightness level. */
++#define HFI_PROPERTY_DISPLAY_BRIGHTNESS                              0x00020034
++
++/* Set vsync source to watchdog. */
++#define HFI_PROPERTY_DISPLAY_CUSTOM_WD_TE                                   0x00020035
++
++/* Display color-property range. */
++#define HFI_PROPERTY_DISPLAY_COLOR_BEGIN                             0x00020100
++
++/* Setup 3D LUT. */
++#define HFI_PROPERTY_DISPLAY_COLOR_3D_LUT                            0x00020101
++
++/* Setup IGC. */
++#define HFI_PROPERTY_DISPLAY_COLOR_IGC                               0x00020102
++
++/* Setup GC. */
++#define HFI_PROPERTY_DISPLAY_COLOR_GC                                0x00020103
++
++/* Setup PCC. */
++#define HFI_PROPERTY_DISPLAY_COLOR_PCC                               0x00020104
++
++/* Setup PA HSIC. */
++#define HFI_PROPERTY_DISPLAY_COLOR_HSIC                              0x00020105
++
++/* Setup PA MEMCOLOR SKIN. */
++#define HFI_PROPERTY_DISPLAY_COLOR_MEMCOLOR_SKIN                     0x00020106
++
++/* Setup PA MEMCOLOR SKY. */
++#define HFI_PROPERTY_DISPLAY_COLOR_MEMCOLOR_SKY                      0x00020107
++
++/* Setup PA MEMCOLOR FOLIAGE. */
++#define HFI_PROPERTY_DISPLAY_COLOR_MEMCOLOR_FOLIAGE                  0x00020108
++
++/* Setup PA MEMCOLOR PROTECTION. */
++#define HFI_PROPERTY_DISPLAY_COLOR_MEMCOLOR_PROT                     0x00020109
++
++/* Setup PA SIXZONE. */
++#define HFI_PROPERTY_DISPLAY_COLOR_SIXZONE                           0x0002010a
++
++/* Setup PA VLUT. */
++#define HFI_PROPERTY_DISPLAY_COLOR_VLUT                              0x0002010b
++
++/* Setup PPB DITHER. */
++#define HFI_PROPERTY_DISPLAY_COLOR_DITHER                            0x0002010c
++
++/* Setup RC. */
++#define HFI_PROPERTY_DISPLAY_COLOR_RC                                0x0002010d
++
++/* Setup SPR_INIT config. */
++#define HFI_PROPERTY_DISPLAY_COLOR_SPR_INIT                          0x0002010e
++
++/* Setup SPR_UDC config. */
++#define HFI_PROPERTY_DISPLAY_COLOR_SPR_UDC                           0x0002010f
++
++/* Setup DSPP SPR DITHER. */
++#define HFI_PROPERTY_DISPLAY_COLOR_SPR_DITHER                        0x00020110
++
++/* Setup DSPP PA DITHER. */
++#define HFI_PROPERTY_DISPLAY_COLOR_PA_DITHER                         0x00020111
++
++/* Setup Demura. */
++#define HFI_PROPERTY_DISPLAY_COLOR_DEMURA_CFG                        0x00020112
++
++/* Setup Demura tables. */
++#define HFI_PROPERTY_DISPLAY_COLOR_DEMURA_TABLE                      0x00020113
++
++/* Setup Demura backlight. */
++#define HFI_PROPERTY_DISPLAY_COLOR_DEMURA_BACKLIGHT                  0x00020114
++
++/* Setup destination scaler. */
++#define HFI_PROPERTY_DISPLAY_DEST_SCALER                             0x00020115
++
++/* Setup QRTC config. */
++#define HFI_PROPERTY_DISPLAY_COLOR_QRTC_CONFIG                       0x00020116
++
++/* Setup LTM initialization params. */
++#define HFI_PROPERTY_DISPLAY_COLOR_LTM_INIT                          0x00020117
++
++/* Setup LTM configuration params. */
++#define HFI_PROPERTY_DISPLAY_COLOR_LTM_CFG                           0x00020118
++
++/* Setup LTM noise threshold. */
++#define HFI_PROPERTY_DISPLAY_COLOR_LTM_NOISE_THRESH                  0x00020119
++
++/* Setup LTM histogram control. */
++#define HFI_PROPERTY_DISPLAY_COLOR_LTM_HIST_CTRL                     0x0002011a
++
++/* Setup LTM VLUT table. */
++#define HFI_PROPERTY_DISPLAY_COLOR_LTM_VLUT                          0x0002011b
++
++/* Setup LTM initial params. */
++#define HFI_PROPERTY_DISPLAY_COLOR_LTM_QUEUE_BUF                     0x0002011c
++
++/* Setup LTM initial params. */
++#define HFI_PROPERTY_DISPLAY_COLOR_LTM_CLEAR_BUFS                    0x0002011d
++
++/* Property to configure RGB hist control. */
++#define HFI_PROPERTY_DISPLAY_COLOR_RGB_HIST_CTRL                   0x0002011e
++
++/* Property to queue RGB histogram. */
++#define HFI_PROPERTY_DISPLAY_COLOR_RGB_HIST_QUEUE_BUFFER           0x0002011f
++
++/* Property to clear all queued RGB. */
++#define HFI_PROPERTY_DISPLAY_COLOR_RGB_HIST_CLEAR_BUFFERS          0x00020120
++
++/* Setup AI Scaler. */
++#define HFI_PROPERTY_DISPLAY_COLOR_AIQE_AI_SCALER                    0x00020121
++
++/* Setup SSRC configuration. */
++#define HFI_PROPERTY_DISPLAY_COLOR_AIQE_SSRC_CONFIG                  0x00020122
++
++/* Setup SSRC data. */
++#define HFI_PROPERTY_DISPLAY_COLOR_AIQE_SSRC_DATA                    0x00020123
++
++/* Setup MDNIE. */
++#define HFI_PROPERTY_DISPLAY_COLOR_AIQE_MDNIE                        0x00020124
++
++/* Setup IPC. */
++#define HFI_PROPERTY_DISPLAY_COLOR_AIQE_MDNIE_IPC                    0x00020125
++
++/* Setup ART. */
++#define HFI_PROPERTY_DISPLAY_COLOR_AIQE_MDNIE_ART                    0x00020126
++
++/* Setup ABC. */
++#define HFI_PROPERTY_DISPLAY_COLOR_AIQE_ABC                          0x00020127
++
++/* Setup RC for PU. */
++#define HFI_PROPERTY_DISPLAY_COLOR_RC_PU                             0x00020128
++
++/* Property to configure PA hist control. */
++#define HFI_PROPERTY_DISPLAY_COLOR_PA_HIST_CTRL                      0x00020129
++
++/* Property to queue PA histogram. */
++#define HFI_PROPERTY_DISPLAY_COLOR_PA_HIST_QUEUE_BUFFER              0x0002012a
++
++/* Property to clear all queued PA. */
++#define HFI_PROPERTY_DISPLAY_COLOR_PA_HIST_CLEAR_BUFFERS             0x0002012b
++
++/* Property to setup SPR partial update. */
++#define HFI_PROPERTY_DISPLAY_COLOR_SPR_PU                            0x0002012c
++
++/* Property to setup SPR partial update. */
++#define HFI_PROPERTY_DISPLAY_COLOR_AIQE_COPR                          0x0002012d
++
++/* End of display color properties. */
++#define HFI_PROPERTY_DISPLAY_COLOR_END                               0x000201ff
++
++/* End of display-property range. */
++#define HFI_PROPERTY_DISPLAY_END                                     0x0002ffff
++
++/* Layer-property range. */
++#define HFI_PROPERTY_LAYER_BEGIN                                     0x00030000
++
++/* Whether layer decimation is supported. */
++#define HFI_PROPERTY_LAYER_FEATURE_DECIMATION                        0x00030001
++
++/* Blend operations set by Host. */
++#define HFI_PROPERTY_LAYER_BLEND_TYPE                                0x00030002
++
++/* Blending alpha of the plane. */
++#define HFI_PROPERTY_LAYER_ALPHA                                     0x00030003
++
++/* Z-order of the plane. */
++#define HFI_PROPERTY_LAYER_ZPOS                                      0x00030004
++
++/* Source ROI per layer. */
++#define HFI_PROPERTY_LAYER_SRC_ROI                                   0x00030005
++
++/* Destination ROI per layer. */
++#define HFI_PROPERTY_LAYER_DEST_ROI                                  0x00030006
++
++/* Configures blend roi. */
++#define HFI_PROPERTY_LAYER_BLEND_ROI                                 0x00030007
++
++/* Total Image Height. */
++#define HFI_PROPERTY_LAYER_SRC_IMG_SIZE_H                            0x00030008
++
++/* Total Image Width. */
++#define HFI_PROPERTY_LAYER_SRC_IMG_SIZE_W                            0x00030009
++
++/* SMMU mapped source Image start address. */
++#define HFI_PROPERTY_LAYER_SRC_ADDR                                  0x0003000a
++
++/* Source Format Configuration for each layer. */
++#define HFI_PROPERTY_LAYER_SRC_FORMAT                                0x0003000b
++
++/* Stride for each layer. */
++#define HFI_PROPERTY_LAYER_STRIDE                                    0x0003000c
++
++/* Multi rectangle fetch modes. */
++#define HFI_PROPERTY_LAYER_MULTIRECT_MODE                            0x0003000d
++
++/* Blending background alpha of the plane. */
++#define HFI_PROPERTY_LAYER_BG_ALPHA                                  0x0003000e
++
++/* Source Region of Interest (ROI). */
++#define HFI_PROPERTY_OUTPUT_LAYER_SRC_ROI                            0x0003000f
++
++/* Destination Region of Interest(ROI). */
++#define HFI_PROPERTY_OUTPUT_LAYER_DST_ROI                            0x00030010
++
++/* Total image height of output buffer. */
++#define HFI_PROPERTY_OUTPUT_LAYER_SRC_IMG_SIZE_H                      0x00030011
++
++/* Total image width of output buffer. */
++#define HFI_PROPERTY_OUTPUT_LAYER_SRC_IMG_SIZE_W                      0x00030012
++
++/* SMMU mapped start address. */
++#define HFI_PROPERTY_OUTPUT_LAYER_DST_ADDR                            0x00030013
++
++/* Destination Format Configuration of output buffer. */
++#define HFI_PROPERTY_OUTPUT_LAYER_DST_FORMAT                         0x00030014
++
++/* Stride for each layer. */
++#define HFI_PROPERTY_OUTPUT_LAYER_STRIDE                             0x00030015
++
++/* Rotation for each layer. */
++#define HFI_PROPERTY_LAYER_ROTATION                                  0x00030016
++
++/* Security policy settings applied. */
++#define HFI_PROPERTY_LAYER_SECURITY_POLICY                           0x00030017
++
++/* The LSR alpha buffer properties of the input layer. */
++#define HFI_PROPERTY_LAYER_LSR_IN_A_BUFFER                           0x00030018
++
++/* The LSR Reprojection layer's plane equation. */
++#define HFI_PROPERTY_LAYER_LSR_REPROJ_PLANE_EQ                       0x0003001a
++
++/* The layer's gamma type. */
++#define HFI_PROPERTY_LAYER_GAMMA                                     0x0003001b
++
++/* The LSR layer's local/remote/other type. */
++#define HFI_PROPERTY_LAYER_LSR_LAYER_TYPE                            0x0003001c
++
++/* The LSR layer's lock type. */
++#define HFI_PROPERTY_LAYER_LSR_LOCK_TYPE                             0x0003001d
++
++/* Sets the LSR reprojection render pose. */
++#define HFI_PROPERTY_LAYER_LSR_RENDER_POSE                           0x0003001e
++
++/* The LSR render frustum properties of the layer. */
++#define HFI_PROPERTY_LAYER_LSR_RENDER_FRUSTUM                        0x0003001f
++
++/* Custom buffers for this layer. */
++#define HFI_PROPERTY_LAYER_LSR_X_BUFFER                              0x00030020
++
++/* The LSR Reprojection pose properties of the layer. */
++#define HFI_PROPERTY_LAYER_LSR_REPROJ_POSE                           0x00030021
++
++/* Source image size of each layer in bytes. */
++#define HFI_PROPERTY_LAYER_SRC_IMAGE_SIZE                           0x00030022
++
++/* Rotation for output layer. */
++#define HFI_PROPERTY_OUTPUT_LAYER_ROTATION                           0x00030023
++
++/* Sys cache related attributes for each layer. */
++#define HFI_PROPERTY_LAYER_CACHE_ATTR                                0x00030024
++
++/* LLCC scid of the system cache to be used. */
++#define HFI_PROPERTY_LAYER_LLCC_SCID                                 0x00030025
++
++/* Sets system-cache attributes for the output layer. */
++#define HFI_PROPERTY_OUTPUT_LAYER_CACHE_ATTR                         0x00030026
++
++/* LLCC scid of the system cache to be used. */
++#define HFI_PROPERTY_OUTPUT_LAYER_LLCC_SCID                          0x00030027
++
++/* The CWB tap point for output layer. */
++#define HFI_PROPERTY_OUTPUT_LAYER_CWB_TAP_POINT                      0x00030028
++
++/* Configure downscale blur. */
++#define HFI_PROPERTY_OUTPUT_LAYER_DNSC_BLUR_CFG                      0x00030029
++
++/* Source exclusion rectangle region. */
++#define HFI_PROPERTY_LAYER_EXCLUSION_RECTANGLE_ROI                   0x0003002a
++
++/* Configure downscale. */
++#define HFI_PROPERTY_OUTPUT_LAYER_DNSC_CFG                           0x0003002b
++
++/* The security policy for output layer. */
++#define HFI_PROPERTY_OUTPUT_LAYER_SECURITY_POLICY                    0x00030031
++
++/* Sets the disparity-layer injection interval. */
++#define HFI_PROPERTY_LAYER_LSR_DISPARITY_PHASE                     0x00030032
++
++/* Layer color-property range. */
++#define HFI_PROPERTY_LAYER_COLOR_BEGIN                               0x00030100
++
++/* Setup VIG GAMUT. */
++#define HFI_PROPERTY_LAYER_COLOR_3D_LUT                              0x00030101
++
++/* Setup UCSC IGC. */
++#define HFI_PROPERTY_LAYER_COLOR_UCSC_IGC                            0x00030102
++
++/* Setup UCSC UNMULT. */
++#define HFI_PROPERTY_LAYER_COLOR_UCSC_UNMULT                         0x00030103
++
++/* Setup UCSC GC. */
++#define HFI_PROPERTY_LAYER_COLOR_UCSC_GC                             0x00030104
++
++/* Setup UCSC ALPHA DITHER. */
++#define HFI_PROPERTY_LAYER_COLOR_UCSC_ALPHA_DITHER                   0x00030105
++
++/* Setup UCSC CSC. */
++#define HFI_PROPERTY_LAYER_COLOR_UCSC_CSC                            0x00030106
++
++/* Setup CSC. */
++#define HFI_PROPERTY_LAYER_COLOR_CSC                                 0x00030107
++
++/* Setup VIG scaler. */
++#define HFI_PROPERTY_LAYER_COLOR_SCALER                              0x00030108
++
++/* End of layer color properties. */
++#define HFI_PROPERTY_LAYER_COLOR_END                                 0x000301ff
++
++/* End of layer-property range. */
++#define HFI_PROPERTY_LAYER_END                                       0x0003ffff
++
++#endif /* __H_HFI_PROPERTIES_DISPLAY_H__ */
 
 -- 
 2.43.0
