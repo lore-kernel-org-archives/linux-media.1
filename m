@@ -1,92 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653120;
-	b=2ntfOvCirJEFo0mu2DzoVDcUwLREaRqTLDLQTnxaB2/JM/QDpAowMFpQsYk/4egqkdts
-	 Q+HBzLiN6itGivh4xpvYsg59350IltixcE3QFUeE0ITx+Epc0Y1fJwUe9depbkRmGUAvB
-	 i1C5LdwAM0leTHN+gsAv8HWCLxSzmnxP+OpdsGcdirYGWyP75IROtqUnUo1OvX9AmRTFQ
-	 akGzUtXZhbWEiLcKt1ghk2dnNla+PlvFg6tOScoLdmpvO0er3SP2WlXpUcdxgRCQgygww
-	 WaOljD9qDmanmq0wldsiu+UgMqCyTdK95HQvm7JgsgDo0yyQFVtrX5OqcavSMdMXAMQ==
+	t=1798659154;
+	b=ja1FCeHONgujVR0r11JsdlnHR/RX7vm1He8SV876CuCTMgUAZX5PXMH18wTbLPnx2N5O
+	 lyS/7G/fd5xcQxxuEjRyc/l8kwPiP0ZD7D1HKHA3D54NzD5pKfATWgSrRTU3qP6Y+++/p
+	 SuzCeF6vL442yHQ6fJ6ceLpDD+xHhQPt81SySnCTxDB7dsrneo3QHUIrUceqNGII9oRLi
+	 lMtXz8bj6ygmCtnwmwp5xm7tBWqZDp/K3VDOkPX1PuwH0k9RymoTZ3tNI10CJxwHcu4x0
+	 D5ZNimYJ6zRvrLqPoLcOai8uqUr+nv06C2+Ien5sB9tV7nqhkYmtTMFS72sOj22CCGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659154;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=c9KBehUOpb23tRJwzoR5wD+XJaGwNMQO71gJXmDL3pY=;
-	b=WNkeuHXYi7A1BQneQ9R4YTHwL0XhGd3nd7FO39CVbYjW6GNLXSmLXMfeCb56tk4qNJYd
-	 /nquw9rRSAKpOyui0gIA389NdBe8k4uReclAE140Vs1zPYLc3x9DvcOvy6cA6NB0AbQ2E
-	 VgHBcow4EavZBc7ftDzyDIUbo2sGHn7mTT/xcKqeBBuDhfMaqpe3t2ar8t1C5OWkzbNlx
-	 mGz8Oa+AJYPt7vLzvErEWJXEihwtLYSd1cClKhg7/WEft1IaA6JYjKez5gtEQM2L4dQIp
-	 AKjB5VybymePUXOlNdZOpfj9Q4PVO/IA/MoG4M9yRHqhV/mxoFXOqpdWI7enPtXZZpg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=zOuUR9SlKKCu001r3FHorZUWJisRBqMHbdFWjbd/QTU=;
+	b=AqvBKPOT5XrdyRoknuEVOwdz7RDP/P9aH2lQveuP5mbJnqUsw2Jo5SrimVwxWFQIdOfN
+	 JfQHlAlNNqJfIoFqou5K9rjhn3JdXP1Fov/ALy5BQEyGaL9gSFQ1tSptI6KxEjoKT0Fbz
+	 aey5ARtGsA9R+TUe5aO0fYDnL+2Tdf76xuyhFIMrKU9VWVHspl6piLwZYIZFnrVK7em7V
+	 k8sVuuvPI2yEbvWyiKaQnDuFFq8NQxcMqZywiwFq8F7mbwd3cRVabwCc7Rt5t5hKZRlhW
+	 PI7UKPgMMKMeG7p+N1/OxPkvjknJ8Qu95Ets4H4cDxRm1W4mtCDLhNGiGyqviTd1SIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0FSOZZsn;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gfPpCOcW;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE7A606A31F
-	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 17:52:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CE7A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CACB9606A31F
+	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 19:32:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CACB9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0FSOZZsn
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f76f7542edso52234365ad.1
-        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 09:52:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gfPpCOcW
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f59c999af7so51798705ad.2
+        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 11:32:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798653119; x=1799257919; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798659153; x=1799263953; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c9KBehUOpb23tRJwzoR5wD+XJaGwNMQO71gJXmDL3pY=;
-        b=0FSOZZsn31kPaC/ZM6K6EKz8NgRdk5qTMA/H9f4aSuq14Y58BVuRxANH7PLX0jcCaf
-         K/XX/kuFlzlrQH6R13KnqBTAc8Khl1qc96xjmctI6xbOFgh6vHYR6dqcgSKPQ23H/XHP
-         kdVdUgp63OxPdnwxS0FVSEcUm6hydqoJS9k/ODNiCbFJv2hKUh1U1u2Z77aEQI6mpqvG
-         A9vxwEhrfvzEFkK6yCtZXuKKk7Q5dCIh/7zID5rt6pcgRfLzDjD5b6m1ZIMIUon77fXx
-         RcREgywMMuyboY5fA4RRqThutaE5JPz4aIH1i9oebQUQwMs3BycUomsiyXUthCnXhDbX
-         4Zvw==
+        bh=zOuUR9SlKKCu001r3FHorZUWJisRBqMHbdFWjbd/QTU=;
+        b=gfPpCOcW4MONbrsFnXFFXHkXjKHLfb6n4cZylYWGN1EU5SaVkXQbBiEyNL1CAS/6Jk
+         GNrt7gP8kZnkmBkSAQkeb2WB2Q+johe8PTlORMbvgy5v4POMbkFXs6CHE4f90Qy/i+QO
+         +TGnMYaNQiLeeNegASHsjnknOlVodflZA8wr3jLARdEs45iZnpkppR9/d4FcpnEVHicu
+         2ZCLx1AGkVErBtxSsESqrlK2tbuTx7a5Gbas4j/EyVWso7t2kCK9mBPH4Ftx0Clpe9xH
+         IMx2HvuGXv0JPsCGsjxKw9P0gxuaZWeKoyfSv0ULkkNILeNWE1rYBrHJXqXO0XRnMiZ2
+         rHog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798653119; x=1799257919;
+        d=1e100.net; s=20260707; t=1798659153; x=1799263953;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=c9KBehUOpb23tRJwzoR5wD+XJaGwNMQO71gJXmDL3pY=;
-        b=TC2/lnfN/MXBbGQP+7PRRfD3THuuDr48xoHTDx+LR8pNSI97kWsWq8CDrMO2XhM3aB
-         Zj8GZl10jfhr4RVGTj0FLNxZnipCIeC1g7xlEseEALJ4myxwTYCubAZCUU4K7w9uj3mA
-         jfroOv0qphXzSs13vtcLjyjIXiSRownSABsBaXAKSKQFID1tn3WvEWXBi1xvtRL1SLBF
-         MJtRL7Dhcptx79VOEOsnQguamL43/5EXbGR+pYuJITwj/LU3QmYgsPhUtHwYq6f8NVpf
-         jyyiEHw6xhniNdEUGqEnpEfYZcPheOpCRGdMBry7vvAHp9HHjzbHU93bcmLlTbtHPpfI
-         pT8w==
-X-Forwarded-Encrypted: i=1; AL+hErGYs4zpjGRPOz0OPMX7JlE3Kj7gYTxqtJLlqOHr8o2gBYTCfXsif3wyh+1fgANRYxw3k+ucNLyLKwfaMw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfHfAfuHF4XfvMosJ9+dY2oT8gxOVsgdn9KDIY+bqAUNYskU+a
-	U7o7N+yrbe1p7QBR5kifIh+no3d6yQMv5GlBd7CieTaePscj5FpZuvMG
-X-Gm-Gg: AZFdTZdBX7aBUOnN7cJUZj1IBTU4YcMovWswf7Fa0PMZ3TodC3FNDxgcdZxPMSoscby
-	H37ZcksS0LNq5G59AjIEIoJYpmaHPl8WIBYAZ9GgEg7pv1EndvNlJvDNTiy82+JkSPB8RPXqR+4
-	TYeTZ5vTnTIrJcPoQNQyiaaDA9s8xQ/5RBNcrpThjMmZ7mJAX1b6cShmg+sTWl/LO+py6LqXzIW
-	4u7iNe2qcRJGfwqGsTf+CasBPOMTj/axe8ODuO319rCh7SjvI6JHUlq61KzY26DU7L+lLyhtNFu
-	6L7EbfB+ZYDKf66UbZ7LkrZlyRzDArVhgT9Eabho66upBgxvEqWG91O0hn3fAoofkiLM7DlaleE
-	X/uizyq1RVAk5UuPDNCLodFja/PKAN79Wxice4IK5H/rOfPYSATj5g15KNLqKrLUQPPnFGFLPZA
-	wwWVtJwnvOhGLUpWTN64Yf2T/bwYwMMC2TkBznDoAltR2ttXRTjQICPNh7+BtQ0YTO74M6pVaML
-	B9qTmcBqqH7Bm6ZYIHQNk5ME9onq8KIqIpDlC0oYvgZwEoWBDOxaAAmxRHHNvygdGa9iZqNlJuP
-	GaYTT1XSA+MuuXPlNr6apSsbUBhu5pUUw2PrNV9Z34WCf200gFQYwhY9
-X-Received: by 2002:a17:903:948:b0:2e2:c283:354f with SMTP id d9443c01a7336-2f772320604mr214858185ad.28.1798653119509;
-        Wed, 30 Dec 2026 09:51:59 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52c7ebsm236719025ad.73.2026.12.30.09.51.57
+        bh=zOuUR9SlKKCu001r3FHorZUWJisRBqMHbdFWjbd/QTU=;
+        b=UyHbMMkR5c+cgyF90HJO67npVEHO6zg2jlo8rw5BPuBjKot7aPKppDIupF0uCuN0fJ
+         nYaPW8Emf7SwHOuJAdmiuKQJDGTey+pP0oobyKzudsOQtoqj1hrqDCEe5kAU2qmGB/aS
+         5bqCee7xSUM2P8qHqUGE83mwpCoEaUsFYzBRbvXwOpXR/4nHACc584WZOuBdCoicV+Ch
+         +eLuNXmwheKPxDE02ExrH2FrFSR7r7JLB0n8ceUqIK6skUE6ZBGnEv70/qEDxE52I4CD
+         hY1y9oOUiF2wwI8qFKW+nvzJD2SwSaX5moCfPIuZ+Kuurd7N3VVherrtBguV8oazyat7
+         pMmQ==
+X-Gm-Message-State: AB4q+uHTfgNkAsf54XjCA4GtrRy0jWYiIWnWwwOTy2PU5LV8pjaIOCGF
+	u8N3N1LlU+Wjp4SpXfNbaHp97xU1vQ97rnX6eTDXWdYx0g7az2gBREb7hv8BCMex
+X-Gm-Gg: AZFdTZcb4Rf2hU6TW5zLbYi67agbwEjghmce3q4NVrO8X9qLJ0jCjXpWPmcVnPEVEgF
+	phFd2pwVtmcyy+6fX1cCYTokT9rTPzijXVIVzeVVM6MTWNeSC7DPjWLMsgWGFwIA51lKhGIG18A
+	cUfbStxyZMzs7evGc6LUhf+GPHyF5hcrEedD9YVVgToIMluLl2cF7gVHmJzdCuQqIMvTqPuNdYh
+	0A+0EqB9INM3C2NDSczQPQr/YCkU3gjMJ7jpJ40SRXjxeVX4AaVKTgGsW3VrEh80bPMRx1/eU3u
+	r4ay9oz08sl0gehDc5w+Y1h/otgCx/gKFw47sM0qawN3YwYznBKuNtVtecA9MJT3NuSVg+esBPQ
+	6DbZNkgUnGgxeQBtzijQP5WgE04OB4UK1uKd0ML6tgZ9jEeDopPCMqDciA3avWLzF3cJUf+m2xy
+	1uJNc+zk7Cn8ghXaxnqYm536kWO0OMOyJQiA20324W0Htqpd7hepu7NuiVqQB09/z11A4xvb/Xo
+	+EEKGnKruOMFoY+eznZOXLYW5Wf8jNZjujaB1duJ+k2K3fdAR4KeT145awQDxwlKiuI4s+e4IEo
+	N8mNEUTLkBWHj4SGPN231A4PpZW9GCujsXWblbCyx+j9ujKJV4SIqDPW/ws=
+X-Received: by 2002:a17:903:4b24:b0:2f8:2a9f:c28a with SMTP id d9443c01a7336-2f82a9fd624mr70731055ad.43.1798659152880;
+        Wed, 30 Dec 2026 11:32:32 -0800 (PST)
+Received: from Arvin-PC.lan ([2001:56a:7f05:d500:970f:9522:a715:8755])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f69fa6a9f6sm221637325ad.39.2026.12.30.11.32.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 09:51:59 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Yemike Abhilash Chandra <y-abhilashchandra@ti.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Fan Wu <fanwu01@zju.edu.cn>,
-	linux-media@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: ti: vpe: unregister video device and free IRQ before freeing stream
-Date: Thu, 31 Dec 2026 01:51:55 +0800
-Message-ID: <20261230175155.1827064-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Wed, 30 Dec 2026 11:32:32 -0800 (PST)
+From: Arvin Sonuhi <arvin.sonuhi@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: mchehab@kernel.org,
+	hverkuil@kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 0/4] media: cx25840: Improve CX23888 analog capture
+Date: Wed, 30 Dec 2026 13:32:17 -0600
+Message-ID: <20261230193221.23758-1-arvin.sonuhi@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -98,77 +95,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-free_stream() calls vip_quiesce_stream() before video_unregister_device()
-without holding dev->mutex, and uses video_unregister_device() instead of
-vb2_video_unregister_device(). While the video device is still
-registered, a concurrent VIDIOC_STREAMON can enter vip_start_streaming(),
-re-enabling recovery_work and stream interrupts right before
-free_stream() frees the stream. An already active capture stream is also
-not stopped by video_unregister_device().
+Attempting to record old game consoles and digitize my old Video8 tapes
+with my Hauppauge WinTV-HVR-1255 (model 22111) got me digging into the
+driver after observing how much softer S-Video looked under Linux than
+under Windows.
 
-In addition, vip_remove() tears down ports and streams and disables
-runtime PM while the devm-managed vip_irq handler remains registered
-until devres_release_all() runs after vip_remove() returns.
+Using a set of test patterns generated on a game console, I found four
+issues with the CX23888:
 
-Free each slice's devm-managed IRQ in vip_remove() before tearing down
-its ports, and call vb2_video_unregister_device() before
-vip_quiesce_stream() in free_stream() so new opens and ioctls are
-blocked and active streaming is stopped first.
+  1. Changing saturation and returning it to its default value
+     reduces color gain.
+  2. Fine horizontal lines lose detail near the bottom of NTSC-M
+     frames.
+  3. Vertical edges appear soft even at the native capture width.
+  4. Color transitions appear about one sample ahead of brightness
+     transitions on both S-Video and composite.
 
-This does not cover a file descriptor opened before unbind and closed
-after remove returns: stream is freed directly in free_stream(), so
-vip_release() can still access freed stream state until stream lifetime
-is tied to video_device release.
+This series addresses each issue separately.
 
-Fixes: fc2873aa4a21 ("media: ti: vpe: Add the VIP driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Notes:
-  Compile-tested on x86_64 gcc 15.2.0 (CONFIG_COMPILE_TEST=y,
-  CONFIG_VIDEO_TI_VIP=y/m, make W=1, 0 warnings). Reproduced pre-fix
-  KASAN slab-use-after-free in vip_overflow_recovery_work and verified
-  10/10 clean iterations post-fix in QEMU with a DT-overlay harness;
-  not tested on physical hardware.
+I tested NTSC-M and PAL-B on both inputs, including reduced capture
+sizes and switching between standards. With the patches applied,
+all 448 individually numbered rows of the NTSC-M test pattern were
+captured in order at 720x480.
 
- drivers/media/platform/ti/vpe/vip.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I tested on Linux 7.3.11 using my separately submitted cx23885
+patch [1] to enable the composite input on model 22111.
 
-diff --git a/drivers/media/platform/ti/vpe/vip.c b/drivers/media/platform/ti/vpe/vip.c
-index 4bac34e..c884374 100644
---- a/drivers/media/platform/ti/vpe/vip.c
-+++ b/drivers/media/platform/ti/vpe/vip.c
-@@ -3165,9 +3165,10 @@ static void free_stream(struct vip_stream *stream)
- 
- 	dev = stream->port->dev;
- 	/*
--	 * Quiesce the IRQ handler and recovery worker, then drop the stream
--	 * from cap_streams[], before releasing stream-owned resources.
-+	 * Unregister the video device and stop any active streaming before
-+	 * quiescing the stream and releasing stream-owned resources.
- 	 */
-+	vb2_video_unregister_device(stream->vfd);
- 	vip_quiesce_stream(stream);
- 	stream->port->cap_streams[stream->stream_id] = NULL;
- 
-@@ -3179,8 +3180,6 @@ static void free_stream(struct vip_stream *stream)
- 		list_del(pos);
- 		kfree(buf);
- 	}
--
--	video_unregister_device(stream->vfd);
- 	vpdma_hwlist_release(dev->shared->vpdma, stream->list_num);
- 	kfree(stream);
- }
-@@ -3667,6 +3666,7 @@ static void vip_remove(struct platform_device *pdev)
- 		if (!dev)
- 			continue;
- 
-+		devm_free_irq(&pdev->dev, dev->irq, dev);
- 		free_port(dev->ports[VIP_PORTA]);
- 		free_port(dev->ports[VIP_PORTB]);
- 	}
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.53.0
+As noted in [1], v4l2-compliance stopped at the TV input before
+it could check S-Video or composite. The stock cx23885 driver
+lists a TV input but reports no tuner. My final test kernel
+included local cx23885 fixes for this issue, which I plan to
+submit separately.
 
+Neither change is required to apply this decoder series.
+
+I'd particularly welcome feedback on patch 4. It also affects boards
+that feed baseband TV to the decoder without using DIF. The HVR-1255
+uses DIF for its tuner, so I couldn't test that route.
+
+I ran the hardware tests. I used ChatGPT and Codex extensively, e.g.,
+to compare captures, Linux register dumps and Linux I2C write traces
+and to help write the patches, tests and messages.
+
+[1] https://lore.kernel.org/linux-media/20261227051630.8301-1-arvin.sonuhi@gmail.com/
+
+ drivers/media/i2c/cx25840/cx25840-core.c | 44 ++++++++++++++++++++++++++------
+ drivers/media/i2c/cx25840/cx25840-core.h |  2 ++
+ 2 files changed, 38 insertions(+), 8 deletions(-)
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
