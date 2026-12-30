@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627599;
-	b=r4iyLLu0SBZJH70npeXk5q5F6JGwdbxcczmWbktpQro3J9N9nZNPWDL8CSpfYTV+cGh/
-	 HlLooEw/m4l4PuBbTZBUwJfJNvWxZrildoBgfe9vdg/Dsd9mF1xY684Y9DD/gXOPrcsBZ
-	 FQ7fLLJLpatFxu1D0ReWktTe2SxcvLPWAUGYrmHKVbD3jKeoPuxKXToPUcimmMsOi13HE
-	 celyU0PVLz+LbKm1EIueKz/gmOIv3pKO0jljIlDPGGbjF9xRmDx8k3OHtEotwkPtBsQqS
-	 cYHAvAc9adtjacJmD79ksZV7hOobMiHfjmClqeCD+oEPEnDlLZllbQWQN8S7E2wE40w==
+	t=1798627603;
+	b=43ASq009Q1WKyIoqHYp9/bJbYpijJLFeLUVykptdZg+QOZNqPb4PcDmTOFB9+f0G59tW
+	 mGyN+xFLyQ0NPDxd1s9gJNq9kcZ2usjBel+lGaooxLBqGWWJqQynCywiJu2N98FA/e8mT
+	 qAqt/4xyPiVRILjwTgFDXqBSsnC93Nln68IB6RaTrC3ARFoO4SdA/T4kBKhArFjv8e2y3
+	 fNb0vzghA6bPvExVZ7Osubp9gLUVYTS7UGD55y81OtUTyl4dCzIOKLL5nKqIfDmwNZEIr
+	 PEjCFPKo9qgtDj16zeTFsrZaLY/bBkIcCimnfoR7TMR/T76e5CrmuIAqrdR3av+pZDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627603;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4gPDtZxjK/jiXPKnS4PvOlml/I3SPafLojWkjEuEeJI=;
-	b=bnqsLTrb5eq4jmPjNurX3J2DuQ1mJGBH6NjUoaGx7JoooUnGP1DsHxt0CMj/W704E8bs
-	 SWj0ePbKxIYlhxCYGrcY4LhrfA9PP78oc6b5LpJG9oVJ/ErozxPaKzL2XABnWWmmXMlMz
-	 +QOh9NrAFbBxMI2Iezc3QaF+uSQVLM25R2NDoWFLJRN6eB5dZnICHyAu8ZBgP8Hua3k0A
-	 3K49Qs9C8yFF/OgXlaKgC8BGpFqGhpjl1feRRVjIS7P01ZY8T21wdC/iYRZ1qwMFLU3/8
-	 lH9kpPP9COIWx3S4VMNd6JfovdmEQoT+aXrTh4gdFUXXlR8YWFstc24cAtLOGimtFxA==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2AhPw74UBUGh9Nh1vqkgDQz+u3Gf2iuMi5/XhoMKom0=;
+	b=DK/OZZOCw9ljwuaT3dRrOIWekuVUNOs+8Psqj3e9XUHhmlZBikB5Ck+HNZcdap7W+l8r
+	 t8LhkzX1EsMy3/fyyeB2HbDEaznS/Fyg9doauuUBS+vElsJvZDX+cGGtRGPny0I1e/imk
+	 fwZWybgKEbGL6kLXXSdqOIG76+Jpad/VwRemvN719qiAdsqDfVQQ1wbJ7vrXO2g8d2Sg0
+	 nbBM8nzFWpyNurFl8aOj5RnWgKb6dRW6Zjqsm5VQTLyHAi8v+WYW/QqA01zJub7lL6mi9
+	 JUSms59+sfgYok+7wNerCLjQn6oidaMbRE6TMvixpHqtC6a4e99BlH8bOMruC3XFGEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HnT0YQI0;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YFT9JgT5;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F24BA606A31F
-	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 10:46:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F24BA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE0DF606A31F
+	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 10:46:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE0DF606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HnT0YQI0
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38ab8092b33so10810924eec.1
-        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 02:46:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YFT9JgT5
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-15ea896ddc8so8399573c88.0
+        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 02:46:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798627598; x=1799232398; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4gPDtZxjK/jiXPKnS4PvOlml/I3SPafLojWkjEuEeJI=;
-        b=HnT0YQI0AjkDNv49sP+7EZTxM4EWLxqZbi+BfithIFUJ4bWmgAj7NguXiKC+/aMUU9
-         w+tkn9YjtwM0EhTsla5/1BaNc22Cd/SX6+QPqT9RKpk5YTgGNJatPPST46EPF5z9SsDy
-         UTob3GZhUlrUxYVyngddyOl6IYhjViSXoY8MTMzqCfd6mGHx+Skkb0aCHghf1rz9KWWv
-         0TocfKGqp0cWIIYe+hA+pMKpiZ8NTmfiBMDs2w0wID7etARuXCoOFh6fN5Kew7cw1VQc
-         pFoFMfwfffBYTheDQWELu0jIJKAydsRNBSNJRfGo3jeCywVYlzktXN64DKt+yDLVuldz
-         WtBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627598; x=1799232398;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798627602; x=1799232402; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4gPDtZxjK/jiXPKnS4PvOlml/I3SPafLojWkjEuEeJI=;
-        b=CaMFpR7YcTN2q3URYoBqe3JQxExDVzpllB6cmr4bheG3GoRROcVX528FhJEljRmaBV
-         Fo3EeHCRT774IqlwamcrZ4au9SnayvgVZbjLdEll4B/IZKJCVl6heyJZzqK/pmdewq3b
-         ceuwl9rYEy1cxOmb3z94dZX8Gy0slhS3uPaMhxLMBOE9Qhg9tbNJX3H+Qq+cE7cR9FKk
-         KLN0zUj5O3M3LOMa+B74o6t9ddW2oLxxYnXt9+8HZfEZMjH2tktKnBDSFRqMS5Rsm1Ee
-         xvNMVNU3NA7MLwl/Tkb2lsCAVmjQ+afZqUDcuF1JQE1wxdZ7wy3ntEVchqc+QqaKylS4
-         RToQ==
-X-Forwarded-Encrypted: i=1; AL+hErGQEF+dVuHSELXChpzRsH66PUs5EzHMYMV0nvV579xICKMMpf0I6s3hU4tgn+Iu8K6U92h+ap1os99hlA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHV90zvJISsUylx6+Lndss9Edat3bfgEQtQ92/hltE/GEvnT1EX
-	D5bQNerDwo0Ps5fmaN6kvugxsJHLbpS4kjNHwkzZZaPOxmrVtJvKWwLNmgYGOM5GC5o=
-X-Gm-Gg: AZFdTZe8v/H6BrIyLh5+3Zxr4NK2nIJy+WCWkEGto7++pEuQfWFO8zyjQaNUbxVkduC
-	qc+QLa9HvMJKjRQ4GDUCGgnObCaVBMrSAODWrxJnV72fuW7pR0hVohaurrZMix6Y3H2RIptjDXu
-	e0c6F6e7HpTzLPJIpQlJeDOg2iDr+Rx8OmrmEPsHXWp0rJwoOBs7aN1+KdkBiXs8jkS6DaXJPcY
-	FbyzIzfwQ4CM8WbTN8shvHm8K+vESuaQsdUHnpxQ2XqpAqRxyUyVQ6tkeicmhReE0J0mk+kNdHi
-	CfaaYPnQ86H7dHBsKlbbBFLuhueKzpGBHO0bgvcLSDueo48wRmc4lqeRD6A5qLEl8erkKU+m4+g
-	3IftJNuKX44awnbFzMwVhqKzHNepNHyXszcQrbMX1aAKZOuIuVuQGh6mzb/mBhsXYKmJALcpRoH
-	dtzjtm7vIaZxAGl1KN9wbq6L9kCu/1NYAfx9DayA5muXUmImEv9yVOYMT1Ohaf6KajjZZLRnkAj
-	EbO08xXeT1Z1ZQ7SRacuQPpvsyLPVj7AHm2yddieRgq3z6cvLp1f8RWyRrrYVreYvBRrnVoDFCr
-	l/spdR4Q7V1BULlMCe8mOSxccm2AZvRVfALbJgi5yMFlli+RZJOuAF9rmn856V8QTMeF6unnJjs
-	C+xNemwZfIzMsuj0B
-X-Received: by 2002:a05:7300:f692:b0:38a:808c:bc57 with SMTP id 5a478bee46e88-38b278e403cmr36392198eec.22.1798627597861;
-        Wed, 30 Dec 2026 02:46:37 -0800 (PST)
+        bh=2AhPw74UBUGh9Nh1vqkgDQz+u3Gf2iuMi5/XhoMKom0=;
+        b=YFT9JgT5a63t4vr48lM0sOkFvfUlnRniLr/r5XUOHvCi0wjMIjbsPhqHiDrRTGKKFw
+         a3Z5ZB68JdiQTbax9Mcl8q5jcUJfOOY9e3iuDdw6YsjKBif2KORDG46LBT88is93T4MG
+         4q4r3MimQ+TbrTrWjLCxC5B9auLPNcOqLKHSJ4cV2FG/MCk+Q4DIJW6R+65RidfZaSbQ
+         u2UBhfAhVKcvd7tXoCvWF3BFHdPkX23wr38PLUlMN/xI0UApEfknhhQ+oOOJRq5OYp6q
+         jhJG8s+YpVq5VFTCI4GsIIpQ2QbwrpzlSPqLhQpoD/QXpbIlmjgzGPBwo3eOu2ZJkrEX
+         okig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798627602; x=1799232402;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2AhPw74UBUGh9Nh1vqkgDQz+u3Gf2iuMi5/XhoMKom0=;
+        b=BuNpF9wLuFJCpKdmujh+w+KllwywPSllDSHh/SxfnLm1VK0sRB5OUSF/D3ncQhbL9C
+         osbwsjWTmfjtrr4S8Ns2r+XxTCm7Eazy4Iy4Wc9qEvnOAF1fsxc4uYRolBrKFM0chUA/
+         IKaYgb1squeU8HgU8XT0etXKMYz3A+zLiQVtW9rTXkE/+lPi/o9e0DHJ34pToOAvHOSx
+         2IUQtkbddhaI7peTw9wWg3J1ldGRe9hb1qMC52eghxMAwvp176Tix937/maNupmJGAwp
+         p43bAQpwsDnfz6ts0GbkFj/OZqO9L3W8HF/wikMV5BuBQ33sY5PsImm7WvBAgCEu9L8E
+         WSHg==
+X-Forwarded-Encrypted: i=1; AL+hErFNVJsiqjJUCIQFVGVjJTwulU/1HqPp+dc7fSLrtl1TQWEUvnqq8/tt2m8dEmTFimFjOFIkJTfCO3NxKg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkQrKKZIGR2uwKeVbrr8gnH5o8bFtZJj5m+OQd5wl1GwudVwaJ
+	ICzUZ7uNsxIUR1o7EcpHpuvQQ+1hpxTsoCeDLqaIEnOF4tLHVfwBLJjR
+X-Gm-Gg: AZFdTZfkzNR1doYzs8ia7D9UygLHe/yY2DVRC3IYjLv/yhNXuo2KkNrW5j8TnVzq1gj
+	akxSxJCITVVWygB3dSLNoKQXWD+jo7ka1XbRKlMSaIFNup086dLTgCDhDkgWd17Z08VLKCevAp4
+	+7x2VMM6YXXrrPcr8yvI9WeznKWsJWVu+23azizjTrSSQZASI2jxSF+qLMYtCqWHdH3Lg6W/cwa
+	w72HDDjFiSOa8qW2PAdPs/nX9Y2VHlLxh39mZimeQqhkJ2fWPofE2+Jx+3rilKkzoPj3zPfZkZe
+	eRkweyk7t9BAa7Es4r8AllXv/7blhla1ueAIgHIUI9wnk0xqW5qF8Lb5chtJq/Orix9FVxvprNi
+	RgmnoSmBPOSmm5qsG4JDPRsotA7bpTL5RzCN2cBo22sVdXB1CUVhQsUbZnkIP4E4OQW+s/cp40O
+	5I0JIL04QzmW19Kw5XaELXX6KuYBTNwrrjY4JFL600hYh8H/K0BBleWlDlPoE+AsV9wAh7gF4BI
+	+CJMUpZGVYwKqKiw5KR0+i78posIHF1FGW0lAez60Qup+WewdL1AeRioiVBvi0K3Ze/SPHkOW0D
+	BVZkGfPekdWYd83+TedBF9dfBEtkUIdvnytTZGMdcAnLLe7hU2LwAWPvlKqvYCEiM/LgnzIAbOC
+	/3Yj2jGVrISw8JQkp
+X-Received: by 2002:a05:693c:65c4:b0:38d:3eaf:b7e5 with SMTP id 5a478bee46e88-38d3eafbd80mr14863937eec.18.1798627601734;
+        Wed, 30 Dec 2026 02:46:41 -0800 (PST)
 Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm38176368eec.17.2026.12.30.02.46.34
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm38176368eec.17.2026.12.30.02.46.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:46:37 -0800 (PST)
+        Wed, 30 Dec 2026 02:46:41 -0800 (PST)
 From: Utsav Balar <utsavbalar1231@gmail.com>
 To: Detlev Casanova <detlev.casanova@collabora.com>,
 	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>
@@ -89,9 +90,11 @@ Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] media: rkvdec: vdpu383: Fix two cases of wrong H.264 output
-Date: Wed, 30 Dec 2026 16:16:29 +0530
-Message-ID: <20261230104625.65a1d1fa1c79-utsavbalar1231@gmail.com>
+Subject: [PATCH 1/2] media: rkvdec: vdpu383: Write the H.264 parameters where they are read
+Date: Wed, 30 Dec 2026 16:16:30 +0530
+Message-ID: <20261230104625.4f4c7c1c3bea-utsavbalar1231@gmail.com>
+In-Reply-To: <20261230104625.65a1d1fa1c79-utsavbalar1231@gmail.com>
+References: <20261230104625.65a1d1fa1c79-utsavbalar1231@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -103,32 +106,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Two fixes for H.264 on the RK3576. Streams with a PPS id above 0 and
-streams with 8x8 scaling lists come out wrong since the VDPU383 got
-H.264 support.
+The driver writes the SPS and PPS values into an array, at the index of the
+PPS id, but gives the hardware the address of the first entry and the size
+of one. So a picture that uses a PPS with an id above 0 is decoded with
+what the first entry holds: nothing, or the parameters of another picture.
 
-Results on a PamirAI Lapis One, compared with software decoding:
+On an RK3576, a clip with PPS id 0 is decoded right. With the id changed to
+1, in the PPS and in all slices of the same clip, every picture is marked
+as faulty. If another clip was decoded before, the decoder also reads
+outside its buffers: that gave up to 11 million IOMMU page faults in 15 of
+20 tries, until the watchdog of the driver ended the jobs. With this change
+the clip is decoded right, and there was no page fault in 30 tries.
 
-                      none    1/2     2/2     both
-PPS id 1              wrong   right   wrong   right
-8x8 scaling lists     wrong   wrong   right   right
-MPS_MW_A (JVT-AVC_V1) wrong   right   wrong   right
+MPS_MW_A of the JVT-AVC_V1 suite uses several ids. It gives wrong pictures
+that are not marked, and is decoded right with this change.
 
-Tested on v7.4 with other decoder patches on top. Without those, all
-H.264 is wrong on this board, also on next-20261221. That is a separate
-problem.
+Rockchip's driver has one record. Do the same.
 
-I can send the first two clips if they help.
+Fixes: fde24907570d ("media: rkvdec: Add H264 support for the VDPU383 variant")
+Cc: stable@vger.kernel.org
+Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
+---
+ .../platform/rockchip/rkvdec/rkvdec-vdpu383-h264.c    | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-Utsav Balar (2):
-  media: rkvdec: vdpu383: Write the H.264 parameters where they are read
-  media: rkvdec: vdpu383: Reorder the 8x8 scaling lists of H.264
-
- .../rockchip/rkvdec/rkvdec-vdpu383-h264.c     | 33 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 8 deletions(-)
-
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-h264.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-h264.c
+index 5ec755733916..b2aa9a9bbaa9 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-h264.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-h264.c
+@@ -79,7 +79,7 @@ struct rkvdec_sps_pps {
+ struct rkvdec_h264_priv_tbl {
+ 	s8 cabac_table[4][464][2];
+ 	struct rkvdec_h264_scaling_list scaling_list;
+-	struct rkvdec_sps_pps param_set[256];
++	struct rkvdec_sps_pps param_set;
+ 	struct rkvdec_rps rps;
+ } __packed;
+ 
+@@ -102,13 +102,8 @@ static void assemble_hw_pps(struct rkvdec_ctx *ctx,
+ 	u32 pic_width, pic_height;
+ 	int i;
+ 
+-	/*
+-	 * HW read the SPS/PPS information from PPS packet index by PPS id.
+-	 * offset from the base can be calculated by PPS_id * 32 (size per PPS
+-	 * packet unit). so the driver copy SPS/PPS information to the exact PPS
+-	 * packet unit for HW accessing.
+-	 */
+-	hw_ps = &priv_tbl->param_set[pps->pic_parameter_set_id];
++	/* The hardware reads the one record at the base address, for any PPS id. */
++	hw_ps = &priv_tbl->param_set;
+ 	memset(hw_ps, 0, sizeof(*hw_ps));
+ 
+ 	/* write sps */
 -- 
 2.98.0
 
