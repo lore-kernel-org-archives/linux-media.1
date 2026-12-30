@@ -1,94 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622996;
-	b=MFA8f83IjMU3r/M8xVqwaclI+vQapQLmB3AXOQgg+acB6fwEth6e29e+sAji8hZNz4H6
-	 Oo3lagk4m4D5+i/PfCbL3mqIdi9bDF7CyPzY9P/DRn6ByvuihKVEy2G4wp86H2IcDByRg
-	 ncPBSw4eU5CbbO8vJvZseOFMnZLTJjVzM5i3OLbuH6u54FRKpeFGpFSicJJqvq04x81WG
-	 GIynoGwv99SQ+3ibofAzbWDK23X+OhtaXITmMVlpgSu2VmG17XWYN2yy87CUTwxxsblAv
-	 VzvTaHo8c8XVuPDWrpIzRy/beIcwx890uWgTCvFwSm5s5QmNv0ncX+ma1jN40X6F8zw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622996;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798625604;
+	b=mkYl2+OYqto2W7IF6Go+bQKYLAY2a5DD2Md0/B3EJMpbCEMMm86jyn6fVFLvPRNLtSnz
+	 iaZDod2iPvgIjDxN54XWDK2tXa3oWsHM1SptxyggolKMbTSf6SHbrWdpJw/MC586rvC9L
+	 mp9H/fy4a4W60UiNOYAWHDVA1wZxURpUweJIwbyNhzP5j1qBeCNyKCSTshTXzlY1V1J1B
+	 ocClAfpOwFRXDCkDZvOrPaJJUqOZavRHoDLPK5+En/6cfYt25Rk02suT4aKxkuQwQGKGD
+	 QtjmXLqFnztZbSTuln9AR6bj5IrVDeb5uoNABZODl+0uC41pyUveD7u2qayqGFFiCRA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798625604;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=qgWpPt+SnJXOOq5rMGubXJdXI9wOhPaAePJouVFEQxE=;
-	b=tlaLohdbEWxGhH1Sn7Z+yze0vAF6hpS6/7/mNkNMswmnsrJyMaenIksDJQZFc/1dms8L
-	 M1ecPEDKwG5xj33MI7/2OkwYjY9I0m5Uibh4ZvjSxhgZEwaM+7miiY7c67BxMy/vI528i
-	 Xv2Rc1fYBqaUE/ZAkddSBC8hkNiOACD3dCMmLaMVHrwU3EAbLN2Vjv9Yb1VJQT3bOCnXq
-	 OH6X2bcgWpUfaTgAAChDkbJc+ALOqUOg0Au2gzvUUYLxzs98G9c4VTk0nm2kihIy+Q1FG
-	 hQUf8kuLRxSJByWoj+XY6SKu58UVEEXWhhIKxBGfkU503lKNjJTu86Xk4jX1UKWvkbg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Content-Type;
+	bh=PR6DmWgF6EBgtexEWzisGcx6clChay4pSPrPZtcvsD8=;
+	b=es9c5c9LLllQ79m2QhC7pUCU5ohf3GvVU1lc9NGd2qRpOvX/QDrqod4qpaPzglq1GKrF
+	 9pCuoyvW9Hj5WAftVKKU5wX5oL+G6jRuac/GMzbUg5IZ1/g/tCw9AQ0Jbd4T1KJmcldN+
+	 kClwOh/pQNIht9jPJrMm54fvVkl1vewM1Aa6Tgv6NvVHbGJ5lIF5fIaAUvQEOxqkSitMR
+	 7+3ynxxexOEUDJyJqbPLhiv36DG7l+XxHTBoipryP8NL580FJJYqDXE4fN86b5sG6+hNL
+	 ktT6+UGaeh2I16CWL56E3G7Ys8oTb7AHts1ZmNoBrjsEFVjKc14gGcY06p0iDi5m8mg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u7B3Aefc;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WW22P6Eq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 121D5606A687
-	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 09:29:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 121D5606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4613606A31F
+	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 10:13:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4613606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u7B3Aefc
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f7a7d28898so44449915ad.0
-        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 01:29:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WW22P6Eq
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-681ed1a6cf0so6339269d50.0
+        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 02:13:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798625603; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EXO2PuUKKeO/K8mc7OJGZkhzVbEWn0H+iGHAj/oDveXESOYu2waBNK5E4UKirbGX1l
+         Kk3NCaDMR8/v37mCSvTSEpIldwvE1l7yXKDAyOduzH/NLE/ayL7qm18BxsBKuZL+VKf/
+         8OaWig1hENdUpIHARayrbzgq9l0f+g1LbFpjtidkla4kDG5iMemYhC+9R3WAL7t+o//B
+         BOdNYibahJ1OrqmV2FpYtyeF0OPR+Kq0H+2UvryozdAQDHP10r8+TiAUqfVFnUrbr1Et
+         hGvplXHzsRjGLg/M1FS6Gqx1whT/al8iUuhLeqW7QFHb/nvX3frl9cBOoBWYbEmznmxZ
+         hOuw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=PR6DmWgF6EBgtexEWzisGcx6clChay4pSPrPZtcvsD8=;
+        fh=aFlrpHv1AOXZ+fMPrh3oNUa+oJNOUgS+f1d4q+b1mf0=;
+        b=gvxfLGVvq49VT5AMLSIM4XUlORjoj7MaGvizTJ5+o2IEaT4jKtp35LzQZgZP6QqTe3
+         XKfW1NfOjlMZuAUdadCpuEeeQmeEMRpLXb8ernX6BhAgxAJLa/n+Ysqa3gkCJ6tOQKlq
+         /1xTU6WTKfCPJFWFD/upRJ8Xz5uZwTrXUnmAUxmtpkyno1eQlM8Mt56qE1WeMlIdWvaS
+         GY1K86X6ELBaWEI6ALZDZvmZTaT3OY7YrpXs6SJAHfM/mFYembLYYJ8tKhLziSanm8yz
+         zteRWKsVxYS0Wy8hl0iHOAXYEDlxAGMGl3FypGIKjkmzjhO0TJH84aG8EN/BuM+MEZcn
+         SYuA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798622995; x=1799227795; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qgWpPt+SnJXOOq5rMGubXJdXI9wOhPaAePJouVFEQxE=;
-        b=u7B3AefckGVC9j8wNwszRwmpu8BS5bIvbctkzwtnG6m984eJab1Agy8KpIIjutD3fO
-         fgvxe2cKHYR6rKIhAcs96McBtKFtecoLAgVnpN5CU9P99o98JNq/kx30JyrLKbenxgCM
-         OI85volQmQ8b9GatghWvZrutQZcEqXT9gZO1+p+v7AhGq64fhKtp+bANctvbNr9YVFyr
-         OOqfz/8qTgPjNfUU7q26S8628x1tqrdz/nJ3BZ2rXwmIhByt1uyJvreHET+Gpd1gsxVd
-         37GPbPass/E+4co9hfDCxhP6cJsojkNyjwjA9ICs+9reAnxH0ejTg1nefIEx3FblaJkR
-         QzNQ==
+        d=gmail.com; s=20260707; t=1798625603; x=1799230403; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=PR6DmWgF6EBgtexEWzisGcx6clChay4pSPrPZtcvsD8=;
+        b=WW22P6EqbUL8q3xawAJUSkEW7PW+AmszbjVocqirFTSigi22sJsBGG5iEZLIUluYMy
+         V1GUOOvP3gI6XuCPqFckJH1JIWdBV56BmEGeIL86KKi4CNVPtLRW61EdGOtebBrRqwGl
+         Ce6Hvx2t5uzKsLCdWkyK4wI8odAB/qYgHrb78/f1nqaqA3zUSqZYsasq2fm1Az6XUP6K
+         r+o4kLwWjT1IkdMlO5zCVwMXL2RD9Quj2hy03rqvZVaJZxPPKbLOlMT2Z5Vn+taq0c8x
+         9ITr3T6hBI04bzlT+WJ/m4qen2Jpbiccl33mCOcg+NAwS7+Rfb7HQ+AlG61VhZrpQpXx
+         tIqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622995; x=1799227795;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qgWpPt+SnJXOOq5rMGubXJdXI9wOhPaAePJouVFEQxE=;
-        b=VOEnbfe3FsxJm11+x4cfCLJfDjiznt7EZghwTpZLLSvyxPC2F8K22mGau6EN59F+Aj
-         qUZGDjcWAJs1yebLzGG8dgg99Ru54FrkOWH46f99Rhv3PvGsr3S7EVseCujCWIvYxWVG
-         2HWa4yc/QTFCzHvMsWiuJr1iguZGKuzlV9zQy/n1lfjpBmDnFlqRX/QiJj03aXeL68GW
-         Pi9PwHfVWclxREvsbnO6IPrJFtu9UMXVwN+ooPzcgrNgyyghjsUV7nMq0IIq3Pzy5m8W
-         G0VXK30ZG7U9EBXW7w6Kd+Sx5d2TdsLc5tvdajNAOonIUWFTThg+qNejo5PndFZ6Yrtc
-         rPcw==
-X-Gm-Message-State: AB4q+uEaN43BhpEFjCAkhRP8M5p0nZcsapUOvlxOhXFXsyPT3bAuxeIx
-	6cVed2nwnAADifgsh24MGgPJbWFC+bccQ2lCOiA4lftYOjPAQYvmknxb
-X-Gm-Gg: AZFdTZcndHO/lEx/UcSPBMQg7nYpu0S0piFPE2JQXfw8RriyxB8UBLqCSrMzXFIeK15
-	RcN+AoI4O+R1/iuRtroecFFWjBTF0fi5cpkXdb6uFt9XDizdN5Qqjgm8jFVqJyED0TDu3riYI86
-	ooewdxJ4kh4itjlSgyrx7rPwB7rpimkGR/AIsf1+DQYLlOEl+V3TQW2kSLjo7Zpz1c1kwg4PHtj
-	altSa8ZdZd9ek0n7uGWgBXxO6qXtDe54qXy4JP0gvIHlHdxd/AEz7A71M+6IaExDERNwpL/Qv1O
-	14FaJOCtksv5HJWhjFy9KkPMtRvcZv9Jvn5clr6DdL8fHFzgE5QsrcReHBZRnzq/ALoB/aHsF2c
-	32NDsllxqJLuY5ZQ3qM/g0WYKtcpyTOBRW9v5xguJF1Pxbje78fB4YOnJAaldGJOxT3r9a9yOdx
-	PPBeqlS/ZYifZ9bDjBpopSIrqYmLd6OKB/jIw7WuEqVinfg0+lCM/vv/GY2DfAOnvxW3uvSrejv
-	Mv5xjroIMr+QclxI/+Sl/BqLp5X+9fARUY7CzFlU56asEp2eWsLandiLwMPKhZEu/2U3WrCHore
-	ycLktAm6gUpzVQEhORLxdI9niwDmAG3oThs=
-X-Received: by 2002:a17:903:191:b0:2f7:58be:d905 with SMTP id d9443c01a7336-2f7721483bamr236028375ad.39.1798622995365;
-        Wed, 30 Dec 2026 01:29:55 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59ff74681sm210469695ad.50.2026.12.30.01.29.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:29:55 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Eugen Hristev <ehristev@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Cc: linux-media@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] media: atmel-isi: stop streaming and free IRQ before freeing DMA descriptors
-Date: Wed, 30 Dec 2026 17:29:48 +0800
-Message-ID: <20261230092948.1506875-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1798625603; x=1799230403;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PR6DmWgF6EBgtexEWzisGcx6clChay4pSPrPZtcvsD8=;
+        b=N9ixlQaFunLb10RfxjXu6Nbt53q3QILNwbG6ocMG6+41nsEIAzqiN8GWVb8OzlF/lC
+         3sX3jSJD1BHoReLS1APKN0S9p9IacX8eyUYjSVxwgflp6B9Y5jFJBltUD+o8duVxOrt1
+         WtR0BquvZqOAqR6595Zf9sKvqjJTv16nIerQokNOihudboG4RMZAieEajVBbJFamo/7P
+         0/tcknVAXwws4l1T2Rltmlyakkg9WGCJovyGyehK03r9GdPgd4H/9SgziIV+6Pn33wF4
+         +KnfOKRJE38tyB2rf4naMHGKxkN8C/eZvbQqsV+oHbhvRw7JhOGLAZoAhJIsvQFjQx/f
+         FeNQ==
+X-Forwarded-Encrypted: i=1; AL+hErFkQR/zKCM90NHLgEdADHfuOqPcdjRqpKPmydcc7xe6VQOo3ERqP/nKhnQfmscWkCFZpm0hVb7uneFqcg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEblbVeoQzdwqdUkxZwIXecHW17wDE0UOG3oSXzL9Ed9NBfN3wA
+	6HfMkhLS7fd/srsrJgujRT2iaAnUmA1PdD8FjsrwouTfj+TsAehQLefX3IRfWVEHRZJFrK6WipQ
+	kNB3nC0X4NtCv8PO+lyS4HX5hvIVbYQECMPLpNJI=
+X-Gm-Gg: AZFdTZevhSF5SIfIHyR0uIvHKl096t5TKwOmEgaxY6W0qzCABM4vBwNFRTd9Pg0lp4e
+	6cgl6Qqv43zaBmFLGnQdVqjBoIUU8CqHnQrnxOStsNUP3JlSL5hb7onUaIBH5gdwQI+cXsvHH0I
+	ZQ5lMWJYKvvZVZvdVA9DYU/Y/RKUn644YOMIZJmZfg/yiNPBwZ6luRWY9Qz2VR13/hfsh/6HNdE
+	yU3ArlkD3mRffqioIXXWv2QHmO3zXf0J1QTrUKoGr95khjrF28f1au2ZCy76ZMtXq6t0qBVmCHb
+	mqeNGivpHuSowho4d+7Osc2i4EITWDSDqUEIK34t7Vmgsme/vQC+H+ByD+jVb6mkY57QnPDggoj
+	JOwacEV05bpilEuQOSxr+21+Tnt/v4+i0K73oApCl1wb1OJsBRSoHR+m5pb1lF5n70DYnYrOrEU
+	ZGKW2MVJXoJuxHQZk=
+X-Received: by 2002:a05:690e:12c5:b0:67e:9b9c:e8dc with SMTP id
+ 956f58d0204a3-6820ebb9ebdmr6063562d50.87.1798625602667; Wed, 30 Dec 2026
+ 02:13:22 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -98,175 +102,94 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: =?UTF-8?B?VHXhuqVuIFBob25n?= <tuanphong662k7@gmail.com>
+Date: Wed, 30 Dec 2026 17:13:09 +0700
+X-Gm-Features: Aa3M54qgEqLNwAtAaojrLeiqFrthQSOUE1jIoN6NsZts7L-uYdpLQnBNCXT1Cas
+Message-ID: <CA+kZopKLKHGRKG2kQ6RWZ2td5cYHsSed4RTuj=zo3U_otWcHzg@mail.gmail.com>
+Subject: [PATCH] media: rc: imon: fix use-after-free on interface 1 probe failure
+To: mchehab@kernel.org, linux-media@vger.kernel.org, sean@mess.org
+Content-Type: text/plain; charset="UTF-8"
 
-atmel_isi_remove() frees isi->p_fb_descriptors via dma_free_coherent()
-before unregistering the V4L2 async notifier and while the devm-managed
-IRQ handler is still active. Moreover, isi_graph_notify_unbind() calls
-video_unregister_device(), which does not stop active VB2 streaming, so
-hardware capture and callbacks can continue accessing the freed
-descriptors:
+To: linux-media@vger.kernel.org
+Cc: sean@mess.org, mchehab@kernel.org
+[PATCH] media: rc: imon: fix use-after-free on interface 1 probe failure
 
-  BUG: KASAN: use-after-free in buffer_prepare
-  __buf_prepare
-  vb2_core_qbuf
-  vb2_qbuf
-  vb2_ioctl_qbuf
+From: Tuan Phong <tuanphong662k7@gmail.com>
 
-Use vb2_video_unregister_device() in isi_graph_notify_unbind() so active
-streaming is stopped via vb2_queue_release() before the device is torn
-down. Switch the IRQ from devm_request_irq() to request_irq() and
-explicitly free_irq() before dma_free_coherent() in both
-atmel_isi_remove() (after unregistering V4L2 devices and disabling
-runtime PM) and the isi_graph_init() error path in atmel_isi_probe().
+imon_probe() calls imon_init_intf1() to claim and initialize the optional
+second interface.  If initialization fails after
+usb_driver_claim_interface() succeeds, the error path calls
+usb_driver_release_interface(), which invokes usb_unbind_interface() and
+imon_disconnect() synchronously.  imon_disconnect() then releases interface
+0 (skipped while interface 0 is still probing), drops ictx->users from 1 to
+0 and calls free_imon_context().  This frees the shared imon_context while
+imon_probe() and interface 0 are still using it and leaves interface 0's
+submitted RX URB with a stale urb->context pointer.
 
-stop_streaming(), the start_streaming() error path, and
-isi_camera_set_bus_param() drop the runtime PM reference with
-pm_runtime_put(), which only schedules an asynchronous idle transition.
-When stop_streaming() is invoked from vb2_video_unregister_device()
-during unbind (or if a prior put is still pending when remove runs),
-pm_runtime_disable() in atmel_isi_remove() cancels that pending
-transition through __pm_runtime_barrier(), so
-atmel_isi_runtime_suspend() never runs and isi->pclk is left enabled.
-Use pm_runtime_put_sync() in those paths so the suspend callback
-completes synchronously before returning. When CONFIG_PM is unset,
-pm_runtime_put_sync() is a no-op like pm_runtime_put() and the runtime
-PM callbacks are not compiled in, preserving existing behavior.
+The same recursive disconnect also dereferences a NULL ictx->touch for VGA
+devices if initialization failed before imon_init_touch(), because
+imon_disconnect() calls input_unregister_device(ictx->touch) whenever
+display_type is IMON_DISPLAY_TYPE_VGA.  The urb_submit_urb error path can
+also unregister the touch device and leave the pointer set for
+imon_disconnect() to unregister a second time.
 
-This does not cover a file descriptor opened before unbind and closed
-after remove returns: isi is devm-allocated, so isi_release() can still
-access freed driver state. vb2_video_unregister_device() also wakes
-threads blocked in a blocking VIDIOC_DQBUF, and such a thread
-reacquires isi->lock (q->lock) after waking up, which is a
-use-after-free if it runs after remove returns. Both are pre-existing
-devm lifetime issues that require a reference-counted V4L2 device
-lifetime, and are left for a separate patch.
+Take interface 1's reference immediately after a successful claim so the
+synchronous disconnect drops interface 1's reference instead of interface
+0's, and make the VGA touch teardown tolerate a partially initialized
+interface.  Remove the now-redundant refcount_inc() from imon_probe().
 
-Fixes: c52c0cbfa70c ("[media] v4l: atmel-isi: Use devm_* managed allocators")
-Fixes: d12c9088c0b2 ("[media] atmel-isi: remove dependency of the soc-camera framework")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+Signed-off-by: Tuan Phong <tuanphong662k7@gmail.com>
 ---
-Changes in v3:
-- Use pm_runtime_put_sync() instead of pm_runtime_put() in
-  stop_streaming(), start_streaming()'s error path, and
-  isi_camera_set_bus_param(), so the runtime suspend callback disabling
-  isi->pclk runs synchronously before pm_runtime_disable() in
-  atmel_isi_remove() can cancel a pending asynchronous suspend.
-  Reported by Sashiko.
-- Document in the commit message that threads woken from a blocking
-  VIDIOC_DQBUF by vb2_video_unregister_device(), as well as
-  isi_release() on a file descriptor closed after remove returns, can
-  still access the devm-allocated isi (pre-existing devm lifetime
-  issue left for a separate patch).
-- v2: https://lore.kernel.org/r/20261230064455.1396130-1-0xbeac@gmail.com
+--- a/drivers/media/rc/imon.c
++++ b/drivers/media/rc/imon.c
+@@ -2328,6 +2328,15 @@
+  return NULL;
+  }
 
-Changes in v2:
-- Use request_irq() and free_irq() instead of devm_request_irq() and
-  devm_free_irq(), since every exit path now frees the IRQ explicitly
-  before dma_free_coherent().
-- v1: https://lore.kernel.org/r/20261229044947.2618850-1-0xbeac@gmail.com
++ /*
++ * Take interface 1's reference before any failure point below.  The
++ * error path calls usb_driver_release_interface(), which synchronously
++ * runs imon_disconnect() and drops this reference.  Without it, that
++ * disconnect would drop interface 0's reference and free the context
++ * while imon_probe() is still using it.
++ */
++ refcount_inc(&ictx->users);
++
+  rx_urb = usb_alloc_urb(0, GFP_KERNEL);
+  if (!rx_urb)
+  goto rx_urb_alloc_failed;
+@@ -2373,8 +2382,10 @@
+  return ictx;
 
-Notes:
-  Compile-tested with W=1 on x86_64 with COMPILE_TEST under both
-  CONFIG_PM=y and CONFIG_PM=n (0 warnings), and re-verified under KASAN
-  in QEMU with a DT overlay and mock sensor (10/10 iterations, 0 KASAN
-  errors). Not tested on physical Atmel ISI hardware.
+ urb_submit_failed:
+- if (ictx->touch)
++ if (ictx->touch) {
+  input_unregister_device(ictx->touch);
++ ictx->touch = NULL;
++ }
+ touch_setup_failed:
+ find_endpoint_failed:
+  if (ictx->display_type == IMON_DISPLAY_TYPE_VGA)
+@@ -2445,8 +2456,8 @@
 
- drivers/media/platform/atmel/atmel-isi.c | 25 +++++++++++++-----------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+  /* Newer devices export a second interface for display/touchscreen */
+  second_if = usb_ifnum_to_if(usbdev, 1);
+- if (second_if && imon_init_intf1(second_if, ictx))
+- refcount_inc(&ictx->users);
++ if (second_if)
++ imon_init_intf1(second_if, ictx);
 
-diff --git a/drivers/media/platform/atmel/atmel-isi.c b/drivers/media/platform/atmel/atmel-isi.c
-index 08c65f6..c111522 100644
---- a/drivers/media/platform/atmel/atmel-isi.c
-+++ b/drivers/media/platform/atmel/atmel-isi.c
-@@ -458,7 +458,7 @@ err_reset:
- 	v4l2_subdev_call(isi->entity.subdev, video, s_stream, 0);
- 
- err_start_stream:
--	pm_runtime_put(isi->dev);
-+	pm_runtime_put_sync(isi->dev);
- 
- 	spin_lock_irq(&isi->irqlock);
- 	isi->active = NULL;
-@@ -515,7 +515,7 @@ static void stop_streaming(struct vb2_queue *vq)
- 	if (ret < 0)
- 		dev_err(isi->dev, "Disable ISI timed out\n");
- 
--	pm_runtime_put(isi->dev);
-+	pm_runtime_put_sync(isi->dev);
- }
- 
- static const struct vb2_ops isi_video_qops = {
-@@ -815,7 +815,7 @@ static int isi_camera_set_bus_param(struct atmel_isi *isi)
- 	isi_writel(isi, ISI_CTRL, ISI_CTRL_DIS);
- 	isi_writel(isi, ISI_CFG1, cfg1);
- 
--	pm_runtime_put(isi->dev);
-+	pm_runtime_put_sync(isi->dev);
- 
- 	return 0;
- }
-@@ -1126,7 +1126,7 @@ static void isi_graph_notify_unbind(struct v4l2_async_notifier *notifier,
- 
- 	dev_dbg(isi->dev, "Removing %s\n", video_device_node_name(isi->vdev));
- 
--	video_unregister_device(isi->vdev);
-+	vb2_video_unregister_device(isi->vdev);
- 	isi->vdev = NULL;
- }
- 
-@@ -1284,7 +1284,7 @@ static int atmel_isi_probe(struct platform_device *pdev)
- 		goto err_req_irq;
- 	}
- 
--	ret = devm_request_irq(&pdev->dev, irq, isi_interrupt, 0, "isi", isi);
-+	ret = request_irq(irq, isi_interrupt, 0, "isi", isi);
- 	if (ret) {
- 		dev_err(&pdev->dev, "Unable to request irq %d\n", irq);
- 		goto err_req_irq;
-@@ -1293,13 +1293,15 @@ static int atmel_isi_probe(struct platform_device *pdev)
- 
- 	ret = isi_graph_init(isi);
- 	if (ret < 0)
--		goto err_req_irq;
-+		goto err_graph_init;
- 
- 	pm_suspend_ignore_children(&pdev->dev, true);
- 	pm_runtime_enable(&pdev->dev);
- 	platform_set_drvdata(pdev, isi);
- 	return 0;
- 
-+err_graph_init:
-+	free_irq(isi->irq, isi);
- err_req_irq:
- err_ioremap:
- 	dma_free_coherent(&pdev->dev,
-@@ -1319,16 +1321,17 @@ static void atmel_isi_remove(struct platform_device *pdev)
- {
- 	struct atmel_isi *isi = platform_get_drvdata(pdev);
- 
--	dma_free_coherent(&pdev->dev,
--			sizeof(struct fbd) * VIDEO_MAX_FRAME,
--			isi->p_fb_descriptors,
--			isi->fb_descriptors_phys);
--	pm_runtime_disable(&pdev->dev);
- 	v4l2_async_nf_unregister(&isi->notifier);
- 	v4l2_async_nf_cleanup(&isi->notifier);
- 	if (isi->vdev)
- 		video_device_release(isi->vdev);
- 	v4l2_device_unregister(&isi->v4l2_dev);
-+	pm_runtime_disable(&pdev->dev);
-+	free_irq(isi->irq, isi);
-+	dma_free_coherent(&pdev->dev,
-+			  sizeof(struct fbd) * VIDEO_MAX_FRAME,
-+			  isi->p_fb_descriptors,
-+			  isi->fb_descriptors_phys);
- }
- 
- #ifdef CONFIG_PM
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.53.0
-
+  if (product == 0xffdc && ictx->rf_device) {
+  sysfs_err = sysfs_create_group(&interface->dev.kobj,
+@@ -2518,9 +2529,10 @@
+  } else {
+  ictx->dev_present_intf1 = false;
+  usb_kill_urb(ictx->rx_urb_intf1);
+- if (ictx->display_type == IMON_DISPLAY_TYPE_VGA) {
++ if (ictx->display_type == IMON_DISPLAY_TYPE_VGA && ictx->touch) {
+  timer_delete_sync(&ictx->ttimer);
+  input_unregister_device(ictx->touch);
++ ictx->touch = NULL;
+  }
+  other_if = usb_ifnum_to_if(usbdev, 0);
+  }
