@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659173;
-	b=j87eO5yj6FxZ27EDOI3Q+7Zhg6VBlm2p6u+QA9PS2cGbh0bXYz+hxLEJ2WfxAFt4OLy2
-	 cqQinP604ZUev65NXhn0TYuJgHIso4OPLgi9vbupHg7YxxGOrXwvGVeQvT9EQzChawKTo
-	 IBJYhoVucFo57EnhiZQq8Ghd1+RiZmUHqRPqQYprG9mFJUUf1mJQIfFR+VNBz0sg9hJWz
-	 UqAlSPPb1e7O0k4DzxiZntlb/oh6f5hKEAyebMYeyn1GYAe0dHojKLdBcWa3E97cxQjYX
-	 u3doM5ASn8xzo+DvVQDpX0eOATWozsmX16vOYc3mcpdNrfyMmzmxe8nLsCLfVDyfToA==
+	t=1798659175;
+	b=bm5XvM+j6nUWwHxgOsofl6asgPRb3FjlFvdKE7SfYsvHBv8SJkKFnxNR0AxY74vf0u0G
+	 Ksc7kf1YGJsStnktQgboU+z8PHypLxSO4qXtC++eA16sVQUel6f7tjaJIiAO8T0+mkeD3
+	 stFljZqLIGjzGIAZeo3niCG3MMGEVAd6fHusTPI3/PdYMXM4K241O5K+jlt+PiHunB07S
+	 A4HS4pZEoBKF9BBzO9CZvVdYH/5N0EtEJIBmqs/JrvcoCC0SVrqoRdWUFn6sh1v2R7L3z
+	 G1hCb5RWq1DFpTYrNLqd8GWjCIwAo8OZA6glzRYnPBs2+B8xoZ5rZFNoDxcSeU9aLhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659175;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=V9xsQKF1ZQk6Seke1Wtf4mBkX5lRzNbd/0LokfFzfP4=;
-	b=gNoO132nXyw3/rCtR9VPoYOoy7BKmfZmLu6iUKX9hI/WBXeV8wRcoxU6P1aJ4wPgLmYV
-	 VvfkyZ3Z0MpDpqvVz/NizUbptDrjz5ydrSQ3ZWWNnuLR21BW/OTN/+s8uwLk5VoefW/LK
-	 EBXI072bMKv10nCtemia9bgIvIIkyfAjrEuDOryL3SCC6sHjkDDgapjqy18gnpU4m+dtQ
-	 PwU2HdQgQGysfXV8fSwhN5ntaLXkKABdlj9r4wguz+UOpsXLLITsVPNvMIoZYPplmICvK
-	 7raGCKAf0ATQpDfXivfJz9BaTf8/YrIecFnpW8q6M+xOuk4YiLp+NehePY3+s44A/Kw==
+	bh=Wfb6izGMEbb2J/Czr4DpUi1NAIFEBgnWC1rnaLKodL4=;
+	b=wnRiXRJWRJQLdSbiZoDSSMj4A6irJjQ3DUnaTzIF3ZzVr/wH/RGgCuW7dn0nh6G1F3Oq
+	 /8mi2hnzwfk7jFGsCmHp/SmHSOBVz+XDGs36ZOlTZxraZULowm+6KcWrpKLxxsPoMTsWT
+	 FMqdFR/HTwkSNek6gMIt2XWdJnxHVPxPH7V4TDyWviLVAB5P3oG/WSc+7dF+MDeZEyE8Y
+	 bvCeDVb3S+heZ//bhjOGg/aDZ4Xug7pii49hHleWNx9zBktKca2WRF44i83dt9XjHt+xN
+	 AeUnZ3yyKfLV7aUF1XK+UC+z7jB+f5avqGBUNohapIGLBcFE3fD0jbEq9PZB/kch8Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g8A2VpN7;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bCITCMy2;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8907F606A698
-	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 19:32:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8907F606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A36F606A6A2
+	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 19:32:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A36F606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g8A2VpN7
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f59f770a06so42570175ad.1
-        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 11:32:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bCITCMy2
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f76f7542edso52771485ad.1
+        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 11:32:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798659172; x=1799263972; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798659173; x=1799263973; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V9xsQKF1ZQk6Seke1Wtf4mBkX5lRzNbd/0LokfFzfP4=;
-        b=g8A2VpN7gOlQVRbsffF7InGuSWVQrLnZAoUbtFYERv31ZYVGR7b2zNIvhLHC3qEuql
-         +j4MFHaw5MyGkcIju6wbPB6mQ6PwCHB0XKPtx9X3Bh1a7Urg3bbzNj0TEb5gq0My02uc
-         lNPQS5fPPdXbrxsZffBXWoi4XgddKd+YqgJ1gNiSQlq47UVUokJvf8HZYxd9yI671qzf
-         iu3Gjg4BYcgDKz8RG34WCCXRuoF0hIsCQ818MVdRncBgAgCOjFE92NYs5KSryImzNmrA
-         G4Yx5u1kkB2jIrbL0zdVHRRHzQ7T/CQ0JX8u+20+xX0CGuByKIaS4q8jSGdXa9VAlp5n
-         m//g==
+        bh=Wfb6izGMEbb2J/Czr4DpUi1NAIFEBgnWC1rnaLKodL4=;
+        b=bCITCMy2akgBWrZ6dRIyf03/2xNcS97sLi5njisU8SQgfNLN7sMb/XGeDKBFiu/Xyk
+         fyp5gmH+18plQ50FNarYbWac7lmWMDIzOwy4ymmqpuQ/NccAtUuGOOQSoNB9V2h20SU6
+         1iEAJuGdtu5CxlsSnxOhyFpplYAy5wUhvS3kf6OSxBNeVHcfc1jeUYtIW1CauJPtZv5y
+         TbJfcEogU385GAsKB/oTTxMHdMcNwHSWzqvmXVtqp322fW9YDm765PxbatuaaDMsBk6t
+         RROCWmzmsCDGHF/u5xCEe8ZHf1SbEuAfH7Pj2nse9hjIkKDv5ZGgYJ14YVobRvOXQbOE
+         uUDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798659172; x=1799263972;
+        d=1e100.net; s=20260707; t=1798659173; x=1799263973;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V9xsQKF1ZQk6Seke1Wtf4mBkX5lRzNbd/0LokfFzfP4=;
-        b=c0iskGXiiMGPdjdu/k+X3DTmw1bwT0iC9B+hAmQgwTB0e04oHueOIUkMTr/zjYGZ2D
-         nW3DERDf5f08dO8Izpu9gaIoDAuxfxNrB/OxK3QFGx4LFMGaxER7MFPL26vbgKQg3txQ
-         UUy/C7IdsHrruaOE/4Ro/bj3W942hrVqKKsvPFkxttOs2jFpnaiNUM/0flzd32qx42Ld
-         oOTVaN/rJ+8OfnPrLpMm3x8FPgYrjSDPmcg3Jvn1/Vf8wHk2r+8lAbAqI5lATdMJ51VD
-         bB1JjKRz28qNBCgiPm+pTwyZR4quD+aF4lomiuYlmcnb7mAeFJ4fAr+JeXbaNCZ4qcxF
-         x5qA==
-X-Gm-Message-State: AB4q+uHetjY9fEKZAbzSay7t8BIAnfwkG0Er1Ajo0xcs4mNWYuJZ3/3b
-	H4uTtISCK0jpltdI1IJ7FnYgFkRSTeU9J5qtA9u7iyRPUM+pI4kgOpCwWUfGT7NG
-X-Gm-Gg: AZFdTZf4hPczTY/YaMBWd18pPaUrRbrdlFhT0lNGBi5JU8gtEOLvqIGboH9Xp7IYjnV
-	iwZNAU6ATjnZ/YHUQkGyVP9kTPsChJyylHIGbTu3T6CHquvL/k1zfCe24bq1P+gThA6tqdxpp86
-	naPeEXDA0wZ6LE23mQHFqX4V2QuBekvY3kWbTh5UqDvofL8nhItDigYFdKWVaLm+gCpFjdunZsa
-	JlXdH7iBZ/34lW4+dp3Yrla8aJLhCf250SZvp2tX7e/XSKBmB3VGLXe5W1vwnAuVyXmpvZQhSYm
-	lMJtEKLekmnKfdlsfD66YtxP8YRN+AIfZR9E8gAfEtM8wvE+5G5n3AaKf0ctpCCwvRNDW6JPqQG
-	22xB6S3m7nG5vxKoaaB7Xle7wGyH/x5B3tHxPfvQA/SvWhMzeD+ipyz0Oo4xlhFYg2iT/Hs+3eb
-	UggCtqlQZz9Xz719AsmI/RApLiugtHUhEERsLz4OtVQxC+RobTGB3haQO/m0alOcFatvUc3fR8q
-	ohcOtDGhKJm3UDWaB2ZuszXYSCjolGkYcXxGXkTN/BGLMlrrer7vMiXRUo/D8U+UlnjudE7nfHq
-	jrhiDdJtVMZKwa+5BmAfNG4phLWfPI3SRa/pfB8bW4Arb9noFiE/IhPk2g==
-X-Received: by 2002:a17:903:2284:b0:2f0:53cd:8789 with SMTP id d9443c01a7336-2f7721104d4mr195388575ad.21.1798659171809;
-        Wed, 30 Dec 2026 11:32:51 -0800 (PST)
+        bh=Wfb6izGMEbb2J/Czr4DpUi1NAIFEBgnWC1rnaLKodL4=;
+        b=HJv0cDK1U52tqoF5r1wXuckgDi2v+n1TFElJlndyo1R06zNfaUQosbgtE1/jSH6N+0
+         qEasFhnLVUkjJ62RRXtWJvIb1hHRJ+/dGcySaRaATiIdzIAeOWHBwnuyDVHQa45n34gn
+         JsRicmMfItePf4EoKLiEn3QAMnt764+Pcm6yQndfKObu3tRgTccdRFIyPJPiYLDKXykO
+         XKtfJNC5ZLYXYNrYNkcBFyJpmy5B3Bu3g55n+Z8LZRlAB/KsxjA9HCP2QLPEeJQrm9Fj
+         q7b9vezI8cKZOVxt6XBY15ocGypZN5Vmr93T7WcZZKpvuG/StHNz/Jw5LY4P10Rg8p5p
+         ausw==
+X-Gm-Message-State: AB4q+uERLjCka72tid3lx/rr1AG5QPwUhLfrIX/Z7XuZP8naqEiwK5zm
+	tAf+0OUTUyJvcih4zZX1VD0ygqUAQziDkdRQrCpExFIqZjI8aYoIGKFLhW3nee/c
+X-Gm-Gg: AZFdTZeA52OYf1/7g3WSGx0iiu4AHgLpNP7wabD+GHSqC4n1H5HDTqMoU63Ig/9eURI
+	ZOT/eepGpwEdVL51tfWMthYausEiIzhoLP5s/tZxyjjMYtQ5KkwtoT+cws9llWvYG9pvqgXyLb4
+	IlKaWAneKYaTSMnczqyTFLMj0ezdEPjyxcDbrUItz5LiL5gqGSFUWBY+ES97X/vtA+u07EcypJ7
+	e1vmfG5MvUShXhs4ec9KLgiy2TwC10G6QPOU941dPVf70Fxz+z1tRX/eiAv5dumVnlpHkTrMiCN
+	JcOy8mWRQ9QlnHZFlM05WDK8vQJQNoDvzAeP8uM8JULpH0NrNhNaQCUfOHeRHSaKr3WJyOETBzw
+	6LfNfp8mb4evDesflLaugzioVQXHzMM8BZuQVFvUIdso2pIpkNTvvZge5VuSxdgKCW7yyqbUaJx
+	KjD/3ZMBOuj1TYePIu5OlnuYvPyiLuk3BjCIjl47B86fv8wI7S1pIm4eYfcX2pPSK7eiZsDQ/2c
+	JBNqngk6LL0Ebjk1y2FyKfHEm0nt9aB1aeZBVeQkSFREiNeoASBxVeYM34An4JKrNBZux2H3XTX
+	kJAvPs/vcVQxHOJbJSJpEKg49SQ8YTcxOnEnPTLCA2ZeTF2GM+ECzGf3urpascQ/re8KVJioB6c
+	queM=
+X-Received: by 2002:a17:903:98d:b0:2f5:7f05:d4db with SMTP id d9443c01a7336-2f7723206d9mr220244135ad.30.1798659173467;
+        Wed, 30 Dec 2026 11:32:53 -0800 (PST)
 Received: from Arvin-PC.lan ([2001:56a:7f05:d500:970f:9522:a715:8755])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f69fa6a9f6sm221637325ad.39.2026.12.30.11.32.51
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f69fa6a9f6sm221637325ad.39.2026.12.30.11.32.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:32:51 -0800 (PST)
+        Wed, 30 Dec 2026 11:32:53 -0800 (PST)
 From: Arvin Sonuhi <arvin.sonuhi@gmail.com>
 To: linux-media@vger.kernel.org
 Cc: mchehab@kernel.org,
 	hverkuil@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 3/4] media: cx25840: Preserve CX23888 luma detail at native width
-Date: Wed, 30 Dec 2026 13:32:20 -0600
-Message-ID: <20261230193221.23758-4-arvin.sonuhi@gmail.com>
+Subject: [RFC PATCH 4/4] media: cx25840: Align CX23888 chroma by input
+Date: Wed, 30 Dec 2026 13:32:21 -0600
+Message-ID: <20261230193221.23758-5-arvin.sonuhi@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261230193221.23758-1-arvin.sonuhi@gmail.com>
 References: <20261230193221.23758-1-arvin.sonuhi@gmail.com>
@@ -99,41 +100,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-At 720x480 on NTSC-M S-Video, vertical bars have soft edges even
-without horizontal scaling. Clearing bit 24 of register 0x434 alone
-sharpened the edges without increasing overshoot.
+On an HVR-1255 capturing NTSC-M over S-Video, I found that color
+edges appeared about one luma sample to the left of the
+corresponding brightness edges.
 
-Keep the existing bit setting for horizontal downscaling.
+Changing register 0x41b from 0x1d to 0x01 brought the edges into
+alignment. I subsequently found the same displacement on composite
+and confirmed that changing this register alone corrected it.
+Restoring 0x1d brought the displacement back.
 
-ChatGPT and Codex helped analyze the edges and draft the code,
+Commit ee61cd9f1238
+("[media] cx25840: more cx23888 register address changes")
+removed an earlier write of 0x01008080 to register 0x418 for
+non-DIF inputs. This also set byte 0x41b to 0x01, although other
+register addresses changed in the same commit.
+
+Use 0x01 for non-DIF, non-component inputs and retain 0x1d for
+DIF and component inputs.
+
+Initialization writes 0x1d to this byte before calling set_input().
+Update only byte 0x41b in set_input() so that changing inputs
+preserves the hue and saturation settings.
+
+ChatGPT and Codex helped compare color edges and draft the code,
 tests and changelog.
 
 Signed-off-by: Arvin Sonuhi <arvin.sonuhi@gmail.com>
 ---
-At 720x480 on NTSC-M S-Video the mean 10-90% luma edge width fell
-from 1.843 to 1.422 samples and mean overshoot from 8.12% to 6.14%.
+I tested 0x1d and 0x01 as complete byte values. The effect of
+changing bits 4:2 individually is unknown.
 
-At widths 720, 640, 360 and 720 the observed writes to 0x434 were
-0, 0x01020000, 0x01100000 and 0. The isolated edge comparison was
-at 720 on NTSC-M S-Video. I have no matched aliasing or ringing
-comparison for reduced widths, composite or PAL-B.
+Some boards also use the non-DIF path for baseband TV. I couldn't
+test that configuration on the HVR-1255. Should those inputs retain
+the existing setting?
 
- drivers/media/i2c/cx25840/cx25840-core.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/media/i2c/cx25840/cx25840-core.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/drivers/media/i2c/cx25840/cx25840-core.c b/drivers/media/i2c/cx25840/cx25840-core.c
-index 8010235f3083..86c4d5cabb01 100644
+index 86c4d5cabb01..118fad02e576 100644
 --- a/drivers/media/i2c/cx25840/cx25840-core.c
 +++ b/drivers/media/i2c/cx25840/cx25840-core.c
-@@ -1956,7 +1956,10 @@ static int cx25840_set_fmt(struct v4l2_subdev *sd,
+@@ -1537,6 +1537,11 @@ static int set_input(struct i2c_client *client,
+ 		cx25840_and_or(client, 0x401, ~0x6, is_composite ? 0 : 0x02);
  
- 	/* HSCALE=hsc */
- 	if (is_cx23888(state)) {
--		cx25840_write4(client, 0x434, hsc | (1 << 24));
-+		/* Bit 24 attenuates fine luma detail at unity scale. */
-+		if (hsc)
-+			hsc |= BIT(24);
-+		cx25840_write4(client, 0x434, hsc);
- 		/* VSCALE=vsc VS_INTRLACE=1 VFILT=filter */
- 		cx25840_write4(client, 0x438, vsc | (1 << 19) | (filter << 16));
- 	} else {
+ 	if (is_cx2388x(state)) {
++		/* Keep the initial setting for DIF and component inputs. */
++		if (is_cx23888(state))
++			cx25840_write(client, 0x41b,
++				      is_dif || is_component ? 0x1d : 0x01);
++
+ 		/* Enable or disable the DIF for tuner use */
+ 		if (is_dif) {
+ 			cx25840_and_or(client, 0x102, ~0x80, 0x80);
