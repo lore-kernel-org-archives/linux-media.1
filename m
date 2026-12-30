@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798630631;
-	b=uXELtnrl8IXTLyGf8CjUuVC/wCXKW9tbE26m6xFbizDbq8JyP3jFqBXYEfjzSEpqZJg7
-	 9bz6NDu/B01t4vhCIFgFVIhWb0D6572YUCCkQT5JIyPqr1jzV/t81H1zlEBDtED1iV6sN
-	 UCDl6L98ilNREAjbEAQ/rSIyetUpA2azm5PTYYCv7x/hqD0bua0OHvVK29d8oVi8T/5ca
-	 ExlFCrBYij7td4tIVsMuqysKYq3lYH79i2iCtV8IPsJ+sPpCGBq4l/rnLqrBkDsUVq3Df
-	 5WrtI4wjsnyCB9xVf+/ZvTNE02i3Yx5BgBmKIZnGIZg1PVMgZYpuL1OuvzSZp3nVW3A==
+	t=1798630628;
+	b=f+MDK3LwlgCvoXbUF6uhwxcCnXrjAdzy46BUrgutI1owbnBSSBW53IzWA+Gdw7MAHrun
+	 mctNtfpi9WwdMZYn3rqNOcS+w9NwvEOqzQ07lQJwTAtWinhon185EiNX/7z29BAqVab+a
+	 mC1AjAQib6G/wBK/0JmJaUii5Da6jcY2PmH1niq8lB8prH+z+YAsLh8hoaCrgB1oDqub4
+	 bAPa+Q+bHSfmQebOTp1yofjRcuNFEQ+k3ej5RR1975Eze1ZU93m81Em6DD2jUb3+AWXgB
+	 M5ERLG4ABhyJqKSykH5WxoZI8AHFuHYa6jouh6r+CVx3ok6v2WJJLjb3A5smpm/4AKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630628;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2xnyyGPWVza5Z36picHLY/q+HIKx5/ZgIFgBDIj5Pfk=;
-	b=aoZh+T+UGGLbJQc88rYC0z7fuarfnI+J8Z4e6pJzJRY7PT1rFxa0/n/CcJChPXVd3sw4
-	 hCD2MhmMBlnENadHUdTWqueFHnLVWZ4wxiiDmqc1vlpA9P/u1T5lFXITH+7OLWbgpp03+
-	 W5mJUC+YPyTV/qUrL9VLQTB7KEfh6F/hKLlteiGvJahVabDZnUgEyW/Vtqyywqvm7WdRm
-	 32+X18ASYwEWx7Umzi1vn7dg5tXskFDCDQmPOphuly9rSg8qKu3VfaDSlWBc16UdPBciX
-	 aZIzT6Sdo4dE8Cs0reL8AX3uCQtSd+aAILlsYR0WwVg0eV067PCk7ab+un7vVGv77bA==
+	bh=7XXhQJpZ2kPCpgPQknKEApGjhgVGwfAFw0FdWsJg3Dk=;
+	b=oD4+rqOQslVKIc1m7XN6V/nRYRT5lh2yN/Cf30F3CBZykydAA8falFSteGw2ohFiAu4X
+	 uL12lVTFLlvdVRR4dI9NhKkFg/63xzXxjboz4fmct+yKZIXEwgKY6JF28NdFkh7rSnSsk
+	 5E+rBJqAGd3Crsz0gDvphTul47nHIWxFZ/vWTi9ah4Yz/KDckVbUna3EOM9ACfl2wqYr/
+	 fa2S1HI+CdcEHiFLQ0buakz8VQshExrPo0zz0bkoQUroYOPMWB0PEW1Hwgu2NsYihIZuD
+	 dDcbDXvL6I6+Ht71zu0ESScYU5li310G8TZPl6mQTRn+351BC/06Ib4tIRmOw5XHEnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXMe+B8X;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="MIjxIj/5";
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F8960A260D
-	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 11:37:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3F8960A260D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 583B560A380C
+	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 11:37:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 583B560A380C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXMe+B8X
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so63789325e9.3
-        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 03:37:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MIjxIj/5
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso50846115e9.3
+        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 03:37:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798630629; x=1799235429; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798630626; x=1799235426; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2xnyyGPWVza5Z36picHLY/q+HIKx5/ZgIFgBDIj5Pfk=;
-        b=tXMe+B8X4ox9f4gwY2poS+jIrhAobR8b4Lqc8TMPc+MsiOBzdSJf7JJ8iwh62DkME/
-         dsYlqrZGHNhYNmKhlJBdwogWc9aLot6BwyNEQEhrhzoQDqIPNT/h1CsUw/x1wN6jk6l8
-         HFh04/R+MgkCp5CMzWh1hGYii8XPij6x9VCOHOfa/ChecdixQvMiJNSoXTUNEYkOd83z
-         dtrvvJMWsHCHwhB6Tvl3N0UPMtZSbYajhTU0Wk9iqNt21tRfsCm9VnpeP+WUHbzrAcXP
-         sy0EJPI39rR3LLx6YJaQT71FDyhs603iakUvXLCBa53jek0hPa3bFDLtk5wR8ELozhED
-         qPAw==
+        bh=7XXhQJpZ2kPCpgPQknKEApGjhgVGwfAFw0FdWsJg3Dk=;
+        b=MIjxIj/50HnD2gCf1m4iYHK7z4z20v0kI5UZ6ZZfLNW7IRwo1dJ24fNPPE7JpMRDoi
+         MF3pfHe/mD6EYsaTV/htj7iV/mEvZOIsOX1dalQxThNGR3YJTtFUrXkpr5go0OLT+v64
+         cGfokGeugGdFJ9Oopqp1Vrq9uK9M64WjPa5pfGKdCloSxJA6QLoJvpBqnv1DpsG7k8aM
+         vDxZjQuROFs4KFe6FF9zrocNQQo4rldg5bU8Kupisl5xsyvcaYGC8x3pYEr1YXPqf5FH
+         PPAjpK7V/qhaBCILGeThCu7e4oIaRNk9ogrlTc+y2IaBWeZpfpm3FMrZqaUq7TXgzZBT
+         fbGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798630629; x=1799235429;
+        d=1e100.net; s=20260707; t=1798630626; x=1799235426;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2xnyyGPWVza5Z36picHLY/q+HIKx5/ZgIFgBDIj5Pfk=;
-        b=MiBjPQgDc/DNow7HOkYSbaKmNn+4kXyP4tXjjjdtGNfYJjivl4XCVgKQMBdrUxKMw+
-         F6nHENml81rFiYQ1Iz+YJtMfHNZr6+mhBnZvZbt88rzJbqAQq1zLBHJ6WcLGmVFYvRIi
-         PhvVr7kSUReJSAXPJqMiQnRmU1/M4KkA6mtYfYS1scT2mJubC9MJbdnUcwYPJeqXn1vo
-         hvUMk9tVOTWfHVgBoTlUroEBTOjzaDmEyUmcQO0N6K1rFu/cT6jU2H+BEaeTMS2iBz6N
-         CbgO+f0177arhvTJwcUBRzeyHcgEtBBtxqeLfoEPN3uQ314fMFWY8Yowm42S8bAX9INO
-         GBzA==
-X-Forwarded-Encrypted: i=1; AL+hErFmsztwD4cW5ESz60/sKWa0Gt24nxLenL7lvKGMIjm/ICk3scXh4CPGdHMl9/TIq2GHBTYVWck+MOx3ww==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5+BNzaxnfGB1kUKYdxcF2Qy4mhJKrxFhKYCmptPZOkepDk3os
-	RCSeOqGHArXsIZHyV5GjrEV7pCMgSz4qd8IQE9XMzA87+YIHcRksomet2DyeUUQCpKI=
-X-Gm-Gg: AZFdTZeL32aVHPPljPEsIq8fUdSigob6cH+E//XVyTpb1msu8PW2Ui7/1Z3RvqJDINc
-	vPh9d2tlD21kBBJQIoWAIYFzf9Pzy943dopv5KUOGWnQC1UtKZIDEv/V7FOEcDEaYiOV+BUh4tA
-	yI2Z01wgbA9nqsE1STZ8USPaKlGB6oU7zveFNSPnsgYvDx044vdDgVUe2EZkgag2PP+BNw9xJo8
-	GIiPVABZjv0h1FZmXUgyvDHIprSdRY8M8XaQKxxzZORrRq4Q4ku+AGne7KV8DEDMPror/lRX6yQ
-	KSzVGtSCnAWSn7BlNZ3abbkkdRpF4xFATHsrbTI3T+e9O42tp09J28pCyd4A0F862gd7mlAZNrR
-	Ka08tgGTzSXmcqWvUwk3ZI+0g140Uoz30qLxfja/LBNT/wQ2NX9h1gXQqI8lU/n+5FVn0hScopS
-	kIuop1qHkRy2Bp0akyub+8LqP2vRyrX4rRqZhDeth+TdGKH9aERC4jO/+P6ziDzQOKpEMBALK9O
-	6Sr3W/kXbjo1UFHXBuEdXJagzfNlsa7zzKFlxrEdFZN1CfcAlZj4rPzrG3/rhcpA3Z4Sv4klve8
-	SH7ZLhi1iqXyR5wVkpKHmL4C/WkgfgH2aa5YgISkjJFU6YtW92Zv81KXmHUZTkI813afXFNSLIa
-	dGE3KmEwZi5IR1HUIbwRYxrCZUA4jIScdEn+zA55E0HvBFkVk9iY=
-X-Received: by 2002:a05:600c:4e54:b0:4bc:319b:358 with SMTP id 5b1f17b1804b1-4bdcf8b9323mr423096005e9.6.1798630629360;
-        Wed, 30 Dec 2026 03:37:09 -0800 (PST)
+        bh=7XXhQJpZ2kPCpgPQknKEApGjhgVGwfAFw0FdWsJg3Dk=;
+        b=WPEF5zzHvMroirROf2gP7mRkZGdjmzpyHZHlTwy1jAGINbdJGFRDAU3iV4/mK6WAnn
+         ppDT+UeiKBauEqkbY7uNG9Hw2/ActHxrz9Gq6Ka0t8b2z5UpXJe7N1LVuBV6BPIowL3o
+         DqxZeTcr6y7WdOOzgotciSKmFgfaJPeRn/yAKH0GtkXq4vwP7x/JoPCjh5GzFhZ5r2v/
+         p4GqyfcTqOrvunwZC2t0eMHz38FX1wvaSAF291EmUKdwFtJT/UTfqYtPPF4+5glVPLGz
+         MvJU38kuG1a6kGSEGDOQZQkRBsRQs1ewAuy7D5TcSLVWV3tK/T4KKQFG3DV4NIcz17KM
+         R9dw==
+X-Forwarded-Encrypted: i=1; AL+hErEL4KUhBNvll7VznOlMquiLFxoYNBty10isxEZF/UJaA5Iz7rhVIsF+s1om+cmgAQ6vcBd5b+UBBsagqg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3Un2A8PPLuy0deRfZaTSvJ/8HcvFXY3RqtVLnT5tr96O22rly
+	6XD3PXfUrltuhF1kh2IBY2YCMXBMO3tkV+Suyr2LPfMsMxC6E/jRxtQF9gdl/IFXMqo=
+X-Gm-Gg: AZFdTZcOz9mZYt4vpg/vG6yjLJM8G3NcB7W/M+blxqhfcw2evYZJcd4WB5iJWCuVveu
+	8bL0I/CP90urJwyP7YYUCPPb9CTK1u0EG89w4cOr5DUSpwRF97IhdXtmKmvFZrIEAJWYZDzjfkY
+	fvKAjnNHz0PvjQk6ZktF8/LVzW3dB8j4VUpyk3OQnf6tWEXhej7f7TuY6KOYRqlhsGWBBFQhLQq
+	wjnGY9HwKLC0HNVh5nGx81HlNQw8VLDqT8wyUCmzk/Ma3qWgrNTyAecem5Y4jcCSHwM9gO99ddN
+	XxUTko5PZEnTWabTLU7PrVwZdnfE1to5jGUUpkUFsnlqWvswviFxnz4bG01O+Dty6y7AheCArNX
+	udbOIUgdo3n757OSmdACx9qCWgi3Typ7EgwPPFdMv5L4HpS8IaoMo/NherEm1otXQk6WmH7uwOI
+	N8uUdU8lr582QO36Iian3sHKfg4BJAiQFct5MJCr+nMF2LL1yNXyYpJBUDHzFoaqMEdw+INiF2u
+	tBY0dJBWK2KJGcaPC0mIpkmVn1DTU2+Nxusgu2OLELP+z2lL6RH0t4zEzPsyqBSZ+2MxrKMKnEv
+	uTN5evg8DgwgiG6HZ6OnNeoY/3+5x2DZTAEYwSkSTu4OIYsjw7/EvULN6Kgo0f6mVQJ28jzem8z
+	Q644fwA/y1blh6iT6m9dZ1e8SXWyX51ivxLfb0S20gz/AApyvIIKm
+X-Received: by 2002:a05:600c:198b:b0:4bd:d50f:5342 with SMTP id 5b1f17b1804b1-4bdd50f5b43mr491018835e9.15.1798630625653;
+        Wed, 30 Dec 2026 03:37:05 -0800 (PST)
 Received: from citron.bnl.ovh ([2001:861:44c1:870::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm811057225e9.15.2026.12.30.03.37.08
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm811057225e9.15.2026.12.30.03.37.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 03:37:08 -0800 (PST)
+        Wed, 30 Dec 2026 03:37:05 -0800 (PST)
 From: Benoit DE RANCOURT <b2rancourt@gmail.com>
 To: Daniel Golle <daniel@makrotopia.org>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
@@ -88,9 +88,9 @@ Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
 	linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 5/5] media: rockchip: rkvenc: Honour the requested size of the coded buffers
-Date: Wed, 30 Dec 2026 12:37:02 +0100
-Message-ID: <20261230113702.1817047-6-b2rancourt@gmail.com>
+Subject: [RFC PATCH 2/5] media: rockchip: rkvenc: Size the motion search RAM of the vepu540
+Date: Wed, 30 Dec 2026 12:36:59 +0100
+Message-ID: <20261230113702.1817047-3-b2rancourt@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230113702.1817047-1-b2rancourt@gmail.com>
 References: <cover.1794666330.git.daniel@makrotopia.org>
@@ -106,104 +106,134 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver ignores the sizeimage of the CAPTURE format. A picture that
-does not fit at the highest QP allowed by the application is lost,
-although the application asked for a larger buffer: at 1920x1080 in
-H.264, with a highest QP of 32, an I frame of noise takes 1.19 MB and
-the buffer has 1.04 MB.
+The RK3566 and RK3568 encoder has a smaller coarse motion search RAM
+than the RV1126, shared between the search window and the line buffer of
+the down-sampled reference picture. The driver sizes the search window
+as for the RV1126, and does not set the width of the line buffer.
 
-Use the requested size, clamped between the current default and the size
-of a raw picture. Both depend on the OUTPUT format, which is set after
-the CAPTURE format in the stateful encoder interface, so keep the
-request as is.
+The streams decode correctly, but the motion search is less efficient,
+and at 1920x1080 its result changes from one run to the next. Compute
+the height of the search window that fits, and program the width of the
+line buffer, which only exists on the vepu540.
+
+On an RK3566, with a scrolling test pattern at a fixed QP, the streams
+get 5% to 7% smaller at 1280x720 and 10% smaller at 1920x1080, in H.264
+and in HEVC, and are identical from one run to the next. For pictures
+wider than 1920 pixels, they still change from one run to the next.
 Signed-off-by: Benoit DE RANCOURT <b2rancourt@gmail.com>
 ---
- .../platform/rockchip/rkvenc/rkvenc-v4l2.c    | 42 +++++++++++--------
- .../media/platform/rockchip/rkvenc/rkvenc.h   |  1 +
- 2 files changed, 25 insertions(+), 18 deletions(-)
+ .../rockchip/rkvenc/rkvenc-vepu541-h264.c     | 20 +++++++++++++------
+ .../rockchip/rkvenc/rkvenc-vepu541-hevc.c     |  9 +++++++--
+ .../rockchip/rkvenc/rkvenc-vepu541-regs.h     |  1 +
+ .../platform/rockchip/rkvenc/rkvenc-vepu541.h | 18 +++++++++++++++++
+ 4 files changed, 40 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/media/platform/rockchip/rkvenc/rkvenc-v4l2.c b/drivers/media/platform/rockchip/rkvenc/rkvenc-v4l2.c
-index f0a565a..b2f0d36 100644
---- a/drivers/media/platform/rockchip/rkvenc/rkvenc-v4l2.c
-+++ b/drivers/media/platform/rockchip/rkvenc/rkvenc-v4l2.c
-@@ -244,16 +244,28 @@ static u32 rkvenc_output_plane_size(struct rkvenc_ctx *ctx, unsigned int plane)
- 	return plane == 0 ? bpl * h : bpl * h / 2;
+diff --git a/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541-h264.c b/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541-h264.c
+index 8f3f248..87d5d92 100644
+--- a/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541-h264.c
++++ b/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541-h264.c
+@@ -47,19 +47,27 @@ static void h264_me_build(const struct rkvenc_frame *f, struct rkvenc_img *img)
+ 		      FIELD_PREP(RKVENC_ME_CNST_MV_LIMIT, 2) |
+ 		      FIELD_PREP(RKVENC_ME_CNST_PMV_NUM, 2));
+ 
+-	rama_h = 17;
+-	for (i = 0; i < ARRAY_SIZE(h264_rama_h_width); i++) {
+-		if (w16 > h264_rama_h_width[i]) {
+-			rama_h = 8 + i;
+-			break;
++	if (f->vepu540) {
++		rama_h = rkvenc_vepu540_rama_h(w64, 1, 18);
++	} else {
++		rama_h = 17;
++		for (i = 0; i < ARRAY_SIZE(h264_rama_h_width); i++) {
++			if (w16 > h264_rama_h_width[i]) {
++				rama_h = 8 + i;
++				break;
++			}
+ 		}
+ 	}
+ 	v = 2 * srch_v + 1;
+ 	hc = (srch_h * 4 + 15) / 16 * 2 + 1;
++	if (f->vepu540 && w64 < hc)
++		hc = w64 * 2;
+ 	rkvenc_img_l1(img, RKVENC_ME_RAM,
+ 		      FIELD_PREP(RKVENC_ME_RAM_CME_RAMA_MAX,
+ 				 (min(v, rama_h) - 1) * w64 + hc) |
+-		      FIELD_PREP(RKVENC_ME_RAM_CME_RAMA_H, rama_h));
++		      FIELD_PREP(RKVENC_ME_RAM_CME_RAMA_H, rama_h) |
++		      FIELD_PREP(RKVENC_ME_RAM_CME_LINEBUF_W,
++				 f->vepu540 ? w64 : 0));
  }
  
--static u32 rkvenc_capture_size(struct rkvenc_ctx *ctx)
-+/*
-+ * User space may ask for larger buffers, up to the size of a raw frame, so that
-+ * a complex picture fits without going over its highest QP.
-+ */
-+static u32 rkvenc_coded_size(u32 fourcc, u32 width, u32 height, u32 requested)
- {
--	if (ctx->codec == RKVENC_CODEC_H264) {
--		u32 mbw = ALIGN(ctx->width, 16) / 16;
--		u32 mbh = ALIGN(ctx->height, 16) / 16;
-+	u32 size = width * height / 2;
+ /*
+diff --git a/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541-hevc.c b/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541-hevc.c
+index 0a6dea9..fbf2072 100644
+--- a/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541-hevc.c
++++ b/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541-hevc.c
+@@ -30,7 +30,10 @@ static void hevc_me_build(const struct rkvenc_frame *f, struct rkvenc_img *img)
+ 		      FIELD_PREP(RKVENC_ME_CNST_PMV_MDST_V, 5) |
+ 		      FIELD_PREP(RKVENC_ME_CNST_PMV_NUM, 2));
  
--		return min(mbw * mbh * 400, ctx->width * ctx->height / 2) +
--		       RKVENC_HDR_MAX;
-+	if (rkvenc_is_h264(fourcc)) {
-+		u32 mbw = ALIGN(width, 16) / 16;
-+		u32 mbh = ALIGN(height, 16) / 16;
+-	rama_h = w > 2688 ? 12 : w > 2048 ? 16 : 20;
++	if (f->vepu540)
++		rama_h = rkvenc_vepu540_rama_h(wc, 4, 24);
++	else
++		rama_h = w > 2688 ? 12 : w > 2048 ? 16 : 20;
+ 	s = 2 * ((srch_h + 4) / 4) + 1;
+ 	m = min(2 * ((srch_v + 3) / 4) + 1, rama_h / 4);
+ 	if (wc * 64 <= 512)
+@@ -45,7 +48,9 @@ static void hevc_me_build(const struct rkvenc_frame *f, struct rkvenc_img *img)
+ 		      FIELD_PREP(RKVENC_ME_RAM_CME_RAMA_MAX,
+ 				 wc * (m - 1) + (wc >= s ? s : 2 * wc)) |
+ 		      FIELD_PREP(RKVENC_ME_RAM_CME_RAMA_H, rama_h) |
+-		      FIELD_PREP(RKVENC_ME_RAM_CACH_L2_MAP, l2map));
++		      FIELD_PREP(RKVENC_ME_RAM_CACH_L2_MAP, l2map) |
++		      FIELD_PREP(RKVENC_ME_RAM_CME_LINEBUF_W,
++				 f->vepu540 ? wc : 0));
+ }
+ 
+ static void hevc_syntax_build(const struct rkvenc_frame *f,
+diff --git a/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541-regs.h b/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541-regs.h
+index cb44f13..c6fd3fb 100644
+--- a/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541-regs.h
++++ b/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541-regs.h
+@@ -144,6 +144,7 @@
+ #define   RKVENC_ME_RAM_CME_RAMA_MAX		GENMASK(10, 0)
+ #define   RKVENC_ME_RAM_CME_RAMA_H		GENMASK(15, 11)
+ #define   RKVENC_ME_RAM_CACH_L2_MAP		GENMASK(17, 16)
++#define   RKVENC_ME_RAM_CME_LINEBUF_W		GENMASK(25, 18) /* vepu540 */
+ 
+ #define RKVENC_IPRD_CSTS			0x194
+ #define   RKVENC_IPRD_CSTS_VTHD_Y		GENMASK(11, 0)
+diff --git a/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541.h b/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541.h
+index 16fa1f3..11765ca 100644
+--- a/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541.h
++++ b/drivers/media/platform/rockchip/rkvenc/rkvenc-vepu541.h
+@@ -122,6 +122,24 @@ struct rkvenc_frame {
+ 
+ #define RKVENC_L1_CFG_WORDS		(RKVENC_L1_CFG_END / 4)
+ 
++/*
++ * On the vepu540, the coarse ME RAM (1296 words) is shared between the search
++ * window and the line buffer of the down-sampled reference. Return the window
++ * height, a multiple of @step, for a picture of @w64 units of 64 pixels. @max is
++ * the constant that Rockchip's MPP uses for the line buffer of each codec.
++ */
++static inline u32 rkvenc_vepu540_rama_h(u32 w64, u32 step, u32 max)
++{
++	u32 h = step;
 +
-+		size = min(mbw * mbh * 400, size);
- 	}
--	return ctx->width * ctx->height / 2 + RKVENC_HDR_MAX;
-+	return clamp(requested, size + RKVENC_HDR_MAX,
-+		     width * height * 3 / 2 + RKVENC_HDR_MAX);
++	while (h < 17 && 1296 > (h - step) * w64 * 4 + (max - h) * 4 * 7)
++		h += step;
++	if (1296 < (h - step) * w64 * 4 + (max - h) * 4 * 7)
++		h -= step;
++
++	return h;
 +}
 +
-+static u32 rkvenc_capture_size(struct rkvenc_ctx *ctx)
-+{
-+	return rkvenc_coded_size(ctx->coded_fourcc, ctx->width, ctx->height,
-+				 ctx->coded_size);
- }
- 
- static int rkvenc_queue_setup(struct vb2_queue *vq, unsigned int *num_buffers,
-@@ -815,17 +827,9 @@ static void rkvenc_try_fmt_vid_cap(struct rkvenc_ctx *ctx, struct v4l2_format *f
- 	pix->num_planes = 1;
- 	pix->plane_fmt[0].bytesperline = 0;
- 
--	if (fmt->fourcc == V4L2_PIX_FMT_H264) {
--		u32 mbw = ALIGN(pix->width, 16) / 16;
--		u32 mbh = ALIGN(pix->height, 16) / 16;
--
--		pix->plane_fmt[0].sizeimage =
--			min(mbw * mbh * 400, pix->width * pix->height / 2) +
--			RKVENC_HDR_MAX;
--	} else {
--		pix->plane_fmt[0].sizeimage =
--			pix->width * pix->height / 2 + RKVENC_HDR_MAX;
--	}
-+	pix->plane_fmt[0].sizeimage =
-+		rkvenc_coded_size(fmt->fourcc, pix->width, pix->height,
-+				  pix->plane_fmt[0].sizeimage);
- }
- 
- static int rkvenc_try_fmt_vid_out_ioctl(struct file *file, void *priv,
-@@ -876,6 +880,8 @@ static int rkvenc_s_fmt_vid_cap(struct file *file, void *priv,
- 	if (vb2_is_busy(vq))
- 		return -EBUSY;
- 
-+	/* The limits depend on the OUTPUT format, which may be set later */
-+	ctx->coded_size = f->fmt.pix_mp.plane_fmt[0].sizeimage;
- 	rkvenc_try_fmt_vid_cap(ctx, f);
- 	ctx->coded_fourcc = f->fmt.pix_mp.pixelformat;
- 	ctx->codec = rkvenc_is_h264(f->fmt.pix_mp.pixelformat) ?
-diff --git a/drivers/media/platform/rockchip/rkvenc/rkvenc.h b/drivers/media/platform/rockchip/rkvenc/rkvenc.h
-index e99246a..9d027d8 100644
---- a/drivers/media/platform/rockchip/rkvenc/rkvenc.h
-+++ b/drivers/media/platform/rockchip/rkvenc/rkvenc.h
-@@ -162,6 +162,7 @@ struct rkvenc_ctx {
- 
- 	u32 src_fourcc;
- 	u32 coded_fourcc;
-+	u32 coded_size; /* requested by user space */
- 	enum rkvenc_codec codec;
- 	u32 width;
- 	u32 height;
+ struct rkvenc_img {
+ 	u32 l1[RKVENC_L1_CFG_WORDS];
+ 	u32 l2[RKVENC_L2_WORDS];
 -- 
 2.56.1
 
