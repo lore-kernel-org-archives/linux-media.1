@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798630633;
-	b=AEbD3Yncu/aezIQHb6BBdpKhblH0kwHYy5fcTu0DMitro8s/j+9lT+mg+HtAxod2afqE
-	 qSYmCGcd9wV7HkXeQrEn8z19XCQ4WC9FR6CdpdUrQBcD8IjawsUJPuohrealYPRtNjznO
-	 NCSZXC5Sh1WP7WJWUT1R69rFZ8Wckz1tg76EjRN0lW1o1tDyMoVdJSp6RW49yWZ6zbzBi
-	 I6AKhwUj7ZV9kwKezr6k/AyMVCtE6Lp6w8IsvcbD6zApc6hLbjhHCk/X0anc39Wz9vd+F
-	 WWJnNz8yOzrquIJjxvo76vJRJvbkrTgs2q+A84hsx1Awr7jumcTskHP21zRXTTnJCvw==
+	t=1798630635;
+	b=Y02h1zSbo0XffS682C/V1DpxKd3SxwwHfXoB+M8VtD061HKVP+AK99XH6CMkoYYAMDrV
+	 We78oTtvZuUFts1/pg/THg7DATDDme1hlnJT6h5+3p0gpgCo10MOuIrFjDKPUI7Y4CqV0
+	 5nkYPLZdUL0F//OPGESdmK7afKTsLBEOc9KkOSE4GrKsOZ+URNy/k6ZkODnZ2ZeuLtT7K
+	 7AqJos8nsw5u+WzXY8T02ive9dbB8V6l9RMsVLNj36XTewe80NvJJjVtozEKPSGWaV1Nh
+	 2ivdBVm5jj2lZKHHUtRMZAs1cjzFoL7sDahR22rsQUv9z3Xs3NgsQswFE7DCdegjbxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630635;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=k/ylSIMXqUm8E+6ROviybo1A5Tt7WtETWsCmLsIYB4U=;
-	b=RNfhs0ubj2JybgqVE2onOfKx+6+uYdH4/7cvXl5nBtyUUWcpKu71ACaHXVCUTFkJOj23
-	 58G+3kixPuCWEz9Wl1Dh2HaLJ6x2lnpqsCwTEOQMjGAkImyvMMlXs8NDPfOYYvq9Pd75I
-	 m+A+oLI9dBUcxkvN308qhrB5TY9I9fTMP43yQxHVIB5Xw2w6/5lqTIgruGnC8CflD0/CO
-	 xB71ua725mJaKd/yyFn6p5RuQHc7y2d3h0ZCt/eOv49g9jCVk+aMwnhuJxErWu82r5w6V
-	 9DCMIuX1WJaBLB4K/Z5lraoTY5sJ5qtM7k2rYNAW268odmOLZf8aBlmMrIBOmgRrvHA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PZKQVCV7yjhEwE3l+F+hGjVlGFiaJbUNkJxvVyqsLvY=;
+	b=Mfh6dWJ6icCwu3TSFqF/wFLXO3YFaNNF9Ed2xqrQxFk0nB2J1q0v8+AFuNtTcXY0q6ii
+	 s0TH2vOqrAcjAsHYf7QwJaqPq8kLR/f6JKT+17YQ8B+AvJhmFALrZeEmc0gwcfYKZofAH
+	 okyQOK04gIh7hxiaEoauqK0I12wO14uF2GsDUSSkVkiXWu4Czc64cAYc7AgJl6OKc+miX
+	 VDg30C2YsuSWsjA+QRwyV8wrlHelefbGIrNXLnIbl2NW7itfA5HfZwEgi0VBaI+pxQrjq
+	 dkU2AGTas+p9CwumpE7BNVV6aA/fjmCDFbwSfituWtMzzFYXs0bz3cxn9DXXuzZ3vnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q9BxvCm2;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X2Xl3anI;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2602960A262C
-	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 11:37:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2602960A262C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B1FD60A5BC1
+	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 11:37:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B1FD60A5BC1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q9BxvCm2
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so51643775e9.2
-        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 03:37:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X2Xl3anI
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so60793195e9.2
+        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 03:37:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798630631; x=1799235431; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k/ylSIMXqUm8E+6ROviybo1A5Tt7WtETWsCmLsIYB4U=;
-        b=q9BxvCm2E6WSUhwJZDJyeuY9IAPDzdJClczHH8tNTAGGUC6kBwk15oM/GCZFvkK+er
-         8NNIw3kv932XEft1wiMsJXCFlQBguiU3zDkbVLWRwATC8VT9rvvEmyIcTXYA32NBBT6W
-         O1I7V0/KjFwww2BIoVXh/5Fa+eLII0gWtcMNtO8A+OBcz0v04jkZ1TzFewuWdHna2qQk
-         HNKNyjyc4mNMlSc5F0URNt5poRVI1UEkwIXUGPxoMjBHo1CgMDkFkhtKA8aYgd7qUjGZ
-         kf3crOCfxXXg3MoX+xcbH5kbXeFIpO9uyPk16hhclf/sYVNVPkhAVW8D/RWL2C7eLChT
-         gz0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798630631; x=1799235431;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798630632; x=1799235432; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=k/ylSIMXqUm8E+6ROviybo1A5Tt7WtETWsCmLsIYB4U=;
-        b=DzVkm4wYOTqNS7kZM+wM0oQWm684QjV51TVqHqmyd20K9MK/4FTZouQgzqTtzaUHj/
-         3N4Yt8u+CxsWLB0pKP8eGQOCIYuK56LjkudE0LRCP16qw8N0lnxJXpUM36YFG4CoWxNZ
-         phoMNqDFHHTLwJrRAxw+jr7XOcJkaqhdsquw9TtzrzpVOd2+SR2zPVtqyW+yBb7Cf9kx
-         ke55dK1q0I0A/UOZESXsc1v1BI5TsRipoVBEBWcjh8+8b18DiC3tx8dKAAiksKyqT6F1
-         SfenTlGL/cEms/jOa44dFpfdIrW2RJbmxupcJcs1BJd5nMA1vJ3wmnQXy3GDc4YOzHyz
-         CWHw==
-X-Gm-Message-State: AB4q+uH+qwyFvobFXWxQlATnSC53MlRBjNHmegKuhRxtcp1tP6Eqgt+7
-	1MeGjEk/2Euy05ecCa0HQFmjEd6dLGYfdqNccNCwvMmz9/cll7/WiI6v
-X-Gm-Gg: AZFdTZfEBt3FTnLWqKJ0dGvlR+XzHLCGQrPKZ+vKV0wDQNJcVQShCYEIUYewOPoWpP/
-	ZGSKvAIGwGJKa/XakoCYYDTsqR6FB0QnTcgwkQgY0UVyh4n6rsa6AfN1LadAKGau9hO699U0IDQ
-	66LRdxWuksurncIUrjpnciZcVnhb4w65I6bkKBg8uTEMdCMwTrdBqXW/OvIIGPZKMaFAldR6qnm
-	Av0XUK8cMHEYixcNFi5mqDPcJyd1jgC3YFSVWlXKfYl3nnWVmvoaYfn7iNxcScWhcL9tE3dsIe5
-	GuGlbdYbj3ZgXVD4FnZIqOaZGEbgkyFtusTCaFXhE3XMgBvs/veK3JSMJjeDsn53504LlLmoFPv
-	p96lt6Ih6/ssObkFFulfuFyOts6ucP/I/o3zuD//M8cYwbBTjj+Omy+O9N5IWpYH9QqCQF4HjSN
-	YK9eBxrNyae8/coX/SNOFZ02stKnT00o1+kyU3W7DXfEXFKn25AoMMju/xnrz7W1egPsZrqZNph
-	Kdgg0JBMwvpYgnA7vIjSZESgByqSJe/U2wsnbPymOEiwNBQ9P+VGcWmB/b7mnYzp4FINToM7sI9
-	TuAdbeL7DttFjpANNmUBJjxwUTg9RAmnzhN6g8ox3jeFy9rF2mrz8Fp5ykegbKwX9HfXOmqA1E0
-	kNzSjaRZH1wGSSdzgtWLEnY8r9SNf50SBeTHIP1u/saoo8EBPFCk=
-X-Received: by 2002:a05:600c:4f0e:b0:4bd:b4f1:45b4 with SMTP id 5b1f17b1804b1-4bdcf8a18cemr417416625e9.16.1798630631034;
+        bh=PZKQVCV7yjhEwE3l+F+hGjVlGFiaJbUNkJxvVyqsLvY=;
+        b=X2Xl3anImrzUE/2SECetCU/1MITXVye7HqwmBx5Na4/wLWy/VVJ+k4orLIzTEKeJ4R
+         bZR49xxPIEz/orTjk7/fUDRedPVaEObJBf/yYRVpgrsx0hmfUvV3k2DpPZQBARaCjuwh
+         rKhj2Cnw02SluQ/ZbPNfgGuvzD/6d09xtKwgq8bCKjXX4A8dt0aEL2xOgN2JI5qve5lg
+         M8i4yQUfEWicixlug1RQSeXghhy+rdyXlxsamEfmNqwLe6yFcGrzarHzOL2ihSlk8leZ
+         sqiXfSkZOit1px3yhRT5Wbfzw8Ff/vfYxGH6Cdwz53lBVqnUJktXlRR83/XTsVRSlQzG
+         JBMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798630632; x=1799235432;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PZKQVCV7yjhEwE3l+F+hGjVlGFiaJbUNkJxvVyqsLvY=;
+        b=s/WnpnMHnkBlzyKgSw1kVVyv97hCAgwwSBqiHIwaJ2UiGiSlHnh/N3HOfcDh4U1Gcq
+         4QVV+1eptG8oupjZ1wCkFLGoIrBrhw1moitKHxJtxby1cR4gfEUVoee/g9m/rFf1lzUW
+         0EtMGKgUIN9KarsmreZIYwoxjf2SB2adClCRfHJvtjDtGx+QWmspdJMgTmkS7cvgmjgq
+         2Z7/KsA+uxeb+RU9ZjdddyRTzLCDvK/KsEpC+EDdkcrygLy6y1l1yuMGzkvB0xXd4zi3
+         kVgZxTUZbfJwfQK3lvj0M8yaRtjQfGPuQSEnAv2SuZQNXZVW+lmCpoNuFLHxGtvM10cw
+         j2UQ==
+X-Gm-Message-State: AB4q+uFg7o7AuXYI3xjqmhg9fOinK+BB0k1a0Xvkp6HY3bRi07zCy1wm
+	/BqpkccDdSbdsBSrGKB+SOAGKsM8ku8/AToz+Tehb+0dDb5UClfoWJDr
+X-Gm-Gg: AZFdTZdGqplZhYvbXBd0T6fiOHkMQzvzHdxDTYAio5ZWYb1+UwTPuFlx2W8j/zWwmgi
+	8C69Jvky0tR5BUPYyWgX68v1nd6VCrXBQTaz86a83iyfgubf89T2ecJqGCZH22DhiaQdIWLVRZ/
+	HECFWPIeLoDkOK6vJQ2/5+ZiQIxaSJa6MrCc3J8tFuG1JzdwgN2LctJaVTUxCLjxNLd/wsyx+e1
+	K73mpLTY8TyIQEfHSt3MG73b8elAXKEmI/kNrMqKHEnVH3SYis0rB85eHGtEI2F59lUx2+X9ipf
+	3g2gDTzBUgq77cctg+fHcx33SJkY2FHGQ25poACklrlHtYaeNPHR91acdLn9PKsdpTYwLGOCopQ
+	9eGE/8EhKDIEe2+us/wzmxjd8t67sC0E/eIcEJlN8Z/0uFgKze9HZHy65guf+m7X56U1pzAmGls
+	scJBw5tAs81dlPgLUZ8seFxSQMC5pDC/A405YHtozxc7h+NBr0NoNRISK90zp8yXZSvvS2Lgf7X
+	rafhlB0SxgAS9nQgnkXSLKIru1wgkjve+x947pVEQ24z+YzvpJLCRsseG9WBJPvoDrFioki7wjE
+	fjNitUcYWqnFp/+6HURexXEt0UrtPYbscuBNaVu3Z7xaBMlUhrmX+ZlZopwqP7Qxpwpci6N2e/D
+	3ozPbYK/fi960usnDLHf6HwGWak/AGa+ghiOObgdf9JKXqEeMY5Y=
+X-Received: by 2002:a05:600c:8b74:b0:4bd:b730:83ab with SMTP id 5b1f17b1804b1-4bdcf8916bfmr408590795e9.5.1798630631950;
         Wed, 30 Dec 2026 03:37:11 -0800 (PST)
 Received: from citron.bnl.ovh ([2001:861:44c1:870::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm863584605e9.5.2026.12.30.03.37.10
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm863584605e9.5.2026.12.30.03.37.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 03:37:10 -0800 (PST)
+        Wed, 30 Dec 2026 03:37:11 -0800 (PST)
 From: Benoit DE RANCOURT <b2rancourt@gmail.com>
 To: Michael Riesch <michael.riesch@collabora.com>,
 	Mehdi Djait <mehdi.djait@linux.intel.com>,
@@ -85,10 +87,12 @@ Cc: linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] media: rockchip: rkcif: Fix RGB888 geometry and byte order
-Date: Wed, 30 Dec 2026 12:37:07 +0100
-Message-ID: <20261230113709.1817123-1-b2rancourt@gmail.com>
+Subject: [PATCH 1/2] media: rockchip: rkcif: Fix RGB888 capture width and crop on RK3568
+Date: Wed, 30 Dec 2026 12:37:08 +0100
+Message-ID: <20261230113709.1817123-2-b2rancourt@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261230113709.1817123-1-b2rancourt@gmail.com>
+References: <20261230113709.1817123-1-b2rancourt@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -100,60 +104,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Michael, Mehdi,
+The RK3568 VICAP expects the RGB888 capture width and horizontal
+crop origin in bytes. At 1280x720, programming the width in pixels
+leaves the right part of each line unwritten. Programming the
+horizontal origin in pixels can start the output inside a pixel.
 
-With a TC358743 HDMI bridge feeding the RK3566 VICAP at 1280x720p60,
-the last nonzero column in an RGB888 test pattern was 426. In addition,
-the driver advertised RGB24 for a stream that arrived in BGR byte order.
+Convert both horizontal values to bytes and check that they fit the
+14-bit fields. At stream start, validate the RGB888 geometry and
+program the crop origin under the same state lock. Packed YUV422
+uses a different path: it is written in RAW8 mode, with two bytes
+per pixel. RGB888 keeps its native write mode and needs separate
+checks for the crop origin and the line width.
 
-Patch 1 converts the width and horizontal crop offset to bytes on the
-RK3568 capture path shared by the RK3566. Patch 2 fixes the CSI-2 format
-mapping. Applications that already compensate for the byte order can
-still request the old format. The driver warns once and leaves the bytes
-unchanged.
+On an RK3566 with a TC358743 bridge at 1280x720p60, this restores the
+full width and positions a 640x720 crop at (160,0).
 
-This series applies to media-next independently of the packed YUV422
-fix. Both touch the horizontal geometry in rkcif-capture-mipi.c.
+With the software alignment checks temporarily disabled, a 640x720
+crop at x=164 started at the requested pixel. x=165 gave the same
+crop as x=164, and x=166 and x=167 started inside a pixel. This is
+consistent with the hardware discarding the low two bits of the
+byte offset. Require a four-pixel crop origin so that it is both
+word-aligned and on a pixel boundary.
 
-I tested on a BigTreeTech CB2 (RK3566) with a Geekworm X630 and two
-CSI-2 lanes. I built rkcif against the board's Linux 7.4 kernel with
-local TC358743 and CSI-2 receiver fixes.
+At x=160, widths 640 and 648 gave correctly aligned rows. Each
+width from 641 through 647 corrupted the line layout with the
+packed three-byte stride. Require an eight-pixel width, giving a
+stride in multiples of 24 bytes.
 
-For capture tests I used a local version of the runtime suspend fix
-proposed by Mehdi Djait [1]. It skips the CIF reset shared with the
-VICAP IOMMU. Full-frame capture, cropping and three 100-frame runs at
-60 fps completed. I repeated these tests successfully with just a
-different workaround in rkcif_isr(): use pm_runtime_get_if_active()
-to guard register access on the shared IRQ.
+Fixes: 1f2353f5a1af ("media: rockchip: rkcif: add support for rk3568 vicap mipi capture")
+Signed-off-by: Benoit DE RANCOURT <b2rancourt@gmail.com>
+---
+ .../rockchip/rkcif/rkcif-capture-mipi.c       | 43 ++++++++++++++++++-
+ 1 file changed, 41 insertions(+), 2 deletions(-)
 
-Without either change the board hung during the first full-frame
-capture. Both changes are confined to rkcif-dev.c and are separate
-from this series.
-
-On the board kernel with its local line resynchronization code adjusted
-to preserve the horizontal offset, the 640x720 crop at (160,0) matched
-the corresponding part of the full frame byte for byte. I checked the
-component order with colour bars on RGB888_1X24. For BGR888_1X24 I
-checked enumeration only.
-
-I also tested the horizontal geometry with the alignment checks
-temporarily disabled. The crop origin needs four-pixel alignment,
-while the packed line width needs eight-pixel alignment. Patch 1
-describes the measurements for each constraint.
-
-[1] https://lore.kernel.org/linux-media/20261112183208.2688580-1-mehdi.djait@linux.intel.com/
-
-This work was done with AI coding assistants: Claude Opus 5.6 and
-GPT-6.3-Astra.
-
-Benoit DE RANCOURT (2):
-  media: rockchip: rkcif: Fix RGB888 capture width and crop on RK3568
-  media: rockchip: rkcif: Fix RGB888 format mapping on CSI-2
-
- drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c | 47 ++++++++++++++++++++--
- drivers/media/platform/rockchip/rkcif/rkcif-stream.c       | 15 +++++++
- 2 files changed, 58 insertions(+), 4 deletions(-)
-
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
+index 4e17236..d3e396a 100644
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
+@@ -29,6 +29,9 @@
+ #define RK3568_MIPI_CTRL0_COMPACT_EN  BIT(6)
+ #define RK3568_MIPI_CTRL0_CROP_EN     BIT(5)
+ #define RK3568_MIPI_CTRL0_WRDDR(type) ((type) << 1)
++/* RGB888 uses 14-bit byte coordinates and 24-byte line alignment. */
++#define RK3568_MIPI_COORD_MAX          GENMASK(13, 0)
++#define RK3568_MIPI_RGB888_WIDTH_ALIGN     8
+ 
+ #define RK3576_MIPI_CTRL0_HIGH_ALIGN  BIT(11)
+ #define RK3576_MIPI_CTRL0_WRDDR(type) ((type) << 8)
+@@ -897,6 +900,7 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
+ 	const struct rkcif_mipi_match_data *match_data;
+ 	struct v4l2_subdev_state *state;
+ 	u32 ctrl0 = 0, ctrl1 = 0, int_temp = 0, int_mask = 0, vlw = 0;
++	u32 crop_start = 0;
+ 	u16 height, width;
+ 	int ret = -EINVAL;
+ 
+@@ -912,6 +916,24 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
+ 	vlw = stream->pix.plane_fmt[0].bytesperline;
+ 
+ 	match_data = stream->rkcif->match_data->mipi;
++	if (match_data == &rkcif_rk3568_vicap_mipi_match_data &&
++	    active_out_fmt->mipi.type == RKCIF_MIPI_TYPE_RGB888) {
++		const struct v4l2_rect *crop;
++
++		crop = v4l2_subdev_state_get_crop(state, RKCIF_IF_PAD_SRC,
++						  stream->id);
++		if (!crop || crop->left < 0 || crop->top < 0 ||
++		    crop->left > RK3568_MIPI_COORD_MAX / 3 ||
++		    crop->top > RK3568_MIPI_COORD_MAX ||
++		    width > RK3568_MIPI_COORD_MAX / 3 ||
++		    !IS_ALIGNED(crop->left, 4) ||
++		    !IS_ALIGNED(width, RK3568_MIPI_RGB888_WIDTH_ALIGN))
++			goto out;
++
++		width *= 3;
++		crop_start = RKCIF_XY_COORD(crop->left * 3, crop->top);
++	}
++
+ 	if (match_data->mipi_ctrl0)
+ 		ctrl0 = match_data->mipi_ctrl0(stream, active_out_fmt);
+ 
+@@ -935,7 +957,7 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
+ 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_FRAME1_VLW_Y, vlw);
+ 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_FRAME0_VLW_UV, vlw);
+ 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_FRAME1_VLW_UV, vlw);
+-	rkcif_mipi_stream_write(stream, RKCIF_MIPI_CROP_START, 0x0);
++	rkcif_mipi_stream_write(stream, RKCIF_MIPI_CROP_START, crop_start);
+ 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_SET_SIZE,
+ 				RKCIF_XY_COORD(width, height));
+ 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_CTRL1, ctrl1);
+@@ -989,6 +1011,20 @@ static void rkcif_mipi_set_crop(struct rkcif_stream *stream, u16 left, u16 top)
+ 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_CROP_START, val);
+ }
+ 
++static void rkcif_rk3568_mipi_set_crop(struct rkcif_stream *stream,
++				       u16 left, u16 top)
++{
++	const struct rkcif_output_fmt *active_out_fmt;
++
++	active_out_fmt = rkcif_stream_find_output_fmt(stream, false,
++						      stream->pix.pixelformat);
++	/* RGB888 crop coordinates are set when this stream starts. */
++	if (active_out_fmt && active_out_fmt->mipi.type == RKCIF_MIPI_TYPE_RGB888)
++		return;
++
++	rkcif_mipi_set_crop(stream, left, top);
++}
++
+ irqreturn_t rkcif_mipi_isr(int irq, void *ctx)
+ {
+ 	struct device *dev = ctx;
+@@ -1039,7 +1075,10 @@ int rkcif_mipi_register(struct rkcif_device *rkcif)
+ 		interface->type = RKCIF_IF_MIPI;
+ 		interface->in_fmts = mipi_in_fmts;
+ 		interface->in_fmts_num = ARRAY_SIZE(mipi_in_fmts);
+-		interface->set_crop = rkcif_mipi_set_crop;
++		if (rkcif->match_data->mipi == &rkcif_rk3568_vicap_mipi_match_data)
++			interface->set_crop = rkcif_rk3568_mipi_set_crop;
++		else
++			interface->set_crop = rkcif_mipi_set_crop;
+ 		interface->streams_num = 0;
+ 		ret = rkcif_interface_register(rkcif, interface);
+ 		if (ret)
 -- 
 2.56.1
+
