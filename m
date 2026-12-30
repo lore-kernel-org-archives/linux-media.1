@@ -1,89 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622988;
-	b=nc8uycMNz0MGcsp9QWItGQOgB67uogs+qPhRzWpXCCosWx1iUkM9V3hq3TQ3VAhrOCFr
-	 py4FKHBKI5SXKg02Y5Wd5dlewC4/7yduDmu0iQznPLtVtZbIOeWTX960WKfcYnkBPaepB
-	 uPhm8R36xlFqgm484iSd0ehw3+fGRehVzcoeJIMTUUfJYuhHaHqIps6nJLnNW7k7MaFYc
-	 m0KHkGxATdgmC1u98BpIghuhED9WOUKt5i+ngub0MpyOGkAeNYhaJR+tz3N1r3FK9aHaJ
-	 BlKsMKyw/Z5z7Np0wgbGXTk1IVOW0H1uXxY7lKo3+RRZAQL73Okc0GvrzOfra6tPHyw==
+	t=1798622996;
+	b=MFA8f83IjMU3r/M8xVqwaclI+vQapQLmB3AXOQgg+acB6fwEth6e29e+sAji8hZNz4H6
+	 Oo3lagk4m4D5+i/PfCbL3mqIdi9bDF7CyPzY9P/DRn6ByvuihKVEy2G4wp86H2IcDByRg
+	 ncPBSw4eU5CbbO8vJvZseOFMnZLTJjVzM5i3OLbuH6u54FRKpeFGpFSicJJqvq04x81WG
+	 GIynoGwv99SQ+3ibofAzbWDK23X+OhtaXITmMVlpgSu2VmG17XWYN2yy87CUTwxxsblAv
+	 VzvTaHo8c8XVuPDWrpIzRy/beIcwx890uWgTCvFwSm5s5QmNv0ncX+ma1jN40X6F8zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622996;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=XQJa5Wyeb8Vy3LSgkCYVu/B8oHPMTDV52UTYon2Qr9Q=;
-	b=ZoJMM5rwFZXopJW9UtJunXZXejFhEKMEZcB1W9OFglLb8BLs86hNrqb+S21j5JKj5Nln
-	 yafO1G1c/g6l3YLu/ITGVGqjqlemarcal+yLGv8CYEc5o2/9Juy0G55BqYYGG0JmkkSYH
-	 TO5kbqR5+HmCKtcaGhUp5UwGhJQ22PJQnbhH+Io/BdClkUMpibOJlVHhJVx2jkTlZZdBQ
-	 4DYsC+EMAL9DrowiaVO+vRvnwuITLW99ZCmHk9HScpzjJ6+IGm5J6DMQCAtkSySeRjJ2k
-	 MfhcM3P1nvNRcZVkxvZ6XvcB/p1l/sKeTnsTItmkoPsDyYmYTKMja1mh+sMVHhHJcWg==
+	bh=qgWpPt+SnJXOOq5rMGubXJdXI9wOhPaAePJouVFEQxE=;
+	b=tlaLohdbEWxGhH1Sn7Z+yze0vAF6hpS6/7/mNkNMswmnsrJyMaenIksDJQZFc/1dms8L
+	 M1ecPEDKwG5xj33MI7/2OkwYjY9I0m5Uibh4ZvjSxhgZEwaM+7miiY7c67BxMy/vI528i
+	 Xv2Rc1fYBqaUE/ZAkddSBC8hkNiOACD3dCMmLaMVHrwU3EAbLN2Vjv9Yb1VJQT3bOCnXq
+	 OH6X2bcgWpUfaTgAAChDkbJc+ALOqUOg0Au2gzvUUYLxzs98G9c4VTk0nm2kihIy+Q1FG
+	 hQUf8kuLRxSJByWoj+XY6SKu58UVEEXWhhIKxBGfkU503lKNjJTu86Xk4jX1UKWvkbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YLZNi9Zr;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u7B3Aefc;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C214606A335
-	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 09:29:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C214606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 121D5606A687
+	for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 09:29:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 121D5606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YLZNi9Zr
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce14d974ca7so1912821a12.0
-        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 01:29:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u7B3Aefc
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f7a7d28898so44449915ad.0
+        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 01:29:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798622988; x=1799227788; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798622995; x=1799227795; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XQJa5Wyeb8Vy3LSgkCYVu/B8oHPMTDV52UTYon2Qr9Q=;
-        b=YLZNi9Zr5H1N84jZ2nb5Nldgp1ey/d1oBJWBQvW63fcwyfvGpNJ6y9sgwhwEdy8pPh
-         D9ICCWuUTgKYcjYfAAkCK/ncK84gxrEii03I54rBfc0kK24ooyvmSgR+qq5erfkGELaT
-         rZImrBCYse0Zg/w2bgCeisBmvvBCxDWDL8hicwqgTP+DZMR6/ZD7HAormVtPgqQJQy+0
-         aNfptJPoY67Fio1LJ1eLGxqUjjGQjnYdYOQVdR8Whi0ddQoScSusFddKepUf/7clLhUj
-         Ixz0CLrrxMJqA26cLC5NmJNZpLqHeYbEZxv1o0mHR754MnyhiDOHLkJOvz52vw1D7uE6
-         gktg==
+        bh=qgWpPt+SnJXOOq5rMGubXJdXI9wOhPaAePJouVFEQxE=;
+        b=u7B3AefckGVC9j8wNwszRwmpu8BS5bIvbctkzwtnG6m984eJab1Agy8KpIIjutD3fO
+         fgvxe2cKHYR6rKIhAcs96McBtKFtecoLAgVnpN5CU9P99o98JNq/kx30JyrLKbenxgCM
+         OI85volQmQ8b9GatghWvZrutQZcEqXT9gZO1+p+v7AhGq64fhKtp+bANctvbNr9YVFyr
+         OOqfz/8qTgPjNfUU7q26S8628x1tqrdz/nJ3BZ2rXwmIhByt1uyJvreHET+Gpd1gsxVd
+         37GPbPass/E+4co9hfDCxhP6cJsojkNyjwjA9ICs+9reAnxH0ejTg1nefIEx3FblaJkR
+         QzNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622988; x=1799227788;
+        d=1e100.net; s=20260707; t=1798622995; x=1799227795;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XQJa5Wyeb8Vy3LSgkCYVu/B8oHPMTDV52UTYon2Qr9Q=;
-        b=2XVJF8DOFQuAxv0T/dmjUSQyjUQtNft7cBGiXO0B7lOt3/GPQPKL52dhGBS9WoLsFV
-         lf+ebYSoVg1xzOgN31waycL8ERZJyWyCNxovmsXJ74AQSNz9/lO8kRE2tCiGD5Twn80c
-         5oe9UNzilJSfIeivdiTVi0bXzeTHruSOmYbfYky46JwFmOECKVfh15zSOSNBumgWc8yB
-         3DqZJQ0/MPUZAsQgcTpvnmk2Hn0wGhHhnLBU9/zUuE3AmYJQ3zJuTKb8LboZleB1O/9t
-         jct+RDac4hk+lGLpdx4V5Q9/gH6R8zxXR8fkOdHoK/O+OSySTVZxzFhhM+o4Oinxe8fV
-         lJMg==
-X-Gm-Message-State: AB4q+uHse0dokwOx+jrvoMH/Dz9B9otRbebnvysgLgnCSWhdzYv7HhAE
-	9PIbOB4lPrBHmtwLoQX3PfONyuHWL0W1Rq/7KI0d6cIA3euLWeICuYXx
-X-Gm-Gg: AZFdTZcrzkqBfqVrg0kVUFpES/AisjdkB9G8K/3ujG9bML71T8PMddLH5bqBFrrGJLn
-	d4ToKtBeMff6LmngVSReVJHnXfJ5Nw2F0YfYsblQFOggb4CxfsjoER4hrpIR3xTZHCne59EIJjS
-	l5UewDPBlMYEhxKTnYoVMfNS57TPimSmEY8kkDvHyE4PKeKg1ZAsGQPcm2ZZzLaKR4gu67zk5Qh
-	qJLSgL9hU/zYJRN7NPnzy0OgFG9N4U+govdLNquPQPS8zfvku6HcKpglMEM2swyaSs5tRSnTEr2
-	Z9YGV7TbWtgN5eXa8tJ/qvuAJtMqfK/XixGp2elLaeSlQTajDt1VW7Otj9/g6W3+ahuh7L5BAeK
-	HScwTvqwjEeqcuGsw0NUPgUmU+uX8s1Ve4QENLPys/uUQoQap5C7rwoeO9TaaOTlFwtyxn7MX6J
-	8CIcX/aa5GqM7YgRjIVlsqkCetR3WLfbET3POOnDAc1ofHAtrSQaG3+ZhUW1ahn43iQemnDhfXd
-	FSm08AXMnFUrFIKFppc5CUzN3N9S+MiTgZ42nLR9w4G3Z//g+/VauYTg7+TWe1cD3vJHriSEinT
-	jGy35RQ6fhsZDFsTj7ictgXc82rxU8VSiP4=
-X-Received: by 2002:a05:6a20:e212:b0:3fa:c74c:7564 with SMTP id adf61e73a8af0-430dd41b1famr21658785637.44.1798622987752;
-        Wed, 30 Dec 2026 01:29:47 -0800 (PST)
+        bh=qgWpPt+SnJXOOq5rMGubXJdXI9wOhPaAePJouVFEQxE=;
+        b=VOEnbfe3FsxJm11+x4cfCLJfDjiznt7EZghwTpZLLSvyxPC2F8K22mGau6EN59F+Aj
+         qUZGDjcWAJs1yebLzGG8dgg99Ru54FrkOWH46f99Rhv3PvGsr3S7EVseCujCWIvYxWVG
+         2HWa4yc/QTFCzHvMsWiuJr1iguZGKuzlV9zQy/n1lfjpBmDnFlqRX/QiJj03aXeL68GW
+         Pi9PwHfVWclxREvsbnO6IPrJFtu9UMXVwN+ooPzcgrNgyyghjsUV7nMq0IIq3Pzy5m8W
+         G0VXK30ZG7U9EBXW7w6Kd+Sx5d2TdsLc5tvdajNAOonIUWFTThg+qNejo5PndFZ6Yrtc
+         rPcw==
+X-Gm-Message-State: AB4q+uEaN43BhpEFjCAkhRP8M5p0nZcsapUOvlxOhXFXsyPT3bAuxeIx
+	6cVed2nwnAADifgsh24MGgPJbWFC+bccQ2lCOiA4lftYOjPAQYvmknxb
+X-Gm-Gg: AZFdTZcndHO/lEx/UcSPBMQg7nYpu0S0piFPE2JQXfw8RriyxB8UBLqCSrMzXFIeK15
+	RcN+AoI4O+R1/iuRtroecFFWjBTF0fi5cpkXdb6uFt9XDizdN5Qqjgm8jFVqJyED0TDu3riYI86
+	ooewdxJ4kh4itjlSgyrx7rPwB7rpimkGR/AIsf1+DQYLlOEl+V3TQW2kSLjo7Zpz1c1kwg4PHtj
+	altSa8ZdZd9ek0n7uGWgBXxO6qXtDe54qXy4JP0gvIHlHdxd/AEz7A71M+6IaExDERNwpL/Qv1O
+	14FaJOCtksv5HJWhjFy9KkPMtRvcZv9Jvn5clr6DdL8fHFzgE5QsrcReHBZRnzq/ALoB/aHsF2c
+	32NDsllxqJLuY5ZQ3qM/g0WYKtcpyTOBRW9v5xguJF1Pxbje78fB4YOnJAaldGJOxT3r9a9yOdx
+	PPBeqlS/ZYifZ9bDjBpopSIrqYmLd6OKB/jIw7WuEqVinfg0+lCM/vv/GY2DfAOnvxW3uvSrejv
+	Mv5xjroIMr+QclxI/+Sl/BqLp5X+9fARUY7CzFlU56asEp2eWsLandiLwMPKhZEu/2U3WrCHore
+	ycLktAm6gUpzVQEhORLxdI9niwDmAG3oThs=
+X-Received: by 2002:a17:903:191:b0:2f7:58be:d905 with SMTP id d9443c01a7336-2f7721483bamr236028375ad.39.1798622995365;
+        Wed, 30 Dec 2026 01:29:55 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d361551sm23429809a12.30.2026.12.30.01.29.45
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59ff74681sm210469695ad.50.2026.12.30.01.29.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:29:47 -0800 (PST)
+        Wed, 30 Dec 2026 01:29:55 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Hugues Fruchet <hugues.fruchet@foss.st.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Eugen Hristev <ehristev@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>
 Cc: linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3] media: sti: delta: unregister video device before releasing m2m_dev
-Date: Wed, 30 Dec 2026 17:29:42 +0800
-Message-ID: <20261230092942.1506724-1-0xbeac@gmail.com>
+Subject: [PATCH v3] media: atmel-isi: stop streaming and free IRQ before freeing DMA descriptors
+Date: Wed, 30 Dec 2026 17:29:48 +0800
+Message-ID: <20261230092948.1506875-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -96,128 +100,171 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-delta_unregister_device() calls v4l2_m2m_release(delta->m2m_dev) before
-video_unregister_device(delta->vdev) and without holding delta->lock. A
-concurrent open() can enter delta_open() and pass the freed m2m_dev to
-v4l2_m2m_ctx_init(), causing a use-after-free when subsequent m2m
-operations (such as v4l2_m2m_ctx_release() on close) access m2m_dev:
+atmel_isi_remove() frees isi->p_fb_descriptors via dma_free_coherent()
+before unregistering the V4L2 async notifier and while the devm-managed
+IRQ handler is still active. Moreover, isi_graph_notify_unbind() calls
+video_unregister_device(), which does not stop active VB2 streaming, so
+hardware capture and callbacks can continue accessing the freed
+descriptors:
 
-  BUG: KASAN: slab-use-after-free in do_raw_spin_lock
-  v4l2_m2m_cancel_job
-  v4l2_m2m_ctx_release
-  delta_release
+  BUG: KASAN: use-after-free in buffer_prepare
+  __buf_prepare
+  vb2_core_qbuf
+  vb2_qbuf
+  vb2_ioctl_qbuf
 
-Unregister the video device before tearing down delta->m2m_dev, detach
-and clear delta->m2m_dev under delta->lock, and check
-video_is_registered() and delta->m2m_dev under delta->lock in
-delta_open() so in-flight open() calls past v4l2_open() cannot bind to a
-released m2m_dev.
+Use vb2_video_unregister_device() in isi_graph_notify_unbind() so active
+streaming is stopped via vb2_queue_release() before the device is torn
+down. Switch the IRQ from devm_request_irq() to request_irq() and
+explicitly free_irq() before dma_free_coherent() in both
+atmel_isi_remove() (after unregistering V4L2 devices and disabling
+runtime PM) and the isi_graph_init() error path in atmel_isi_probe().
 
-In addition, delta_remove() destroyed delta->work_queue only after
-delta_unregister_device() had released delta->m2m_dev. delta_device_run()
-queues ctx->run_work on delta->work_queue, and delta_run_work() finishes
-with v4l2_m2m_job_finish(delta->m2m_dev, ...), reading delta->m2m_dev
-without delta->lock. A job that is still queued or running when the
-device is removed could therefore see the NULL delta->m2m_dev or use the
-freed m2m_dev. Pause m2m scheduling with v4l2_m2m_suspend() and destroy
-delta->work_queue after unregistering the video device and before
-releasing m2m_dev, so no new run_work can be queued and any in-flight
-delta_run_work() completes while m2m_dev is still valid.
+stop_streaming(), the start_streaming() error path, and
+isi_camera_set_bus_param() drop the runtime PM reference with
+pm_runtime_put(), which only schedules an asynchronous idle transition.
+When stop_streaming() is invoked from vb2_video_unregister_device()
+during unbind (or if a prior put is still pending when remove runs),
+pm_runtime_disable() in atmel_isi_remove() cancels that pending
+transition through __pm_runtime_barrier(), so
+atmel_isi_runtime_suspend() never runs and isi->pclk is left enabled.
+Use pm_runtime_put_sync() in those paths so the suspend callback
+completes synchronously before returning. When CONFIG_PM is unset,
+pm_runtime_put_sync() is a no-op like pm_runtime_put() and the runtime
+PM callbacks are not compiled in, preserving existing behavior.
 
-Note that file descriptors already opened before unregistration (or an
-open() thread delayed until after remove frees the devm-allocated
-delta_dev) still require converting driver state to a reference-counted
-V4L2 release callback, which is left for a separate patch.
+This does not cover a file descriptor opened before unbind and closed
+after remove returns: isi is devm-allocated, so isi_release() can still
+access freed driver state. vb2_video_unregister_device() also wakes
+threads blocked in a blocking VIDIOC_DQBUF, and such a thread
+reacquires isi->lock (q->lock) after waking up, which is a
+use-after-free if it runs after remove returns. Both are pre-existing
+devm lifetime issues that require a reference-counted V4L2 device
+lifetime, and are left for a separate patch.
 
-Fixes: f386509e4959 ("[media] st-delta: STiH4xx multi-format video decoder v4l2 driver")
+Fixes: c52c0cbfa70c ("[media] v4l: atmel-isi: Use devm_* managed allocators")
+Fixes: d12c9088c0b2 ("[media] atmel-isi: remove dependency of the soc-camera framework")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
 Changes in v3:
-- Suspend m2m scheduling via v4l2_m2m_suspend() and destroy
-  delta->work_queue in delta_unregister_device() after
-  video_unregister_device() and before delta->m2m_dev is cleared and
-  released, instead of destroying the workqueue in delta_remove() after
-  delta_unregister_device(), so no new run_work can be queued and an
-  in-flight delta_run_work() cannot pass a NULL or freed m2m_dev to
-  v4l2_m2m_job_finish(). Reported by Sashiko.
-- v2: https://lore.kernel.org/r/20261230064446.1396012-1-0xbeac@gmail.com
+- Use pm_runtime_put_sync() instead of pm_runtime_put() in
+  stop_streaming(), start_streaming()'s error path, and
+  isi_camera_set_bus_param(), so the runtime suspend callback disabling
+  isi->pclk runs synchronously before pm_runtime_disable() in
+  atmel_isi_remove() can cancel a pending asynchronous suspend.
+  Reported by Sashiko.
+- Document in the commit message that threads woken from a blocking
+  VIDIOC_DQBUF by vb2_video_unregister_device(), as well as
+  isi_release() on a file descriptor closed after remove returns, can
+  still access the devm-allocated isi (pre-existing devm lifetime
+  issue left for a separate patch).
+- v2: https://lore.kernel.org/r/20261230064455.1396130-1-0xbeac@gmail.com
 
 Changes in v2:
-- Detach and clear delta->m2m_dev under delta->lock in
-  delta_unregister_device(), and check video_is_registered() and
-  delta->m2m_dev under delta->lock in delta_open() to close the race
-  with in-flight v4l2_open() calls.
-- Clarify the remaining devm lifetime limitation in the commit message.
-- v1: https://lore.kernel.org/r/20261229044934.2618673-1-0xbeac@gmail.com
+- Use request_irq() and free_irq() instead of devm_request_irq() and
+  devm_free_irq(), since every exit path now frees the IRQ explicitly
+  before dma_free_coherent().
+- v1: https://lore.kernel.org/r/20261229044947.2618850-1-0xbeac@gmail.com
 
 Notes:
-  Compile-tested with W=1 on x86_64 with COMPILE_TEST (0 warnings) and
-  re-verified under KASAN in QEMU (10/10 iterations, 0 KASAN errors).
-  Not tested on physical STi hardware.
+  Compile-tested with W=1 on x86_64 with COMPILE_TEST under both
+  CONFIG_PM=y and CONFIG_PM=n (0 warnings), and re-verified under KASAN
+  in QEMU with a DT overlay and mock sensor (10/10 iterations, 0 KASAN
+  errors). Not tested on physical Atmel ISI hardware.
 
- .../media/platform/st/sti/delta/delta-v4l2.c  | 29 ++++++++++++++++---
- 1 file changed, 25 insertions(+), 4 deletions(-)
+ drivers/media/platform/atmel/atmel-isi.c | 25 +++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/media/platform/st/sti/delta/delta-v4l2.c b/drivers/media/platform/st/sti/delta/delta-v4l2.c
-index f1aeed6..23cb683 100644
---- a/drivers/media/platform/st/sti/delta/delta-v4l2.c
-+++ b/drivers/media/platform/st/sti/delta/delta-v4l2.c
-@@ -1628,6 +1628,10 @@ static int delta_open(struct file *file)
- 	int ret = 0;
+diff --git a/drivers/media/platform/atmel/atmel-isi.c b/drivers/media/platform/atmel/atmel-isi.c
+index 08c65f6..c111522 100644
+--- a/drivers/media/platform/atmel/atmel-isi.c
++++ b/drivers/media/platform/atmel/atmel-isi.c
+@@ -458,7 +458,7 @@ err_reset:
+ 	v4l2_subdev_call(isi->entity.subdev, video, s_stream, 0);
  
- 	mutex_lock(&delta->lock);
-+	if (!video_is_registered(video_devdata(file)) || !delta->m2m_dev) {
-+		ret = -ENODEV;
-+		goto err;
-+	}
+ err_start_stream:
+-	pm_runtime_put(isi->dev);
++	pm_runtime_put_sync(isi->dev);
  
- 	ctx = kzalloc_obj(*ctx);
- 	if (!ctx) {
-@@ -1796,13 +1800,32 @@ err:
+ 	spin_lock_irq(&isi->irqlock);
+ 	isi->active = NULL;
+@@ -515,7 +515,7 @@ static void stop_streaming(struct vb2_queue *vq)
+ 	if (ret < 0)
+ 		dev_err(isi->dev, "Disable ISI timed out\n");
  
- static void delta_unregister_device(struct delta_dev *delta)
- {
-+	struct v4l2_m2m_dev *m2m_dev;
-+
- 	if (!delta)
- 		return;
- 
-+	video_unregister_device(delta->vdev);
-+
-+	/*
-+	 * Pause m2m scheduling and wait for any running job to finish before
-+	 * destroying the workqueue and releasing m2m_dev, so no new run_work
-+	 * can be queued and no in-flight delta_run_work() can pass a NULL or
-+	 * freed m2m_dev to v4l2_m2m_job_finish().
-+	 */
- 	if (delta->m2m_dev)
--		v4l2_m2m_release(delta->m2m_dev);
-+		v4l2_m2m_suspend(delta->m2m_dev);
- 
--	video_unregister_device(delta->vdev);
-+	destroy_workqueue(delta->work_queue);
-+	delta->work_queue = NULL;
-+
-+	mutex_lock(&delta->lock);
-+	m2m_dev = delta->m2m_dev;
-+	delta->m2m_dev = NULL;
-+	mutex_unlock(&delta->lock);
-+
-+	if (m2m_dev)
-+		v4l2_m2m_release(m2m_dev);
+-	pm_runtime_put(isi->dev);
++	pm_runtime_put_sync(isi->dev);
  }
  
- static int delta_probe(struct platform_device *pdev)
-@@ -1907,8 +1930,6 @@ static void delta_remove(struct platform_device *pdev)
+ static const struct vb2_ops isi_video_qops = {
+@@ -815,7 +815,7 @@ static int isi_camera_set_bus_param(struct atmel_isi *isi)
+ 	isi_writel(isi, ISI_CTRL, ISI_CTRL_DIS);
+ 	isi_writel(isi, ISI_CFG1, cfg1);
  
- 	delta_unregister_device(delta);
+-	pm_runtime_put(isi->dev);
++	pm_runtime_put_sync(isi->dev);
  
--	destroy_workqueue(delta->work_queue);
--
- 	pm_runtime_put_autosuspend(delta->dev);
- 	pm_runtime_disable(delta->dev);
+ 	return 0;
+ }
+@@ -1126,7 +1126,7 @@ static void isi_graph_notify_unbind(struct v4l2_async_notifier *notifier,
  
+ 	dev_dbg(isi->dev, "Removing %s\n", video_device_node_name(isi->vdev));
+ 
+-	video_unregister_device(isi->vdev);
++	vb2_video_unregister_device(isi->vdev);
+ 	isi->vdev = NULL;
+ }
+ 
+@@ -1284,7 +1284,7 @@ static int atmel_isi_probe(struct platform_device *pdev)
+ 		goto err_req_irq;
+ 	}
+ 
+-	ret = devm_request_irq(&pdev->dev, irq, isi_interrupt, 0, "isi", isi);
++	ret = request_irq(irq, isi_interrupt, 0, "isi", isi);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Unable to request irq %d\n", irq);
+ 		goto err_req_irq;
+@@ -1293,13 +1293,15 @@ static int atmel_isi_probe(struct platform_device *pdev)
+ 
+ 	ret = isi_graph_init(isi);
+ 	if (ret < 0)
+-		goto err_req_irq;
++		goto err_graph_init;
+ 
+ 	pm_suspend_ignore_children(&pdev->dev, true);
+ 	pm_runtime_enable(&pdev->dev);
+ 	platform_set_drvdata(pdev, isi);
+ 	return 0;
+ 
++err_graph_init:
++	free_irq(isi->irq, isi);
+ err_req_irq:
+ err_ioremap:
+ 	dma_free_coherent(&pdev->dev,
+@@ -1319,16 +1321,17 @@ static void atmel_isi_remove(struct platform_device *pdev)
+ {
+ 	struct atmel_isi *isi = platform_get_drvdata(pdev);
+ 
+-	dma_free_coherent(&pdev->dev,
+-			sizeof(struct fbd) * VIDEO_MAX_FRAME,
+-			isi->p_fb_descriptors,
+-			isi->fb_descriptors_phys);
+-	pm_runtime_disable(&pdev->dev);
+ 	v4l2_async_nf_unregister(&isi->notifier);
+ 	v4l2_async_nf_cleanup(&isi->notifier);
+ 	if (isi->vdev)
+ 		video_device_release(isi->vdev);
+ 	v4l2_device_unregister(&isi->v4l2_dev);
++	pm_runtime_disable(&pdev->dev);
++	free_irq(isi->irq, isi);
++	dma_free_coherent(&pdev->dev,
++			  sizeof(struct fbd) * VIDEO_MAX_FRAME,
++			  isi->p_fb_descriptors,
++			  isi->fb_descriptors_phys);
+ }
+ 
+ #ifdef CONFIG_PM
 
 base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
