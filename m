@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798626876;
-	b=ehtoo1REVzARhc/IHuUF4rU9aC4pWRQKYwXcasUk1u1eF5nPYQWf3jLrQIqXc89mR6Al
-	 tEZwgjhwc1xfqcR6UUUqx+J/GDDVX+ZocZ4shZEIQhrrzmSTW9HL424DjBKjcqlZC3W+B
-	 +UpupfjVaKtowm0d2eOwR8YP+/p+M+rWVY3yCZpkD4GHEqnsLhiCQRf/WZWSpx3gFyrK5
-	 EwM01aQKgG7WQZHMI5D4ksEgQV08w9n/XB4iX5Ig+KFkAoNa/l0RlTFYw5dNsXu5flSBu
-	 IRH0cL1yOSRLHc1y7WHLg8RDth1rQX/5I1DvZ++soN+sdTYfrvFDyCayJYwWKi7gG9w==
+	t=1798626922;
+	b=ZbpgCAGSvTMUM+KQN+w9pYGTjngnH3vfcaxx1qBsevYnmzYeW1ZF3mnffX6vqRkN3Yrx
+	 hXhAP67UmwV7taetOUI70hnkcfAORlXt1aDfzLz5SJ409mW6iRgu67AkQj/5QBENvy9kw
+	 vd4YlL0GpOOV8jbVYG7/osDbPy3/3+17eOHs2bNU9CROH2bajWgTTn/byxoNuhvKUVfuV
+	 RyHT8/vagF4H+MZem0m5so0m5wBNvgCJJ/+XHLFct0whUicL+6RGzDjLDMNLOxIAXD3OI
+	 zBzgyrN1xv7bELmY5ykiD/f1oLsVkfEyn98CaZPgvSmv+RZIl7e000JI09SkcCbsuEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798626876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798626922;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3xAgbPBKzFvOVm90UYetxoW79axHKsE4kCOnHYkz7RU=;
-	b=OBGJSP2tOmvbVSZ53lTofDFtRBINYgza0ssA/25IUGON/mBVyofD3Zha0DEO5FDsOyyO
-	 iaf1ar5+zDxQVIpkGGtmR9XisGYdko8IcGENXJac/YC48OvhvGiSk72cXnxWMWW6h38xk
-	 +Mj7SLYAh+NaRjekHk0KGsFyMvBVPTh18sh5QqpO8LZsklYcO5941VGDXhd8vMeBhqXV5
-	 p03hIcaiF35iZzZf7ZZEIZo9OJ/MbLaGA7wQFEs1LgHYSJTyoZjXJDiU1cKjImdGXqMNw
-	 bE/pM4nIs2tMrFLxX8UKk7Bu7I5vbONzZ2OdOe14rm8oWDOUY70cBGYn51VbMOA8f/w==
+	bh=MdScEtPMbSnJF9qNMr4+nuNE6ARkziH1W3DFYKWWO7Y=;
+	b=kt/mmY4dDDC3MaF3N7dnGOLEz/NOonzodR4Y1gMII/IG+4fyvS97jNVLTNR9gJYAZHJa
+	 cmkfL97JpBc4kG944nAeEjjYEHHlSuSvjZ7dA1R2xxToahqPhiyReOl27nM2dxdyFG+AM
+	 cLk93Zc3BlOSD4tBi9bZ8/Vy+OTkAslpePfkplB4OPciustztBERq4FfnMh/C1KrnQ1Yv
+	 FSN9TyqZSGtCIZ2NdeknYThCmGRhSOqfGo0yMJTCUlLL15F8tEyL6n/o2SUE4qkS33E2b
+	 PKvWcrgAvK5yB34Z/QqjQAt6KlE5392UN6DWwJ330X77hWl7IVRKCqwT84FvUxaexUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYOFyDlq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9XBOalm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C75606A335;
-	Wed, 30 Dec 2026 10:34:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE23606A686;
+	Wed, 30 Dec 2026 10:35:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYOFyDlq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216E71F000DA;
-	Wed, 30 Dec 2026 10:34:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9XBOalm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C30011F000DD;
+	Wed, 30 Dec 2026 10:35:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798626876;
-	bh=3xAgbPBKzFvOVm90UYetxoW79axHKsE4kCOnHYkz7RU=;
+	s=k20260515; t=1798626921;
+	bh=MdScEtPMbSnJF9qNMr4+nuNE6ARkziH1W3DFYKWWO7Y=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RYOFyDlqh32crFWNllUgqtD3kCbumthemNRSIOc31kbOzFe/PGBJ1SwIjoZw22C/H
-	 l8VxzXGEU3Hwx0Mdc7QskDL21Us0aiBn7+eduTYbc/ribg0D8mgfZLmmQRvXXnKFhl
-	 oHo4gUmKiHkMGycQOQaZNdPpasdy/SS7AMgNVar7kEroxk3HiooxQKlRhhf5aI9Imo
-	 /DHjsA34SyQeJgdwm5rjS0Bd9G2jWQrdC/uczyLnUc9ad9Fu/sQbQuAIce8+9gHlXg
-	 i87+6vaNREMsqiYUGMiCHbCfdPJlPNkErk7IUgZWZ7pc5AutE6PxD8Ru0sdSeMLOgb
-	 uCqjlj8HzpLSw==
-Date: Wed, 30 Dec 2026 11:34:31 +0100
+	b=g9XBOalmpN4DQmKrqz7swm6SdPcXUnmfWJ0bor1zhC6ysv6HHzbItRRJEWYQrC4kh
+	 FVmpN+tb1DMkcyXlzsvBKpHiwEgpD7dj7r26m8FxlNVWjTE5GoPV3G3Kq8qya0PSC2
+	 KfW/kXMeeVp/IofiDDtUDOaXxFyjWObWrkcEERUsW3jQuPN2FppbA8sNWicmuPYklK
+	 RlwUIVtVNd0LrSaDRuABrg/B8oGyW1UBvO4At4NEFKATCGvZAW8gytMPkgANTFJbB8
+	 MV3BF48MOrI2Qet1mL52sgD2qM2Uwl0KRTzbuCaIMcjm1Jr4IVMhgZzIMaZBpY5xZz
+	 liTdYkaZ5MRwg==
+Date: Wed, 30 Dec 2026 11:35:17 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Suraj Sonawane <surajsonawane0215@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-media@vger.kernel.org, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Subject: Re: [PATCH 1/3] dt-bindings: vendor-prefixes: Add SmartSens
- Technology
-Message-ID: <20261230-chirpy-berserk-seagull-12d198@quoll>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>
+Subject: Re: [PATCH 3/3] media: i2c: Add SmartSens SC2336 image sensor driver
+Message-ID: <20261230-delightful-roadrunner-from-valhalla-a03ba4@quoll>
 References: <20261228191001.19030-1-surajsonawane0215@gmail.com>
- <20261228191001.19030-2-surajsonawane0215@gmail.com>
+ <20261228191001.19030-4-surajsonawane0215@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -62,25 +61,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261228191001.19030-2-surajsonawane0215@gmail.com>
+In-Reply-To: <20261228191001.19030-4-surajsonawane0215@gmail.com>
 
-
-On Tue, 29 Dec 2026 00:39:59 +0530, Suraj Sonawane wrote:
-> Add vendor prefix for SmartSens Technology (Shanghai) Co., Ltd., a
-> manufacturer of CMOS image sensors.
+On Tue, Dec 29, 2026 at 12:40:01AM +0530, Suraj Sonawane wrote:
+> Add a V4L2 subdevice driver for the SmartSens SC2336, a 2 megapixel
+> CMOS image sensor with a 2-lane MIPI CSI-2 interface.
 > 
-> Link: https://www.smartsenstech.com/
-> Signed-off-by: Suraj Sonawane <surajsonawane0215@gmail.com>
-> ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
+> The driver supports:
+>  - 1920x1080 at 30 fps, 10-bit RAW Bayer (SBGGR10)
+>  - 2 data lanes at 405 Mbps per lane, from a 24 MHz input clock
+>  - exposure, analogue gain, digital gain and vertical blanking controls
+>  - horizontal and vertical flip
+>  - test pattern
+>  - runtime PM with optional reset and powerdown GPIOs
+> 
+> The driver is based on the Rockchip BSP sc2336 driver. Starting from a
+> version of that driver ported to and tested on an i.MX8MM board, rework
+> it for current mainline APIs, using the CCI register helpers, the subdev
+> active state and the enable_streams and disable_streams operations. The
+> register settings are unchanged from the Rockchip driver.
 > 
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Feedback from Sashiko looks reasonable, please address it.
 
 Best regards,
 Krzysztof
-
-
-
 
