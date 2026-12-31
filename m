@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712687;
-	b=ql5Pdx5w5R67K09wgA19AsaiNMjYKzlDAxHBtst0J8YVkqlgtQwzpr9Nn9x95APzAKPI
-	 Pgz8lwM0mtyLtLBWbiAJ1eFct1Sl+AoDlxpQonC4frDA0+lyuNddjRZfGZu/XNjuqbcdu
-	 R+T2c/R3xFAZvcKHUn2QBKtzaDZ3pKhYjeomqhpz8znhACRzkry8zPcEmxGikZJ8jCKmV
-	 c+P9VgX+DLz2Jh9fOjADZB9Ph6ZpM+JRgpZKKSDE+G8XSvEJ6jcR3LOfnniK29XP1RUWN
-	 nNK1ox0EgaKV9GjczIGxcQlaLpDdS+ocZJyaU5bfZ7gkOq2LBu82jQ+Wjon1eXsLE4w==
+	t=1798713278;
+	b=5lpHskMhV79Mlu6DWT2kK4nDEYR9ytsUcEYnAh/e+hZ3e8RClRlawVORNMUH5/8iHKxO
+	 xhJ9uNOVwhjhHSm5q2AzvAjf9KrSfR+szFgKolz0TYo7X098cqpfS9YRwXYZm6/rPNkfz
+	 tu8Uwnv0SubCyWu9KXqzZEwMqVK3s0a9fxwT11nTWImk/FmXxXwQGmuVBd8gIb6SdQ6pT
+	 Yc/YrQLjxBmt+8qfarggQX71zzppucWC5YKbqCy3FOjt96XOzW6AaVSXFNLMthsjImb7F
+	 MzgvDJONLVsbT3+5gU6e1oOz2JJzKargwwE+502J6hhJbTjOtrOt/MombPF91pjCSQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798713278;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FN2A+AWqhKNKGpLrurtb33BdQxeF+CVJOknqxxKOeVA=;
-	b=RCxGSm+mzw0Jrgdsre3xpZlY1Jsh7zU9Wfd83VENnf5uyPi0QEbJxqF7TtNHvwx07iIr
-	 wJRg+Kz6QBmIA5m+fU1MuhycB4OTu4ISDBh/PyCKbrp2AwP22rGRFWEpFMnjt9B2UZPMg
-	 qNBKQONaSdkPJkWVRfGObjiCkz1fMhpR8v63AYCrOFGLdFS5A4tfHy5luSv1JBE4jn8RN
-	 czxn1pyGTUL0CAC/pGjGTWT3Sd59u2N9uhq5m/VSnEDtfuq2pnvo1kZiSwQlkeRRxb6W3
-	 84p3UTyp/kb4F2lGA9bH2zODpuNXCkf5vcXpyYnBEVtXequfMzyxS5F3qgVg4H/SPjA==
+	bh=tjQue3lWg/IftJNeU3JmZfwEXQk9bDJ+ciJj/Hs5sKg=;
+	b=ZS6VAwGJpcsauaFVz+2U3aChVTjq/50zu4rtKHHUKROo/3zMGXheY7jEaDXYthX/24nG
+	 w5ylRtXFYv6djsPuZyVtBskYFFBOHt9SQorCdtO6l64MChtxgriFpbBeIR/rNCK+5mcL3
+	 Nm5GvjYj+oz6MeTfqJUkgWbuJzLnxQ8HgE8nQ63NsuUNTTJEdfk+tY6QjSpewnIba/uyY
+	 2/71/45psS0ReiPY1uqOfPqoTf5yZNOSkMzikpza3EGsG4WedVzhEMVkbKTffZmwWtg4G
+	 bIjXmwjh33NkGHii0wiGSHmWUYzRL8Bc/yjzFKHwWXN6tb87g/isfGgqdGuLoTlDhKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6s9TBJ4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WWYuNZ/z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD2E606A31F;
-	Thu, 31 Dec 2026 10:24:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1757B606A31F;
+	Thu, 31 Dec 2026 10:34:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6s9TBJ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2C281F000DA;
-	Thu, 31 Dec 2026 10:24:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWYuNZ/z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B10961F000DB;
+	Thu, 31 Dec 2026 10:34:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798712687;
-	bh=FN2A+AWqhKNKGpLrurtb33BdQxeF+CVJOknqxxKOeVA=;
+	s=k20260515; t=1798713277;
+	bh=tjQue3lWg/IftJNeU3JmZfwEXQk9bDJ+ciJj/Hs5sKg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G6s9TBJ40vX6F1zs4kpm2+UaHijsgHj2PWxaS+0xzvdjEi1kEgKuoUaR5L/B/iDrG
-	 NNY1g0a6exyzreQgfhKu/9Ep1SsNLt5LAiykb+Ule/OUZuM4F1nAheaFxyhleEZU/o
-	 LxXeSgIH+m5blYs9a5SYHtKOQC0kIeyZWsxQDUFti7nh0KB9dniz+4TS4SqX7B/Um1
-	 l0pPkZ+FL9TFSZjtiRmuiAPuib+FGDoT2/4KgZr8MFgCKfV6hMDDS9+s5bK7117Xwg
-	 UWpJg9xTh8blti5svXqdKQ8WdulFd1QG13mmySi37SUbJ0dEqpAy5GHK3goAX9qa0o
-	 CwqZcj+iG1Jfg==
-Date: Thu, 31 Dec 2026 11:24:42 +0100
+	b=WWYuNZ/zq/9LVFG0m/k3id6BUMa/ckYkdSx6b03btRnOQPR0NFPFZzOCo7Dvc2JeI
+	 heIlp0bPwJASiYkfE6GNSdkZyot83Ctr62tzy6CDGCE3b01d/srE4skd1S5o2OMqC5
+	 OlOBgd8o6kORT6opiaDY4mpYAmeJhTX2GyLuqmBv9MBJ2utdcaye/Sx27DC6Wd3wt/
+	 95CbiyEHTcgmUJolVPtm/jchBEpFm4TGOKiq88FGYmn+rmXLdvIUMf1kOD+U/jXu0P
+	 c5nIkEEtps6wHqjuo6oOsUEcnSNaRSDRpAuUD7HOce+f8i0hqTFZsOs+nCSa+vFR3X
+	 cHNzvdWOXT0iw==
+Date: Thu, 31 Dec 2026 11:34:34 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Illia Novikov <illania22@gmail.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+To: Jiaxing Hu <gahing@gahingwoo.com>
+Cc: devicetree@vger.kernel.org, iommu@lists.linux.dev, 
 	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Arec Kao <arec.kao@intel.com>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, Abel Vesa <abelvesa@kernel.org>, linux-media@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] media: dt-bindings: Add OmniVision OV13B10 sensor
-Message-ID: <20261231-masked-jaybird-of-renovation-edaeec@quoll>
-References: <20261230140407.72041-1-illania22@gmail.com>
- <20261230140407.72041-2-illania22@gmail.com>
+	Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, Will Deacon <will@kernel.org>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, linux-arm-kernel@lists.infradead.org, Igor Velkov <iav@iav.lv>, 
+	linux-rockchip@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>, 
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>, Detlev Casanova <detlev.casanova@collabora.com>, 
+	Robin Murphy <robin.murphy@arm.com>, linux-media@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: iommu: rockchip: allow a third clock on
+ the RK3576
+Message-ID: <20261231-great-steel-kangaroo-bf05b2@quoll>
+References: <20261230043030.3150867-1-gahing@gahingwoo.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -63,17 +64,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261230140407.72041-2-illania22@gmail.com>
+In-Reply-To: <20261230043030.3150867-1-gahing@gahingwoo.com>
 
-On Wed, Dec 30, 2026 at 02:04:05PM +0000, Illia Novikov wrote:
-> Add Device Tree bindings for the OmniVision OV13B10 13MP CMOS image sensor.
+
+On Wed, 30 Dec 2026 17:30:29 +1300, Jiaxing Hu wrote:
+> The IOMMU of the RK3576 video decoder needs a second bus clock,
+> ACLK_RKVDEC_ROOT_BAK. The other IOMMUs with this compatible have two
+> clocks, so make the third one optional.
 > 
-> Signed-off-by: Illia Novikov <illania22@gmail.com>
+> Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
+> ---
+> The binding patch for the RK3576 NPU MMU, reviewed but not applied yet,
+> touches the same lines:
+> https://lore.kernel.org/all/20261222041731.2543354-1-gahing@gahingwoo.com/
+> I will rebase whichever of the two is applied later.
+> 
+>  .../bindings/iommu/rockchip,iommu.yaml         | 18 ++++++++++++++++++
+>  1 file changed, 18 insertions(+)
+> 
 
-Use lore to avoid duplication.
-
-https://lore.kernel.org/linux-devicetree/8or0YwK4oKEWSf5sBtuu8Xo6CYaQTVSu3BhkNBR_xv6se8zLgy4VVO3Q5gvuNk4UyQs_omqdqaqHhZBfLJuoaibc7A8foK9ISRweQCkInb8=@proton.me/
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
