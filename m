@@ -1,104 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739022;
-	b=d/pqgpwFVMQvvcooM/uJTYP+JavjF+n8aw+kicdC+GGcbov/YPe65p6Ak1Q9RHwV1ffE
-	 dt/z+F/KEwwbYsrPpizFWcse/jsVb/0mD88ej/jwSqNYNh+ZeS+6cRp0E81s8orEkIUW1
-	 mty+eAsDHaPg1PXtaA6ogq+9/JvPjekc+sDjG+XUv1ulKqlvMqZN988k7vLrUKjmMqFtT
-	 6efgQBX05UFkzgesfNAYahUgekEXmCxZvg7k+ZsnsqHDSiGfiEPBeDrTfZgxTWC45Kb3V
-	 eCc757iypismeRdw2neFO7tL+64d0SOdfVERj7qnkAmwVfJrGwe9znKTPbWihyrihUA==
+	t=1798740962;
+	b=PghFcwJEZtkW6KlyspP19/aQSiL8Yt2xsk7tfFVAPO7r0ZR6yLQlRWuVQGicDFKqIkYg
+	 BSGQZiAmQBmhyo8JhRvMRmOYp+fbTjQIbiOX2Q73zFp4wJJz/YbzauR0wit/CHfSqOP/r
+	 lERYEcWUL0lIvJp2pdgnoFMUyhvP6DltTqqDFDcIoosZZzTD3N8xMh+/u83FbWjfx7FmS
+	 8st+ERuUaP8G3GY/Fcgtxd0I0aIuyAMoikjw22IKWbllxttr5sgbREnAYVIYhF90mImt5
+	 830c+ETgeFcmQ6z6HFoTFdjxBQIMhXqgsBAIpTmZuEKoxA4Z48f2PU41oq4zry0CtcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739022;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZGA1boMpqP0NaClrTcbssstQvXzve+ebzKLcrAi0GhY=;
-	b=NLHhY0gw+6KrqGj3d/iejpLFdHMI22K5H9sYZlRUdx8TClJvNdcmFxxVPQYxYrYb889g
-	 GPu2PDgZMI+p8f0lr9YVvrIRnPgoU7yroP2grKy4Q9vBamJ6r/BnYVi9tS3Zt6bABEzRo
-	 1l8dMYcqXjv5y+adCHsdmb3U1m1XhM+KpOyysSDYVdzHRvpS9R334cgwo48fLvtZ7BHfC
-	 QFizb02VhA8yQycFQyHrILz/5cdiWxOa3zn5Yfsa0+gAudE7vgazMibwOQP8341BuIpW6
-	 +BuRPpfBeQA7TprQM531tL2Ra8OF0we4MVzfAV/5z3W/hGQpAidzp/T2QYUD3p8l2rA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798740962;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=1CXT6kw9y3WTh5EZ7AGbUyzczxOCPBsQPrKCGWEJyTQ=;
+	b=hwDJH/wA4nexkZWKqRYIO+S91sNf8XyQv46LjfGduTfujGZ7R6NRnjsEkvUTEXiB+yif
+	 6mrN3+o7gPznKbIYda/cDszuGs0UYW3RuC7wT90k7Sl4DM2uCsA2mStI6i4JvtCBn+Lph
+	 AKzM2cKkqSTaFlfrlDLdqeH9YGQiN0ZTTStCDjl0OcXU/fBlCtAIVBiye06z7lNRbAirg
+	 PrSvF6oP/Rb150MV0bNvN7M/MpLbj7Yf0Neh8slCXWUp5vWoOPcA+gcwtLOouB6aBgp7x
+	 WbR3/avOwe/xn/UB+OT+Bv5G+GzAcRiq8Zi6lDQlLEnA+EkbNfK3G7V+mnmB4QUPjFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0VaUz7Qo;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dmarc=pass header.from=fqwqf.xyz;
+	spf=pass smtp.mailfrom=send.fqwqf.xyz;
+	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=jhPZrWaP;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=DLQZaGn9;
+	arc=none smtp.remote-ip=23.251.234.57
+Received: from e234-57.smtp-out.ap-northeast-1.amazonses.com (e234-57.smtp-out.ap-northeast-1.amazonses.com [23.251.234.57])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282B4606A687
-	for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 17:43:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282B4606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F27D606A31F;
+	Thu, 31 Dec 2026 18:16:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F27D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0VaUz7Qo
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4efa6ffc0efso4520868f8f.0
-        for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 09:43:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798739020; x=1799343820; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZGA1boMpqP0NaClrTcbssstQvXzve+ebzKLcrAi0GhY=;
-        b=0VaUz7QoZPTXNX7Tl2IGFvNM3bMMo5F0EOAVX3674p70dZDiCbs+Rzwoc9rYn16/q+
-         5NGVrgueEXPH2QCE2vc04z3Gyo8LLbvGQ3VzoXyoFVfVZ287Vbs7jUxLQGDQrjoUjNXG
-         8d56zlhdSoMi1f+SsL/zEZjWcWFo6fyekbVK047FZuuudElJGdnrr3yG5sAaWfW1uvj+
-         aoSch+evGcPz4ad9TVqqPlFEBWD0RPnlcErUadbMNY6oY5mgowmyazdV+oiykFWpT0hj
-         eJ/MyJ27vf4FmV/9fc55IBnpY3kPb6LXE7fThq3355FvVfS18ZAf4jvQ8dx3bfUYqszv
-         FLEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798739020; x=1799343820;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZGA1boMpqP0NaClrTcbssstQvXzve+ebzKLcrAi0GhY=;
-        b=0aae8ZYTMZcjGeR76CqQQM59m4VVdyv5D3D3AXKrIT0njSmzoQeMZTSqtHZBUzfZcj
-         wc6WQgHcA/vAF/CxoBvlkL5abj8tr6qjO43votLQqYcifZPCL1KtcIc41A+7DV7oVkV8
-         G88ScqpdK4KQEYvNivR2qnEg/zrQq4SD1/qt/g+DRJFSyOvSoHFQtwxmSQ93KShUE8Va
-         ziJfNK0iVr5orsCx/7MaVrBtbpRZJU11SWJTJc3X/hPWROpBaOXaiXsbZFrbn6sqjpQK
-         jc9i9Btnjjgp50Qb6tU0szzLp7utdyHF3aiWo2yO4CM3wvNr2VV8UxXsqWj43DSIqa9O
-         Tqxg==
-X-Gm-Message-State: AB4q+uGeB6f6xM64D0fjfFQanvYmk3/XbIa/yops1AbUjdRPSXrJQcm1
-	zy/i5g3bQ3A1AO4BwZG1kUCfbxU3vmz2G31qBOHkHuRptYIELE0ruUNGOIbOshcpMns=
-X-Gm-Gg: AZFdTZcTbSoz8e+jY/A1DhsvI0brGNbtO+he9oH8DgSsSehUZIUAwjTjDMQxg3HDBVO
-	zRsD/LeEps0hi2SYZ0favROMc1ytZfxrp36PjVNWF7pBZ0MXteeZ6oSnsJo8x9hKLMImPko8uSz
-	tVlcTwtP0iAv8iL84S1dLRUvmEOAED9ivYPEJ0HmwaO/FooQESaXGy2IWpQZAEWEBeh4QD8MAFL
-	4Rjq/y4QRmPWFgqUbQHqAE7m8q9Ae89A+un3jRoD/xq7VX+/iNNhyTX3rRuI6VGCJoAEwgU0ulh
-	aUoq1lRclqEZrIe1qcQ797Vzc+JrzrNki+hZjm6AqjHDbGTgq/bLbi410vLxe3ODVtV8c4em8Bj
-	qNUpG6ptYGLyJwLs3wVxBDykwUB+QIuGrVG2LSnSGQ2I6zXZm2UZYWk1djLT7AAr5TJgijdMFmH
-	QvACRrnLqjPYQVCun4qrapKW14bvnSeEId66t7O55J13drPCYsUn6DGoAKnL3twtMhu815SUNJa
-	1ih1SxfiPk712ZijFuk2ZzToZBvJ2u4aWlNNFP3t9A9r5geLoc7cSeUh/NQaqdGICw1h7S4bJk/
-	oBWIqTuNwsemHBwmycNYh8icppAu//sx7HCSl+kaWLn/5yUT33+ihj3OVYU7NTt29SZ+CINJ5MC
-	d1iyZsF66dWGx9Yz+nfQ=
-X-Received: by 2002:a05:600c:1d04:b0:4bf:41d3:7491 with SMTP id 5b1f17b1804b1-4bf41d37500mr122799675e9.11.1798739020417;
-        Thu, 31 Dec 2026 09:43:40 -0800 (PST)
-Received: from DESKTOP-OSK5VOE ([2a01:e0a:d10:7e20:200c:fdec:fc4d:f3db])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf4a7bb2dcsm13669065e9.2.2026.12.31.09.43.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 09:43:40 -0800 (PST)
-From: =?UTF-8?q?St=C3=A9phane=20ANCELOT?= <sancelot88@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: neil.armstrong@linaro.org,
-	mchehab@kernel.org,
-	gregkh@linuxfoundation.org,
-	khilman@baylibre.com,
-	jbrunet@baylibre.com,
-	martin.blumenstingl@googlemail.com,
-	nicolas.dufresne@collabora.com,
-	doruk@0sec.ai,
-	linux.amoon@gmail.com,
-	christianshewitt@gmail.com,
-	linux-amlogic@lists.infradead.org,
-	linux-staging@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	sancelot88@gmail.com
-Subject: [PATCH] media: meson: vdec: keep the IRQ off while a session is torn down
-Date: Thu, 31 Dec 2026 18:43:19 +0100
-Message-ID: <20261231174319.1579-1-sancelot88@gmail.com>
-X-Mailer: git-send-email 2.53.0.windows.1
+	dkim=pass (1024-bit key, unprotected) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=jhPZrWaP;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=DLQZaGn9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=fqwqf.xyz; t=1798740960;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=do6WWgN8h+ZLvmgl1Jgd8M34sVS//w/UUu4oISXp8bk=;
+	b=jhPZrWaPP3xRvC8jA19qz9SeHpz/VxlGwqHcdSpaaIc+wWiZQBE8Ial2E3rVQCtq
+	ES85QHxdOyswzIpQyYz0nZHAi6B5o9wihfV4oG7+UfPQ/YOPd18G4qSfJXI/nFF2CEH
+	gLoMuFpS2vq+sduAKCqfjl5vfUb9kckO4BQUM8LA=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798740960;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=do6WWgN8h+ZLvmgl1Jgd8M34sVS//w/UUu4oISXp8bk=;
+	b=DLQZaGn9m8oa32PucKYgYH+/KMpPGGss6vCnGbZqCnbgdghnXrKNhAZNSIAPr54g
+	w7BrYqzgFnTCCn2N8TZiBgBMJTKUiYohTGEKzunLcls4l2re45nOiybTUQkqBQQIRK3
+	0rB7jh20Sg+ItacOBPll674yjGKTO95idHclsDDA=
+In-Reply-To:
+ <20261005-linux-mainline-7-2-sm8650-hdk-rfc-0-v1-0-ed985aefd611@kernel.org>
+References:
+ <20261005-linux-mainline-7-2-sm8650-hdk-rfc-0-v1-0-ed985aefd611@kernel.org>
+X-Mailer: git-send-email 2.53.0
+From: Jizhou Tong <fqwqf@fqwqf.xyz>
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Cc: vladimir.zapolskiy@linaro.org, loic.poulain@oss.qualcomm.com, 
+	mchehab@kernel.org, wenmeng.liu@oss.qualcomm.com, 
+	william.bright@imd-tec.com, linux-media@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 0/4] media: qcom: camss: Add NV12 capture on X1E80100
+Message-ID: <010601a2cd50e4d4-de8bba07-106b-4998-960e-898c50975ad1-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 31 Dec 2026 18:16:00 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -108,134 +73,75 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
+X-SES-Outgoing: 2026.12.31-23.251.234.57
 
-vdec_poweroff() waits for 50 ms without an IRQ, then the codec and its
-buffers are freed. Nothing stops an IRQ from coming after that wait. Its
-thread then works on a codec that is being freed: it can take a CAPTURE
-buffer after the last drain and read sess->priv once it is NULL. With an
-HEVC stream stopped right after a seek:
+Hi Bryan,
 
-  videobuf2_common: driver bug: stop_streaming operation is leaving buffer 6 in active state
-  Unable to handle kernel read from unreadable memory at virtual address 0000000000000490
+I tested the full-resolution PIX path on a Surface Laptop 7
+(X1P64100) with an OV02C10 sensor. This series builds on your
+SM8650 ISP RFC [1]. It adds one NV12 node per full IFE680 on the
+X1E80100 platform and keeps the fourth RDI on the Lite instances.
 
-0x490 is the offset of a list head in the private data of the codec.
+Patch 1 fixes a completion mapping issue I found along the way.
+Stopping PIX can remove the mappings for RDI0 and RDI1 because
+the write master numbers differ from the completion port.
 
-Disable the IRQ after the wait, which also waits for a running thread, and
-enable it again once there is no session. An IRQ raised in between is
-delivered at that point: ignore it when there is no session.
+On the laptop I captured 180 consecutive 1928x1092 NV12 frames at
+29.94 fps through CSID0 and IFE0, with a 1936-byte stride and one
+memory plane. The IFE880 white balance settings initially gave me
+black frames. Setting the IFE680 gain field at bit 17 in patch 3
+restored the image.
 
-The bug was found by a player stress test on a X96 Mini (Amlogic S905W).
-The analysis, the patch and this text were written with an AI assistant
-(Claude Code).
+I ran this test on a local integration kernel with =
+board and PHY
+changes and frame mode for the separate IR RDI path. I =
+haven't
+tested concurrent RGB and IR capture with this series. I also
+built the RFC on arm64 with W=3D1 and used a register model to test
+buffer layout, simultaneous completions and late interrupts.
 
-Fixes: 3e7f51bd9607 ("media: meson: add v4l2 m2m video decoder driver")
-Signed-off-by: Stéphane ANCELOT <sancelot88@gmail.com>
----
+Would you prefer to describe the IFE680 stages using William's
+per-version approach [2]? Wenmeng's Gen3 series [3] also changes
+the RDI backend. Which base should I use for the next revision?
 
-Notes:
-    The oops was seen once, after about 30 min of a stress run, on 6.12.122 with
-    local meson-vdec patches: seek fixes and the HEVC codec, which is not in
-    mainline. The teardown and the IRQ handlers are the same in mainline, and
-    the VP9 codec uses its private data in the IRQ thread in the same way, but I
-    have not seen this oops with a mainline codec.
-    
-    With the same change on 6.12.122, 92 HEVC streams (1080p and 2160p) stopped
-    0 to 600 ms after a seek gave no oops. An added message showed that an IRQ
-    was ignored for lack of a session 2 times. I did not reproduce the oops with
-    this test before the change.
-    
-    On mainline (f69035c81d74), it was only built, for arm64 with W=1 and no
-    warning. It was not run there.
-    
-    Patch 04/19 of Anand Moon's series covers the same race, but calls
-    synchronize_irq() before vdec_poweroff(), so an IRQ can still come after it:
-    https://lore.kernel.org/linux-media/20260713120840.17427-5-linux.amoon@gmail.com/
-    This patch is independent of that series, and small enough to go in first.
-    Anand, feel free to take it into your series instead.
+The RFC base was v7.2-rc1 with [1], Loic's size fixes [4], commits
+9f90b69f3f55, b54a4c8ebf61 and fc02156a3efb, and [5], in that order.
+I adapted the contiguous DMA change to keep the metadata queues on
+vmalloc.
 
- drivers/staging/media/meson/vdec/vdec.c | 16 ++++++++++++++++
- drivers/staging/media/meson/vdec/vdec.h |  2 ++
- 2 files changed, 18 insertions(+)
+[1] https://lore.kernel.org/all/20261005-linux-mainline-7-2-sm8650-hdk-rfc=
+-0-v1-0-ed985aefd611@kernel.org/
+[2] https://lore.kernel.=
+org/all/20261013-sm8550-camss-ife-v1-2-d50de00077b7@imd-tec.com/
+[3] https://lore.kernel.org/all/20261203-camss-vfe-v1-0-d306e66476d4@oss.=
+qualcomm.com/
+[4] https://lore.kernel.org/all/20261222-fix-camss-height-cla=
+mping-v2-0-0cf6d4c118f2@oss.qualcomm.com/
+[5] https://lore.kernel.=
+org/all/20261216-camss-compliance-v1-1-96a572e44403@oss.qualcomm.com/
 
-diff --git a/drivers/staging/media/meson/vdec/vdec.c b/drivers/staging/media/meson/vdec/vdec.c
-index c7c755ea9..1e0c71d4e 100644
---- a/drivers/staging/media/meson/vdec/vdec.c
-+++ b/drivers/staging/media/meson/vdec/vdec.c
-@@ -119,6 +119,13 @@ static void vdec_poweroff(struct amvdec_session *sess)
- 
- 	sess->should_stop = 1;
- 	vdec_wait_inactive(sess);
-+
-+	/*
-+	 * An IRQ can still come. Its thread would run on what is freed from
-+	 * here on: wait for it, and keep the IRQ off until there is no session.
-+	 */
-+	disable_irq(sess->core->vdec_irq);
-+
- 	if (codec_ops->drain)
- 		codec_ops->drain(sess);
- 
-@@ -417,6 +424,7 @@ static void vdec_stop_streaming(struct vb2_queue *q)
- 		sess->priv = NULL;
- 		core->cur_sess = NULL;
- 		sess->status = STATUS_STOPPED;
-+		enable_irq(core->vdec_irq);
- 	}
- 
- 	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
-@@ -953,6 +961,10 @@ static irqreturn_t vdec_isr(int irq, void *data)
- 	struct amvdec_core *core = data;
- 	struct amvdec_session *sess = core->cur_sess;
- 
-+	/* Raised while the decoder was being stopped */
-+	if (!sess)
-+		return IRQ_HANDLED;
-+
- 	sess->last_irq_jiffies = get_jiffies_64();
- 
- 	return sess->fmt_out->codec_ops->isr(sess);
-@@ -963,6 +975,9 @@ static irqreturn_t vdec_threaded_isr(int irq, void *data)
- 	struct amvdec_core *core = data;
- 	struct amvdec_session *sess = core->cur_sess;
- 
-+	if (!sess)
-+		return IRQ_HANDLED;
-+
- 	return sess->fmt_out->codec_ops->threaded_isr(sess);
- }
- 
-@@ -1048,6 +1063,7 @@ static int vdec_probe(struct platform_device *pdev)
- 	irq = platform_get_irq_byname(pdev, "vdec");
- 	if (irq < 0)
- 		return irq;
-+	core->vdec_irq = irq;
- 
- 	ret = devm_request_threaded_irq(core->dev, irq, vdec_isr,
- 					vdec_threaded_isr, IRQF_ONESHOT,
-diff --git a/drivers/staging/media/meson/vdec/vdec.h b/drivers/staging/media/meson/vdec/vdec.h
-index 7a5d8e871..0a00e7572 100644
---- a/drivers/staging/media/meson/vdec/vdec.h
-+++ b/drivers/staging/media/meson/vdec/vdec.h
-@@ -66,6 +66,7 @@ struct amvdec_session;
-  * @v4l2_dev: v4l2 device
-  * @cur_sess: current decoding session
-  * @lock: video device lock
-+ * @vdec_irq: decoder interrupt, off while a session is torn down
-  */
- struct amvdec_core {
- 	void __iomem *dos_base;
-@@ -91,6 +92,7 @@ struct amvdec_core {
- 
- 	struct amvdec_session *cur_sess;
- 	struct mutex lock;
-+	int vdec_irq;
- };
- 
- /**
+Thanks,
+Jizhou
 
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
--- 
-2.43.0
+Jizhou Tong (4):
+  media: qcom: camss: Release VFE =
+completion mappings by owner
+  media: qcom: camss: Route CSID680 PIX =
+completions through IPP
+  media: qcom: camss: Drive VFE680 through output =
+descriptors
+  media: qcom: camss: Enable full-resolution NV12 on X1E80100
+
+ .../platform/qcom/camss/camss-csid-680.c      | 140 ++++++++++++++----
+ .../media/platform/qcom/camss/camss-csid.h    |   2 +
+ .../media/platform/qcom/camss/camss-vfe-680.c | 138 +++++++++++------
+ .../platform/qcom/camss/camss-vfe-880-pp.c    |  31 +++-
+ .../platform/qcom/camss/camss-vfe-880-pp.h    |   1 +
+ drivers/media/platform/qcom/camss/camss-vfe.c |  91 +++++++++---
+ .../media/platform/qcom/camss/camss-video.c   |  55 +++++++
+ .../media/platform/qcom/camss/camss-video.h   |  10 ++
+ drivers/media/platform/qcom/camss/camss.c     |  12 +-
+ 9 files changed, 374 insertions(+), 106 deletions(-)
 
