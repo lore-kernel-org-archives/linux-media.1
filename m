@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798692044;
-	b=VCttK5UVf9wfXJlhqX5Ccgyji0KhabSiWbyooQUnEIN+j74FMyHkNOt8U3I+TaG0jqgd
-	 frvOOqHUSKmg3K/+n5IfMRNmiGbzVEiXwKjh067nMOITm+HovYNMv5XJMtk2r86AAUaRR
-	 pxFttoFaBZ50P3tWE8AqgvKERgZpmvdMwOVrgn/snPaVw3u6X11D5XEbSxcXDSLQrwa1G
-	 LYILNEhHTAkQD0+GOBr6d4pvmmBgVPWH1fs0jUn5/YLqTS0KyfAiA3xsCVs6zE9gyU8pQ
-	 XdmALFRWiwlW4YIejUhS0F1nOST5yjmBxnld0/hjbK97i7AUDlKEJqkwSLw2Pkfc5Ow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798692044;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=9JEfLyKt9YjLi86M4HhkTKN8grPYQG5PLGizWr01yB8=;
-	b=JIpfeiQ2W/Y3BXHwoL/M7hnh1D01V6GEUCN6CiisAdxO+7CqtpW3LcYhmuxbQk8ULXEZ
-	 vjwNSXJ+3W51yJMECovgFG3a6P02PKtX30h3fJslsJnmj46ukwSDh9hhvTFgZPKZi3ui/
-	 2SZGcJ7BHznhEPZoXnc0HZsWFYgNS5nvvXz31iuFu7DvFds3krlsU4aojJZ0nVrEgWATC
-	 nDBeWH3+sQQ5NDIf+zQ8RW/lU2Wr8xIZFW9QBTNMhdWR45KhTDGst7XVc7UKKNwarRS0V
-	 Ef/an55OFqVlq4HK8k/cXXFO6PMc147dCELWZhFJbSoSgYBSkg3Y9+5SGsyJ2DwTmKg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798693690;
+	b=wQj474B0BJkNJZRqoUUkBxj7goG2yXIQ+864A5FBLBb3JXtZsnO0AR5Um2+YPmPpBh28
+	 QEytvecGBdz3T2fWCAIUJN0oJZgsl7AZ0/LcMdjPJ2F0T68Eq95/arXqv9XP/rM+zOpSE
+	 +zFgBTNDn/i+/DjKs/qiTkVpRaUxO4hBwSDTJImLsF0wWZCG86suzyC8kUwZPCPk3cOvs
+	 Stg7A7rofULBHmLzhPjZkGcb5Qb6J/oXHdjXOU+hMJVVT6ivJq8HxDNrZp7fSgLovdXQE
+	 sK8ZctbVlYPx0KBd/3Bs+auWsQSpHJDDYNWMiFd/Q/MBp5SxwBnwSFUSBMvfDjzVhqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798693690;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=A4sYmNg2IM/uzercDe4+LLnZ5k+SSqFKJCYbLX6wZrA=;
+	b=Cby+kcgORgL93Slxs7nk0SYudRPSjhP4WWCUvR1pWzj1ZIK7zqmf0/UT9yJdALFonrMs
+	 GuJ/xDRW22cs5nYWNNJr7QAe+s0D967BN7szOiOduNU2CHuQTrUD3Lt9WNS9Zy25qBsm3
+	 fNkxba/sPrPsjF87f57ahgfvhhmr/qAWGDk5wc9ivJ5+hyT8L02aFa2YLBASPEe4oPgeT
+	 CYW2N+dwSf7RmjT5Hoi36DbAxHHStAS6ZXFAdcRtLfwmLghVxcMNiDpMHTd03OG9Nu6UR
+	 b/YQ/1JWT8tRa/OfT0JqNB4TG0KIuuOvmKgZwESWiI0VGhMcTUr2EmD0mZvKdR6XZNw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=null-ptr.net;
+	spf=pass smtp.mailfrom=null-ptr.net;
+	dkim=pass header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=oaVIMHiy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.171
+Received: from mail-vk1-f171.google.com (mail-vk1-f171.google.com [209.85.221.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3876A606A31F
-	for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 04:40:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3876A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-59484ac6899so1530722b6e.1
-        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 20:40:44 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23668606A683
+	for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 05:08:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23668606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=null-ptr.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=null-ptr.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=oaVIMHiy
+Received: by mail-vk1-f171.google.com with SMTP id 71dfb90a1353d-5f19b8bba8fso5728237e0c.1
+        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 21:08:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798693689; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ib6zi+chHyjByfps9gv8FEMN3GKrIOLaSVBSNVYQAht+UCQ4XoXQaTj6DObldQsCFG
+         AdNpoWdwi9tuftbf/Ln8X0jLL+aawWJPPL9FFZXoJr5u4noRUxqUghfS+YeGgZeBrrfI
+         r/2dP/k4kl1zej96nQXI2pc0GEis9YnmMlwofmrWZkBSClsRVvXIBcWSrdzeSjEa3wWQ
+         SbNvXVwOWvsNbVpDdwazgauijeIdUJv3LIP6f5AaMGokvMfa5RYpjK/XzeUHJ2thw/F7
+         0mnuu+2qgOHmHh1GxK6WhLzPA0UWkpt6WuULesu0iXBacloUAUHGdjxlIOceLHI7CWft
+         R+ng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=A4sYmNg2IM/uzercDe4+LLnZ5k+SSqFKJCYbLX6wZrA=;
+        fh=PvIc3WuBqV3/qxoi+WknJk51vMl6srhsg2TSVfJ78gU=;
+        b=W0AC40Cv2yHMI5kdix5K99pQHfMJh0cWyZKuoJf6XVxZnKNBNId+BS2HRE9sdYYTd2
+         5LCedi08HBWA42F2hmPgrFUIaA81DtPjEBhtRZdTGbP5j0A7X2tsYfnOIcaUaETU50qv
+         OXLJ+KP7uGj/uhTVkchj5K/zLdI1uIsQdoLoT2izkD/83SyLQb0ChF6uMxMxaCDgv7ti
+         8UyTXxc4s6TEjPO1OciAxcVNs/c+lQoOYcc+mnd3uz+j45CluimOz5tKA0NXr0EBKaFJ
+         5v+i+zn+9X+4HN+1mkkcy51nB7hpO8b/5+4wviu3an7qv0fCSsgb9vWpYeTrI5mLT7p8
+         rhRg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=null-ptr.net; s=google; t=1798693689; x=1799298489; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=A4sYmNg2IM/uzercDe4+LLnZ5k+SSqFKJCYbLX6wZrA=;
+        b=oaVIMHiylIcrnwiDa9BNxNyp7M+hFpFh1e4bi1gRgBlR85HENZl0W8He2hLmSnww0k
+         E9AwkeU3C4QOFfFb97K/WFkwzX6yl2t6/BufhIyAPPT5THXuazEcgCzuKv2WOfw9//H+
+         HhxTE0NpijbZFA3EMQ3RFamvxqI5eKXRtnx2r9SB8gh57nvnUdqRPXyUdfsw2pEF4jjR
+         dCmcZIZS1HZSt1Tx+W1Q55+MieK+4p2wvgaDWcVgZbv6w/MS3ovcYSwKqiJYz573dDHT
+         KVtdd1f3UKxF0dINX86W2+VWHxo44p+C9T5jQ9SZ/hiED37YuOkO6kpVlQwTe6fIDtw0
+         aS4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798692043; x=1799296843;
-        h=content-type:to:from:subject:message-id:date:mime-version
+        d=1e100.net; s=20260707; t=1798693689; x=1799298489;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9JEfLyKt9YjLi86M4HhkTKN8grPYQG5PLGizWr01yB8=;
-        b=0KPo+Te4LfPlw0fcqt+K7b2e7ZUc7fvwkEurPZfKBjZHPk0dcdM4cLQ07RBwFdHNrH
-         8r6vSTvGHlWIRPkkfe5hw4/etYxExfajka0q98BqnTWzIoF+zobFdnvcRVNb/qk8UBVe
-         rwON++ouPOHZ9ZhzM20TkYUZZqYt6LZK7K6ucRTitrvBXS9P2mmjarZWadimwqA0mHyr
-         SGUqL8G99HsWA951QAi4atHC+IX3/O/RtezoIraPDoTnAA0CyrjxZnBdXfuGS9B1dLfD
-         shsWXncSFFALKZO9ORFyhsChIDmUsBBN4HSBOrUAMmEdVbQkfpfKeqLj8J9kXdM80fT0
-         24Ug==
-X-Forwarded-Encrypted: i=1; AL+hErHL3O924KuYBVh+YzNoeznR1gsu2lox+8VEB2EBOCMFvmoDV5htWKbJEgrJqwnGDrIjJuhX9DJq6z8CIw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGu+zCOzlCAZz6NMaYEVtE+b90fG9BLSBd6NZi8BsoFmToz+Ulr
-	X3EJfBBHkAprO5Rqv/ghOpfUmhnLx/3a2P1/158hTOjwH7X+2spHUqwfC1FGjETI7Azuybex8k3
-	Dqcz6caUpMub91qoaYDWsG/OO+3kbO9WpkKMw7yBsV2gagmzwcMBJYaBfZFw=
+        bh=A4sYmNg2IM/uzercDe4+LLnZ5k+SSqFKJCYbLX6wZrA=;
+        b=SkEpS+Cq0zAzsQUyo31AEUTgeV9cxeImqIQ2JtfL2PUbaaVwCeSF851SeMDbDpeAxv
+         33jXSuvSwhWGhMegHMv4ZHfU5DB9omxP+9wSiXj3E3K7ed6H8KbvdtW75+Nix2+oiofl
+         Uu4Vq7miu3SvU0KAef0Ar6AUPT3rNt9+CE6M6e5yDTaJI08rjBQ4DdgXggnTcAZncY6x
+         b1Z+XuyfON4NhW0WqDbEiSgaUAyXhRAzM6Y2jB33sRUwzfxlUj75GclhhsajQgN9grJ8
+         9A0ibkLndGPc/3rZpLWIleWWsZaNpZI9hBA6OJMT4QlgSf+16SjCilTJjgmy5vR0KzW+
+         0EDw==
+X-Forwarded-Encrypted: i=1; AL+hErHkj8W/uEyhzqkZnuQIw5bI1ZpLQD7q43Fpl/EBqpuD3zVij0hoJpuxYLxUSALCb25R4aaYoWN7UG2deQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBXRmVRp1HYz5uo1puiQL1jLlBbgMWOk1JkcO2Qaw8erC3Zr09
+	4P5arGv7PtL1bNOBOWLbVgkwvy5oZzht9Wj43bzRehBOrnLG5QFYulvx93kgsTO/pdfLeWHsfwm
+	PULqrJB4SZSov0G5e0fs5vExXVRBoAVHRO994iUmx8w==
+X-Gm-Gg: AZFdTZcX4VLvnOjtJ0Q+TstTHKEtJSgrRfvpnt6zMDaM19aoDE8KjxYlVS/fslaY4uf
+	QWk+npuurz2h0zOS9T4QOsh+z91D3w75fX5azWhrN/ilkFjEZAS6JCo16mTVWCdonq1VjoBIDhM
+	0Liq3RI2vNReDDN4siSjU8nmqEQlg0nUiFh1xP/26jyJWtAbYrRQZxGm+z3CmRFCZnCFBjRRAHS
+	6W48YpY5H9I1GZ+SHCJPPwE0ddG7FqffbYq4Ax41/QY/425FhGEkSsZTp2JYCOY/NEjbRXyvEvx
+	5zg5JDLPBlsxqgu8+3Ebb23+/ubS758DAwuRIkeXxbk6pq/o0Tkv2hDwRvpeT+fHBGPFJaI8gc5
+	cDukrrmqZD3vx+Bg3X5/4BE0PjKj9wpB3jcFCG7bAUIO61bZNQaBxFwhP/PKivlfoV3UcMWP58l
+	CPGwJ3CwBt8XG4
+X-Received: by 2002:a05:6122:2984:b0:5f1:d88a:d905 with SMTP id
+ 71dfb90a1353d-5f1f2486341mr6702852e0c.19.1798693688954; Wed, 30 Dec 2026
+ 21:08:08 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,288 +105,151 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1302:b0:580:34f2:7f6c with SMTP id
- 5614622812f47-5899ebd3af2mr24102431b6e.61.1798692043230; Wed, 30 Dec 2026
- 20:40:43 -0800 (PST)
-Date: Wed, 30 Dec 2026 20:40:43 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b35dccb.c414113d.21e78.136e.GAE@google.com>
-Subject: [syzbot] [media?] KASAN: slab-use-after-free Write in usb_free_urb (2)
-From: syzbot <syzbot+322c481fe67fc76753f1@syzkaller.appspotmail.com>
-To: crope@iki.fi, linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
-	mchehab@kernel.org, mchehab@redhat.com, syzkaller-bugs@googlegroups.com
+References: <cover.1794666330.git.daniel@makrotopia.org> <20261230113702.1817047-1-b2rancourt@gmail.com>
+In-Reply-To: <20261230113702.1817047-1-b2rancourt@gmail.com>
+From: Dustin Lundquist <dustin@null-ptr.net>
+Date: Wed, 30 Dec 2026 21:07:57 -0800
+X-Gm-Features: Aa3M54qiFasCC7imk23rgk4bT-Pcs5xEgt886SF1L1lStKkJT_am6Xi3E3WLQWg
+Message-ID: <CAM=UhHtsjbFM0Lo1AHZWs3MpGdQ9Y9oLZRziGWaJsH2Wo422WA@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/5] media: rockchip: rkvenc: Fix and extend encoding
+ on the RK3566
+To: Benoit DE RANCOURT <b2rancourt@gmail.com>
+Cc: Daniel Golle <daniel@makrotopia.org>, 
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+	Detlev Casanova <detlev.casanova@collabora.com>, Heiko Stuebner <heiko@sntech.de>, 
+	linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+Hi Benoit, Daniel,
 
-syzbot found the following issue on:
+> Patch 1 probably matters for the RV1126 as well, as Rockchip's MPP sets t=
+he
+> bit on both variants. [...] I do not have an RV1126: could you check it
+> there? Patches 3 to 5 apply to it too, and are not tested on it either.
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=1608dfbb580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=e5f22949337dd194
-dashboard link: https://syzkaller.appspot.com/bug?extid=322c481fe67fc76753f1
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15ae5b65580000
+I tested the series on an RV1126 (GL.iNet Comet, GL-RM1), on top of RFC v2
+from OpenWrt commit 5dfb7451eb7f, with a 6.18.71 kernel.
+I needed a one-line build fix, as v4l2_m2m_buf_copy_metadata() takes a thir=
+d
+argument in my tree.
 
-The issue was bisected by AI to:
+I encoded 10 generated frames at a fixed QP of 24, decoded them with ffmpeg
+and compared the luma with the source, at 640x480, 1280x720, 1920x1080 and
+2560x1440, from NV12 and UYVY, in H.264 and in HEVC.
 
-commit 6e3a5daa6ee7a0eae3b2161ed4783fee547654c2
-Author: Antti Palosaari <crope@iki.fi>
-Date:   Fri Jun 15 03:29:36 2012 +0000
+Patch 1: the RV1126 does not seem to need it. I made the bit switchable at
+run time: at all four sizes the H.264 streams from NV12 are byte-identical
+with and without it. The luma PSNR is 38 to 39 dB either way (the source ha=
+s
+noise in it), without decoding errors. So the bit does no harm here either.
 
-    [media] dvb_usb_v2: try to remove all adapters on exit
+Patch 2: no change on the RV1126, as expected. Two runs on the same NV12
+pictures give identical streams at all four sizes, in both codecs.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=d033ac97-d433-4d1f-97dd-6db3f5d62452
+Patch 3: YUYV, UYVY, RGB24, BGR24 and XBGR32 work at 1280x720 in both
+codecs. I only compared the luma, not the chroma.
 
-AI-generated root cause summary:
-In drivers/media/usb/dvb-usb-v2/usb_urb.c, usb_urb_alloc_isoc_urbs() frees
-previously allocated URBs on usb_alloc_urb() failure without resetting
-stream->urbs_initialized to 0 or clearing the freed entries in
-stream->urb_list[]. Consequently, when the probe error path calls
-usb_urb_free_urbs() via dvb_usbv2_exit() -> usb_urb_exitv2(), it iterates over
-the stale stream->urbs_initialized count and calls usb_free_urb() on the
-already-freed struct urb objects, causing a slab-use-after-free write on
-urb->kref (at offset 0 of the freed kmalloc-1k object). The sibling function
-usb_urb_alloc_bulk_urbs() contains the exact same bug on its error path.
+Patch 4: the parameter sets are repeated before each IDR picture in H.264,
+and ffprobe reports constrained baseline. I did not test the repetition in
+HEVC.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=322c481fe67fc76753f1
+Patch 5: confirmed. With 1920x1080 noise and a highest QP of 32, the first =
+I
+frame fails with the default buffer size. With sizeimage set to 3110400, al=
+l
+5 frames are encoded, in both codecs.
 
-AI patch candidate, your feedback is welcome:
-media: dvb-usb-v2: fix double free of URBs on allocation failure
-https://lore.kernel.org/all/8949190a-ce6a-4aa2-a29f-46343ea4ed05@mail.kernel.org/T/
+HEVC wider than 2048 pixels is fine on the RV1126: 2560x1440 decodes
+correctly, 38 dB as at the smaller sizes.
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+322c481fe67fc76753f1@syzkaller.appspotmail.com
+These were short generated clips, I did not test live captures with the
+series.
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 6e3a5daa6ee7 ("[media] dvb_usb_v2: try to remove all adapters on exit")
+The tests were run with the help of an AI coding assistant (Claude Opus 5.6=
+).
 
-R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffc8c4ee740
-R13: 0000000000000004 R14: 00000000c0105512 R15: 00007ffc8c4ee720
- </TASK>
-==================================================================
-BUG: KASAN: slab-use-after-free in instrument_atomic_read_write include/linux/instrumented.h:112 [inline]
-BUG: KASAN: slab-use-after-free in atomic_fetch_sub_release include/linux/atomic/atomic-instrumented.h:400 [inline]
-BUG: KASAN: slab-use-after-free in __refcount_sub_and_test include/linux/refcount.h:389 [inline]
-BUG: KASAN: slab-use-after-free in __refcount_dec_and_test include/linux/refcount.h:432 [inline]
-BUG: KASAN: slab-use-after-free in refcount_dec_and_test include/linux/refcount.h:450 [inline]
-BUG: KASAN: slab-use-after-free in kref_put include/linux/kref.h:64 [inline]
-BUG: KASAN: slab-use-after-free in usb_free_urb+0x24/0x120 drivers/usb/core/urb.c:96
-Write of size 4 at addr ffff888014af2000 by task syz-executor163/5665
+Dustin
 
-CPU: 0 UID: 0 PID: 5665 Comm: syz-executor163 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_address_description+0x55/0x1e0 mm/kasan/report.c:378
- print_report+0x58/0x70 mm/kasan/report.c:482
- kasan_report+0x117/0x150 mm/kasan/report.c:595
- check_region_inline mm/kasan/generic.c:-1 [inline]
- kasan_check_range+0x264/0x2c0 mm/kasan/generic.c:200
- instrument_atomic_read_write include/linux/instrumented.h:112 [inline]
- atomic_fetch_sub_release include/linux/atomic/atomic-instrumented.h:400 [inline]
- __refcount_sub_and_test include/linux/refcount.h:389 [inline]
- __refcount_dec_and_test include/linux/refcount.h:432 [inline]
- refcount_dec_and_test include/linux/refcount.h:450 [inline]
- kref_put include/linux/kref.h:64 [inline]
- usb_free_urb+0x24/0x120 drivers/usb/core/urb.c:96
- usb_urb_free_urbs+0x248/0x3e0 drivers/media/usb/dvb-usb-v2/usb_urb.c:128
- usb_urb_exitv2+0x2c/0x1d0 drivers/media/usb/dvb-usb-v2/usb_urb.c:349
- dvb_usbv2_adapter_stream_exit drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:239 [inline]
- dvb_usbv2_adapter_exit drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:829 [inline]
- dvb_usbv2_exit+0x1be/0xb80 drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:844
- dvb_usbv2_probe+0x4bb/0x3950 drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:994
- usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:399
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x277/0x9c0 drivers/base/dd.c:715
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
- driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
- proc_ioctl+0x409/0x660 drivers/usb/core/devio.c:2370
- proc_ioctl_default+0xc4/0x110 drivers/usb/core/devio.c:2405
- usbdev_do_ioctl drivers/usb/core/devio.c:2769 [inline]
- usbdev_ioctl+0x139d/0x21a0 drivers/usb/core/devio.c:2829
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:604 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f0269675aeb
-Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
-RSP: 002b:00007ffc8c4ee6a0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 0000000000000043 RCX: 00007f0269675aeb
-RDX: 00007ffc8c4ee730 RSI: 00000000c0105512 RDI: 0000000000000004
-RBP: 0000000000000005 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffc8c4ee740
-R13: 0000000000000004 R14: 00000000c0105512 R15: 00007ffc8c4ee720
- </TASK>
-
-Allocated by task 5665:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- poison_kmalloc_redzone mm/kasan/common.c:412 [inline]
- __kasan_kmalloc+0x93/0xb0 mm/kasan/common.c:429
- kasan_kmalloc include/linux/kasan.h:268 [inline]
- __do_kmalloc_node mm/slub.c:5601 [inline]
- __kmalloc_noprof+0x366/0x720 mm/slub.c:5626
- _kmalloc_noprof include/linux/slab.h:988 [inline]
- usb_alloc_urb+0x46/0x150 drivers/usb/core/urb.c:75
- usb_urb_alloc_isoc_urbs+0x101/0xa40 drivers/media/usb/dvb-usb-v2/usb_urb.c:172
- dvb_usbv2_adapter_stream_init drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:231 [inline]
- dvb_usbv2_adapter_init drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:798 [inline]
- dvb_usbv2_init drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:867 [inline]
- dvb_usbv2_probe+0xe26/0x3950 drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:982
- usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:399
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x277/0x9c0 drivers/base/dd.c:715
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
- driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
- proc_ioctl+0x409/0x660 drivers/usb/core/devio.c:2370
- proc_ioctl_default+0xc4/0x110 drivers/usb/core/devio.c:2405
- usbdev_do_ioctl drivers/usb/core/devio.c:2769 [inline]
- usbdev_ioctl+0x139d/0x21a0 drivers/usb/core/devio.c:2829
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:604 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Freed by task 5665:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
- poison_slab_object mm/kasan/common.c:267 [inline]
- __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
- kasan_slab_free include/linux/kasan.h:240 [inline]
- slab_free_hook mm/slub.c:2807 [inline]
- slab_free mm/slub.c:6704 [inline]
- kfree+0x1c7/0x650 mm/slub.c:7014
- usb_urb_alloc_isoc_urbs+0x927/0xa40 drivers/media/usb/dvb-usb-v2/usb_urb.c:177
- dvb_usbv2_adapter_stream_init drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:231 [inline]
- dvb_usbv2_adapter_init drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:798 [inline]
- dvb_usbv2_init drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:867 [inline]
- dvb_usbv2_probe+0xe26/0x3950 drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:982
- usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:399
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x277/0x9c0 drivers/base/dd.c:715
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
- driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
- proc_ioctl+0x409/0x660 drivers/usb/core/devio.c:2370
- proc_ioctl_default+0xc4/0x110 drivers/usb/core/devio.c:2405
- usbdev_do_ioctl drivers/usb/core/devio.c:2769 [inline]
- usbdev_ioctl+0x139d/0x21a0 drivers/usb/core/devio.c:2829
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:604 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-The buggy address belongs to the object at ffff888014af2000
- which belongs to the cache kmalloc-1k of size 1024
-The buggy address is located 0 bytes inside of
- freed 1024-byte region [ffff888014af2000, ffff888014af2400)
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x14af0
-head: order:2 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-flags: 0xfff00000000040(head|node=0|zone=1|lastcpupid=0x7ff)
-page_type: f5(slab)
-raw: 00fff00000000040 ffff88801c841dc0 dead000000000100 dead000000000122
-raw: 0000000000000000 0000000000080008 00000000f5000000 0000000000000000
-head: 00fff00000000040 ffff88801c841dc0 dead000000000100 dead000000000122
-head: 0000000000000000 0000000000080008 00000000f5000000 0000000000000000
-head: 00fff00000000002 ffffffffffffff01 00000000ffffffff 00000000ffffffff
-head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000004
-page dumped because: kasan: bad access detected
-page_owner tracks the page as allocated
-page last allocated via order 2, migratetype Unmovable, gfp_mask 0xd2040(__GFP_IO|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5001, tgid 5001 (S35iptables), ts 57093265727
- set_page_owner include/linux/page_owner.h:33 [inline]
- post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1893
- prep_new_page+0x22/0xb0 mm/page_alloc.c:1901
- get_page_from_freelist+0x2529/0x2570 mm/page_alloc.c:4030
- __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5577
- alloc_slab_page mm/slub.c:3432 [inline]
- allocate_slab+0x7d/0x5e0 mm/slub.c:3547
- new_slab mm/slub.c:3598 [inline]
- refill_objects+0x339/0x3e0 mm/slub.c:7632
- refill_sheaf mm/slub.c:2962 [inline]
- __pcs_replace_empty_main+0x2d2/0x6c0 mm/slub.c:4871
- alloc_from_pcs mm/slub.c:4947 [inline]
- slab_alloc_node mm/slub.c:5081 [inline]
- __do_kmalloc_node mm/slub.c:5600 [inline]
- __kmalloc_noprof+0x47e/0x720 mm/slub.c:5626
- _kmalloc_noprof include/linux/slab.h:988 [inline]
- _kzalloc_noprof include/linux/slab.h:1305 [inline]
- tomoyo_init_log+0x1a6b/0x1f60 security/tomoyo/audit.c:273
- tomoyo_supervisor+0x35f/0x1550 security/tomoyo/common.c:2232
- tomoyo_audit_env_log security/tomoyo/environ.c:37 [inline]
- tomoyo_env_perm+0x151/0x1f0 security/tomoyo/environ.c:64
- tomoyo_environ security/tomoyo/domain.c:673 [inline]
- tomoyo_find_next_domain+0x1332/0x1a90 security/tomoyo/domain.c:889
- tomoyo_bprm_check_security+0x11b/0x180 security/tomoyo/tomoyo.c:102
- security_bprm_check+0x85/0x240 security/security.c:859
- search_binary_handler fs/exec.c:1781 [inline]
- exec_binprm fs/exec.c:1823 [inline]
- bprm_execve+0x82d/0x1500 fs/exec.c:1878
- do_execveat_common+0x99f/0xbd0 fs/exec.c:1974
-page last free pid 16 tgid 16 ts 56782381531 stack trace:
- reset_page_owner include/linux/page_owner.h:26 [inline]
- __free_pages_prepare mm/page_alloc.c:1435 [inline]
- __free_frozen_pages+0xd1a/0xe10 mm/page_alloc.c:2991
- __tlb_remove_table_free mm/mmu_gather.c:236 [inline]
- tlb_remove_table_rcu+0x85/0x100 mm/mmu_gather.c:297
- rcu_do_batch kernel/rcu/tree.c:2651 [inline]
- rcu_core+0x92e/0x1230 kernel/rcu/tree.c:2920
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- run_ksoftirqd+0x36/0x60 kernel/softirq.c:1141
- smpboot_thread_fn+0x5f8/0xb30 kernel/smpboot.c:162
- kthread+0x38c/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Memory state around the buggy address:
- ffff888014af1f00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff888014af1f80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->ffff888014af2000: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                   ^
- ffff888014af2080: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff888014af2100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-==================================================================
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+On Wed, Dec 30, 2026 at 3:37=E2=80=AFAM Benoit DE RANCOURT <b2rancourt@gmai=
+l.com> wrote:
+>
+> Hi Daniel,
+>
+> You wrote that you would test the vepu540 variant on an RK3568 board befo=
+re
+> the next version. I use your driver on an RK3566, to stream an HDMI captu=
+re
+> in H.264, and these are the changes it needed:
+>
+> - H.264 pictures are corrupted without the "cross lines" bit (patch 1);
+> - the motion search uses the RAM layout of the RV1126 (patch 2);
+> - packed YUV 4:2:2 and RGB input (patch 3);
+> - controls that applications written for other encoders expect (patch 4);
+> - the requested size of the coded buffers is ignored, so frames can still=
+ be
+>   lost when the application limits the QP (patch 5).
+>
+> Patch 1 probably matters for the RV1126 as well, as Rockchip's MPP sets t=
+he
+> bit on both variants. On the RK3566, streams up to 1920 pixels wide decod=
+e
+> without any error although they are corrupted, so the problem only shows =
+when
+> the pictures are compared with the source. I do not have an RV1126: could=
+ you
+> check it there? Patches 3 to 5 apply to it too, and are not tested on it
+> either.
+>
+> If the driver moves to the DRM side, I expect patches 1 and 2 to remain
+> relevant, as they are about the register values.
+>
+> The base is RFC v2 as found in OpenWrt (commit 5dfb7451eb7f, patches 183-=
+03
+> and 183-06 for Linux 6.18), ported to Linux 7.4. I did not find that vers=
+ion
+> on the list. Feel free to fold these changes into your next version, or t=
+ell
+> me which tree to rebase them on.
+>
+> Tested on a BigTreeTech CB2 (RK3566) with Linux 7.4, by comparing the dec=
+oded
+> streams with the source, at 640x480, 1280x720, 1920x1080 and 2560x1440 in
+> H.264 and in HEVC, and with live 1920x1080p50 captures.
+>
+> Two problems remain on the RK3566, with or without these patches:
+>
+> - HEVC pictures wider than 2048 pixels are wrong, from the first frame:
+>   2048x1152 is fine, 2304x1296 and 2560x1440 are not;
+> - for pictures wider than 1920 pixels, two runs on the same pictures give
+>   different streams. In H.264, and in HEVC up to 2048 pixels, they still
+>   decode correctly.
+>
+> This work was done with AI coding assistants: Claude Opus 5.6 and
+> GPT-6.3-Astra.
+>
+> Benoit
+>
+> Benoit DE RANCOURT (5):
+>   media: rockchip: rkvenc: Encode H.264 slices of several rows correctly
+>   media: rockchip: rkvenc: Size the motion search RAM of the vepu540
+>   media: rockchip: rkvenc: Accept packed YUV 4:2:2 and RGB pictures
+>   media: rockchip: rkvenc: Add the repeated header control and
+>     constrained baseline
+>   media: rockchip: rkvenc: Honour the requested size of the coded
+>     buffers
+>
+>  .../media/platform/rockchip/rkvenc/Kconfig    |   5 +-
+>  .../platform/rockchip/rkvenc/rkvenc-v4l2.c    | 120 ++++++++++++++----
+>  .../rockchip/rkvenc/rkvenc-vepu541-h264.c     |  48 ++++++-
+>  .../rockchip/rkvenc/rkvenc-vepu541-hevc.c     |   9 +-
+>  .../rockchip/rkvenc/rkvenc-vepu541-regs.h     |  26 ++++
+>  .../platform/rockchip/rkvenc/rkvenc-vepu541.c |  25 +++-
+>  .../platform/rockchip/rkvenc/rkvenc-vepu541.h |  21 +++
+>  .../media/platform/rockchip/rkvenc/rkvenc.h   |   5 +-
+>  8 files changed, 222 insertions(+), 37 deletions(-)
+>
+> --
+> 2.56.1
+>
