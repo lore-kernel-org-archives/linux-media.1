@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709224;
-	b=OIX/3/WCUTszc3rxOwMPhHyifdSzfFQujfK3MwwZH2h9uunHBFTh8d4Jjn3I1o8dTeVM
-	 O8bds35NuETJ0fKDc4IbVkKXw6yHP5s+aH3fB68Yugi42iJtAACI3PTF3QK5RQesO6fdt
-	 Hih2N8AreNTI7cRMb0FuM17Bw+JHqOTOz2A0pt5yT6m/IQSno+KwDNWap1G39zEjjv2BY
-	 zDaCKbNes1MXSh87LaQmaYXtbKNb9JznF/ztC07AxKS/qAMQEEh2QC4Snca3H5hrgkKU0
-	 xz9LY+aX2DCJN/Ntg7awtQ1FmH2COqqO3P3ma6dvZNd4935Nn8Ez4MZBJUZYqNKyLhA==
+	t=1798710183;
+	b=TUmBe53jB7Hw2Wn41e+v8O5fKzAhZN07ovHYBmH+BWKLGFfpRv0irCUOAEJBpDnlsRpe
+	 i2JzvmSs2tzXOObX60MgQ7rehR5TbLpHhnLUgxMhu024ClZtpOVszPyTro5FXC0JbRbbX
+	 LwohtXoof1jx+JsizN1uyDJnJ+71cyGLKXg3zj9uTRpS4eJOdiAgPrMlbC/F7UC6Rmh9X
+	 n8bXC9TNacyJelIa+z+4i95LnVXgpu8VpjBU7KhSojybULiBHT1Pk4ec0s1Fg/9p/OjKS
+	 Zf7BMmXrndYeFVDVneSG4AJ7vjT54pvT6j+WVK/3x26VoEfgD/tyuBO+TKsCdWZNJ1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710183;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+Ac0dVNJvlsPKD9pvGjW7IhBtiAGkCYbygiOjTysbrk=;
-	b=rIo4f1FmdhRCxvK0qUYOgpg+0uEqhP/8mLrp0Tfk3rqdBCWpXRYOadT/Ng4U/oAibcRc
-	 Ji8VOLV08vqaUkmnbcjV8swLfJEZ16FRg6F6FSB2In8XTbhcrPx7ipWQF7WMy4dwRFLfE
-	 EffL7kblO9dUWBr4bt5+bgwKrFBaWPK/LveVtP0k7K4gash1TRE5sLEEmAZ68tXwg2KH5
-	 x2fFkQYrx5LcXrFl4Lz9kh6RWMYiM1JDKpFjfA0AgN3GOCnHJVcIe+quVuhmOwjtBfyI5
-	 aHOofqjdCG29e0U4iM0L8QwfZ8W/d10+OsNemv2+H0IUpIDhpBM5SmWzwLvT7YMFkZg==
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=sKZpraqJ7A9HLMKOQ/WAkOdCHQumK64b3/VsJhzmqak=;
+	b=g5VMSg/7Qr36fk9XpNUMBaS54T0HBdP1vncGiqhxHLUZgGVZ7Dm1dGKl4mzlQW0Zhxum
+	 Lfs4IuVU/pfGbIOnyyOVsxYRzrMl0KAJ1HwKfgUhsBGKfJszf291UiAiAPBJRe36pqWv3
+	 hp5ZMuaZd2AsymHbfJwZd4qz9v9CmIRaSAU70ddJ9OdMuAuTUEwp0wcKo7+i/HA/5gkb8
+	 0N95yrw+uudb6r4/jm46cdyT3fkv0Wgz8ANRfXlo6ixtYQ6GUhjrF6aFZMvE+TTzluzyy
+	 ZM0iUWkrKQDt8tXPD/Amwmx1XUPXADNdrHgd7oPDDwt/BVxm7CyJXNhcTKttQYYJ6zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="BecYEz/v";
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=Iq7Ze3wb;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF6B606A683
-	for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 09:27:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBF6B606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E05CC606A6A4
+	for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 09:43:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E05CC606A6A4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BecYEz/v
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce1bf5f41deso2666905a12.3
-        for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 01:27:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=Iq7Ze3wb
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bf4883872eso2520715e9.1
+        for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 01:43:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798709223; x=1799314023; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+Ac0dVNJvlsPKD9pvGjW7IhBtiAGkCYbygiOjTysbrk=;
-        b=BecYEz/vSklKC8lQOerUSQUwHhkK2eyufXqljGdHj2DFGfd8O2RatxrTqSlEanketZ
-         9egBk84Z02PfyFB5JF/aj+1ApoOUEdODGj33lwTzQcYikwg9pO0UOLuAZG7ZZPfpi6Ht
-         ZdGmnjAzgsWW1UP+uSkITen3Y3tquDEwxRChd0v6UJregeMZMglGd7dEW+zLqKyIVxNK
-         JNcMI0W6o756vJpE+pxuZq7krNbNHvI04zjLe7SGzcmeB7hz6zRIMHfxHVvqkJHmYGBI
-         B6Paj1DTWZ6zNKzlS0Jf03BbPcHOJRWQ06h63767HChE3+LKyvruTDhWWwCTwwfin37P
-         eSjw==
+        d=pereq.eu; s=google; t=1798710181; x=1799314981; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sKZpraqJ7A9HLMKOQ/WAkOdCHQumK64b3/VsJhzmqak=;
+        b=Iq7Ze3wbB42m/gM/GjnYrPmccLU7geJNnULObmfdsRi15vfmyUAc2ausqt5KESCNWD
+         XtUMB+8RKX40xbjXtDVHcEf6XtYiVUbcqUK5rxJgLHn+rh5BFgP/ed5k+NIZdAPxHXcp
+         +XLOxtwCm2cdo9UV+4SR1KCxy+9AWKAEAZd+E+XblgfPCPgDK34O5dA3/qx7YkIBOb9q
+         74u5eqPNsxeJoHg3yZHN0JMhwY5DoEjtqxeqjJKkps5Q6rd4ExHTq7xild+4wqVaLcv1
+         ENhDITYHGAqzRSJu8KjMwCousr44TvKObu5HkrYVPXK3DlZYaqFXKynLbZHEEgNoePzu
+         n7mg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798709223; x=1799314023;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798710181; x=1799314981;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+Ac0dVNJvlsPKD9pvGjW7IhBtiAGkCYbygiOjTysbrk=;
-        b=AUI0NY6+WyohmYPvl3Iu0kOHxjgVsEOJIVqAhsI5tUaDwXX5sTnNwPys9wsVUZlz+h
-         BXNNLwMU293iyEgf/A8Xm5ub9POcIAWewZxwMC54FnwvuI/i8OPAuOf4fP2x7hHDKDUd
-         xpsRpy4U07WKtKaopZlygmZJdxFYk9JY4wkZNMyvLdkwLGDlPys5QPaYrkxQMiGxDPrH
-         VOecfI3K3CW9/TcZp83a0MwfEVDEmtQkJqsyyYi1eQap9AbdeRnYFQ3RKWbGckjUIE6A
-         z14+98KguLW3UFKb7nKzBMoMhRo4oIwjW0bMBONxvGK0iZIXF1iFvGn1Wr4bFrM43mv/
-         6rcg==
-X-Forwarded-Encrypted: i=1; AL+hErGDOvY21eMaWPOHjBbkHRe1Elw/edOsOCbZ0kpCKFjiAP673KJkZneFTcTFZPx4zgI0py7u6XtLF+rfzg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwIszVLWa96Pi9+9VicNouSP0OIS5tpw/7s4qauV26nv6d+3F/
-	OX+7HQkYP1RTx1bqmHbzA/gMDp9W0Et9Zr1azeyrRhufT+y8CD4yl8Vh
-X-Gm-Gg: AZFdTZd6JFNs0X/Iiy4E2M3P7+GkiMSOSmvO/F55KWIJEphV+eX1sgQo2Jz6QpqWEiB
-	E475PzqETCs0RjLZofcSp0rjxtM8SAy85ZCHv4rm8F4kkaxaClO9QSRzK2PonJzQ1UqbuFRfI1Z
-	dPeaYgys1gCV1UWc6X0vTwn4Mr5SIzz4AsD433bpFpqHtshVIq9vgO4slCXHwsBItoz41nxCVGR
-	Ft0KTO/dEwwdMlD/IVPGuvUej3OoSZTfwFFObLtPk0G+BsJw4TZUk66FruqvwmiakUCYxIk1AAb
-	3W3Bo/dk+bKIOhNBM99IfRdunvgecEF+Yc3YaXxwKKiII6a2AVxF4dUbBUi6OOtxH0xHZwIralA
-	HBX50baNZXWBBeqovkfk7MX0bldIKuFtF+KEMSDUbVYIfpiUawgQy76RFwhM8wu5deYmJucdwV5
-	NunZzOvqimcrfZPjJfMOT0TgP2sEMXu6hT5DsTd31z98SHOk2c/YFtCK51HnzDtsYjUT/6fhLxK
-	W9/223IHGpyEQU0/8L4P09Ik1Sgz3MSiFmpqvgbiahU1+qQ/dF63QIAVGlisLPLitapFdStAcWJ
-	M6IrCzF9NfJaIvBJZTBL+RiAUPQ9kqmPY2irW4a9Bd/Q8ryBc2Z52dDUKlMyJNTn7FYFL2bSXxI
-	S
-X-Received: by 2002:a17:90b:3803:b0:3bc:e1de:f548 with SMTP id 98e67ed59e1d1-3bce1def966mr4770468a91.34.1798709222934;
-        Thu, 31 Dec 2026 01:27:02 -0800 (PST)
-Received: from cqian-s3.. ([175.159.214.250])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm64782507a91.0.2026.12.31.01.27.01
+        bh=sKZpraqJ7A9HLMKOQ/WAkOdCHQumK64b3/VsJhzmqak=;
+        b=Igkta8Evnj4ReV5nC4fRWphw1Lb+wYStSV1VcK94UXCE3EXEgcg96kVXWrkfxHrVnA
+         5AC8SCamA82j1cAsuUH52baTxlBqVvDcrCKtONdV4zONgVRVEcD50UEy0Tks9FudwTn0
+         411TaeF9m7pAH7xmJqrFc4YH6qtC47yDZbFjZ0GfKCCq9nn5Qd35ogWysCax8S0YCqqa
+         m3QrjQFfRUjjEc5RJ26jEHe0GLASkCktWAXCZ3xliYmuqK/BimB4E4pd5QsPTPrWj2ii
+         BVEH9I8WNWNFa1Z+ynLkwbhkm2uSFoO8A52uJLSXWVID3XkjYzBY4qbrIGs7wXHai+dx
+         DSTw==
+X-Forwarded-Encrypted: i=1; AL+hErF3Nz/QGBrsdkNIM9/tBQbEuToUJjfCFpgfcS5BPzWZ5EFd2WWUTfYskkUvhe3u28lHBqkfTUeLwP26UQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPk7Yr5IPUfisW3mhuavBzEORV7rmgGOAPeL7TH2V3b2s623oT
+	520p2KIRntOC2+mvPpJnFxT2cxqDMJtlHGeHLX5OUMJeEE1+Y+lXpHgLDMQOlWrvQpp49BP0fiK
+	SlwJGAlk=
+X-Gm-Gg: AZFdTZffEBN4PpaQmTBj11NQWZuwROoxrIu+s4Q32N4ZX29iozE95LL4sGJHATkfGYA
+	rjVUfa4yJGOUAgRGPEUZ3qhaQi1Fs7N3xlo8tlcdhQtpeTi7OPODpmv6XVM7QiR157N5Q4KGD4g
+	Nx1J/knAHNVdAUuS32wF+mRKjWQAmefaHS3GGzctWW/bl05k6ynHy7zVM9Lpbci/+mokklhY8wo
+	2QfGwW8Lke/LhOfMAhS1kHhmPoRTNnNM/rA8z8IEb17T+gZFai4VQWIihVT72g2h9CB1tQGjcbD
+	FEBKrCJVLevJh83eREDjMT8PYWGmgDqlOXOTklhxw51Q6oAqNQVUXugghgA2H0vKYErZEPaiK1p
+	TKMYqwiKjp4WdtSPEP7DT75k1j9u+3NI2lfpGvK8dFnRNdFC6L34vpDj1Gaw3Fg1Huq69JGJidA
+	eVn+mwN/25H1/TLP/id3PVBOlk95yhXlmjviAVcZkBY64Tw1jJtA/s72RvcadrwnCMVQW87ghXA
+	TRe2rNzsy5TALr0Z2EPml/Bnw0ikBZcKOI5xqn2s+0DcCdienc3VqryWUkhdveYwuUv4TO+A3sJ
+	9jNbnW9RXHX3zD1TBiY5TcY89JW/5eJy5E0KvLApJa8pklaYzRRAhJAfBugTCQ==
+X-Received: by 2002:a05:600c:a00f:b0:4bd:c852:6e34 with SMTP id 5b1f17b1804b1-4bdcf8c1cf5mr467295865e9.17.1798710181245;
+        Thu, 31 Dec 2026 01:43:01 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda84c0980sm399895295e9.1.2026.12.31.01.42.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 01:27:02 -0800 (PST)
-From: Ginger Li <ginger.jzllee@gmail.com>
-To: Marek Szyprowski <m.szyprowski@samsung.com>,
-	Andrzej Hajda <andrzej.hajda@intel.com>
-Cc: linux-arm-kernel@lists.infradead.org,
+        Thu, 31 Dec 2026 01:43:00 -0800 (PST)
+Date: Thu, 31 Dec 2026 12:42:56 +0300
+From: Dan Carpenter <dan@pereq.eu>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Antti Laakso <antti.laakso@linux.intel.com>,
+	"Sapre, Sarang" <sarang.sapre@intel.com>,
+	Divyamani Tripathi <divyamani.tripathi@intel.com>,
+	Manik Bajpai <manik.bajpai@intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	linux-media@vger.kernel.org
-Subject: [PATCH] media: s5p-mfc: Unregister the video devices before clearing ctx->dev
-Date: Thu, 31 Dec 2026 17:26:59 +0800
-Message-Id: <20261231092659.856308-1-ginger.jzllee@gmail.com>
-X-Mailer: git-send-email 2.34.1
+Subject: [PATCH] media: ipu6: fix error code in ipu6_isys_stream_start()
+Message-ID: <azYjoMc-kIbeJqzS@stanley.mountain>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -96,80 +99,34 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-s5p_mfc_remove() clears ctx->dev of every open file while the video
-devices are still registered. Everything that runs until they are
-unregistered finds a NULL pointer:
+The "ret" variable is zero/success when ipu6_get_fw_msg_buf() fails.
+Return -ENOMEM instead.
 
-  CPU0 s5p_mfc_remove()             CPU1 s5p_mfc_poll()
-  mutex_lock(&dev->mfc_mutex)
-  ctx->dev = NULL
-  mutex_unlock(&dev->mfc_mutex)
-                                    dev = ctx->dev
-                                    mutex_lock(&dev->mfc_mutex)
-                                    -> NULL pointer dereference
-  video_unregister_device(..)
-
-The ioctls and the interrupt handler use ctx->dev in the same way.
-
-In s5p_mfc_remove(), unregister the devices before clearing the ctx->dev
-pointers. Also disable the interrupt before the pointers are cleared.
-Let s5p_mfc_poll() directly use video_drvdata() to get the device pointer.
-
-Found by an experimental static analyzer for concurrency bugs. The
-bug was further examined through source-code inspection. The patch is
-assisted by Claude-Opus-5.6.
-
-Fixes: d695c12c57fe ("[media] media: s5p-mfc fix invalid memory access from s5p_mfc_release()")
-Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
+Fixes: 801ed6d7b5b4 ("media: ipu6: Fix releasing resources at failing streamon")
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
- drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ drivers/media/pci/intel/ipu6/ipu6-isys-queue.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
---- a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
-+++ b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
-@@ -1027,7 +1027,7 @@ static __poll_t s5p_mfc_poll(struct file *file,
- 				 struct poll_table_struct *wait)
- {
- 	struct s5p_mfc_ctx *ctx = file_to_ctx(file);
--	struct s5p_mfc_dev *dev = ctx->dev;
-+	struct s5p_mfc_dev *dev = video_drvdata(file);
- 	struct vb2_queue *src_q, *dst_q;
- 	struct vb2_buffer *src_vb = NULL, *dst_vb = NULL;
- 	__poll_t rc = 0;
-@@ -1458,12 +1458,19 @@ static void s5p_mfc_remove(struct platform_device *pdev)
+diff --git a/drivers/media/pci/intel/ipu6/ipu6-isys-queue.c b/drivers/media/pci/intel/ipu6/ipu6-isys-queue.c
+index 4a14d91c69c..60b51924ee5 100644
+--- a/drivers/media/pci/intel/ipu6/ipu6-isys-queue.c
++++ b/drivers/media/pci/intel/ipu6/ipu6-isys-queue.c
+@@ -262,8 +262,10 @@ static int ipu6_isys_stream_start(struct ipu6_isys_video *av)
+ 			return 0;
  
- 	v4l2_info(&dev->v4l2_dev, "Removing %s\n", pdev->name);
+ 		msg = ipu6_get_fw_msg_buf(stream);
+-		if (WARN_ON(!msg))
++		if (WARN_ON(!msg)) {
++			ret = -ENOMEM;
+ 			goto out_requeue;
++		}
  
-+	timer_shutdown_sync(&dev->watchdog_timer);
-+	cancel_work_sync(&dev->watchdog_work);
-+
-+	video_unregister_device(dev->vfd_enc);
-+	video_unregister_device(dev->vfd_dec);
-+
- 	/*
- 	 * Clear ctx dev pointer to avoid races between s5p_mfc_remove()
- 	 * and s5p_mfc_release() and s5p_mfc_release() accessing ctx->dev
- 	 * after s5p_mfc_remove() is run during unbind.
- 	 */
- 	mutex_lock(&dev->mfc_mutex);
-+	disable_irq(dev->irq);
- 	for (i = 0; i < MFC_NUM_CONTEXTS; i++) {
- 		ctx = dev->ctx[i];
- 		if (!ctx)
-@@ -1473,11 +1480,6 @@ static void s5p_mfc_remove(struct platform_device *pdev)
- 	}
- 	mutex_unlock(&dev->mfc_mutex);
- 
--	timer_shutdown_sync(&dev->watchdog_timer);
--	cancel_work_sync(&dev->watchdog_work);
--
--	video_unregister_device(dev->vfd_enc);
--	video_unregister_device(dev->vfd_dec);
- 	v4l2_device_unregister(&dev->v4l2_dev);
- 	s5p_mfc_unconfigure_dma_memory(dev);
- 
---
-2.46.0
+ 		fw_ops->prepare_buf_set(msg, stream, &bl);
+ 		fw_ops->dump_frame_buf_set(dev, msg, stream->nr_output_pins);
+-- 
+2.55.0
+
