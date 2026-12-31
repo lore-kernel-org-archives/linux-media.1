@@ -1,93 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798737884;
-	b=vetLtfDm12bk3hgttsyRmzX2gbgHzc9L/CMZWWWcpB7gsl0tUXaplMVguUQ5oHcYbK9a
-	 oZLaqLRL9aItnrFAqxK9IlcaZKMOxVm+npgF8jvK/wOy/CFfucdqRBdLS0x+JjxR6Uiq9
-	 WoJx9EqPc0iXhiWRczqmzNO50vVMe4ANXtRsSbuWujVJWGmrIQkoFNDKHtis0RgsUIf+e
-	 Iv5EGuM0oNPJu7MVUnT+hW2At7jdvOj5gcpj7CBewWZS0SwBQvGyFIZUQc8x3uxtuYmu/
-	 mZf2NzjURhg7c4vNDaN4rgk2WTktO8n2xma3f4uhmOOvAYqzkxkrblYBZHYrFWNq99A==
+	t=1798738159;
+	b=BK5zyODL9oNqnuxjXPw6aOhODtYgKXTnwPSWQdDeZkwpikIyiPstegKJMGZABuKWkTXU
+	 p2uv2u7cxAo6fUd8JF5aijFcFivOi7eMj9YiyPqZ/RA9Y7nuAXA5hqjWs6wzU/p/J+Xnx
+	 V8VWZO06K5EG/l2AD0lb7ubZqr79snHdY02mLPVe0kDKLuqwm0EjIi/cQfJ0X/xutNWwT
+	 aajXN7Jz/2t0yaBMVLwdAJ3JZA4sZmqkVcZ89w94ALQBg4KYNg65w2MufBJS0BkUhiajY
+	 Vy5yNLpBLYepgvwk7/GFyALMjTI9defbCXYURNezg9RXu1mPsf9tPTL/zZZx0t75TOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798737884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798738159;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KUwD5qpecrQTShl39/608eP5v+JTVhKnqscg6nNZQ/I=;
-	b=isohU0JduZez06ZwL2wAp4++DI1prbgB7LDQ1QRIJQXFXD6pvaS9PMQx12xknJcdJWKF
-	 192M45M7Mh4+augibbqYrc2jVeOLNpI8n+3lH3602i6NDtyO7WUkoORuvQDu3SaJVoQHM
-	 MKVl4nQdSQjfuru9u1Hz5/aYWKC3iQ5ygevXmTA4O2PZ7bax0X8+QleZIYUh2JwcOxShC
-	 TzKitdDHP4SRWo+G8hqe4yrjjTLOs9qCAmtNQ8mXHx9oQPB5jyUVgpaRDbl78pDwD3djW
-	 x9/0ZM9hK81eB+ORRfzkb84DMVIxGqe8Vacrn3CgL6Lqi1ADrx8SALU5Gurj/Eg2vIw==
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=NjINkmy3+C5EV/X+6kaOxu4VRj24xRM/kls+yzkW5g4=;
+	b=ytN9BkwtnpxWW3TvuiAg2hwmPTVv1mss8CqvdIK4u/ii5jWHrkSTRoOch4uNT7M4QxlC
+	 ALDqKxFQQGzEloUGQoSN5+iOGiH1W5orpHyPxD5tZfSOK0GcBmAEDCBnhA2ueqXTwK5Fw
+	 x7Y4p4kHnrZd/lsyTuBBdprTh/ma9twXnsgQdKdCtED/xw0HofzwS90qB4WZcqeT1l77x
+	 K91PPQ5/G+dXklwjeu9exwWtgRvm6ZqY+Fq7+dBw9dwa9ft/tFhzzBiqQRl3n3Y1zxJyl
+	 rMgkpIFutPK6WR8Z4DH4lAB5HDo/gJkB4IcSzyjb8SK9pQpsRlhJpMe1260U0LsCbIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0rVSy1Ph;
-	arc=none smtp.remote-ip=209.85.210.51
-Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DgfnCTbA;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BD3606A31F
-	for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 17:24:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44BD3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86AA606A684
+	for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 17:29:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D86AA606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0rVSy1Ph
-Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-86649c36fa0so7204624a34.0
-        for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 09:24:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DgfnCTbA
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f156d4b91cso3436105f8f.3
+        for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 09:29:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798737883; x=1799342683; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KUwD5qpecrQTShl39/608eP5v+JTVhKnqscg6nNZQ/I=;
-        b=0rVSy1PhYzrnnvyPLvgWtR3K3eS0vCRJBdNawWUVUb0AQvHfkpYyoBCf/Pbm52gPN6
-         0RjvE9UKKbLqT5cLcwLmsc8sZzOs74msNsBiKKqVDhZDmXhWs9Mkz3lqBVEQQrMZonNH
-         km3mT3HT6/9TGUlDq3jYWGV4beISuRzsMDROENZXGqdz10rGR330g3X2UurchxtRfsnC
-         QQ79KLHpbZ+i+FTBGgwgrK5rRJrLdNnIAe1//FgELwMymmreO2cxUlmqER7XPwo2khnB
-         o5uU6p6KeoiAiCC1hYLVcPEPnTLp5pbQ58GnPTzMwXDpFOwKHW+kzqgBtUK+ZFSyWpix
-         3iag==
+        d=gmail.com; s=20260707; t=1798738157; x=1799342957; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=NjINkmy3+C5EV/X+6kaOxu4VRj24xRM/kls+yzkW5g4=;
+        b=DgfnCTbAQuflbew1MRtURtE+b529H6y+amhS7pwJtHksUd474zb+Ct0P0uztOP1Pvn
+         wfkfwnYD/emESmHANWjE1nChdOE9wnR+feP0ZrPf+wzxXBemzt1rC6IHPtPohAQGRsbS
+         x+hNdwlOf4fyM06g7YR5ML5yoeEwVMwa7HiVgbM1N2JY1Lyi8gphOVW24hFawa0gdVk4
+         nEXsOk1ePDllX3sWsIc4vM9Ua635fL37odMHLqiXOApSXnAmkLpN+ocYXESfGvERAJEy
+         IxY4WIMZ7ulPSN4d80tmm9rBidum86DIye+03JJRS+pvMyuo3n+xrZYs0oOn8S7XLZI9
+         lSrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798737883; x=1799342683;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KUwD5qpecrQTShl39/608eP5v+JTVhKnqscg6nNZQ/I=;
-        b=oH/bO8hc4D45gm2dw4UTuU+4FPiDTjDr8axb9Kc1L+hXOc1S0LiItvSoNMuUH3SF89
-         xvAzNhiWZ7RxiX4MyG1h8C0G0JOKHND7lEokvkJOb5ZweO9IFGQwU+IgxgmUO8AGSnNi
-         SPve+upwEKCngzPPVwlj7nzSr47/mBDozS56qDAO2h/KrniEdv2TlrQTUt7KC6ucBrXK
-         3erAtMcYwPSO3345feUh3f4QhAPfna3N72/sWZwGZv6BTx4p9vbu6BlhQAF8aKR4PhY7
-         xrdWjhbL4M0ZPXls9q8aHZrf64KcJmdWcXpcbWe3jb5BesvSAirnkhwnYk4lvKOFtYe9
-         f02Q==
-X-Forwarded-Encrypted: i=1; AL+hErFH+MYXKrUd6Mopjv5Wm+yc4Cvy1X9wqgPDwYDs6guRjZuA87JV5zg4NLSRI039E5amcHaJGJu5Oi05vw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMCrZPnj9Bd3DLxL/Ns3oaP1YsAW/cUqefFwggvQRqiec+b8AT
-	YRVyvJaF5NJ+AZhb9XF9U6CPskQUBRaYGt82j8w1ypgMtnR3uSAac9Mj
-X-Gm-Gg: AZFdTZeNGFCMnbwcIZ8fcGaRdobaUJfxeR2vn1DC3CPpmsPKwD2+bZa2e0WSknd/9XB
-	3Ynaauz+U16xS/caZtmth53V0Sr0+YrXP+AL/nX0eijaAW1eiiU9qMLS4F6LpDN/43QFO7vQFrS
-	K87bT8qr07n49W8j9sX97Wk44tsl6XMWrXIK6BdiWHGAANIJ7N+3HIYs3qofqmRu5NA/W8JANxR
-	14J2NqlenBAz9pG4IfdvR6PFNTttqSmrUIdQc8+I6+90waKCaRAHSG3732AKSQTh/Te9RL4wQpg
-	v5lqW1Gy2bBogo4Df7HqQSjn7UEBhNNbAwHkfVg+5hjTChkrsWHKQnNiKrZEpyYzvXGNvzzj1Py
-	Rj0CvCUL6ixohpJ9jQgHJ4wyIhhS2dr5cOI+0F2n7YdCSTyH1BZV+LT70J/Nyavf/tPMpNZpmHP
-	/bmpw1/OdQDhoGNSsw7N1K57tBIWCODWWWzQv+AyDZ5sF8Eq4/lB15lp6P49QeCUTRuTgCZP8s+
-	KK5xLsHmVSFILxCuPRSV6AxafV64YtdOvIP1LpU1GaYicAxAQFMuV4UbqiqYk+QP5QYawA1A4pQ
-	2T3+MayIL/hMyAGgkGDTUuLroj02gNMddOYY/mhRMs09E/oAHQITh2KTRREV6BVq
-X-Received: by 2002:a05:6830:6414:b0:866:78a9:d719 with SMTP id 46e09a7af769-8668404d7f2mr18625333a34.13.1798737883188;
-        Thu, 31 Dec 2026 09:24:43 -0800 (PST)
-Received: from PANARCH.guest.local ([173.240.86.229])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm35516052a34.4.2026.12.31.09.24.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 09:24:42 -0800 (PST)
-From: Jacob Robertson <jdrober98@gmail.com>
-To: dan.scally@ideasonboard.com,
-	sakari.ailus@linux.intel.com
-Cc: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	linux-media@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org
-Subject: [PATCH] platform/x86: int3472: Add board data for Panasonic CF-33 Mk1
-Date: Thu, 31 Dec 2026 11:24:41 -0600
-Message-ID: <20261231172441.3932-1-jdrober98@gmail.com>
-X-Mailer: git-send-email 2.98.0
+        d=1e100.net; s=20260707; t=1798738157; x=1799342957;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NjINkmy3+C5EV/X+6kaOxu4VRj24xRM/kls+yzkW5g4=;
+        b=MbNTuD+HXlBMgZvpAsgfRxXOdRFefufeZ21gD4/PnVTATCdeXc03Uy4fREQuDHBZy+
+         O3MPgjEL/OJev+fKGExSYCH8q3VRRMTyFvIqqYdv+8iJIsN9mUBmZNZ1yOoZWPwFPnu8
+         pCScg3vSRIMEIMJXzGfgMRsljsCdVnsyhXmBuEYvBuKJlmOKgFPYUjYo4cZcBQ9Inwly
+         /q1F+sIUXR+HZuSSsRYKJSuTUo3uPkf0gNqtB4FHC19ZsrDjY01SHfzFD/a4C4zUl22W
+         Oa2g3VOMIYngUQOXBp3M1M1LI3yBGWyBzfYRM4RXNicazQ+5EfvBeCSqvZjPquxFypMb
+         KcrA==
+X-Forwarded-Encrypted: i=1; AL+hErGAEAz6ZXarNT41GDvd9Fo8z0wB2OKuDG0zZu9oJMxxm4AZcsXXzyFVrKSPqTMOYl67vy15K4nKvcKbPA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnLO2Q/0QvWkU+dM6MWvZ0ZLoF1HtDnaY9J6DwKPKlDPeTH6hq
+	Meo3pKP8VjrUXH0c0N3NhMNykInnlIopbr/MLhRA+lmjHu+ePxVTXK4=
+X-Gm-Gg: AZFdTZeAv3GOG14ZyB7qrbFpv16tEHStk59r7WDCzFEVuwJge8rf8qG4UZscOHNDPWG
+	9xd/LeVKwHpx7kXPeU28+5KLDSW2WEik/KKKh8G1CwLeod6AhC6rZtIyyxS96DppNTCfCb9HJqB
+	c68LFbT9mK6QBTkDxQyOrY3lNZtwQRLTWP3nzHIMiaFjsWLzAnNUeNC0TiOzdcQYs6XDogtSCsL
+	2iukk6yUwUYukXqMv4igZUoNeizAHxE0Zh49vct+Pmba6dqHrs7Au94P68qMFvYWgJa4bUYI/cZ
+	QCF+OqX4WMWZynAS+Ig6Li/GhIMOGKZZbJOzJP8DB4La8mdKcIuNyeIVNlUbRov5/UKfOcW3Zh/
+	s4swevDF2kfit2yasF1JEZit7K336nYseHse1b5SuRyB6PPJkn7NHO0vH3u/YDmhkKJRpSZ7W+F
+	tdtWR53ihwqiNQ38RzAj0HdsHhbwKx7h/u6swcnB4JU6YkAg+n5XNG27I7pV2ubJeoZlguLPkhb
+	d/sbusVJfwXfdh/7ZK2TNHD2IIQhNROBARlOohTegj5SUD0CoK3xcVmgcbR8Wwl0gorZUKOZgHx
+	mvpC/vxvvVUeMrxe0OrIEK08BtUVw99fYJjFgv1iOky63YG+BU7zyJE+7CtBdIklI+k3PlLWje4
+	2wI1lU4H4neouYqBRcc95EA/PCfxosD8=
+X-Received: by 2002:a05:6000:41d1:b0:4ef:d9c8:f7b2 with SMTP id ffacd0b85a97d-4f00e1d673bmr47348881f8f.49.1798738157230;
+        Thu, 31 Dec 2026 09:29:17 -0800 (PST)
+Received: from smtpclient.apple ([151.57.14.169])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm60620856f8f.33.2026.12.31.09.29.14
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 31 Dec 2026 09:29:15 -0800 (PST)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -96,156 +90,79 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2] media: rkvdec: Do not keep the clocks enabled from
+ probe
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+In-Reply-To: <2AA04ED1-75C6-4187-B18A-AB8F6245384C@gmail.com>
+Date: Thu, 31 Dec 2026 18:29:03 +0100
+Cc: Jiaxing Hu <gahing@gahingwoo.com>,
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+ Detlev Casanova <detlev.casanova@collabora.com>,
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>,
+ Diederik de Haas <diederik@cknow-tech.com>,
+ Jonas Karlman <jonas@kwiboo.se>,
+ linux-media@vger.kernel.org,
+ linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <44C8C556-DFFA-49A1-AA8A-903E732E157E@gmail.com>
+References: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv>
+ <179606297701.348956.13811482124364500509.b4-ty@collabora.com>
+ <20261230041724.3140293-1-gahing@gahingwoo.com>
+ <20261230-062009-re-ef6aebf6@iav.lv>
+ <2AA04ED1-75C6-4187-B18A-AB8F6245384C@gmail.com>
+To: Igor Velkov <iav@iav.lv>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-The Panasonic CF-33 Mk1 is missing board data for the TPS68470 PMIC. This is required to power the OV8858 rear camera sensor and DW9714 VCM. Add table entries to configure the regulators and GPIOs.
+Sorry, wrong thread.
 
-Signed-off-by: Jacob Robertson <jdrober98@gmail.com>
----
- .../x86/intel/int3472/tps68470_board_data.c   | 108 ++++++++++++++++++
- 1 file changed, 108 insertions(+)
 
-diff --git a/drivers/platform/x86/intel/int3472/tps68470_board_data.c b/drivers/platform/x86/intel/int3472/tps68470_board_data.c
-index 3710b485e0f0..4e8b94df199c 100644
---- a/drivers/platform/x86/intel/int3472/tps68470_board_data.c
-+++ b/drivers/platform/x86/intel/int3472/tps68470_board_data.c
-@@ -364,6 +364,88 @@ static const struct tps68470_regulator_platform_data intel_nvl_tps68470_pdata =
- 	},
- };
- 
-+/* Settings for Panasonic CF-33-1 Rugged Tablet */
-+
-+static struct regulator_consumer_supply int3477_core_consumer_supplies[] = {
-+	REGULATOR_SUPPLY("dvdd", "i2c-INT3477:00"),
-+};
-+
-+static struct regulator_consumer_supply int3477_ana_consumer_supplies[] = {
-+	REGULATOR_SUPPLY("avdd", "i2c-INT3477:00"),
-+};
-+
-+static struct regulator_consumer_supply int3477_vcm_consumer_supplies[] = {
-+	REGULATOR_SUPPLY("vcc", "i2c-INT3477:00-VCM"),
-+};
-+
-+static struct regulator_consumer_supply int3477_vsio_consumer_supplies[] = {
-+	REGULATOR_SUPPLY("dovdd", "i2c-INT3477:00"),
-+};
-+
-+static const struct regulator_init_data panasonic_cf33_1_tps68470_core_reg_init_data = {
-+	.constraints = {
-+		.min_uV = 1200000,
-+		.max_uV = 1200000,
-+		.apply_uV = true,
-+		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
-+	},
-+	.num_consumer_supplies = ARRAY_SIZE(int3477_core_consumer_supplies),
-+	.consumer_supplies = int3477_core_consumer_supplies,
-+};
-+
-+static const struct regulator_init_data panasonic_cf33_1_tps68470_ana_reg_init_data = {
-+	.constraints = {
-+		.min_uV = 2815200,
-+		.max_uV = 2815200,
-+		.apply_uV = true,
-+		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
-+	},
-+	.num_consumer_supplies = ARRAY_SIZE(int3477_ana_consumer_supplies),
-+	.consumer_supplies = int3477_ana_consumer_supplies,
-+};
-+
-+static const struct regulator_init_data panasonic_cf33_1_tps68470_vcm_reg_init_data = {
-+	.constraints = {
-+		.min_uV = 2815200,
-+		.max_uV = 2815200,
-+		.apply_uV = true,
-+		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
-+	},
-+	.num_consumer_supplies = ARRAY_SIZE(int3477_vcm_consumer_supplies),
-+	.consumer_supplies = int3477_vcm_consumer_supplies,
-+
-+};
-+
-+static const struct regulator_init_data panasonic_cf33_1_tps68470_vio_reg_init_data = {
-+	.constraints = {
-+		.min_uV = 1800600,
-+		.max_uV = 1800600,
-+		.apply_uV = true,
-+		.always_on = true,
-+	},
-+};
-+
-+static const struct regulator_init_data panasonic_cf33_1_tps68470_vsio_reg_init_data = {
-+	.constraints = {
-+		.min_uV = 1800600,
-+		.max_uV = 1800600,
-+		.apply_uV = true,
-+		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
-+	},
-+	.num_consumer_supplies = ARRAY_SIZE(int3477_vsio_consumer_supplies),
-+	.consumer_supplies = int3477_vsio_consumer_supplies,	
-+};
-+
-+static const struct tps68470_regulator_platform_data panasonic_cf33_1_pdata = {
-+	.reg_init_data = {
-+		[TPS68470_CORE] = &panasonic_cf33_1_tps68470_core_reg_init_data,
-+		[TPS68470_ANA] = &panasonic_cf33_1_tps68470_ana_reg_init_data,
-+		[TPS68470_VCM] = &panasonic_cf33_1_tps68470_vcm_reg_init_data,
-+		[TPS68470_VIO] = &common_tps68470_vio_reg_init_data,
-+		[TPS68470_VSIO] = &panasonic_cf33_1_tps68470_vsio_reg_init_data,
-+	},
-+};
-+
- static struct gpiod_lookup_table surface_go_int347a_gpios = {
- 	.dev_id = "i2c-INT347A:00",
- 	.table = {
-@@ -406,6 +488,15 @@ static struct gpiod_lookup_table intel_nvl_tps68470_gpios = {
- 	}
- };
- 
-+static struct gpiod_lookup_table panasonic_cf33_1_int3477_gpios = {
-+	.dev_id = "i2c-INT3477:00",
-+	.table = {
-+		GPIO_LOOKUP("tps68470-gpio", 9, "reset", GPIO_ACTIVE_LOW),
-+		GPIO_LOOKUP("tps68470-gpio", 7, "powerdown", GPIO_ACTIVE_LOW),
-+		{}
-+	}
-+};
-+
- static const struct property_entry int3472_tps68470_daisy_chain_gpio_props[] = {
- 	PROPERTY_ENTRY_BOOL("daisy-chain-enable"),
- 	{ }
-@@ -464,6 +555,15 @@ static const struct int3472_tps68470_board_data intel_nvl_tps68470_board_data =
- 	},
- };
- 
-+static const struct int3472_tps68470_board_data panasonic_cf33_1_tps68470_board_data = {
-+	.dev_name = "i2c-INT3472:05",
-+	.tps68470_regulator_pdata = &panasonic_cf33_1_pdata,
-+	.n_gpiod_lookups = 1,
-+	.tps68470_gpio_lookup_tables ={
-+		&panasonic_cf33_1_int3477_gpios,
-+	},
-+};
-+
- /* Settings for Dell Latitude 5285 2-in-1 */
- 
- /*
-@@ -692,6 +792,14 @@ static const struct dmi_system_id int3472_tps68470_board_data_table[] = {
- 		},
- 		.driver_data = (void *)&dell_5285_tps68470_board_data,
- 	},
-+	{
-+		.matches = {
-+			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Panasonic Corporation"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME,"CF-33-1"),
-+		},
-+		.driver_data = (void *)&panasonic_cf33_1_tps68470_board_data,
-+
-+	},
- 	{ }
- };
- 
--- 
-2.98.0
+> Il giorno 31 dic 2026, alle ore 18:00, Francesco Saverio Pavone =
+<pavone.lawyer@gmail.com> ha scritto:
+>=20
+> You're right, I missed that path. If the committed state has =
+scrambling or FRL, the reconnect already does the modeset, so my hunk =
+isn't needed for the case I described.
+> The only gap I still see is a mode that runs on TMDS at 340 MHz or =
+less, without scrambling. drm_connector_hdmi_sync_scdc() returns early =
+there. If the new sink supports FRL and its max TMDS clock is below that =
+rate, the next commit with the same mode switches the config to FRL =
+without a modeset. This is again from reading the code, and I don't know =
+of a display like that, so it probably belongs with your theoretical =
+cases.
+> I can test the next version on my ROCK 5B+ with an LG C1.
+>=20
+> Happy new year!
+>=20
+> Sav
+>=20
+>> Il giorno 30 dic 2026, alle ore 05:26, Igor Velkov <iav@iav.lv> ha =
+scritto:
+>>=20
+>> On Wed, Dec 30, 2026 at 17:17 +1300, Jiaxing Hu wrote:
+>>> The patch itself is fine, but it uncovers a missing clock: vdec_mmu =
+in
+>>> rk3576.dtsi also needs ACLK_RKVDEC_ROOT_BAK.
+>>=20
+>> Thanks for tracking this down. Please send the DTS and binding =
+change, and
+>> mark the DTS part for stable too.
+>>=20
+>>> Since this is marked for stable,
+>>> could you hold it until that is in, or keep the clocks on from probe =
+for
+>>> the RK3576?
+>>=20
+>> Holding it is fine with me: it should not reach a release or stable =
+before
+>> the DTS change.
+>>=20
+>> Igor
+>=20
 
