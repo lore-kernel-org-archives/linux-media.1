@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798693690;
-	b=wQj474B0BJkNJZRqoUUkBxj7goG2yXIQ+864A5FBLBb3JXtZsnO0AR5Um2+YPmPpBh28
-	 QEytvecGBdz3T2fWCAIUJN0oJZgsl7AZ0/LcMdjPJ2F0T68Eq95/arXqv9XP/rM+zOpSE
-	 +zFgBTNDn/i+/DjKs/qiTkVpRaUxO4hBwSDTJImLsF0wWZCG86suzyC8kUwZPCPk3cOvs
-	 Stg7A7rofULBHmLzhPjZkGcb5Qb6J/oXHdjXOU+hMJVVT6ivJq8HxDNrZp7fSgLovdXQE
-	 sK8ZctbVlYPx0KBd/3Bs+auWsQSpHJDDYNWMiFd/Q/MBp5SxwBnwSFUSBMvfDjzVhqQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798693690;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=A4sYmNg2IM/uzercDe4+LLnZ5k+SSqFKJCYbLX6wZrA=;
-	b=Cby+kcgORgL93Slxs7nk0SYudRPSjhP4WWCUvR1pWzj1ZIK7zqmf0/UT9yJdALFonrMs
-	 GuJ/xDRW22cs5nYWNNJr7QAe+s0D967BN7szOiOduNU2CHuQTrUD3Lt9WNS9Zy25qBsm3
-	 fNkxba/sPrPsjF87f57ahgfvhhmr/qAWGDk5wc9ivJ5+hyT8L02aFa2YLBASPEe4oPgeT
-	 CYW2N+dwSf7RmjT5Hoi36DbAxHHStAS6ZXFAdcRtLfwmLghVxcMNiDpMHTd03OG9Nu6UR
-	 b/YQ/1JWT8tRa/OfT0JqNB4TG0KIuuOvmKgZwESWiI0VGhMcTUr2EmD0mZvKdR6XZNw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=null-ptr.net;
-	spf=pass smtp.mailfrom=null-ptr.net;
-	dkim=pass header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=oaVIMHiy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.171
-Received: from mail-vk1-f171.google.com (mail-vk1-f171.google.com [209.85.221.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798694752;
+	b=BgR78S2xP8p60k8HHLki4TP8YMmI7og/xf7Dz4K37fnMQHskSXuooczkG4k9UEDwOIAH
+	 zmS6AYq51/9C37AJFR1Xmbd06FFRSOd8SXFRqzGq7jyOLV8eSlGvpLkr14eI4SMYJ9ufa
+	 Tmt1DBJzTPdUDiEs7EAKTxVXriXovuRbT/o8ytwGHMML8XJ+197Om29llqXm+FwqUDEgY
+	 J5lcKKYheOuuF+dfXnjveiXUk9qKb/wF9OrKBXKiJZLmX1bAN+zkwZpOGZBQs6TegR8IX
+	 ZlHfvcAkN8Qg2AcSTe+J9AHWnuH66gqMBY0JIeV5CDQJ1nJ5xlVCQeVlEoPBOrdSfXg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798694752;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=qrQpBwml4YkYe2gnZVBnneb/7hWEavCm1Fkhquw7mhg=;
+	b=PAMuvZu93Ss11AWSLmpQnipLaJHt6eSXThQSDMt4ukgdqt4ny6Cl8wxdrkV4+u8xrf+o
+	 O2viAd12XOHrt61diJeVDseEzoRtObp80j+QczoQV8i7kMnLFIvpG52avthbP8Dutrs2x
+	 htd7e/YR3otHublhkZzkjQ7kCkON3g6vX/IkgZ790OvR/m3vOgiwLdgIpmsjB9z/Ykc0A
+	 UG6178Ss9h9wCvQ6zUQPxjhYJP8km6mnnBSLk2QMzLAopHTIZrm+XbpXvSA6IvWxs/xKw
+	 m2Q/xOD64vTYy8V5Fa13i78XpcueWUN6rKNC/mkYLd3fw+suePlnVrulPwct6eVQbpg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=G6wtbtTc;
+	arc=none smtp.remote-ip=43.163.128.49
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23668606A683
-	for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 05:08:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23668606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=null-ptr.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=null-ptr.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0604606A68C
+	for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 05:25:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0604606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=oaVIMHiy
-Received: by mail-vk1-f171.google.com with SMTP id 71dfb90a1353d-5f19b8bba8fso5728237e0c.1
-        for <linux-media@vger.kernel.org>; Wed, 30 Dec 2026 21:08:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798693689; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ib6zi+chHyjByfps9gv8FEMN3GKrIOLaSVBSNVYQAht+UCQ4XoXQaTj6DObldQsCFG
-         AdNpoWdwi9tuftbf/Ln8X0jLL+aawWJPPL9FFZXoJr5u4noRUxqUghfS+YeGgZeBrrfI
-         r/2dP/k4kl1zej96nQXI2pc0GEis9YnmMlwofmrWZkBSClsRVvXIBcWSrdzeSjEa3wWQ
-         SbNvXVwOWvsNbVpDdwazgauijeIdUJv3LIP6f5AaMGokvMfa5RYpjK/XzeUHJ2thw/F7
-         0mnuu+2qgOHmHh1GxK6WhLzPA0UWkpt6WuULesu0iXBacloUAUHGdjxlIOceLHI7CWft
-         R+ng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=A4sYmNg2IM/uzercDe4+LLnZ5k+SSqFKJCYbLX6wZrA=;
-        fh=PvIc3WuBqV3/qxoi+WknJk51vMl6srhsg2TSVfJ78gU=;
-        b=W0AC40Cv2yHMI5kdix5K99pQHfMJh0cWyZKuoJf6XVxZnKNBNId+BS2HRE9sdYYTd2
-         5LCedi08HBWA42F2hmPgrFUIaA81DtPjEBhtRZdTGbP5j0A7X2tsYfnOIcaUaETU50qv
-         OXLJ+KP7uGj/uhTVkchj5K/zLdI1uIsQdoLoT2izkD/83SyLQb0ChF6uMxMxaCDgv7ti
-         8UyTXxc4s6TEjPO1OciAxcVNs/c+lQoOYcc+mnd3uz+j45CluimOz5tKA0NXr0EBKaFJ
-         5v+i+zn+9X+4HN+1mkkcy51nB7hpO8b/5+4wviu3an7qv0fCSsgb9vWpYeTrI5mLT7p8
-         rhRg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=null-ptr.net; s=google; t=1798693689; x=1799298489; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=A4sYmNg2IM/uzercDe4+LLnZ5k+SSqFKJCYbLX6wZrA=;
-        b=oaVIMHiylIcrnwiDa9BNxNyp7M+hFpFh1e4bi1gRgBlR85HENZl0W8He2hLmSnww0k
-         E9AwkeU3C4QOFfFb97K/WFkwzX6yl2t6/BufhIyAPPT5THXuazEcgCzuKv2WOfw9//H+
-         HhxTE0NpijbZFA3EMQ3RFamvxqI5eKXRtnx2r9SB8gh57nvnUdqRPXyUdfsw2pEF4jjR
-         dCmcZIZS1HZSt1Tx+W1Q55+MieK+4p2wvgaDWcVgZbv6w/MS3ovcYSwKqiJYz573dDHT
-         KVtdd1f3UKxF0dINX86W2+VWHxo44p+C9T5jQ9SZ/hiED37YuOkO6kpVlQwTe6fIDtw0
-         aS4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798693689; x=1799298489;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A4sYmNg2IM/uzercDe4+LLnZ5k+SSqFKJCYbLX6wZrA=;
-        b=SkEpS+Cq0zAzsQUyo31AEUTgeV9cxeImqIQ2JtfL2PUbaaVwCeSF851SeMDbDpeAxv
-         33jXSuvSwhWGhMegHMv4ZHfU5DB9omxP+9wSiXj3E3K7ed6H8KbvdtW75+Nix2+oiofl
-         Uu4Vq7miu3SvU0KAef0Ar6AUPT3rNt9+CE6M6e5yDTaJI08rjBQ4DdgXggnTcAZncY6x
-         b1Z+XuyfON4NhW0WqDbEiSgaUAyXhRAzM6Y2jB33sRUwzfxlUj75GclhhsajQgN9grJ8
-         9A0ibkLndGPc/3rZpLWIleWWsZaNpZI9hBA6OJMT4QlgSf+16SjCilTJjgmy5vR0KzW+
-         0EDw==
-X-Forwarded-Encrypted: i=1; AL+hErHkj8W/uEyhzqkZnuQIw5bI1ZpLQD7q43Fpl/EBqpuD3zVij0hoJpuxYLxUSALCb25R4aaYoWN7UG2deQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBXRmVRp1HYz5uo1puiQL1jLlBbgMWOk1JkcO2Qaw8erC3Zr09
-	4P5arGv7PtL1bNOBOWLbVgkwvy5oZzht9Wj43bzRehBOrnLG5QFYulvx93kgsTO/pdfLeWHsfwm
-	PULqrJB4SZSov0G5e0fs5vExXVRBoAVHRO994iUmx8w==
-X-Gm-Gg: AZFdTZcX4VLvnOjtJ0Q+TstTHKEtJSgrRfvpnt6zMDaM19aoDE8KjxYlVS/fslaY4uf
-	QWk+npuurz2h0zOS9T4QOsh+z91D3w75fX5azWhrN/ilkFjEZAS6JCo16mTVWCdonq1VjoBIDhM
-	0Liq3RI2vNReDDN4siSjU8nmqEQlg0nUiFh1xP/26jyJWtAbYrRQZxGm+z3CmRFCZnCFBjRRAHS
-	6W48YpY5H9I1GZ+SHCJPPwE0ddG7FqffbYq4Ax41/QY/425FhGEkSsZTp2JYCOY/NEjbRXyvEvx
-	5zg5JDLPBlsxqgu8+3Ebb23+/ubS758DAwuRIkeXxbk6pq/o0Tkv2hDwRvpeT+fHBGPFJaI8gc5
-	cDukrrmqZD3vx+Bg3X5/4BE0PjKj9wpB3jcFCG7bAUIO61bZNQaBxFwhP/PKivlfoV3UcMWP58l
-	CPGwJ3CwBt8XG4
-X-Received: by 2002:a05:6122:2984:b0:5f1:d88a:d905 with SMTP id
- 71dfb90a1353d-5f1f2486341mr6702852e0c.19.1798693688954; Wed, 30 Dec 2026
- 21:08:08 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=G6wtbtTc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798694741; bh=qrQpBwml4YkYe2gnZVBnneb/7hWEavCm1Fkhquw7mhg=;
+	h=From:To:Cc:Subject:Date;
+	b=G6wtbtTcukpRuevBn+FWWWfwDJR161vHQdKYMvFlZCJpyr1OOw2xmMuOuL5AbdmOy
+	 3KSmvBcogepEQq8IYFBcoYWuBEsFqFhwHh2v3lyt3AgYE2U3iSk87wRwVgfgEGXvcw
+	 sPQcUYW7axwliLuyA5XOLfu7MUwE8h5cieBjxAAg=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id 666372FF; Thu, 31 Dec 2026 13:25:38 +0800
+X-QQ-mid: xmsmtpt1798694738t5v0vbf2o
+Message-ID: <tencent_C88ADCFDA4555898E4CB9ACE71CFC4702609@qq.com>
+X-QQ-XMAILINFO: MZtEYADUG4Agbfr8RyDj16gVn3Xf4hBdVSgMJqtNBsCdcuQPEyZatdwNyEqyyK
+	 XuQ5+qJod4PwFtkX2//sPsmtdD/0hJLlbYYzpwWb7Qnvc2PupbQxbaXTEiiHnTxfMjUDdTalp01C
+	 OsA6iJKCx+/god+kt22vUh7Ws348NWZ0f+z9sdbUZdnG2DYY19P1OO8ZIxrDVFifFRTRXt6KSgyO
+	 UCqyTNL4INFF5lRvV94lq8N8bB1rvdWGK8LjW/OWv7bSf2AnzP77OYvURaiB9YZhQoZKin+imMj5
+	 oUZbFbezf8CnlFBgumepFbvlW4S6w6xBjQ7p7vh96MZtuSl+WwnULj9d2s6dFDCKF1pfjBNCEL5n
+	 pRlODAlyHOckvmBmNA2CqEOrmUBK7L9VGtAK1FFYbqKpfqCGX6hVaEDPcmwKHNIqmHxQ/6v5MhXe
+	 xwD1eJ51t3D2zM/TYdyNZdwq+9KeZmcv0tN+3tr8fvdN7FZJOumwCej/0EuIL0xKw+SNQz+tNAvZ
+	 daQwH91WiPHXfS1EtjvCcQ6DYtT2lHj5lWCZAq1p9CnptBJkoD9l4d5zlS431RpFAzUyGtzCIRQV
+	 asxZa8nSNa49dcEGmI6sJAOV+4MPBQlP++cgzy/PBjeqi7An72Dfue9rQc5cwmFx9/1mxKNvr9fg
+	 c+LeT4RIABPGe/rgsItsgYfuQlj7heLQ6ef/cSTjk9m0vdsTqUBAtZ0hb/dtgeAzUF3G64gZ6Lon
+	 0snzHxoV3CfeRtQb7r44AtXUN0CMmP4y+bb56KevfAiTpOJyWGywZW7f7TlcukG3hGopLxSAiOLD
+	 +NsyUxYBVIg9ZbvhQoD4oSqZc6kxw2gKbJluyK6vpKiS/4/l9C1q9MXklVQaUtKRXGFYNA4klwQP
+	 D1fR0gbZj1VxWlSncR9K9UZCHCxDCyUit4whjopaOJr2HUDzoS7BdoaGiVL0unu/HZ78nO0Rap08
+	 3C7d02KTzdX4WaLC4YYDnaVCFtAcXGR6Pns4JseXiz4EIvR4ck9npYydG5FM/mdqArRf7XRQue0w
+	 Lm3oPV+xCqRN/Zrz6raSpg7+fndfzlW2OrDy00gT14wC7Z/LGlSFgXC2EJ3RPt4nVIprjGRyW62b
+	 XMsh1Z1uoELJWx1nE=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Shuai Liu <847807867@qq.com>
+To: linux-media@vger.kernel.org
+Cc: mchehab@kernel.org,
+	sakari.ailus@linux.intel.intel.com,
+	laurent.pinchart@ideasonboard.com,
+	hverkuil+cisco@kernel.org,
+	m.szyprowski@samsung.com,
+	mark.brown@kernel.org,
+	syzbot+3c0566c79f8808a9b313@syzkaller.appspotmail.com,
+	syzbot+ce89b1d0cca4a6feb390@syzkaller.appspotmail.com
+Subject: [PATCH] media: mc: fix request object double unbind on concurrent teardown
+Date: Thu, 31 Dec 2026 13:25:38 +0800
+X-OQ-MSGID: <20261231052538.1552860-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -105,151 +83,279 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1794666330.git.daniel@makrotopia.org> <20261230113702.1817047-1-b2rancourt@gmail.com>
-In-Reply-To: <20261230113702.1817047-1-b2rancourt@gmail.com>
-From: Dustin Lundquist <dustin@null-ptr.net>
-Date: Wed, 30 Dec 2026 21:07:57 -0800
-X-Gm-Features: Aa3M54qiFasCC7imk23rgk4bT-Pcs5xEgt886SF1L1lStKkJT_am6Xi3E3WLQWg
-Message-ID: <CAM=UhHtsjbFM0Lo1AHZWs3MpGdQ9Y9oLZRziGWaJsH2Wo422WA@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/5] media: rockchip: rkvenc: Fix and extend encoding
- on the RK3566
-To: Benoit DE RANCOURT <b2rancourt@gmail.com>
-Cc: Daniel Golle <daniel@makrotopia.org>, 
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
-	Detlev Casanova <detlev.casanova@collabora.com>, Heiko Stuebner <heiko@sntech.de>, 
-	linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Benoit, Daniel,
+A request-scoped v4l2_ctrl_handler is linked on two lists owned by
+different parties: its req_obj is linked on the request's objects list,
+while the handler itself is linked on the main control handler's
+requests list. If userspace closes the video node fd and the request fd
+concurrently, v4l2_ctrl_handler_free_request() (from the video device
+release) and media_request_clean() (from the request release) can race
+on the same media_request_object:
 
-> Patch 1 probably matters for the RV1126 as well, as Rockchip's MPP sets t=
-he
-> bit on both variants. [...] I do not have an RV1126: could you check it
-> there? Patches 3 to 5 apply to it too, and are not tested on it either.
+  - both call media_request_object_unbind(), which reads obj->req
+    before taking req->lock and never re-checks it under the lock, so
+    both proceed to list_del() the same already unlinked node:
 
-I tested the series on an RV1126 (GL.iNet Comet, GL-RM1), on top of RFC v2
-from OpenWrt commit 5dfb7451eb7f, with a 6.18.71 kernel.
-I needed a one-line build fix, as v4l2_m2m_buf_copy_metadata() takes a thir=
-d
-argument in my tree.
+      list_del corruption, ffff888061516918->next is LIST_POISON1
+      CPU: 3 UID: 0 PID: 6010 Comm: syz.0.50
+      Call Trace:
+       <TASK>
+       media_request_object_unbind+0x66/0x4d0
+       media_request_clean+0x11e/0x480
+       media_request_put+0x98/0x1e0
+       media_request_close+0x3b/0x50
+       __fput+0x41a/0xa70
+       fput_close_sync+0x11f/0x240
+       filp_close_sync+0x6e/0xa0
+       __se_sys_close_range fs/file.c:919 [inline]
+       __x64_sys_close_range+0x66/0xc0
+      </TASK>
 
-I encoded 10 generated frames at a fixed QP of 24, decoded them with ffmpeg
-and compared the luma with the source, at 640x480, 1280x720, 1920x1080 and
-2560x1440, from NV12 and UYVY, in H.264 and in HEVC.
+  - and both drop the single object reference left after the request
+    update, so the second media_request_object_put() underflows the
+    kref and frees the object (its v4l2_ctrl_handler included) while
+    the other path is still using it.
 
-Patch 1: the RV1126 does not seem to need it. I made the bit switchable at
-run time: at all four sizes the H.264 streams from NV12 are byte-identical
-with and without it. The luma PSNR is 38 to 39 dB either way (the source ha=
-s
-noise in it), without decoding errors. So the bit does no harm here either.
+syzbot reproduced this with an S_EXT_CTRLS carrying
+V4L2_CTRL_WHICH_REQUEST_VAL on a freshly allocated request followed by
+two concurrent close_range() calls covering all descriptors.
 
-Patch 2: no change on the RV1126, as expected. Two runs on the same NV12
-pictures give identical streams at all four sizes, in both codecs.
+Fix this by:
 
-Patch 3: YUYV, UYVY, RGB24, BGR24 and XBGR32 work at 1280x720 in both
-codecs. I only compared the luma, not the chroma.
+  - making media_request_object_unbind() re-check obj->req under
+    req->lock and return whether it actually performed the unbind, so
+    only the winner unlinks the object and runs its unbind callback
+    while the losers leave the object alone;
 
-Patch 4: the parameter sets are repeated before each IDR picture in H.264,
-and ffprobe reports constrained baseline. I did not test the repetition in
-HEVC.
+  - having media_request_clean() take the objects off req->objects one
+    at a time under the request lock, pinning each with a temporary
+    reference so the concurrent teardown cannot free the object behind
+    our back;
 
-Patch 5: confirmed. With 1920x1080 noise and a highest QP of 32, the first =
-I
-frame fails with the default buffer size. With sizeimage set to 3110400, al=
-l
-5 frames are encoded, in both codecs.
+  - making v4l2_ctrl_handler_free_request() unlink the request handlers
+    one at a time under the handler lock and pin them the same way;
 
-HEVC wider than 2048 pixels is fine on the RV1126: 2560x1440 decodes
-correctly, 38 dB as at the smaller sizes.
+  - dropping the WARN_ON(!req) from unbind: returning false for an
+    already unbound object is now a normal outcome.
 
-These were short generated clips, I did not test live captures with the
-series.
+Exactly one teardown path unbinds each object and consumes its last
+reference, whichever runs first.
 
-The tests were run with the help of an AI coding assistant (Claude Opus 5.6=
-).
+Reproduced with the syzbot C reproducer on a QEMU vicodec setup: on
+an unpatched kernel the race shows up within minutes as WARN_ON(!req)
+in media_request_object_unbind(), a refcount underflow in
+media_request_object_put() and WARN_ON(req->num_incomplete_objects) in
+media_request_clean(); with this patch 25 minutes of continuous runs
+stay clean.
 
-Dustin
+Reported-by: syzbot+3c0566c79f8808a9b313@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=3c0566c79f8808a9b313
+Reported-by: syzbot+ce89b1d0cca4a6feb390@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ce89b1d0cca4a6feb390
+Fixes: 6fa6f831f095 ("media: v4l2-ctrls: add core request support")
+Signed-off-by: Shuai Liu <847807867@qq.com>
+---
+ .../media/common/videobuf2/videobuf2-core.c   | 12 ++---
+ drivers/media/mc/mc-request.c                 | 44 ++++++++++++++++---
+ drivers/media/v4l2-core/v4l2-ctrls-request.c  | 26 ++++++++---
+ include/media/media-request.h                 | 10 +++--
+ 4 files changed, 71 insertions(+), 21 deletions(-)
 
-On Wed, Dec 30, 2026 at 3:37=E2=80=AFAM Benoit DE RANCOURT <b2rancourt@gmai=
-l.com> wrote:
->
-> Hi Daniel,
->
-> You wrote that you would test the vepu540 variant on an RK3568 board befo=
-re
-> the next version. I use your driver on an RK3566, to stream an HDMI captu=
-re
-> in H.264, and these are the changes it needed:
->
-> - H.264 pictures are corrupted without the "cross lines" bit (patch 1);
-> - the motion search uses the RAM layout of the RV1126 (patch 2);
-> - packed YUV 4:2:2 and RGB input (patch 3);
-> - controls that applications written for other encoders expect (patch 4);
-> - the requested size of the coded buffers is ignored, so frames can still=
- be
->   lost when the application limits the QP (patch 5).
->
-> Patch 1 probably matters for the RV1126 as well, as Rockchip's MPP sets t=
-he
-> bit on both variants. On the RK3566, streams up to 1920 pixels wide decod=
-e
-> without any error although they are corrupted, so the problem only shows =
-when
-> the pictures are compared with the source. I do not have an RV1126: could=
- you
-> check it there? Patches 3 to 5 apply to it too, and are not tested on it
-> either.
->
-> If the driver moves to the DRM side, I expect patches 1 and 2 to remain
-> relevant, as they are about the register values.
->
-> The base is RFC v2 as found in OpenWrt (commit 5dfb7451eb7f, patches 183-=
-03
-> and 183-06 for Linux 6.18), ported to Linux 7.4. I did not find that vers=
-ion
-> on the list. Feel free to fold these changes into your next version, or t=
-ell
-> me which tree to rebase them on.
->
-> Tested on a BigTreeTech CB2 (RK3566) with Linux 7.4, by comparing the dec=
-oded
-> streams with the source, at 640x480, 1280x720, 1920x1080 and 2560x1440 in
-> H.264 and in HEVC, and with live 1920x1080p50 captures.
->
-> Two problems remain on the RK3566, with or without these patches:
->
-> - HEVC pictures wider than 2048 pixels are wrong, from the first frame:
->   2048x1152 is fine, 2304x1296 and 2560x1440 are not;
-> - for pictures wider than 1920 pixels, two runs on the same pictures give
->   different streams. In H.264, and in HEVC up to 2048 pixels, they still
->   decode correctly.
->
-> This work was done with AI coding assistants: Claude Opus 5.6 and
-> GPT-6.3-Astra.
->
-> Benoit
->
-> Benoit DE RANCOURT (5):
->   media: rockchip: rkvenc: Encode H.264 slices of several rows correctly
->   media: rockchip: rkvenc: Size the motion search RAM of the vepu540
->   media: rockchip: rkvenc: Accept packed YUV 4:2:2 and RGB pictures
->   media: rockchip: rkvenc: Add the repeated header control and
->     constrained baseline
->   media: rockchip: rkvenc: Honour the requested size of the coded
->     buffers
->
->  .../media/platform/rockchip/rkvenc/Kconfig    |   5 +-
->  .../platform/rockchip/rkvenc/rkvenc-v4l2.c    | 120 ++++++++++++++----
->  .../rockchip/rkvenc/rkvenc-vepu541-h264.c     |  48 ++++++-
->  .../rockchip/rkvenc/rkvenc-vepu541-hevc.c     |   9 +-
->  .../rockchip/rkvenc/rkvenc-vepu541-regs.h     |  26 ++++
->  .../platform/rockchip/rkvenc/rkvenc-vepu541.c |  25 +++-
->  .../platform/rockchip/rkvenc/rkvenc-vepu541.h |  21 +++
->  .../media/platform/rockchip/rkvenc/rkvenc.h   |   5 +-
->  8 files changed, 222 insertions(+), 37 deletions(-)
->
-> --
-> 2.56.1
->
+diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
+index a8d37961d980..f988b0eaa650 100644
+--- a/drivers/media/common/videobuf2/videobuf2-core.c
++++ b/drivers/media/common/videobuf2/videobuf2-core.c
+@@ -1256,8 +1256,8 @@ void vb2_buffer_done(struct vb2_buffer *vb, enum vb2_buffer_state state)
+ 	atomic_dec(&q->owned_by_drv_count);
+ 
+ 	if (state != VB2_BUF_STATE_QUEUED && vb->req_obj.req) {
+-		media_request_object_unbind(&vb->req_obj);
+-		media_request_object_put(&vb->req_obj);
++		if (media_request_object_unbind(&vb->req_obj))
++			media_request_object_put(&vb->req_obj);
+ 	}
+ 
+ 	spin_unlock_irqrestore(&q->done_lock, flags);
+@@ -1811,8 +1811,8 @@ static void __vb2_buf_cancel(struct vb2_buffer *vb)
+ 	__vb2_dqbuf(vb);
+ 
+ 	if (vb->req_obj.req) {
+-		media_request_object_unbind(&vb->req_obj);
+-		media_request_object_put(&vb->req_obj);
++		if (media_request_object_unbind(&vb->req_obj))
++			media_request_object_put(&vb->req_obj);
+ 	}
+ 	if (vb->request)
+ 		media_request_put(vb->request);
+@@ -2273,8 +2273,8 @@ int vb2_core_dqbuf(struct vb2_queue *q, unsigned int *pindex, void *pb,
+ 	__vb2_dqbuf(vb);
+ 
+ 	if (WARN_ON(vb->req_obj.req)) {
+-		media_request_object_unbind(&vb->req_obj);
+-		media_request_object_put(&vb->req_obj);
++		if (media_request_object_unbind(&vb->req_obj))
++			media_request_object_put(&vb->req_obj);
+ 	}
+ 	if (vb->request)
+ 		media_request_put(vb->request);
+diff --git a/drivers/media/mc/mc-request.c b/drivers/media/mc/mc-request.c
+index e1387f039780..f98edf0fdab7 100644
+--- a/drivers/media/mc/mc-request.c
++++ b/drivers/media/mc/mc-request.c
+@@ -38,15 +38,36 @@ media_request_state_str(enum media_request_state state)
+ 
+ static void media_request_clean(struct media_request *req)
+ {
+-	struct media_request_object *obj, *obj_safe;
++	struct media_request_object *obj;
++	unsigned long flags;
+ 
+ 	/* Just a sanity check. No other code path is allowed to change this. */
+ 	WARN_ON(req->state != MEDIA_REQUEST_STATE_CLEANING);
+ 	WARN_ON(req->updating_count);
+ 	WARN_ON(req->access_count);
+ 
+-	list_for_each_entry_safe(obj, obj_safe, &req->objects, list) {
+-		media_request_object_unbind(obj);
++	/*
++	 * Take one object off the shared list at a time while holding the
++	 * request lock, and finish unbinding it after dropping the lock. The
++	 * temporary reference taken under the lock keeps the object alive,
++	 * and media_request_object_unbind() decides which of the concurrent
++	 * teardown paths unbinds it and drops its request reference.
++	 */
++	for (;;) {
++		spin_lock_irqsave(&req->lock, flags);
++		obj = list_first_entry_or_null(&req->objects,
++					       struct media_request_object,
++					       list);
++		if (obj) {
++			list_del_init(&obj->list);
++			media_request_object_get(obj);
++		}
++		spin_unlock_irqrestore(&req->lock, flags);
++		if (!obj)
++			break;
++
++		if (media_request_object_unbind(obj))
++			media_request_object_put(obj);
+ 		media_request_object_put(obj);
+ 	}
+ 
+@@ -432,16 +453,26 @@ int media_request_object_bind(struct media_request *req,
+ }
+ EXPORT_SYMBOL_GPL(media_request_object_bind);
+ 
+-void media_request_object_unbind(struct media_request_object *obj)
++/*
++ * Unbind an object from its request. Returns true if this call performed
++ * the unbind; on false the caller must not put its request reference, as
++ * a concurrent unbind already did.
++ */
++bool media_request_object_unbind(struct media_request_object *obj)
+ {
+ 	struct media_request *req = obj->req;
+ 	unsigned long flags;
+ 	bool completed = false;
+ 
+-	if (WARN_ON(!req))
+-		return;
++	if (!req)
++		return false;
+ 
+ 	spin_lock_irqsave(&req->lock, flags);
++	if (obj->req != req) {
++		/* Another path unbound the object concurrently. */
++		spin_unlock_irqrestore(&req->lock, flags);
++		return false;
++	}
+ 	list_del(&obj->list);
+ 	obj->req = NULL;
+ 
+@@ -474,6 +505,7 @@ void media_request_object_unbind(struct media_request_object *obj)
+ 		obj->ops->unbind(obj);
+ 	if (completed)
+ 		media_request_put(req);
++	return true;
+ }
+ EXPORT_SYMBOL_GPL(media_request_object_unbind);
+ 
+diff --git a/drivers/media/v4l2-core/v4l2-ctrls-request.c b/drivers/media/v4l2-core/v4l2-ctrls-request.c
+index 5c2fc767c6a6..7712241bf43c 100644
+--- a/drivers/media/v4l2-core/v4l2-ctrls-request.c
++++ b/drivers/media/v4l2-core/v4l2-ctrls-request.c
+@@ -27,7 +27,7 @@ void v4l2_ctrl_handler_init_request(struct v4l2_ctrl_handler *hdl)
+ /* Free the request-related fields in a control handler */
+ void v4l2_ctrl_handler_free_request(struct v4l2_ctrl_handler *hdl)
+ {
+-	struct v4l2_ctrl_handler *req, *next_req;
++	struct v4l2_ctrl_handler *req;
+ 
+ 	/*
+ 	 * Do nothing if this isn't the main handler or the main
+@@ -40,12 +40,26 @@ void v4l2_ctrl_handler_free_request(struct v4l2_ctrl_handler *hdl)
+ 		return;
+ 
+ 	/*
+-	 * If the main handler is freed and it is used by handler objects in
+-	 * outstanding requests, then unbind and put those objects before
+-	 * freeing the main handler.
++	 * Unlink the request handlers one at a time while holding the
++	 * handler lock, and pin each object with a temporary reference so
++	 * that the request release racing with this teardown cannot free the
++	 * object before the unbind below is done with it.
+ 	 */
+-	list_for_each_entry_safe(req, next_req, &hdl->requests, requests) {
+-		media_request_object_unbind(&req->req_obj);
++	for (;;) {
++		mutex_lock(hdl->lock);
++		req = list_first_entry_or_null(&hdl->requests,
++					       struct v4l2_ctrl_handler,
++					       requests);
++		if (req) {
++			list_del_init(&req->requests);
++			media_request_object_get(&req->req_obj);
++		}
++		mutex_unlock(hdl->lock);
++		if (!req)
++			break;
++
++		if (media_request_object_unbind(&req->req_obj))
++			media_request_object_put(&req->req_obj);
+ 		media_request_object_put(&req->req_obj);
+ 	}
+ }
+diff --git a/include/media/media-request.h b/include/media/media-request.h
+index 43ed18c11b51..f67a6e3a5122 100644
+--- a/include/media/media-request.h
++++ b/include/media/media-request.h
+@@ -401,9 +401,12 @@ int media_request_object_bind(struct media_request *req,
+  *
+  * @obj: The object
+  *
+- * Unbind the media request object from the request.
++ * Unbind the media request object from the request. Returns true if the
++ * object was bound and has been unbound by this call, false if it was
++ * already unbound by a concurrent unbind (the caller must then not put
++ * its request reference, as the winner of the unbind took care of it).
+  */
+-void media_request_object_unbind(struct media_request_object *obj);
++bool media_request_object_unbind(struct media_request_object *obj);
+ 
+ /**
+  * media_request_object_complete - Mark the media request object as complete
+@@ -467,8 +470,9 @@ static inline int media_request_object_bind(struct media_request *req,
+ 	return 0;
+ }
+ 
+-static inline void media_request_object_unbind(struct media_request_object *obj)
++static inline bool media_request_object_unbind(struct media_request_object *obj)
+ {
++	return false;
+ }
+ 
+ static inline void media_request_object_complete(struct media_request_object *obj)
+-- 
+2.43.0
+
