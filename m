@@ -1,60 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798714755;
-	b=HTKsKfYDRo1rQJN1iLXL7WIc1ZjQXS7j7I4APfIENNKEwLPNtHLXPv3oWvYlptBXBkyA
-	 CQbvw88AdLpIq9E5NsBpmp/BiOjBGg4ceG96iOBY3QHIuh8V8Eg5o2H9jisXn0KhRjfEK
-	 Qek8wfu75uXn3g+qQOlG2ETDEz4hI2jRh369DpDtrsri62SrGzt0/hNz9qgz6WUsDF4AM
-	 ud2SY03F4JQ/+W+ogbeD9uni8lsk6nWt9oeeFFDd/7OOpHONUdtEIXp9ttJUBXMdxJLSI
-	 nRyqk+RxiANzpDMWwoxlc2D7xMUJomrKHOkWfB6QkPlyAqiuqpX7iLMruUfxo55Iz7w==
+	t=1798716991;
+	b=V//SmcTjqUOEBTKAno2k1zN4XoHu96URWkpdwQCh5nCwSnQA6lQKlWrP2Xivw8xYRioP
+	 ulg7Oo8WBAUMZnDgsApb/TsvWJuqqcmyHYZcv7afzZj6Z/C08AaXx5K0NCEv19TRua+Hs
+	 oIvch3BAjxL4tvZFa4yj6agqMCjLsuratKONNz4RNrCXG60eG9uFkJM1kOlpgpjTg/H/B
+	 PFsNGNYZGRakRrcR2nYaW6kdBxKJRl2a2JbUOPydM+ANF/+f2+o8LmdWaDLK1F3Z6YvLA
+	 cRDn/9NGXbb4encpJtmQtnQjF7rGM5arL4STdYUiCc75X/KaDK7bXSL0ilqvMxEWI+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798714755;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=X1YNimGpu2BsRUXkRgJJ0DGzLQ0pn/aNi1vgGth3IGs=;
-	b=M8DGR/QYtchfqQCwr3W0u8NOEWXQ4h7359596ehjALo1pyzj0SEfhl6l7vsb4hPNl0m5
-	 hxADLXe9zpOiodh/8ZHiJ7s3LahxP1dF88jv2aY0Ynnubw+ps8TYoT7kW4KxeKB7Ywes7
-	 Vg0tTLRKTkClTgm/wwqeREDeHcU4viMTLbY4OWG3DiL9BVRQOxDF2T1EakqU0TH0EjpPR
-	 iEEGqgTbDDKDP4rlD5D17EeSW/3PcSEPd5dCT91yNGRAvcRSML7Qwhpel6OEqkH89l53t
-	 Ss8csCTeQW71E3/llbqE3LaXe7SfkpPYT/4/XD2P9lwlJIlEE+Va4LHSGfjArMmmqYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798716991;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=d11fOxI/WAIsTkryLgME0EBat63ryVht6lzy7jweE3U=;
+	b=p2oiJXyVDvriP5le9Hu4UJm8nmlRHLhXyWH6Gyrfa2mdOlVonio1L11GCqoTtWuE6NBt
+	 JV+6Fb7NULHEx/mmg9g6Gw4itGDZABjnUcmsAFhZaY/NvKcqhkVx5pORG0l5q/wJetPlJ
+	 H9YKCr5AqIOEUncRNOOzVh1XuJ4VPmU4YnO8ref5prnV3Eyv2jtrSWybkX4lWPQb7Cr9O
+	 u+E+9RuaIK8/6pG4nwkFpJlneyjeG1s/o0myDyeizmmXfk8QlZ+c7JvoFX5RZdrpdqaS7
+	 lO+1A35Nx+/amzK6UYSls+sz+oSVg99v4X+Y4nTUn7i+hWvmPgpcZilM8LsfRQlIFNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=IrWK+44R;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yi8fr2Ta;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A82606A31F
-	for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 10:59:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A82606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B75F6606A31F;
+	Thu, 31 Dec 2026 11:36:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=IrWK+44R
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261231105906euoutp02a775fda5cc0977ba4492b7c676619af8~2UYgxURY60431504315euoutp02K
-	for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 10:59:06 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261231105906euoutp02a775fda5cc0977ba4492b7c676619af8~2UYgxURY60431504315euoutp02K
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798714746;
-	bh=X1YNimGpu2BsRUXkRgJJ0DGzLQ0pn/aNi1vgGth3IGs=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=IrWK+44Ra8qfwAG3K4BeP0ESGgPxGyH2Ta8e2ifFffR85n3A6RhT9kVdsSKLdShgN
-	 tNVRy3yjvTZePn01nfMsOeF6QOA2YUmg0iMfdro1ClX0VFwYybKUkVEsIRJRN66rnQ
-	 HMTZoObxhA3nY+VnwcMwy5r1xPmqc8w8LhhaRUV8=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261231105905eucas1p1e8cbcc4997c5d7c255bc3219e4fac154~2UYfqYxo41592015920eucas1p13;
-	Thu, 31 Dec 2026 10:59:05 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261231105904eusmtip2abd46836ba3265412f42a6323c327996~2UYfPGv3a2651126511eusmtip2L;
-	Thu, 31 Dec 2026 10:59:04 +0000 (GMT)
-Message-ID: <aea06245-db8f-4496-9ae8-67dac49a58cc@samsung.com>
-Date: Thu, 31 Dec 2026 11:59:03 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yi8fr2Ta
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABA6B1F000DA;
+	Thu, 31 Dec 2026 11:36:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798716991;
+	bh=d11fOxI/WAIsTkryLgME0EBat63ryVht6lzy7jweE3U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Yi8fr2TaxyOOgJRnaI1C3uQh2pS2CGttPKF3f7Aib3Incvge4We0HPDyCxB7LVm+i
+	 GyY6pOlhES3qvgglZGkiYsD6duHoaFPtiX7kYCy5TGXFSDloF88LNnHvVVNpLZleKf
+	 kqdZoukqrI3OAl1yY75U1IuI0Oq7VPdT4cgEemU4jQK5CSH7gYFdJjiSMwyysNCdIn
+	 j6VyAGQaW4jEUVwMrOFAivReT7z+UviixCcbdSWmfryxlTdtWw6LBDRFT2Mk8ejICh
+	 XZ5C65Wl+gaCYibSWrweodo6n8rWBi7SbILC8uu/1FYn+xEg9wMZ1w6eRRqKcD9x6y
+	 Oh88FUgzqYLmA==
+Message-ID: <a752cfc2-4247-4b25-8c1a-514940d36e81@kernel.org>
+Date: Thu, 31 Dec 2026 11:36:26 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -64,107 +51,77 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH] media: s5p-mfc: Unregister the video devices before
- clearing ctx->dev
-To: Ginger Li <ginger.jzllee@gmail.com>, Andrzej Hajda
-	<andrzej.hajda@intel.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261231092659.856308-1-ginger.jzllee@gmail.com>
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261231105905eucas1p1e8cbcc4997c5d7c255bc3219e4fac154
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261231092708eucas1p2d8ca8f3bec256c15686fce29a3fdde6d
-X-EPHeader: CA
-X-CMS-RootMailID: 20261231092708eucas1p2d8ca8f3bec256c15686fce29a3fdde6d
-References: <CGME20261231092708eucas1p2d8ca8f3bec256c15686fce29a3fdde6d@eucas1p2.samsung.com>
-	<20261231092659.856308-1-ginger.jzllee@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/9] media: qcom: camss: Fix data-lane check
+To: muzafferkadir@mainlining.org, Loic Poulain
+ <loic.poulain@oss.qualcomm.com>, Robert Foss <rfoss@kernel.org>,
+ Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
+ phone-devel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
+ <L6LGf1EKpr26k1OVl59WtbQEfUr7CHnj5WgY967laQN3kRjHhbTDh67MdX-Qb2MLITDyz66PcSQ1UTH_VBalAg==@protonmail.internalid>
+ <20261222-msm8952-camss-support-v1-4-a709c141d393@mainlining.org>
+From: Bryan O'Donoghue <bod@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <20261222-msm8952-camss-support-v1-4-a709c141d393@mainlining.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 31.12.2026 10:26, Ginger Li wrote:
-> s5p_mfc_remove() clears ctx->dev of every open file while the video
-> devices are still registered. Everything that runs until they are
-> unregistered finds a NULL pointer:
->
->   CPU0 s5p_mfc_remove()             CPU1 s5p_mfc_poll()
->   mutex_lock(&dev->mfc_mutex)
->   ctx->dev = NULL
->   mutex_unlock(&dev->mfc_mutex)
->                                     dev = ctx->dev
->                                     mutex_lock(&dev->mfc_mutex)
->                                     -> NULL pointer dereference
->   video_unregister_device(..)
->
-> The ioctls and the interrupt handler use ctx->dev in the same way.
->
-> In s5p_mfc_remove(), unregister the devices before clearing the ctx->dev
-> pointers. Also disable the interrupt before the pointers are cleared.
-> Let s5p_mfc_poll() directly use video_drvdata() to get the device pointer.
->
-> Found by an experimental static analyzer for concurrency bugs. The
-> bug was further examined through source-code inspection. The patch is
-> assisted by Claude-Opus-5.6.
->
-> Fixes: d695c12c57fe ("[media] media: s5p-mfc fix invalid memory access from s5p_mfc_release()")
-> Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
-> ---
->  drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c | 14 ++++++++------
->  1 file changed, 8 insertions(+), 6 deletions(-)
->
-> diff --git a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
-> --- a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
-> +++ b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
-> @@ -1027,7 +1027,7 @@ static __poll_t s5p_mfc_poll(struct file *file,
->  				 struct poll_table_struct *wait)
->  {
->  	struct s5p_mfc_ctx *ctx = file_to_ctx(file);
-> -	struct s5p_mfc_dev *dev = ctx->dev;
-> +	struct s5p_mfc_dev *dev = video_drvdata(file);
+On 22/12/2026 08:16, Muzaffer Kadir via B4 Relay wrote:
+> From: Muzaffer Kadir <muzafferkadir@mainlining.org>
+> 
+> Some devices can use lane 4 in data-lanes.
+This commit log needs more detail.
 
-s5p_mfc_poll nukes a few lines later if video_drvdata() returns NULL, so this change doesn't help much...
-
->  	struct vb2_queue *src_q, *dst_q;
->  	struct vb2_buffer *src_vb = NULL, *dst_vb = NULL;
->  	__poll_t rc = 0;
-> @@ -1458,12 +1458,19 @@ static void s5p_mfc_remove(struct platform_device *pdev)
->  
->  	v4l2_info(&dev->v4l2_dev, "Removing %s\n", pdev->name);
->  
-> +	timer_shutdown_sync(&dev->watchdog_timer);
-> +	cancel_work_sync(&dev->watchdog_work);
-> +
-> +	video_unregister_device(dev->vfd_enc);
-> +	video_unregister_device(dev->vfd_dec);
-> +
->  	/*
->  	 * Clear ctx dev pointer to avoid races between s5p_mfc_remove()
->  	 * and s5p_mfc_release() and s5p_mfc_release() accessing ctx->dev
->  	 * after s5p_mfc_remove() is run during unbind.
->  	 */
->  	mutex_lock(&dev->mfc_mutex);
-> +	disable_irq(dev->irq);
->  	for (i = 0; i < MFC_NUM_CONTEXTS; i++) {
->  		ctx = dev->ctx[i];
->  		if (!ctx)
-> @@ -1473,11 +1480,6 @@ static void s5p_mfc_remove(struct platform_device *pdev)
->  	}
->  	mutex_unlock(&dev->mfc_mutex);
->  
-> -	timer_shutdown_sync(&dev->watchdog_timer);
-> -	cancel_work_sync(&dev->watchdog_work);
-> -
-> -	video_unregister_device(dev->vfd_enc);
-> -	video_unregister_device(dev->vfd_dec);
->  	v4l2_device_unregister(&dev->v4l2_dev);
->  	s5p_mfc_unconfigure_dma_memory(dev);
->  
-> --
-> 2.46.0
->
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
-
+---
+bod
