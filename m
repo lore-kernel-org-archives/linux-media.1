@@ -1,69 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798740962;
-	b=PghFcwJEZtkW6KlyspP19/aQSiL8Yt2xsk7tfFVAPO7r0ZR6yLQlRWuVQGicDFKqIkYg
-	 BSGQZiAmQBmhyo8JhRvMRmOYp+fbTjQIbiOX2Q73zFp4wJJz/YbzauR0wit/CHfSqOP/r
-	 lERYEcWUL0lIvJp2pdgnoFMUyhvP6DltTqqDFDcIoosZZzTD3N8xMh+/u83FbWjfx7FmS
-	 8st+ERuUaP8G3GY/Fcgtxd0I0aIuyAMoikjw22IKWbllxttr5sgbREnAYVIYhF90mImt5
-	 830c+ETgeFcmQ6z6HFoTFdjxBQIMhXqgsBAIpTmZuEKoxA4Z48f2PU41oq4zry0CtcQ==
+	t=1798741370;
+	b=5fb0i8/Pq7baXaZ/h+QcNGO5c+g8fMrG9QSkIgk9DP/tpItiHgq3dJ7zYeFcr8ZE7/NZ
+	 sfXG622WfaDtxx6MHia0mqaq8poc0Cy+Fdc8Uqs2H4mq/2JM1T1AxKnA4xGhEc+cx2L6O
+	 ja8r1/tWUCgeBvvpsAuvp7GNr5MyWdfCEjqF2CaZtfdkfRTrppjbnZxzJvlDS4nxwxG9T
+	 hbCdUP49ukP74L7ElZ6Sa/Cjjf2ivdVmqc90SlJ5gtRNRynhKkocNNBg4+CQn9609X6H/
+	 SUmHc3IftVGpzh0VYjhhb5ks+vG2KJ/2nGIe1IyQjBtwA4++EGsT/03tl8F0kZS7pbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740962;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=1CXT6kw9y3WTh5EZ7AGbUyzczxOCPBsQPrKCGWEJyTQ=;
-	b=hwDJH/wA4nexkZWKqRYIO+S91sNf8XyQv46LjfGduTfujGZ7R6NRnjsEkvUTEXiB+yif
-	 6mrN3+o7gPznKbIYda/cDszuGs0UYW3RuC7wT90k7Sl4DM2uCsA2mStI6i4JvtCBn+Lph
-	 AKzM2cKkqSTaFlfrlDLdqeH9YGQiN0ZTTStCDjl0OcXU/fBlCtAIVBiye06z7lNRbAirg
-	 PrSvF6oP/Rb150MV0bNvN7M/MpLbj7Yf0Neh8slCXWUp5vWoOPcA+gcwtLOouB6aBgp7x
-	 WbR3/avOwe/xn/UB+OT+Bv5G+GzAcRiq8Zi6lDQlLEnA+EkbNfK3G7V+mnmB4QUPjFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798741370;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zLu9B8h4u4kR3ijdZR8etQlNFimB+sjZOMVkJOdXPl8=;
+	b=nkeJiO0CbqZM7SCn8PSFYMomxuEPgP3nE92Pvthbq2A6CQrGFsVngJpIuZaYdYPMOzGR
+	 64fqed1LmQmUUsnzfTVd+Pw7tB+7LUkuEWcao6XVb/Rg46pmj10fTTRscYdEpQy13L8Pa
+	 /KNqfslXrIthZKJgU7oStd/8sF4RBshNT3elxaWfmwYq3AtDZTQ98HFGLw2iwzd3KgAz+
+	 T9GS1aCbZyNLIuEEezTn4kUVhLTsphDvyTmXb7UPSVJDsiUBE122yWE1wXcnfk01/CSk5
+	 NPdpNvzvPVzm1aEWdimfLs3hYDd31gVVlZhr0B+TuXcwMGIhJXFS3mrBUCUOc/k0BRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fqwqf.xyz;
-	spf=pass smtp.mailfrom=send.fqwqf.xyz;
-	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=jhPZrWaP;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=DLQZaGn9;
-	arc=none smtp.remote-ip=23.251.234.57
-Received: from e234-57.smtp-out.ap-northeast-1.amazonses.com (e234-57.smtp-out.ap-northeast-1.amazonses.com [23.251.234.57])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Cgd8lag/";
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F27D606A31F;
-	Thu, 31 Dec 2026 18:16:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F27D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45C8606A684
+	for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 18:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D45C8606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=jhPZrWaP;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=DLQZaGn9
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=fqwqf.xyz; t=1798740960;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=do6WWgN8h+ZLvmgl1Jgd8M34sVS//w/UUu4oISXp8bk=;
-	b=jhPZrWaPP3xRvC8jA19qz9SeHpz/VxlGwqHcdSpaaIc+wWiZQBE8Ial2E3rVQCtq
-	ES85QHxdOyswzIpQyYz0nZHAi6B5o9wihfV4oG7+UfPQ/YOPd18G4qSfJXI/nFF2CEH
-	gLoMuFpS2vq+sduAKCqfjl5vfUb9kckO4BQUM8LA=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798740960;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=do6WWgN8h+ZLvmgl1Jgd8M34sVS//w/UUu4oISXp8bk=;
-	b=DLQZaGn9m8oa32PucKYgYH+/KMpPGGss6vCnGbZqCnbgdghnXrKNhAZNSIAPr54g
-	w7BrYqzgFnTCCn2N8TZiBgBMJTKUiYohTGEKzunLcls4l2re45nOiybTUQkqBQQIRK3
-	0rB7jh20Sg+ItacOBPll674yjGKTO95idHclsDDA=
-In-Reply-To:
- <20261005-linux-mainline-7-2-sm8650-hdk-rfc-0-v1-0-ed985aefd611@kernel.org>
-References:
- <20261005-linux-mainline-7-2-sm8650-hdk-rfc-0-v1-0-ed985aefd611@kernel.org>
-X-Mailer: git-send-email 2.53.0
-From: Jizhou Tong <fqwqf@fqwqf.xyz>
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Cc: vladimir.zapolskiy@linaro.org, loic.poulain@oss.qualcomm.com, 
-	mchehab@kernel.org, wenmeng.liu@oss.qualcomm.com, 
-	william.bright@imd-tec.com, linux-media@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 0/4] media: qcom: camss: Add NV12 capture on X1E80100
-Message-ID: <010601a2cd50e4d4-de8bba07-106b-4998-960e-898c50975ad1-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 31 Dec 2026 18:16:00 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cgd8lag/
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1d6231bbce7so5263463c88.0
+        for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 10:22:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798741369; x=1799346169; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zLu9B8h4u4kR3ijdZR8etQlNFimB+sjZOMVkJOdXPl8=;
+        b=Cgd8lag/ZHdOZf5TXy94y3vKHfMPvWK8mo5TKAfl8M2iBgevLsGMAuGmcXSQp3/Rep
+         ywNIiWbvwwYkWyJRQzEMiJnd7F6+MNGZuRc2K90YQyTXz3l2GzvOg3dj4pY05B2y6kqn
+         Jxb4xluqyXdStMhBCyVdlevmnP8Otj0EgFVvS2qpy3stqGj2/Ff6YFNRZLo6PglaFBuI
+         GR80zbcATUa07r0tSD8pgVP3QSCT2Ejb/AAFOzYmEMo8EV9jb6FoglDsHG11mrqUjWyG
+         Le1pWbTEUKdfnBK67BKWcrsA0HJtlVXmTE07CVv+ibWPzzPGmg5eiM0xWkJbvdqyVINV
+         /mgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798741369; x=1799346169;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zLu9B8h4u4kR3ijdZR8etQlNFimB+sjZOMVkJOdXPl8=;
+        b=RRu0lCsXnGdalMgv+gngTiILDfpylT5cS5pWgPqo/EnYnDlIfdUAjUzFhEUxzRGmUl
+         nuwSRs8hawu2knuEUfgMY1mJntF6E3EM5eZG57v1iXfx1sZnLCql0Q7tvlFbRfO+DbcR
+         Z7RyBIUnQkxztRTD2gv7+J6X6rrzlkO+hGqyl1OkDD99ln0UjfrPEXv4vQYFY+0EB4JH
+         xGeI49iNo79CXeH1wggJl0U6MUBjHMyDzGm44eeR5ziOU2MGSUbcRWKhk8nxDXNSr+ho
+         HFeI0KppUE2vDRy77toOc38e/X5dIk7LuNRBWTzLG8Evs2QSrIGDpZnmdU4P/poGAKqi
+         JREA==
+X-Forwarded-Encrypted: i=1; AL+hErExe+tA9IFsnXc23K5ZPWRYUGRs4fApQhwPT9sTAZH1zA4IqrRu9aA04wZqPy31dc7AsyPosYYySaHhrQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGGqDIVEyZf/NPE7expbGIvkQwOSXtylteu/+eKIS4WPXXPApmV
+	AxGsp5bF1gWnoxRG/qMZbXfAPSbTQrnhAvipiDm/RMWEkAP6iDGZUyPx
+X-Gm-Gg: AZFdTZe+T8oauFHT4vElaSYZa1GinotYOZThoeO4JM+k+LYTSzvUVo3nGhcPVjiGbye
+	QRO0r7dBD4F+uS5ckap9NeLWs2Hzoh4qMuHQ6AQaQszwAjyrNVqi2Hu+uF2RxnQVHbs5v90g7X0
+	+JFo6S6PzwqSoI6wWHcNPO2sNnV55Z6xz0qpJamDbJrUF5eANPkhze/DHm9LE3N+aii9g9XRfSj
+	laWtG1NHrR53B11byCdhUdLAZCOTT8sbqXiYeUukxwFJxv6Z5vQRnrcOKC70g0noXUZ+n9J5BHo
+	ldQbW8G22liudhZa+8W5cz8ATtBQQE5tTkRj+D91BfQ415xfWe1NaTouzf2GMvZIKz0pWwWSXe4
+	ICwOQDH92rSWmlsS2rLER2gUMHQN4ma/e8FYze/MWLryOePFcnC8amgwMnwdxPRdbZbejz14/17
+	6ovAAWVYbfX/rveSHVox9uBvLU07vL7Vf9ONBocTb0uSrQAPt8BGaeMaHMokCWyyf1oKBmmBjzm
+	ctpczWqggWe1JU4abxpsioXSbGVaEhJkynWDnPlHZ1z6jC5m3/wDOHZlEHKGHGniCTmlXcsTLy6
+	VjKaiATN3W/82nCCh8+mIBNBO0U4RVGRMFHYoH9xbSqDqoYr8Yw67J1/hFfra9hL/q37Y1Lt2sR
+	wShC86dubkcc/hnUb8FSS27IMBWX/erAeFR8=
+X-Received: by 2002:a05:701b:4509:20b0:1c4:cf99:8beb with SMTP id a92af1059eb24-1c9b7414440mr26547938c88.11.1798741368784;
+        Thu, 31 Dec 2026 10:22:48 -0800 (PST)
+Received: from theseus.tailc17344.ts.net ([2803:9800:98cd:8e7c:65b3:7295:2197:5836])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm109287368c88.1.2026.12.31.10.22.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 10:22:48 -0800 (PST)
+From: Franco Biasin <franconbiasin@gmail.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Hikmah Gumelar <hikmahgumelar@gmail.com>,
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Franco Biasin <franconbiasin@gmail.com>
+Subject: [PATCH v4 0/2] media: i2c: Add OmniVision OV12A10 sensor driver
+Date: Thu, 31 Dec 2026 15:22:29 -0300
+Message-ID: <20261231182231.675655-1-franconbiasin@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -73,75 +103,91 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
-X-SES-Outgoing: 2026.12.31-23.251.234.57
+Content-Transfer-Encoding: 8bit
 
-Hi Bryan,
+Hi! this is my first contribution attempt. I'm trying to add support
+for the rear camera of a Mi A2 Lite running postmarketOS. The bulk of
+the work was done by Claude Opus 5.5. I read all the code and ran as
+many checks as I could.
 
-I tested the full-resolution PIX path on a Surface Laptop 7
-(X1P64100) with an OV02C10 sensor. This series builds on your
-SM8650 ISP RFC [1]. It adds one NV12 node per full IFE680 on the
-X1E80100 platform and keeps the fourth RDI on the Lite instances.
+These patches add a devicetree binding and a V4L2 driver for the
+OmniVision OV12A10, a 12 megapixel 1/2.8" image sensor with a 4-lane
+MIPI CSI-2 interface. It is the rear camera of the Xiaomi Mi A2 Lite
+(daisy, MSM8953).
 
-Patch 1 fixes a completion mapping issue I found along the way.
-Stopping PIX can remove the mappings for RDI0 and RDI1 because
-the write master numbers differ from the completion port.
+The driver supports five modes in SBGGR10: 4096x3072 and 4096x2304 at
+30 fps, and 2x2 binned 2048x1536 (30 to 60 fps), 1920x1080 at 90 fps and
+1280x720 at 120 fps. It has exposure, analogue gain, vertical blanking
+and test pattern controls.
 
-On the laptop I captured 180 consecutive 1928x1092 NV12 frames at
-29.94 fps through CSID0 and IFE0, with a 1936-byte stride and one
-memory plane. The IFE880 white balance settings initially gave me
-black frames. Setting the IFE680 gain field at bit 17 in patch 3
-restored the image.
+Hikmah Gumelar has posted another driver for this sensor, as part of a
+series enabling the cameras of the Xiaomi Mi A1 [1]. I'm Cc'ing them so
+we can agree on one driver. This one already uses the CCI helpers, the
+subdev active state and the streams ops. I'm happy to test on the
+Mi A2 Lite or to merge the work in whichever way the maintainers prefer.
 
-I ran this test on a local integration kernel with =
-board and PHY
-changes and frame mode for the separate IR RDI path. I =
-haven't
-tested concurrent RGB and IR capture with this series. I also
-built the RFC on arm64 with W=3D1 and used a register model to test
-buffer layout, simultaneous completions and late interrupts.
+Testing: on a Mi A2 Lite with qcom-camss and libcamera's simple
+pipeline handler, on a v7.1-based kernel. The sensor probes, every mode
+streams at its nominal frame rate, and repeated capture sessions power
+the sensor up and down cleanly. Raw captures of a red and a blue screen
+and of the sensor's colour bars confirm the BGGR order. The Mi A2 Lite
+ties PWDNB high, so the powerdown GPIO path is untested, and the
+rollback in set_fmt() can only be reached with CONFIG_PM=n, which I
+haven't tested. On media/next the series is build-tested only (W=1,
+clang), and the binding passes dt_binding_check.
 
-Would you prefer to describe the IFE680 stages using William's
-per-version approach [2]? Wenmeng's Gen3 series [3] also changes
-the RDI backend. Which base should I use for the next revision?
+The board devicetree for the Mi A2 Lite is not part of this series: it
+needs the MSM8953 CAMSS node, which is not upstream yet.
 
-The RFC base was v7.2-rc1 with [1], Loic's size fixes [4], commits
-9f90b69f3f55, b54a4c8ebf61 and fc02156a3efb, and [5], in that order.
-I adapted the contiguous DMA change to keep the metadata queues on
-vmalloc.
+Changes in v4:
+- Use runtime-only PM ops in place of DEFINE_RUNTIME_DEV_PM_OPS()
+- Set vblank before the exposure range on a format change, so exposure
+  is no longer checked against the new height with the old vblank and
+  clamped below a value that's valid in both modes.
 
-[1] https://lore.kernel.org/all/20261005-linux-mainline-7-2-sm8650-hdk-rfc=
--0-v1-0-ed985aefd611@kernel.org/
-[2] https://lore.kernel.=
-org/all/20261013-sm8550-camss-ife-v1-2-d50de00077b7@imd-tec.com/
-[3] https://lore.kernel.org/all/20261203-camss-vfe-v1-0-d306e66476d4@oss.=
-qualcomm.com/
-[4] https://lore.kernel.org/all/20261222-fix-camss-height-cla=
-mping-v2-0-0cf6d4c118f2@oss.qualcomm.com/
-[5] https://lore.kernel.=
-org/all/20261216-camss-compliance-v1-1-96a572e44403@oss.qualcomm.com/
+Link to v3: https://lore.kernel.org/r/20261231163418.609454-1-franconbiasin@gmail.com
 
-Thanks,
-Jizhou
+Changes in v3:
+- Collected Reviewed-by from Krzysztof (patch 1)
 
-Jizhou Tong (4):
-  media: qcom: camss: Release VFE =
-completion mappings by owner
-  media: qcom: camss: Route CSID680 PIX =
-completions through IPP
-  media: qcom: camss: Drive VFE680 through output =
-descriptors
-  media: qcom: camss: Enable full-resolution NV12 on X1E80100
+Link to v2: https://lore.kernel.org/r/20261230160959.4030891-1-franconbiasin@gmail.com
 
- .../platform/qcom/camss/camss-csid-680.c      | 140 ++++++++++++++----
- .../media/platform/qcom/camss/camss-csid.h    |   2 +
- .../media/platform/qcom/camss/camss-vfe-680.c | 138 +++++++++++------
- .../platform/qcom/camss/camss-vfe-880-pp.c    |  31 +++-
- .../platform/qcom/camss/camss-vfe-880-pp.h    |   1 +
- drivers/media/platform/qcom/camss/camss-vfe.c |  91 +++++++++---
- .../media/platform/qcom/camss/camss-video.c   |  55 +++++++
- .../media/platform/qcom/camss/camss-video.h   |  10 ++
- drivers/media/platform/qcom/camss/camss.c     |  12 +-
- 9 files changed, 374 insertions(+), 106 deletions(-)
+Changes in v2:
+- Use my franconbiasin@gmail.com address
+- Binding: make reset-gpios optional, add the optional powerdown-gpios
+  for the PWDNB pad, use MEDIA_ORIENTATION_BACK and a 1.2 V dvdd in the
+  example
+- Add 4096x2304@30, 1920x1080@90 and 1280x720@120 modes, allow
+  2048x1536 up to 60 fps
+- Report the 4112x3088 pixel array and the crop of each mode
+- Read the 24-bit chip ID (0x561241 at 0x300a)
+- Add the test pattern control (register 0x4503)
+- Handle the optional powerdown GPIO
+- Update the exposure range on every mode switch (Sashiko)
+- Hold a runtime PM reference during probe, so the error path cannot
+  power the sensor off twice (Sashiko)
+- Restore the previous format and control limits if set_fmt() fails
+  (Sashiko)
+
+Link to v1: https://lore.kernel.org/r/20261223173139.3673586-1-franconbiasin+kernel@gmail.com
+
+[1] https://lore.kernel.org/r/20261127134507.125513-1-hikmahgumelar@gmail.com
+
+Franco Biasin (2):
+  dt-bindings: media: i2c: Add OmniVision OV12A10
+  media: i2c: Add OmniVision OV12A10 image sensor driver
+
+ .../bindings/media/i2c/ovti,ov12a10.yaml      | 114 +++
+ MAINTAINERS                                   |   7 +
+ drivers/media/i2c/Kconfig                     |  10 +
+ drivers/media/i2c/Makefile                    |   1 +
+ drivers/media/i2c/ov12a10.c                   | 771 ++++++++++++++++++
+ 5 files changed, 903 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
+ create mode 100644 drivers/media/i2c/ov12a10.c
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+-- 
+2.56.1
 
