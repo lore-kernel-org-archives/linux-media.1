@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798825664;
-	b=WLs01oNVHd4BETxhXf22DD2NuqOzJO+COATjhMlSPkL8oz6Z22nkYwbkNSDmpbXLWDtD
-	 09NpiYzBj0+u2GJ5stmC5RKz4T4X+aRprA2diptyKkna1wnno6TArAw4egYWzEEIeRjDt
-	 1CfiGoYANVeFf4Lk9IgaY4tceJxWo1pVjj7IF5XYVcZ/kYQsHkJlTjI/SsJdVpSeZ5muQ
-	 KejgHv8NGU2gjwOSo+x97Euk7u6G27rQajDfY0lT1MQn6GdaiTxr5eBFLE0xu+P7VCCeb
-	 j6FVjcc9ywPXw8JrwPURWtqr4t0kgcgjqWi3sOYFRmf9x58n/AynR4TKN6a90gwSxmg==
+	t=1798825660;
+	b=XpTTKM8iCcbQ5PxxhpgsYLZ+0DNu9U9vHM7Hn69UeJ58wdhDldv13T6dmD1AYqVOQoIS
+	 wfQLPPuRHfStiSWp0RHiPjU+u2BE1oWTVqUUwNmNRUIsDqdtE8HBgsAqe3+h9toTUkxqT
+	 Yr2uxwyzBQ7PrUal1AUE9vyB67Kc4Y8ugDDvPUAFAsbUey/KIn3W+/dV7BeGOGmJZOJyb
+	 M1X6qxYhxfilQMxlaaWYUf/dtSCLi8sE5dvnqj4LDf1njo2SONLvVYVO4DCBOcQDaA4Qp
+	 y0vXu5aLMsE6zyQ1VT1MLJCoESHfYlaz2mBnhT87jJEHbdeiI0rNCSti7xdYQIv/XIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798825664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798825660;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=1QAn7ES5FSlQp68SGfRkbuU5FqhKQ/cVgaP95H3E+XI=;
-	b=yT8JwxAe7atFLtd5A6+v0aipMZF1xwi9ry+fMAChKfHvGbb5Jabb/eoDWr/SIO5jNiry
-	 HyrUTJwC7QHHCemn3C2xKHuK8tyk3GWbjkUqnkiCSXIvX4vc/uVTsF2NwIbrmjU/k3X7t
-	 r2lXfrPJOsYQi1M4mq65GCRp/flEmEi+FCM9E7o0aLF7TI8MWilQJE8mc0lDP+k0s5QUP
-	 OwHLs/lfJZZmPPZYTs1JqIdshawnDzC8aegLMKVkfXSGm4xvj9iXtZayhixP1BO4NRR05
-	 2tBp1tQgeQvmLieNH3DraYzN/5nAPvuAZcl8WM4Ep2IKor8QzoNQu5Mfy1FjK0etNCg==
+	bh=AXvbIRl61GhHqBCMN0C1QuBhuhxo1GTroMIhCzn6iJY=;
+	b=f+sIbDYTj4UM/wYE99rSh7R93tGaBYy+BxWhCjxy6eILSCdiJdMII4IrLQjZyTlscd4z
+	 No2MDPMZn5KDyA30KZB9cppxuFxaZkFrJ8EOx9d9LGBLffIfvcuLjC2SxJuPUrMZP/zsL
+	 I98gdOtIe7jl8RlnmZp0vc20Dl7BOPOR/jPIdsrusJTuqlGkqAI84YjKLksPWRWHDbmL3
+	 33u5lXjxSPQCwd4NkcKPCVCD1TIjIPH6OtLSclqsaSCca7Tjp5EESRtiPcLUWc2xo5X3b
+	 cS4nkMf1DKF6T3ItJI/lLsVf6AeZQVvkaWG/qzdVfMqXBLOLqg7mVyvQhbnLOt7OsXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJyr41pZ;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HZdlVJOE;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93EE6606A683
-	for <linux-media@vger.kernel.org>; Fri,  1 Jan 2027 17:47:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93EE6606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEED1606A692
+	for <linux-media@vger.kernel.org>; Fri,  1 Jan 2027 17:47:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEED1606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJyr41pZ
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so61347285e9.0
-        for <linux-media@vger.kernel.org>; Fri, 01 Jan 2027 09:47:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HZdlVJOE
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so45411445e9.1
+        for <linux-media@vger.kernel.org>; Fri, 01 Jan 2027 09:47:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798825662; x=1799430462; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798825658; x=1799430458; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=1QAn7ES5FSlQp68SGfRkbuU5FqhKQ/cVgaP95H3E+XI=;
-        b=CJyr41pZpr2DmP3SKegGHu3TKXpYmKhVdxNlgevXipzIKr0gaueinX4/VInZKBW3EO
-         MHvU5walP0MTAea5VKy0cHr1c/Rqs8PfsGDv7afIl6HI29BFAVkUUEyA2Jo72P/YuTA/
-         gOpzOJEnRUVqf2hab/N/pkvdeDwJCT/5eojndwjoDosHj25QV/WTVHHXCgyT9C10+hy4
-         QVsU1ROWCss77WRWgxjU5Es7EjOq6IdhAdV+fpBXlf9bSe4IiepBbpoRNfIXeoyh2yEZ
-         WkYrTG/5RDu1noPmiZcwzKxJm1wmJzyUkt+NzohAAqXJTwpx6dK5d78YepDsMnScQis6
-         4yjQ==
+        bh=AXvbIRl61GhHqBCMN0C1QuBhuhxo1GTroMIhCzn6iJY=;
+        b=HZdlVJOE16t2E0OtiEzSdyVguYb6BFVmHfTg8j5wWldwnTJAObxpk33YQfuYO+oQTU
+         ummeC3mRQyjCks3WEZL6HW5+I80PDcHS2QJHfy3yERs9LFIjNjldTSwJjT0JbyLNW4ep
+         Ifiw5hBQBTU+rs8PMadmm58+DAwF6OE60iMkuFLsaVivPud1QjA0KoGvowC0rGuo5EvB
+         +MCuI0znMZTQ1AEND6aVC6Mrbit5gPmXFVy02aTTbhD7rMgYbT/K73m9oFu2gol+Lf+l
+         ja6YV9cqcULRG4mYpHeC45S7w8qi16+8EOiVxpxyKmFx0r372nhdhAIPNLQLlitF0iNw
+         bVCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798825662; x=1799430462;
+        d=1e100.net; s=20260707; t=1798825658; x=1799430458;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1QAn7ES5FSlQp68SGfRkbuU5FqhKQ/cVgaP95H3E+XI=;
-        b=qvh3YodZ2N84fj0JplyyDQ9uRpNTC0wmLU+SUdJr7we8qcpTC7fShwy24xz1qLoh9g
-         d8nWqxBC3f+nLO8lZ6j1YNCBqTL7PHNs4KWiXktag+3o34XTz8bRtk2y/NJ0n6kzTDJy
-         Xi2zmY6mKYWUPlOzulxKM+UqYTRnpfpwGOlZRvFvtoGN+Huye4ADvrh5klqSOOud0SPR
-         raceLaoqUqL+/NsblC+Rh96eBgKyQ3SxERHK6TZ7HZPettTrT0SMQ6IS1+MSOL+bh3kw
-         O4WG+71J9xCF4WWbEgtKd1tjeyxtJ2rSoINkeXfG5x5P5bUYO+WpW/XiPgPawFRsdHNz
-         YHDQ==
-X-Gm-Message-State: AB4q+uFkT1gjHMGrcz7P/b78aM9Nwyw2Ymq7SAPcS1KULpiW5rAU7sPe
-	tQ34t7RfjiY9iqLQaUxGOysH/FSApVQT0kucQoY8kKIBzEL7sZJK88eiUCKi3G2AjSc=
-X-Gm-Gg: AZFdTZdU3RxoanzrkRBGbfkWJWkmVk7OxYmTOEEOIuVKD+mUaNNepcTMC5UpLMsZHYB
-	xlRvqPW3AFtqv1fWkbsKzDTdsD+9T+rpPJlMCGFEz5D9/JJVOeUw+7l+AFgfQJlBCi3B1n3VAFa
-	j2C8dCA5N9i/6nNsNV+takZYvQuHMM75epB9a8PqC/2ZBGoABJFBMeiJdympOGjbJ9NDuipD8gb
-	60WZYPTb1pdsCf2bxswrgmuUYLmGy1q5vYRGte5gj6CgrXUvRejBL0NgpaYr/xHOmyblk26/Y/l
-	IK0ox/5bf0pNGV7X6zW3JuYe9eT6PYClOCBE/qXrPrdYT+0PGiYtqPLnvixUxID/YbgZBHACqmM
-	1sRi1GXu7BhogepW5JyAKxXP8Fq66K4R2CeBXMoI2Z3dCvufAq0ZdCnkdZySUyVzcQr8o9Wi59H
-	nWpY6pan+JdSvbVL3DYGbMaQrLghRdGUZocr64YM8Rl0zbUg20mhPSu4CezXlLFpotypIbNVCP5
-	RsIwQPyxkhtlbcq2EoTF6MqsqsMWP/31IZBFQd3aHz/kXR5CgYbxRspHqA7MK23ohvF4+XJarnF
-	pkxlA1TOiEnl+HsJAMHgzGpsNZb7oIjCokj72o9eVWQnbgTUaA7lrzPxQ+ErUfNdGBAqagbCg61
-	afDWl6kWaWXVgNzrDDWA=
-X-Received: by 2002:a05:600d:1c:b0:4bd:bed9:22ab with SMTP id 5b1f17b1804b1-4bdcf85bce6mr397382025e9.1.1798825662071;
-        Fri, 01 Jan 2027 09:47:42 -0800 (PST)
+        bh=AXvbIRl61GhHqBCMN0C1QuBhuhxo1GTroMIhCzn6iJY=;
+        b=JDVWjufDs377VFhQNhLQA2yEgzxKQsm37UjV726p0HXdDJ9xHGVMKTFlPnQPi0rjqY
+         iA9Yg6mmfYlhY75mSO9vKFLDRkzYs4ifDq9kuStMwEEO23mP0F1hYQawSWnAc+Q6i0Ho
+         vzzjMu9WM8rp4tmGaTRfFMGmrdt6qlYdvDeIu4O/cJknzXsU3znIZM/Qi6k64YCgMmWc
+         +ULC4tSP+KommmSSOw60WwiuAIwlkgluDmsVrALycIZilOob+X7Krey+HScOoaxB/2Pe
+         r8Qn8hhITIBz9RhYaI8X0kXHOdGVPNZoSetEcLMmrvQXiiksURItoiIvS7hLDWYGKBhT
+         UvhQ==
+X-Gm-Message-State: AB4q+uGvjhkOJbbR5f55hBy4urvr0aIUQtVTIW5+FYUrx0G6EoNoVzhv
+	T4whoueoU3OH37x66PKt+7gxLQFFFpGUM63pG+uf1LGztzQ90Jf7djV7+nFFEDSCaQU=
+X-Gm-Gg: AZFdTZeH5z7zizvrzShLEXRyW/nlYvlGaxofgnwyx0eQdKPRlYpBY6hQzs25guliY57
+	c9xwKLmSGJwFS/hP3btONI48NY5luuU9P/pRcogkPyWmpPH+pWPU/UPHJEHSWSSGhxLRP0uq8rZ
+	e4Ry6dI14Y6uHM4JYjPvnBXoUUucvnrvUuh8klc0/N8PBgPS0Y9SpcHY+0hgWfIiTt5szgALodS
+	bSoHp1xQgSU3LVWvS3emJ7js0+/4RHt9k3oyNA9ZdGM4B4L+lK/H7sksKMjWNwvsNkZJSnNB6bT
+	6yY7aKtTUnsWb1RPN8d6lhtTJqYDFwSXb59/pgZklgLeY8hQmFJLqKvMmkNprwOZpWjGPGYijIJ
+	aYoBXJSkAnli9CpNrq3J8XW+otsNXUwgK1i3ihbThoOcLPTiRzpyfgLCbeNf6G9IG6Ib/3oRgb3
+	gHT3B338w3ewjMhqXYN7wsskgOu07feLbzEstw/iQSfs/7+oixt5jvgbU04PVJEOLDLiFuZl8Ng
+	fhOzsd4ENTNqXOwU4Z3TOd5nw/J2VmLTTgh4Bzpdnnb0dzV26QjpwXXI5etmillvbyVlSBK8szm
+	5ifUqkp1F1Yjr6sMwNUhKU6v4fSL0xafLfr+++81J616YcM+sTfYFbY+whulaWrkFHGmfkOqddV
+	sPcu7HYkv64fSjlSBiVk=
+X-Received: by 2002:a05:600c:4e41:b0:4bd:8bd5:f38a with SMTP id 5b1f17b1804b1-4bdcf892644mr474552715e9.10.1798825658055;
+        Fri, 01 Jan 2027 09:47:38 -0800 (PST)
 Received: from DESKTOP-OSK5VOE ([2a01:e0a:d10:7e20:e1a8:a691:7fba:7056])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm945066925e9.1.2027.01.01.09.47.41
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm945066925e9.1.2027.01.01.09.47.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 09:47:41 -0800 (PST)
+        Fri, 01 Jan 2027 09:47:37 -0800 (PST)
 From: =?UTF-8?q?St=C3=A9phane=20ANCELOT?= <sancelot88@gmail.com>
 To: linux-media@vger.kernel.org
 Cc: neil.armstrong@linaro.org,
@@ -96,9 +96,9 @@ Cc: neil.armstrong@linaro.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	sancelot88@gmail.com
-Subject: [PATCH 06/10] media: meson: vdec: vp9: do not loop over the buffers in use
-Date: Fri,  1 Jan 2027 18:46:55 +0100
-Message-ID: <20270101174659.883-7-sancelot88@gmail.com>
+Subject: [PATCH 04/10] media: meson: vdec: vp9: give back every unused hidden frame
+Date: Fri,  1 Jan 2027 18:46:53 +0100
+Message-ID: <20270101174659.883-5-sancelot88@gmail.com>
 X-Mailer: git-send-email 2.53.0.windows.1
 In-Reply-To: <20270101174659.883-1-sancelot88@gmail.com>
 References: <20270101174659.883-1-sancelot88@gmail.com>
@@ -114,11 +114,12 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Userspace may queue a buffer that is still a reference. When two or more
-of them are queued and no other, codec_vp9_get_new_frame() swaps them
-forever, in the IRQ thread. This was found by reading the code.
+codec_vp9_rm_noshow_frame() returns after it freed one hidden frame. Now
+that it skips the frames in use, it sometimes frees none and never catches
+up: the CAPTURE buffers run out and the decoder stops. This happens in
+less than 2 s in Kodi, with a clip that has many hidden frames.
 
-Look for an unused buffer once instead.
+Free all the unused ones.
 
 The analysis, the patch and this text were written with an AI assistant
 (Claude Code).
@@ -126,56 +127,33 @@ The analysis, the patch and this text were written with an AI assistant
 Fixes: 00c43088aa68 ("media: meson: vdec: add VP9 decoder support")
 Signed-off-by: Stéphane ANCELOT <sancelot88@gmail.com>
 ---
- drivers/staging/media/meson/vdec/codec_vp9.c | 25 +++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ drivers/staging/media/meson/vdec/codec_vp9.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/staging/media/meson/vdec/codec_vp9.c b/drivers/staging/media/meson/vdec/codec_vp9.c
-index 5dfd44e9e..33f2a65af 100644
+index de7ccfb27..067c06fac 100644
 --- a/drivers/staging/media/meson/vdec/codec_vp9.c
 +++ b/drivers/staging/media/meson/vdec/codec_vp9.c
-@@ -1201,31 +1201,28 @@ static struct vp9_frame *codec_vp9_get_new_frame(struct amvdec_session *sess)
+@@ -1255,9 +1255,9 @@ static bool codec_vp9_is_ref(struct codec_vp9 *vp9, struct vp9_frame *frame);
+ static void codec_vp9_rm_noshow_frame(struct amvdec_session *sess)
  {
  	struct codec_vp9 *vp9 = sess->priv;
- 	union rpm_param *param = &vp9->rpm_param;
--	struct vb2_v4l2_buffer *vbuf;
-+	struct vb2_v4l2_buffer *vbuf = NULL;
-+	struct v4l2_m2m_buffer *buf, *n;
- 	struct vp9_frame *new_frame;
+-	struct vp9_frame *tmp;
++	struct vp9_frame *tmp, *n;
  
- 	new_frame = kzalloc_obj(*new_frame);
- 	if (!new_frame)
- 		return NULL;
+-	list_for_each_entry(tmp, &vp9->ref_frames_list, list) {
++	list_for_each_entry_safe(tmp, n, &vp9->ref_frames_list, list) {
+ 		if (tmp->show)
+ 			continue;
  
--	vbuf = v4l2_m2m_dst_buf_remove(sess->m2m_ctx);
-+	/* Userspace also queues buffers that are still used as references */
-+	v4l2_m2m_for_each_dst_buf_safe(sess->m2m_ctx, buf, n) {
-+		if (!codec_vp9_get_frame_by_idx(vp9, buf->vb.vb2_buf.index)) {
-+			vbuf = &buf->vb;
-+			break;
-+		}
-+	}
-+
- 	if (!vbuf) {
- 		dev_err(sess->core->dev, "No dst buffer available\n");
- 		kfree(new_frame);
- 		return NULL;
+@@ -1278,7 +1278,6 @@ static void codec_vp9_rm_noshow_frame(struct amvdec_session *sess)
+ 		list_del(&tmp->list);
+ 		kfree(tmp);
+ 		vp9->frames_num--;
+-		return;
  	}
--
--	while (codec_vp9_get_frame_by_idx(vp9, vbuf->vb2_buf.index)) {
--		struct vb2_v4l2_buffer *old_vbuf = vbuf;
--
--		vbuf = v4l2_m2m_dst_buf_remove(sess->m2m_ctx);
--		v4l2_m2m_buf_queue(sess->m2m_ctx, old_vbuf);
--		if (!vbuf) {
--			dev_err(sess->core->dev, "No dst buffer available\n");
--			kfree(new_frame);
--			return NULL;
--		}
--	}
-+	v4l2_m2m_dst_buf_remove_by_buf(sess->m2m_ctx, vbuf);
+ }
  
- 	new_frame->vbuf = vbuf;
- 	new_frame->index = vbuf->vb2_buf.index;
 -- 
 2.43.0
 
