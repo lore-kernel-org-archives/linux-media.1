@@ -1,89 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762810;
-	b=QWP+ZyCssPvs18Nxe+igR+DisnnS6xcxOm+0cfTEhr2PhH0XdQEEs1dWOxKTBQtT2O6B
-	 EyIu52yCkIz6q4dKvYhoVCRXGP2Nfi99klv3oqxYcitUs+QWFfhhglFhuaq5dkHyAV4rN
-	 Op/4e92kSdpMG88DEW0qJeCJzf/dOCWiqsRtwh0idOzyAXUpCIVmOTMXEnIYmjLm/r05m
-	 35RkN2EHpO1xNOEmH7KjXXQUBfjaKasSlvNHVSNi9EUZc6+uwJjPhHnV99NN7rilJFamM
-	 bEEeZrI1xUP/dRr7JIyhRllRw5Xqpo74bFVONZ/pDqiYjuOcrM1M/EQLt5ynSs6GE+w==
+	t=1798763948;
+	b=4rGqeZGENRRVc5NL+7R0/nae09RgwxdrN/o1nra53U8HYovjx2zqrsGdKub+RNl0/zHw
+	 zL0C5p2tWHN1HxfdWHC+MTb7DkDlGtkI1OLbrwqSsv6l30t85uY5myUb+R7cQrxsiEcmr
+	 N+o4nGbcEN7zd6iZRfSBPlUTKOMjNBRL7fZa+OU3wWoQRngjo7bZo75znvbLNPzZUiRCe
+	 jsVFZXVmpsCse/bvpGYvn4F32nQjTHUUdn6tkTMm1ZiwA5D74W1JfioQ9AJBzgbkPZxpd
+	 MiGouJT8TSPequ/BaHFPadHmsEit8z0GDlfTfhbAmZ+lY5pya8p6frdIpDmwy3SsU9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798763948;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=dU14MhbN982dDNIEUxZKdeBIBmjO1L4G6D9d4+AUsZE=;
-	b=SrkbWMuXjLkdmMZ0+5Gcpt3jsc3eKp2/QwDUMytsPKH9okk1b9soFpwhnp5ySa5EcZdL
-	 5qOoxml//HIJwKPzzmHucvbhHwIsOHurpM2l9BagMWZdsJ3g8FG8phgQTdq9C+6BdbW5Q
-	 ewFxTHYgnsfIXxCkkHeGFwYSssP0PGszoySRchwSBYUxJa3kEU4fZysq3c49Ei/r6HdPI
-	 w9VJnQSIgC8r0OzQU4lMiOzDjqT++Q+R5ZWQg3CQkf3X/fY9Pz8Yp3XdK/D6d/YqZ1o9r
-	 tV8GfhHtUX+tFjY8dpzXb9aEK34WIekYVncOfa7eBPAve6XytUn7hmd9JO2Aw+SurWg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=lq+xqnCa3ddbz3I7Cz1QxA1MubYFvJv/GZ1KCuYrBS4=;
+	b=wqU8xy/tmSObXpTBIHEbe/OUe7ddN+4Ww8iRiDHXonIEdxlpBOjM1Gi75gZxyaIrxLbC
+	 1ZrZVryxM5/qT+Z+x2ixDs6l89oUbpwyX4dU+m1eFPg7BdVnsyh66Z142T4Z8jvoity/U
+	 6+gGUgtbtFBx/6xRaY9w49RPS0v8vJlxjRAnLOkR5sRihpQCk0AP+8oDpl82HOX2kD2Z/
+	 +xtngC4AvRo4PFPKFELC1K9hUJr3mF9GPpNZ/+xr8mSbsPsOrYP4To6iil15aaEhKFMtp
+	 ckD072B00UMX63NVmURp0yf33jTpecQtf+yoHMNwBC1XKp1HcobFfBFOnCkUUpKIp1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UsZsoaVs;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JTiqlicm;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240E8606A69D
-	for <linux-media@vger.kernel.org>; Fri,  1 Jan 2027 00:20:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 240E8606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4457606A31F
+	for <linux-media@vger.kernel.org>; Fri,  1 Jan 2027 00:39:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4457606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UsZsoaVs
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso59541345e9.0
-        for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 16:20:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JTiqlicm
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f16b711e33so2835012f8f.2
+        for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 16:39:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762808; x=1799367608; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dU14MhbN982dDNIEUxZKdeBIBmjO1L4G6D9d4+AUsZE=;
-        b=UsZsoaVsdMIbIwEA6Kcp71MMRnSwalVLnK1HqPIb/NUuL0jdV9V8ruAZpTJgqqp8Lg
-         k3aSUcv4WeEEeQF1eS/HlFxhVDNRcyZs5BFNgh73fmroU5s0MRG9ciVqRi61Isu4OJmF
-         u7Dz8frKFLBEQjMNg7rjNHtDK73OuIgHlmG2xLu8+/oexjHDETgLnOFe1M8nDjJ+fAeY
-         9Z9CxPf00vmNj+I4KJ3e1UPf3qBM7JXKpczs/Wmk1Sm+eIBuOSQwVIkalPzOJqt4vcEI
-         1tKen71ypADoAApxdgobYFO+wTXo0YYVMFEuxLspUw2BHEU8qR8MPrNgz15x71nJvCtN
-         tpVA==
+        d=gmail.com; s=20260707; t=1798763946; x=1799368746; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lq+xqnCa3ddbz3I7Cz1QxA1MubYFvJv/GZ1KCuYrBS4=;
+        b=JTiqlicmbcjKiBTmXQzKQY+DRo8PihYpnWwCxWDrkUAFewLLQK94tLQ76xedR0CdWe
+         wLquqkjDGH7ApNiBmJvnGFB0inmxP4eMK3mjS0X9zHRVwrXhYFU1JxsnuljQx5TEXb2y
+         X3ziYQ6dVz6ipc6kzub95o17I4wK3iPB8w+yIM1EVztDMGOnX9HFHEtyXld/U6eGIvTt
+         fimi9wpaMm0ARUICP9+asyMErdeoIa+D5xSkIsfAgJSgJYPQYHlqgaXl8V+8oJeUJWJE
+         cvaEPoajW6RNRZQXaNky9oOnLGBPmbu3l5QXJ90C5J2c5E9RlnAg/fOBGBtgJXjlxpeM
+         koWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762808; x=1799367608;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1798763946; x=1799368746;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dU14MhbN982dDNIEUxZKdeBIBmjO1L4G6D9d4+AUsZE=;
-        b=sK+aBVthGK8VLhbeMp6UqZgXenDW/BI2qW+Agd02P6teLG4oN76X/0RAjvtJvkUOmA
-         t2sQGc2c8nsrC4B56XNTdKC4/qKHZZ6FHaVU2ABlzwDtHmunoR+W4iDRef2NBAZ/eUqs
-         LXm8LMWaOiJV++r7gyWiXPooR67qGOMFDXBkSpoZ6ECcfQ0DmeyxSUkQJRsNffc8Jf67
-         buk+kEBwH13alOBvcFPHli2tg87ydkRCkpVC3TEUWya6ERMIS34dr6W2begg8ZQExiI6
-         9peg/TeVgcKfuBNhAlZjFCdIIFqZojSlJ6B8YCKaDvCW+T1Iv4ma9oL7B4kWwRxbGQf9
-         +Scg==
-X-Forwarded-Encrypted: i=1; AL+hErHVP47dnNWWAaffDl0cpIiTEm+Jq02yoigwSUPZWuCMMLxvQ0YD9i5BRqsAN85LJ3vf6cAAD7gUtAF+eA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8LhzA193x26ftIIG3WoW23d06LY+KhXKPDYpyJiRnfM80jLWG
-	OqgWwQsgCIpUJrqOGRBaOBsq0CGC6HRuV77MuzEQU1HaTME76G4p9o/4
-X-Gm-Gg: AZFdTZdI7F+/GESSXYWa969J/vZEwGbFYGh0N5IReV5tKmVIILBzjymeEVqfxmAXSSM
-	XQYEh3BrVZpzq6H7N9o2QcspeJUPjKf/42iPqHlH1HCQde0LIwG5cE77e/YBsSbDmG0GmlYj3Et
-	zenRzBi3QvsppEDsdlJ5kyp8v9gdCtfS90Q5oqD0UhkBcqKGX1tW9hjgVWdaCMb4L0mBW4keb4W
-	Br4NAj1JmnoBQfGp7eRsAq2O7B6abzdk/6ZghC0fRm7gbEq0HaXQas1HET8egxpmetWSfVwN5Be
-	BRHtFNCVysg3iMPj2Q3IbqzdH1aOeWA2H3zlRqBbD+mDdJIrlR+SiNLJMl2TkFQpNlutGWmcRVl
-	frQoY/Uxxl39O/8YkcE22RnF/ryAoyJVVjEstcdBXjU9DB0L4sE0adQbXO2dwlzI6DrORrMwyxV
-	OxTYhEBCoFdWxmpc0okmoi2QJGkHyq97/Fx5kMJJy9WnLO+fnheISWFPLc62Q8ixp0azwtT5IUb
-	7dCoMPfvuFDsT+Gk1rUbHTL1mIplnPHvJTnemt8Vd66gJDDrp5AE8QVVK7hxdwFr3wIzEXA2iBr
-	yDbhX3HGxie+YKGJGD2JT98JFXmFk504AgoKeH6Pf3NIxwv3tMg84ZTShw==
-X-Received: by 2002:a05:600c:8519:b0:4bd:bca1:ff60 with SMTP id 5b1f17b1804b1-4bdcf8ba224mr461579555e9.30.1798762808438;
-        Thu, 31 Dec 2026 16:20:08 -0800 (PST)
-Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm994453755e9.5.2026.12.31.16.20.07
+        bh=lq+xqnCa3ddbz3I7Cz1QxA1MubYFvJv/GZ1KCuYrBS4=;
+        b=mfbPM/0inSGIDazM0JKmSK4bztWMtC59PB7qxSj3wJc9VESlrhAmdxxjVSSQsVBy1r
+         FzdF+P2y44sPImbo2jRBt7B0eBYfWBHRoUkwe47u1/YO/frGUPuevqwGwdrt4cmud0CL
+         hVHWkCbOcheC3bgIP6l0tmB7EZ+wdi644XQT4ZJ1RBNfm1781YSM7ZvwS6vnPiE7bP7z
+         7N/e1I8UksPWmvZehsjPatXr5xiCLz7lMe5hMsAXi6qcDMu/zGK5rQZ1YGPIVrT0PnB0
+         8CQDyCzQ9O1WqEMDNcpKeCwjNbNIBxpxJEbLn4gFg3iv6SLvy9zu8PVeh6+ZBduakD6E
+         mXtA==
+X-Forwarded-Encrypted: i=1; AL+hErEhIYi/K2VUOnQZKqSRybgo7y3wUprURv21xNAbYmrKmytsdwvuDW2pyoku77YCMn5cnPCzj0zLe1a3AQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHw/7OcebfvKMYQjP0bblQTjUwiqOBlYelOXxQjmslsIzDI9+q4
+	aYrpzHHjdXuXRuW4X9SO5uHu6WkLSikQvJ4T/+hDvaZiBi7F+mBtCpEJ
+X-Gm-Gg: AZFdTZfbh2EUDEL6VXGKUQCR72gMEauNivYmBmz+vLwCz7HQxi8AMyhMT+gV7PESfOJ
+	8TJnnIiGB8knbzNpS/Vzu46aceADac8lXTiJCtsEnKqH2VPHA9fTcKaSaid9SRzxV1hG059KAHv
+	61xGKo3Q9KFJGZRFyTKajVtF6f+M8RvU0F5tSG22oA9Px5O8oobxA0PaS/wpQnpNeJhadCZcuHg
+	IKmXGuP9L6NstpoJ3jWRSn3P25tX6TaEIjYmYxhokrHFUhuTcrrgdIRbI7qlHGkjf16xuZgA/2p
+	SSq2iL4/dC3hH1x6gmziC5uJX0qk4nPx5JwNpn1RVcE5EjSbmYj8cgUWO9V9NZNq5VDOkNA7cPX
+	WBeyiqLbfosBFo2WARAep6L3bMqKKr6+8eWQSyAhsxcAns8M/AUPLUhfuvF9vWngW0IfQ/p1UnX
+	tDkWEDgBSY5YUOPdmtjl+/l6n37Wqd9x4ZMMfvhI/BziBivAZI/uEWZ2nkhbW2jaxw1gU7NJG2L
+	69N836NDdFWfuexetgSTBqnHXNj3fXk1lmggGOWK44X3LUUZWfZ7JdMtlLKMclWjXA1YRIZaL6b
+	nKedYvL588fweawIBHcG4MdDcknPvLQWgFErO8lAqYP8Zwu/w5HDCjTpiU0MtZ9GDDZLrGr1JD1
+	U06t6APF8+VRNwagvaM0A
+X-Received: by 2002:a05:600c:3ba1:b0:4a2:59:f568 with SMTP id 5b1f17b1804b1-4bdcf8c956cmr456407935e9.14.1798763946074;
+        Thu, 31 Dec 2026 16:39:06 -0800 (PST)
+Received: from archlinux.tail29d403.ts.net ([24.133.120.15])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm907823515e9.8.2026.12.31.16.39.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:20:08 -0800 (PST)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:20:00 +0300
-Subject: [PATCH 3/4] media: verisilicon: Reject HEVC pictures larger than
- the decoded format
+        Thu, 31 Dec 2026 16:39:05 -0800 (PST)
+From: =?UTF-8?q?Orkun=20Emin=20Sar=C4=B1?= <sariorkunemin@gmail.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Cc: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Arun Iyengar <aiyengar1990@gmail.com>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH RESEND 4/4] media: verisilicon: hevc: Check the tile sizes buffer allocation
+Date: Fri,  1 Jan 2027 03:39:02 +0300
+Message-ID: <20270101-hantro-hevc-tile-bufs-v1-4-310481145de4@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20270101-hantro-hevc-tile-bufs-v1-0-d4670d050f40@gmail.com>
+References: <20270101-hantro-hevc-tile-bufs-v1-0-d4670d050f40@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -94,66 +107,41 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-hantro-hevc-tile-bufs-v1-3-d4670d050f40@gmail.com>
-References: <20270101-hantro-hevc-tile-bufs-v1-0-d4670d050f40@gmail.com>
-In-Reply-To: <20270101-hantro-hevc-tile-bufs-v1-0-d4670d050f40@gmail.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Arun Iyengar <aiyengar1990@gmail.com>, linux-media@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762803; l=1691;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=NP0XMiqOY4Qlop9mIfPGk3IhahYeo38bvQh+KZAV4+A=;
- b=54BpMJlqW1PF+oPEBG+oYJMogO1+ZqaZMGSonBy3auAbbXxnRIqjA3zBgSl9BQIsPPnW0FFfw
- zkxZWAqUFU2BnmWVZGs5s331/StdGkQC0v0iWVpBqA+3cZeX9fYpnbU
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798763847; l=1373; i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id; bh=ziV+pa1KYAiTKs5TnGZ7cZj09J0+ZuSFhzLDNMylDFU=; b=oURm1P6MhGRWVi46Gc4230Tr8EwAZy7wVkuh+d4YqL1ZFLzFf2Yuiv+mGeVpStT8HV0RGqzT5 CGioEkEqeFDA/f1bg13KF6mcxicTvXTOtS4ToGcwxg9Znu/8WfyaEoV
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519; pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
+Content-Transfer-Encoding: 8bit
 
-hantro_hevc_validate_sps() only checks the SPS picture size when the
-CAPTURE format is NV12_4L4. For the other formats, NV15_4L4 and the
-post-processed NV12 and P010, the picture size is not checked at all,
-while the decoder writes the picture and its motion vectors at offsets
-computed from the decoded (reference) format. When the post-processor
-is used, that buffer is the post-processor's auxiliary buffer, which is
-also sized from the decoded format.
+hantro_hevc_dec_init() overwrites the result of the tile_sizes
+allocation with the one of the scaling_lists allocation, so a failed
+tile_sizes allocation goes unnoticed and leaves tile_sizes.cpu NULL. The
+G2 HEVC code then writes the tile sizes through that NULL pointer when
+the PPS enables tiles.
 
-Reject an SPS whose picture is wider or taller than the decoded format,
-whatever the CAPTURE format is. For NV12_4L4 the existing checks already
-imply this.
+Check both allocations.
 
-Fixes: 0d2517b3765a ("media: hantro: Support NV12 on the G2 core")
-Cc: stable@vger.kernel.org
+Fixes: d7fe48e8d99e ("media: verisilicon: hevc: Use alloc/free helpers for auxiliary buffers")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
- drivers/media/platform/verisilicon/hantro_hevc.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/media/platform/verisilicon/hantro_hevc.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/media/platform/verisilicon/hantro_hevc.c b/drivers/media/platform/verisilicon/hantro_hevc.c
-index 83aece426d..a3d161ae93 100644
+index a3d161ae93..e5bdfbf3e4 100644
 --- a/drivers/media/platform/verisilicon/hantro_hevc.c
 +++ b/drivers/media/platform/verisilicon/hantro_hevc.c
-@@ -147,6 +147,15 @@ static int hantro_hevc_validate_sps(struct hantro_ctx *ctx, const struct v4l2_ct
- 			return -EINVAL;
- 	}
+@@ -224,8 +224,10 @@ int hantro_hevc_dec_init(struct hantro_ctx *ctx)
+ 	 */
+ 	size = round_up(MAX_TILE_COLS * MAX_TILE_ROWS * 4 * sizeof(u16) + 16, 16);
+ 	ret = hantro_allocate_aux_buf(ctx, &hevc_dec->tile_sizes, size);
+-	ret = hantro_allocate_aux_buf(ctx, &hevc_dec->scaling_lists, SCALING_LIST_SIZE);
++	if (ret)
++		goto error;
  
-+	/*
-+	 * The decoder writes the picture into a buffer laid out for the
-+	 * decoded format, also when the post-processor is used, so the
-+	 * picture has to fit in that format.
-+	 */
-+	if (sps->pic_width_in_luma_samples > ctx->ref_fmt.width ||
-+	    sps->pic_height_in_luma_samples > ctx->ref_fmt.height)
-+		return -EINVAL;
-+
- 	return 0;
- }
++	ret = hantro_allocate_aux_buf(ctx, &hevc_dec->scaling_lists, SCALING_LIST_SIZE);
+ 	if (ret)
+ 		goto error;
  
 
 -- 
