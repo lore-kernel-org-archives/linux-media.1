@@ -1,81 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798776577;
-	b=AGaLFUntpRuvdoo/6tf7oaWRPOQAT/V95MosUjUa1sfcjjo6eNJE4fPn5SDump6YgeGN
-	 8D+Evl9bcOpkS0z/ncXtttWZ4JPAQyBuwIz8txhFs8M8HZao5xAKD7nDR7ALvkGzyK58F
-	 5CJoDaZP50a+ChNiGRxICVzRa5To50YSlCaZiLVDdxFSaOSnn1+XZwJOzgAqlD567AXW0
-	 I8pQ3QD8MEnF8uM+5kInuMDvkCHRsiwnyiSCQOBMD53dm8aaxtNETdBQJLdQM0VPpWeWL
-	 JmphzL409GqcFS4ouvtaP0ebkb6YgETE4jk6O7iFiO4P8UIZyW+eJLWrCVo0gBfaeZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798776577;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=LdP3N8VAx0L4kHLRvIhQAb+hl+rIXtgTK8dMosWzzUk=;
-	b=NVl2hoB5OokgyQa7mXqJLZZF5Uc61RTFtVEh17SklRvwpaCQXlEiLkYcA4P9UvzC41hb
-	 o2btofW5yJg/h9lv5820G23He5Mrn1Ui3dAVTDUXRFX3wQ6un5Ogjm9AiFoi0o1Y8/rvk
-	 IhcfAhDqaIVCsViHa01TojmiPVzQFk8I7X70HCmwAxWpYssyEgRL7Ubh4aNi1+p4KCyhA
-	 DEoWEiWyMw+dlveCH8DDQdD78lgcD7xYW/5nHEBPaJmgB3v49/myFyzHXedjZiafAJtca
-	 v2pvWGH/XctXj+JdI5tS6MD/cPNmEheD4F1I+gi+kX5kIszspf+b3xqn3xZCdzVZmxQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="D4FOvT4/";
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.201
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798777334;
+	b=UrJTbiIXiBU9dYBvpoBQlKCFnu+ZgFzW+oTimMmouPBeh4f9yL5AChSt2FXGm9yccADR
+	 N9DfXzH43z3Fe4aWFVLOPnRJcG/XP8vk8yEtCezbjF5OVkTfyPbi8Kyf95FTonBsr0xCX
+	 iOFAkxNa1WQTyxRzWX5Y2eYZqAHbvSUZMVqyg13C6+DFAbn5lLl9FByg9xUwBVSZxtuHA
+	 y73rcW/Ti+/OdMf+cOjJYrZJlqDS3x30h4v3s/wr9VfVr1kuPMb5A2i8WOM0jBwONbkbX
+	 ynw5tv1DhSx/ZCGrub2dLkgPW/SAdROEAXi5pmbIBeruzVzdyRL2Bg1fL/nfx2gHIZA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798777334;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=6JPG7ZAEQYWYUXmZ5gUHsoC9FNoAU8/kfvZxn9DZ268=;
+	b=lJibieRA0WbB7wrOEZp2QliM3MbiIfe3dB+jl2CQYLH0Y6e6VdlLEg30t8hjhc6GZr6w
+	 BDgq9trg5g93szu/PYtvsqgcJfsmj0Sfr8uz1/JngF08rtPtzFSMF6SIoHSK+ZcR+3G6O
+	 rlW1XkDJ2NhFk5uTkq8fZHwaBISWexnu3ptG5uCV4feBNH32XhtCoeEIfh2urnS3TgK4m
+	 UYCK5EIyB6rESA6eoPDui3kyGfXROl2vMIvvIZmBUvoJdYCGv9KuqenXW2nQnDMkulNO2
+	 phYgUrjs5ElSGYZe9Ao9fwrORJzjNfK2B9TaaIqm6n6YR5OWEBpnqSISintVeRulMwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D31W4Aj8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.201
+Received: from mail-qk2-f9.google.com (mail-qk2-f9.google.com [74.125.230.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BACC606A31F;
-	Fri,  1 Jan 2027 04:09:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BACC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24ACF606A31F
+	for <linux-media@vger.kernel.org>; Fri,  1 Jan 2027 04:22:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24ACF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D4FOvT4/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D31W4Aj8
+Received: by mail-qk2-f9.google.com with SMTP id d75a77b69052e-54d2128cbd9so86033681cf.0
+        for <linux-media@vger.kernel.org>; Thu, 31 Dec 2026 20:22:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798777333; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TEJV0uupMYuBkssIOzikBW7zckpLK8ChfkOQfrGGprkI0v5yuif4YOkGmFF/NehIwc
+         hCFuh5WfiLoG1fD7uxibk1R/FK/bvljU42KZ4suzaNLuyQcvSgOBe9E/Gl/Rf0ugc822
+         vDqTTtTgQfk9JVkeDgQaAXqA5ITpFACnOXTG6PsFPwmMQvHFkVPAZMemHxVFpz/4vvHv
+         l/uvg+9a/X4CEaBP3p0S0ULSOvXU/Ay9m62CcTFDiizhbEwLJedLh8Sees2alM1EBwcb
+         wqjkq1QhCB2BVpGS9zDDV9ykqlv899yLI1KhdyynI8ILD0bVLxlyf38k9i8ZwpZK0QVr
+         veYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=6JPG7ZAEQYWYUXmZ5gUHsoC9FNoAU8/kfvZxn9DZ268=;
+        fh=k5VDsUZRmHkr0UAtGTJauqtNOsqyWKXI/4KqbTnYEpE=;
+        b=RGG5SGr8adMfqe3YvDSLNRk8laJpdIy2hlr7t4mqjvH1wVXe7bA0Y6CjlytzGE8IVg
+         OS16B7KWPGRMbh/Mo98qwuTztddUOOv7k7gnDVL0IhyCEogWyy2MRIzk5lnOPH0N6HO0
+         xeOCmcRxV7QK2FZ/SxBLfk7+7qCTWUJHjiyh/djp3IQ2CtVbgYgCUnJEsTJewLSL3+To
+         HmgPHg08OnkKEhDDVNKj//8CBBCvotLNzN0YAM/GNPka+NOih8ThtjASuO+KFdeFzKwE
+         18RLBYLx4x4yti+V8giPoSv8VLQMZrFBC7cs24zqy65urC8XnDsFjtl47PPi4gwBy28u
+         dMCA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798776576; x=1830312576;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=LdP3N8VAx0L4kHLRvIhQAb+hl+rIXtgTK8dMosWzzUk=;
-  b=D4FOvT4/xQI2Ha6M23A2mYF0DI/mabv7/dBpOcGVEYsfVRdp8bixjliC
-   AqjgMrNnHHlWZuZ/kAwHwhUvmXv1DvCZAZ9VmxPMp0Nmx2Tlv8esIhhOH
-   m16M5uckmocpMxT3SFEDH2+FPyhNBMvqIhMTDnuRCAlHvhscwrofS+dLQ
-   7x+F4BpT0EOwzqUkNy5mSxwvpSBLc7FeTqNFy5AL8hEum4vyqsWBtn5Bn
-   0qQtbGz0PD4xpRcpzKWH0N09fwMRNY+1o7G9e4oZ4LXClu2REqhoGl9p0
-   bZobYXB7wR/n7e/CgHEbLwqCOU3JfaXz/DSvCigtO4acaZaNxNuZbu5sf
-   Q==;
-X-CSE-ConnectionGUID: xR+y3xJJRpinnbkgG9wU8Q==
-X-CSE-MsgGUID: RjFvKkJ4QxyA4wi/pdyQdQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7597064"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7597064"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 20:09:36 -0800
-X-CSE-ConnectionGUID: p+C0UuNpSwG95M47yvCaSw==
-X-CSE-MsgGUID: tKYJ4e2PRmiWGtcwhwEJ0A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="17794033"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 20:09:34 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjTxL-000000000nX-3QXe;
-	Fri, 01 Jan 2027 04:09:31 +0000
-Date: Fri, 1 Jan 2027 05:08:51 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jacob Robertson <jdrober98@gmail.com>, dan.scally@ideasonboard.com,
-	sakari.ailus@linux.intel.com
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com, linux-media@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH] platform/x86: int3472: Add board data for Panasonic
- CF-33 Mk1
-Message-ID: <20270101050426.1vjjv7uB-lkp@intel.com>
-References: <20261231172441.3932-1-jdrober98@gmail.com>
+        d=gmail.com; s=20260707; t=1798777333; x=1799382133; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6JPG7ZAEQYWYUXmZ5gUHsoC9FNoAU8/kfvZxn9DZ268=;
+        b=D31W4Aj8iRW6aRKG9lJoFT22eKyQlVtMQzrHNG+iMPgxZ6ek4qWjL57/SGNoI6/hk9
+         Ia1Hn7+kLLz3uxOYeVAY0CwqwiLXbwAGuNrBCT9VUld6xFeRxgYIe95Y29R/yEu8LJt7
+         +migmVLULZ/eGuzFjqMXNut6ts20uGAR/MrQDlF2jFLPz43ZMC8+qepGwJ+aBKBdrJvL
+         /OpIp5yOWNCYgiI55L8RIcX5WMXsJtWmsKmUEnf9VWo6itTsu2pEsNil58xiAGbHTwgV
+         DbekaaaZsmVhJ33lqpUP2O/q7O7dz2aOEyHTWZOI2Qfc+algncmzU1CxV57S80u+9ngV
+         rWYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798777333; x=1799382133;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=6JPG7ZAEQYWYUXmZ5gUHsoC9FNoAU8/kfvZxn9DZ268=;
+        b=koKKQos4Xx7T4Y5aFMFqebbbQU69Uu9zoepkHmmQYO37Y1jvKJ0nQ8xqt83T/8uZQ6
+         9a2BH6catpkdBZbkoDqVcKTAUe/zfpXFoqLVVHNZzUyW9JtbHtLHQo/Agw//IH3ITuMf
+         VxXNibYrDdaM05RfBmIH+sT4Clo7Oto7UrdJ6iRw9h9ZxuMC1W5Zt/i3UC+gLXIkATJL
+         VAP3CfA2Ehv6CAKiJrY3jQduAiAWTxgL6MZlT68TaxPAlvEChLSK94+L68xXSx9DQ/+g
+         ytTgmwh0PyWwIzLi7sJcITRjwzIM8MQD9XZltVXtOw77oVjKoJQ0X+SnDkqmK/iZTAP4
+         Ap/w==
+X-Gm-Message-State: AB4q+uGfh6nw95k3wxIACCOES0Z9GWoCu9tvpqGn1asgQbXUSo52yiQa
+	UE3YBnftlbX1ATsdpXaACrJS5evEAQf3gPYVw0ZzwMqxl20E3PTlAFHXXgdNWh/lKvJMWVnC6Hl
+	ViZ5Ck4BQxkLpU59Reo7Vllwp4wDovWQ=
+X-Gm-Gg: AZFdTZd7H7hlgUVoP8I3SBKkEzUyFQNlKkx7Ck8YfqFgq+vZmM/TjNVDbGohgciAR7w
+	nE7joHl0oON091SZ9ffRIglQjHR2k3F6TRrV11z8TVgoF3fVz++Pn+DeyLw866s/ABaGkfluDq3
+	BjCQgauJbSTFpW46bAnxAd/wSV0QtJfpTy2jo57lyeiZEiSMKbLhNHYmeFR8xCaD+YA9wQodi5f
+	+DXfEXoWZQbtC0E9nb9CEiBW5RW4jY9niq7pliulZ2cgcGeNJ3QlNY16it+v6m9MBvkM1I6sJC/
+	DE6pwqp2DyPBZFUErzC+oBfB1lUof4TbV73sVuP/N8wBeOM5BzXaYkJdWlnsoQAEMRaAP/tG8ht
+	HSeEJ3o9pEgW4S+A2THMjY7cSrEtMy2FjE1/BCwZ7j8dqYNSbA/k4mQlQ
+X-Received: by 2002:a05:622a:9010:b0:560:8195:668 with SMTP id
+ d75a77b69052e-5608f479121mr413280871cf.32.1798777333140; Thu, 31 Dec 2026
+ 20:22:13 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -85,56 +99,62 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231172441.3932-1-jdrober98@gmail.com>
+From: Xuanzhe Yu <xuanzheyu6@gmail.com>
+Date: Fri, 1 Jan 2027 12:22:01 +0800
+X-Gm-Features: Aa3M54qxQKZzpFaPCqlAjQ5NX3GpTNAie2K1I9rO1bFv9MXQJfvxdsqHkPQ7Lw8
+Message-ID: <CAKW5h4U-OAW+Y0_NiuuLVfN6a_m0Cm_-NySOU6Jm5DXM4zHrSA@mail.gmail.com>
+Subject: [PATCH v2] media: ti: vpe: fix runtime PM usage count leak in vip_probe()
+To: y-abhilashchandra@ti.com, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, dagriego@biglakesoftware.com, 
+	Dale Farnsworth <dale@farnsworth.org>, Xuanzhe Yu <xuanzheyu6@gmail.com>, 
+	Yige Jiang <yigejiang86@gmail.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Jacob,
+pm_runtime_get_sync() raises the device's usage count even when the
+resume fails. On that failure vip_probe() jumps to err_runtime_disable,
+which skips the pm_runtime_put_sync() under err_runtime_put, so the
+usage count stays raised after the failed probe and the device can no
+longer be runtime suspended if the driver is bound again later.
 
-kernel test robot noticed the following build warnings:
+Use pm_runtime_resume_and_get(), which drops the usage count itself when
+the resume fails.
 
-[auto build test WARNING on sailus-media-tree/master]
-[also build test WARNING on linus/master v7.4 next-20261229]
-[cannot apply to sailus-media-tree/streams]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Fixes: fc2873aa4a21 ("media: ti: vpe: Add the VIP driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xuanzhe Yu <xuanzheyu6@gmail.com>
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jacob-Robertson/platform-x86-int3472-Add-board-data-for-Panasonic-CF-33-Mk1/20261231-112441
-base:   git://linuxtv.org/sailus/media_tree.git master
-patch link:    https://lore.kernel.org/r/20261231172441.3932-1-jdrober98%40gmail.com
-patch subject: [PATCH] platform/x86: int3472: Add board data for Panasonic CF-33 Mk1
-config: x86_64-rhel-10.3-rust (https://download.01.org/0day-ci/archive/20270101/20270101050426.1vjjv7uB-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101050426.1vjjv7uB-lkp@intel.com/reproduce)
+v2: Move the AI assistance and testing details below the tearline
+    and include the driver authors in Cc.
+v1: https://lore.kernel.org/r/20261208051059.18446-1-yigejiang86@gmail.com
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101050426.1vjjv7uB-lkp@intel.com/
+Notes:
+    How this was made: the bug was found by an LLM-assisted static analysis
+    tool under development; the patch and changelog were drafted with an AI
+    coding assistant, and I have reviewed them.
 
-All warnings (new ones prefixed by >>):
+    Testing: compile-tested on arm64 against v7.4-rc6 (292ac9b693fa) with
+    W=1, no new warnings. The issue was not reproduced and the fix
+    was not run on hardware, as no DRA7 hardware was available.
 
->> drivers/platform/x86/intel/int3472/tps68470_board_data.c:419:41: warning: unused variable 'panasonic_cf33_1_tps68470_vio_reg_init_data' [-Wunused-const-variable]
-     419 | static const struct regulator_init_data panasonic_cf33_1_tps68470_vio_reg_init_data = {
-         |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   1 warning generated.
+ drivers/media/platform/ti/vpe/vip.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/ti/vpe/vip.c
+b/drivers/media/platform/ti/vpe/vip.c
+index 9f71cf0ffa6a..a5fa27ed8cb2 100644
+--- a/drivers/media/platform/ti/vpe/vip.c
++++ b/drivers/media/platform/ti/vpe/vip.c
+@@ -3587,7 +3587,7 @@ static int vip_probe(struct platform_device *pdev)
+
+  pm_runtime_enable(&pdev->dev);
+
+- ret = pm_runtime_get_sync(&pdev->dev);
++ ret = pm_runtime_resume_and_get(&pdev->dev);
+  if (ret < 0)
+  goto err_runtime_disable;
 
 
-vim +/panasonic_cf33_1_tps68470_vio_reg_init_data +419 drivers/platform/x86/intel/int3472/tps68470_board_data.c
-
-   418	
- > 419	static const struct regulator_init_data panasonic_cf33_1_tps68470_vio_reg_init_data = {
-   420		.constraints = {
-   421			.min_uV = 1800600,
-   422			.max_uV = 1800600,
-   423			.apply_uV = true,
-   424			.always_on = true,
-   425		},
-   426	};
-   427	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+--
