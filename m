@@ -1,93 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790601;
-	b=wJZcfZH2pBa+f2m9G8CCDJca4NLaoKMTr8Onc4rTjT4aBfjGfH0H8bn371SlbCfdtw4Z
-	 8ljIa54zwDh9Cdtpw12tKCToPENW0gLcTgTmOFwaQCEjgvRbn2f8pHrBvCYbSLCus2xci
-	 3ssjOkU5FfNY4CNg1g52rA2uYqVroBrI/T747K879AzloA68baawLAN6qhrbvVfq+DgkT
-	 LjIQgXacclvsLUHqV+9PxLKgfxFWT5L5euloFR/OJc98CO8vTL8sf6VrBYTYRXknuLdyE
-	 x2P8BV+aUlLfygqtUvW4ewxm3nXIvtrWqQMB5r2uKmWzsT8OV5YSslYSbNHmqf+hChw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790601;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798795617;
+	b=5T43MPkpM6Qhxkcj+VpELkO5LmPiWO+Ai25fmpcNqhw3ABH1CFMCRK7JThkbIWG3Gf33
+	 LuBcOZ1C3ETwMr96DUUsms8KcNQ5xi38s4WWggxeEPH6bR2+6OETgNN02soNxohKYzjJ0
+	 e7zjUAKPzUSlyO47ybMkF6u62KWXaOeXjO5dnWhvNUZdYD9XBuq46j7MxFlyD9qDFOotW
+	 Y9nONnCCC4YmagJNA/d4GsZXZCFYF2UlXQ5M6kJ9QdNHPPpqGb68dOoY9knnu49BcP9hh
+	 a8xcYIK5fSv6W5ewHCwA/GC2TCuOHR6uEAIiokgGhuG0dX/Ma15JcnGRg4C0i1Xi5Mg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798795617;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=I1EZEp+7jyCtBehmTHhQ36jcyOjOVgvffFNAxI02ZCU=;
-	b=nFrcte+JCDAonpiiERuq/OB+A+HWDH4bacQ8VvO2+kWKfMcN8vT12iv15dYC7Xn8yuIP
-	 JFr8eCnIzeC3B69QOR35FpJbmzc6wE3lDZ1pl1wF3hFAGYUqPkQaFaQDW77t6xeW1ZK6v
-	 tiBdjTPBwxRJvs4Sv46F/2JpC2IrJMR5qXHNGnL17Kn0uqxhGwAbEolSa4Vc9OVoTxw4L
-	 tGoH9yYVarpFr8e4WS3fXLaSBko8Ez9Tuu/yzpOlgtvMIV4aGS2cEnC5JOTY5U2iMmeVE
-	 APPzBUzfoLXZLLJYpnB07Q38dG4utLLvljZKZ7VU7Cvs1ZKChziQOe5IAbok0FiwqLQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=tXZGeXSC1JtQdSfsGzXBi016qWt4r/iQvvOjPLDBGhQ=;
+	b=YrjUumJn8EKWMB7/3l6ZDn2UnPsShFEQlfpMuV3sjB+X3T/BB69OmMO8gbIhLA1s1cW/
+	 0XslUd57o4WwY9sSpPeyr/0diHg743MUjntiguFQ/dR4fRP8KN/Kof8VdjxxoUSEeCZwt
+	 ParQOY83/Q7MbR1dhuM1qVndJXD2tQh4r0Dkxllp7xdni7jLeARElNlJuQtLDNMrSG3P3
+	 4BwTXsQwoiz0zJmOhFEqdIN3Fw0nvOlOdTyZBJC2NvYTR/b+ibZZcKs+zUVReQyIjfMw3
+	 Fypu+4HKHpM4Qz8HfzMh96buFCRxmVyx9NiDLpu+mRHqOJ+w0tpkNlz569M1CKKYQdg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="h1eq/C4l";
-	arc=none smtp.remote-ip=209.85.208.174
-Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Et8e7lU0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.179
+Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46285606A683
-	for <linux-media@vger.kernel.org>; Fri,  1 Jan 2027 08:03:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46285606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF5D606A31F
+	for <linux-media@vger.kernel.org>; Fri,  1 Jan 2027 09:26:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BF5D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h1eq/C4l
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3cf6c1f7a67so5546691fa.3
-        for <linux-media@vger.kernel.org>; Fri, 01 Jan 2027 00:03:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Et8e7lU0
+Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-57ed36fe509so4550936b6e.3
+        for <linux-media@vger.kernel.org>; Fri, 01 Jan 2027 01:26:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798795616; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NZ85iBDM6YLjiztcnox5d4rumr4HIKn4b7K1cgdcFoukMqx2KIe86TwuCLIehHoPYT
+         bSuCdP3REbbU0B2zdxpGh27vgsrbFPQo9FmltRctt6oEmC5va5QId3TNSICY5jFBBQso
+         obBjqHAvujOWwgisEEAHhiPu6Z7EagDPkb8M8dgKIvtfsZuA9LuW9YQejLFBUsFkzwnZ
+         ZR7CvF2QFlDHRA5OIMPiCJDyK1hnG3i9GRO3yN/PvGnVMkyASj5h4McvtOaSGt79Xqvp
+         CtwyuGsUzK84o8aTwAMNu6BcD91PnD1w/1MuSLAFZ35SDuMhLkq/rYwqBVUfwJ/kNpgd
+         UnAg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=tXZGeXSC1JtQdSfsGzXBi016qWt4r/iQvvOjPLDBGhQ=;
+        fh=TMBOzhDivvaNbJxsmtMyXgyOgAyTxwuK4dzrhFgzcRw=;
+        b=d9kfap446+ySc8lPVE3rhHxv4/AK/gWLSjKyHWhdo877Q2fgmd1TS8TpM0qpXiOz4/
+         PNVOZWVbHRLRH25c/aI4p4x4eRFEFwHTQvdpZrf4li3PMVdtHq6/lluZiUZlnkp4oiER
+         blC7Z9QggCSIsBb9j2YLOz4JDSk14OkhI+fYYOn4baP1PoGTOWfUZb46i36erwGlUTdS
+         OZ4A6K3/o373yz+tVQwrmQXTrD0so+lvm+A/HytYxsuBm1pms8XN9gwHND9F5ljRWakf
+         52jC9wcmnrW7486bCSUoan9W71nEqgso1HrsqVC0jCm43k45mMyX0y4VNkPzi1OQvJrZ
+         BPyA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790599; x=1799395399; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I1EZEp+7jyCtBehmTHhQ36jcyOjOVgvffFNAxI02ZCU=;
-        b=h1eq/C4lp0rJ5bIIaHGjs8lX+lnmsAKpWlNRFtvCm7RAw5DKp781n5qMyIl7f7BUQe
-         yVeU/i6g6j79ZusHFnL83aBQ4JzHTARkTqZSq+f95VGjWAWsnowPYaERadNA0WRn+Yx1
-         xy/T7yKQtrH8YV0SeE9WBqPx3xFDfxgliVpbKGOo1Ilq+TF1Fhi5X1LJYZHp4g+eQuL+
-         0Iik+MgZKtX4k99nmgydGe1NTOAnawAI1btZIgG2+yDEJXnVTNVoqNQbt3DPnKxFRQkC
-         MU3Vd+15rw6OBBiRDcHZztood+36GWtbj+LD64kMaMHBrkfB7qfZ03pgxUIlzFbWZG8C
-         SSXw==
+        d=gmail.com; s=20260707; t=1798795616; x=1799400416; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tXZGeXSC1JtQdSfsGzXBi016qWt4r/iQvvOjPLDBGhQ=;
+        b=Et8e7lU0k0Mo424R9m+iSChBvqRsJeoguSCWa1ift7adhqL6o1ulxHn43mE1ZtWv3X
+         C/gSpY3PRSkawBhrHmXo2EMSHFxag4SFRKA/SwGMxAAqedj3V5BNczBOo/L8D34mHe+Y
+         jCq6VNk6BlAsaKb5MQg1ZxSemRkYmu6loaN8M5ZyuElZpSRCeqs9nGmriWCr8d3ZU3Pb
+         dkDV3sQinkBBSNTvR2A2a8BRP783qyGAsVMeXc4bK75FxxFqLXbg79/zWp/6zxj0Jrqt
+         M5bm4QVunKK/7FrS5zf4z8O74tI/E4CHi608R/pYxZaFIURiDw8fj8EiyqofcWu73ruX
+         whhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790599; x=1799395399;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=I1EZEp+7jyCtBehmTHhQ36jcyOjOVgvffFNAxI02ZCU=;
-        b=s9MgJvjDNpLfppZxwHWITQpK4Y2sbn4qafT453d7x3NLyzAuASMP3Uhy2LyE5pzsBd
-         6D+dKe5flAgthhH3Z+ycXaTB8JWPCoahWu3PbsIowQefOxOV09ZP7GbKfjGgUBKzvpTs
-         i4gnK7tYiPeMT69AZUHZ77xNZgrtvgi7SczEfucdLoJK6jSQ5yqZT8yIfEGBGA+Ke39K
-         OKkNjw5l5CzCJspvVwbyCO3xruTSPxhBUk6Eb+Pmxjtva96eKT5z9MIrcaXnLkKE+l35
-         ZbiMhDdzcNh4MULnB3V5smN6OTfU74/roh8Q0Oku0Jem3sorJSzzcbMNl2dmZaGyS/v2
-         QNxQ==
-X-Forwarded-Encrypted: i=1; AL+hErGJR0bmCS8cFGOBXyQLzx4u/OiWp2OX1zCXqF6saMInzjktYD7DjQdNKBaowdFB+kQPs1oDnhn9sETLKQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQP8Bc5ZKpbmVUW7IzQy3t4d1EkRXXkd2uR4nmLZyktMS1OauP
-	qQ5ufWfWSCbsM6oOReR1VXhwEc4hTBVFqYFcORhnyXhC1JWmK58u8XRf
-X-Gm-Gg: AZFdTZcPIF0z0TQaPOI7MvVSlYiBdPLtfsIEJhJOBCFB6T1pnQ6nNvetR/MOb9KWyCo
-	5rVPMfUymQVczsc8o6nGQuKthQ0rgilFTDRC1bHQ9Zpmzi7E0uvmlHYHvlf1qVtRmC1dy/ln/WK
-	+Pp8viiDasyIL+9f9V0c/7IgrXDgwJTi6AqNzW6J9hHxI51vxqJmOQNOAkfjBIjRz9xW7GFm+XW
-	yATPdreC8UJ1apJfW20eA2JCwqU/9ro6ZO6IjSwgZ9C91az3961k0K58CeUvIZrbUaspbt0An+P
-	EM0wTVQYb8wsttPR0/TIgTSLPapAQKTEvi7ye8ZEvZ+9CiPxyUJJlBSqy1KFuqraXo7lLwQSYOS
-	Mhx/M6XZIKDd/McM1rXH9++MjqTcRd3hr/AvgaV+qaUoMkD3RNnIq+qVLF0Tymv0OnZNFD1D8DX
-	f2l1ZlrTeViBeZQAanmmKl5WSdDUMucGhI6zBNhlgU+YkShBdzrIMZ3p6K/TzMczeAUeQQDYuar
-	KeBhMFxOIT+Xygg6R85W9TypwnAmjR/uet8mUnASfhYirVN6eWwnbWC5MvQcNNt5YsCVbj7kfRo
-	+4jFmq7UdHOrPWKkzPuLByWMTWZv22spbamXqwja5BN2Dh/0Wi8=
-X-Received: by 2002:a2e:a99c:0:b0:3b0:2257:511e with SMTP id 38308e7fff4ca-3c2550f4a63mr61485271fa.14.1798790599276;
-        Fri, 01 Jan 2027 00:03:19 -0800 (PST)
-Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2027.01.01.00.03.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 00:03:18 -0800 (PST)
-From: Jiawen Liu <liu1298662399@gmail.com>
-To: stable@vger.kernel.org
-Cc: hverkuil@kernel.org,
-	birenpandya@gmail.com,
-	dickson.wu@certik.com,
-	linux-media@vger.kernel.org
-Subject: [PATCH 6.1.y v2] media: cec: disable delayed work before freeing an interrupted transmit
-Date: Fri,  1 Jan 2027 11:45:58 +0400
-Message-Id: <20270101074558.592-1-liu1298662399@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1798795616; x=1799400416;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tXZGeXSC1JtQdSfsGzXBi016qWt4r/iQvvOjPLDBGhQ=;
+        b=DIkuHQWK9nRhWuonFaf+X/UHc8449f9yyBLsVnsM9fJx1o2mkCqqkF9BBkIPAXnxo6
+         Z3bHu3QiTMr9POwqIJJ8WOJaZoT4+0JLfbkBYoirvxqjxrL+KePRheHwTQ2M55F/Eqg6
+         LmFSNgR55kgFOsRsjxySP/gzvf3PE+pzJ6p0RDoz+ER51wsjwTUf26slqGC8joCJ/ZLT
+         0b1IuZG9HjT9PUVrpck+dMEYcvSO/v8+aGEUz43YTDUUUCsJlJFi39dylhto9FKDOCMs
+         KuCQpaAr/WiUAf/gnCdFNNKOU+VJQye5tkiUlMQ96jYmaQbIZ/ghfBQQ67FJxWbkmduE
+         Jf4A==
+X-Forwarded-Encrypted: i=1; AL+hErFOWAMQov09XrzPFdAwpWFkum1hcJs+0kfb/BhQzUOn4GgamLHmjbASK7KaUiMmTUvt3PH2nvjUil90Fw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGTZ079wPFWsSwznkQ5T7ye7ngzqvHorV/26HoadCiuWzF4I3a5
+	euIumbrKJPq5lBh02W8xP6hoCXkgni4wFJ7369vbcshu5FZstFXCa2cksmW3jdZ317vLHFF+995
+	335qun0d6S8On7GUQj0y7hRAgk1GAsFI=
+X-Gm-Gg: AZFdTZff4DCQjGi9fWAwXeieBj9AzW0COyy+ftfbt9ZWRGnrwEnkIRoN9uUG3kxzlXZ
+	mXUzh64zTMlUp2Uf6YZkZJ87CBECFfe/zxR/04jffvyzpF2nnN0a02TkASvycqOJrMnkiwmR3Uq
+	iQU8Y5pInIcrPbiF/RaSTrx6qzO6EONOulIEE7ti5Ih1/oLaqsHHKsA34NNn9uySp7MAu3pLy6u
+	Cfb4qxhFVEDKRSSNWWxblcP83LL0UVUFOq2oqomykMP2VNoziqbN7gij0qOu8KV3eg0yyKVCfE0
+	9fb9rx1d61ntTRUk04bPurkTxdrnJaHpDycoVfUuaKhf2FNK4m6T9Hc6i0C4I6mU1bq+HulRVC+
+	9Ypsui+4sUzr/PAVs7vZpX0HSsBcYRNpBfbJ6lQ5t1T3F6q5DtLmg6PIUBdscwyw8Uxs4k/sQES
+	JhnEjzEtHW/8ep0iShPzF59BAhhde0cRK3zST5B6IiMSzOmjWHmayLp0Tr4SyWTCxdsmJgfqxx9
+	7GYlQJBcEZnU2H3dPK80tVNg/uqLdobDSaQct4FjKcIaKmT+rEOxS2x1supWV56odpc6l468FJS
+	QEBDcgM/jbZGlMAduz50FwvuX0H7aCm1wE+amnQ=
+X-Received: by 2002:a05:6808:2203:b0:580:45c3:124 with SMTP id
+ 5614622812f47-5899b590af7mr28674524b6e.5.1798795616061; Fri, 01 Jan 2027
+ 01:26:56 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -97,88 +104,57 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: Nicola Fiorillo <nicfio@gmail.com>
+Date: Fri, 1 Jan 2027 10:26:45 +0100
+X-Gm-Features: Aa3M54pqOcEWeitWj5J_Vsa9lAh_oU51KMTgryb-78ylP05shgojmfb7qIwQytI
+Message-ID: <CAJn-UjXmw2giYW_7x5PwZoWC6ZskMx4jcNkywx6Qri2RGJ_e7g@mail.gmail.com>
+Subject: GC5035 and GC8034 on the Chuwi Hi10 X1: looking for someone to take
+ over the drivers
+To: hansg@kernel.org
+Cc: sakari.ailus@linux.intel.com, dan.scally@ideasonboard.com, 
+	linux-media@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Biren Pandya <birenpandya@gmail.com>
+Hi Hans,
 
-[ Upstream commit 0fbd5c2327020858c45b2d1c65775d64cdeca523 ]
+The GC5035 and GC8034 sensors of the Chuwi Hi10 X1 tablet (Intel N100,
+IPU6) are now in ipu-bridge, but the kernel still has no drivers for
+them.
 
-cec_transmit_msg_fh() drops adap->lock to wait for a blocking transmit in
-wait_for_completion_killable(). If that wait is interrupted by a signal,
-cancel_delayed_work_sync() can run before the CEC kthread arms the reply
-timeout via schedule_delayed_work(&data->work) in cec_transmit_done_ts().
-The work is then armed after the cancel, and the data is freed with its
-delayed_work still pending:
+In October I posted drivers written with the help of an AI. I withdrew
+them because I am not a developer and cannot answer for that code. I
+am not asking to have them merged as they are.
 
-  ODEBUG: free active (active state 0) object: ... hint: cec_wait_timeout
+I am looking for someone who knows these sensors and would like to
+take on the drivers, starting from my material or from scratch. The
+code, register dumps and measurements are here:
+https://github.com/nic-fio/chuwi-hi10x1-cameras
 
-Use disable_delayed_work_sync(): it cancels the work and disables it, so
-the later schedule_delayed_work() becomes a no-op and the work cannot be
-re-armed. The data is freed right after, so it need not be re-enabled.
+The repository and all the code are at your disposal: feel free to
+use, modify and submit to the kernel anything you need, without asking
+me. The drivers are GPL-2.0 and partly derived from Intel and ChromeOS
+code.
 
-Fixes: 490d84f6d73c ("media: cec: forgot to cancel delayed work")
-Reported-by: syzbot+051024d603432b4ab395@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=051024d603432b4ab395
-Suggested-by: Hillf Danton <hdanton@sina.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Biren Pandya <birenpandya@gmail.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
-[ adapted to 6.6.y: detach blocked transmit before draining timeout ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-[ jiawen: 6.1 lacks disable_delayed_work_sync(); use the 6.6.y
-  detach-and-drain backport from commit 37c32a91cd09. ]
-Assisted-by: Codex:GPT-6
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
----
-v2:
-  Resend through git send-email after v1 arrived with wrapped
-  patch lines. The diff and commit-message body are unchanged.
-  The Dickson Wu and Sasha Levin sign-offs are the historical
-  chain of 6.6.y commit 37c32a91cd09, whose diff is reused here.
-v1: https://lore.kernel.org/r/nh-6927f715-bf89-41db-b141-1bc0ae82a919@google.com
+I saw that you forked the repository in October. Since then I have
+added a newer version of the drivers
+(upstream/driver-20261206-sospensione) and cleaned up the repository,
+so it is better to start from a fresh copy. Also, someone with a Chuwi
+Hi10 Max reports that the GC8034 works there, while the GC5035 does
+not (issue #1 in the repository).
 
-Backport validation: A 6.1 QEMU test exercised the interrupted CEC
-transmit timeout lifecycle before and after this change.
+I own the tablet and I am available to run any test needed on this
+hardware: trying patches, collecting logs and register dumps, taking
+measurements and capturing images.
 
- drivers/media/cec/core/cec-adap.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+The patches already exist, and they are in use and working on my
+tablet with Linux 7.4. If it helps, I can also keep developing and
+testing them myself, still with the help of an AI, following your
+directions: but it takes someone who knows the code to review it and
+answer for it.
 
-diff --git a/drivers/media/cec/core/cec-adap.c b/drivers/media/cec/core/cec-adap.c
-index dbaa2b8e5f2c..75ddfe86e36c 100644
---- a/drivers/media/cec/core/cec-adap.c
-+++ b/drivers/media/cec/core/cec-adap.c
-@@ -919,7 +919,6 @@ int cec_transmit_msg_fh(struct cec_adapter *adap, struct cec_msg *msg,
- 	 */
- 	mutex_unlock(&adap->lock);
- 	err = wait_for_completion_killable(&data->c);
--	cancel_delayed_work_sync(&data->work);
- 	mutex_lock(&adap->lock);
- 
- 	if (err)
-@@ -936,9 +935,12 @@ int cec_transmit_msg_fh(struct cec_adapter *adap, struct cec_msg *msg,
- 	/* The transmit completed (possibly with an error) */
- 	*msg = data->msg;
- 	if (WARN_ON(!list_empty(&data->list)))
--		list_del(&data->list);
-+		list_del_init(&data->list);
- 	if (WARN_ON(!list_empty(&data->xfer_list)))
--		list_del(&data->xfer_list);
-+		list_del_init(&data->xfer_list);
-+	mutex_unlock(&adap->lock);
-+	cancel_delayed_work_sync(&data->work);
-+	mutex_lock(&adap->lock);
- 	kfree(data);
- 	return 0;
- }
-@@ -1208,7 +1210,7 @@ void cec_received_msg_ts(struct cec_adapter *adap,
- 			list_del_init(&data->list);
- 
- 			/* Cancel the pending timeout work */
--			if (!cancel_delayed_work(&data->work)) {
-+			if (!cancel_delayed_work(&data->work) && !data->blocking) {
- 				mutex_unlock(&adap->lock);
- 				cancel_delayed_work_sync(&data->work);
- 				mutex_lock(&adap->lock);
+If this is not for you, do you know whom I could ask?
 
+Thanks,
+Nicola
+
+(Written with the help of an AI and translated from Italian.)
