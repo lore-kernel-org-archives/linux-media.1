@@ -1,108 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798815831;
-	b=lR0N3LxbA9j0hBNP1xjmGiV+vxz6+19wyQKN35t4QKqF1T22iwZFRc4dpTi6n5sjMZss
-	 cnUzAoZ0zVEerE/jmlz2N02pcajXhQR2u2GxLTa/t8lYCGtp8avffFENXZRIs43DLpZaa
-	 TKx/lHv2s17YqkRmIlhfKHmIF8zzVk9RZghEdEMtqi1dsBDA/DB/y9ZtUoBJrYSl5VnqY
-	 0o/Q8ovY5nzGqrWOzX5fBaiilR2c3UL6WwAloZg8AwklYWOmmCxH/HfhL+SoW+EUM0cmj
-	 xn0kct+iiqijyzgtyBAHToRMpMg6TBOF/lyNSOGY/5fWMVP3oWaxOqXSDwQzk/ifRIg==
+	t=1798825345;
+	b=0Ae+3jLbzCQ3VaYCiaOzP9+ckxQjw8G13rM6c+tZh8KuTA4Vzp1w/pAAzksboWKrTewt
+	 x/aaRs/buHV1WqxskxVKUa5zA8yqeWJ8TaNIEDQbTDlPqGEli+G2m1GOoNLvA+wMwr8LJ
+	 q2vbWTgT7+SeXjm4vceFwuMdvezn5pLQtpRyc0gQHgzZ/lXlsmBpF0UPRgOiOEWXXQXme
+	 TG14WYD2GhRPoOQ0SnqPpTbxQo3aGSLqsrEwEsA4fODiu8Dce/g3XR6GUC1SFXYPPyr/Z
+	 FoYRh3q85V2sVb9K4MKDp1xs9VSXHrNIaJQRId+42SooOaUAsjFy6C6sIbEYJFhUMmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798815831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798825345;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=impyicma80nr5iCW1F2V01jSlS5N+59B8LWFc9AXq0o=;
-	b=RCvSaw7L2geKDCmR1EqhI27hpBKJzsyT4XQ9YV+KVsxqBMSkeLKOSJ6uAi5bc7EKZnPc
-	 tHtFrENWl++iVzxeQIHH+VrQDKYovstBbfB1O6Hs6tjzik1zU1lOMA7j5qo4V1DQbF6Lq
-	 /k3/vmIgoeDSBl084tMqFLq1Pycgh3xn+KOZ016q+r6FM7KgSdBLHA3tMDRTw+NHxGOK8
-	 +7CTUXisqu2m/P9lKMMgbhVYj5s7591Si9wcBQpmToYiWKkJhNqMZyhck18kcewYb+C9e
-	 sQSfwhaD8gP3y8prHVVDMqJrDrGgg/Vi22HHxv3IIT7sKT+sHJA2ZzkfjBlMo4stSng==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ESjqIAkpmJkfDNqqRVgOyZ0O44Y80+26QnZ7RoG3DDc=;
+	b=hfvgNzAETDOh3+CRvp7oIaYx66v11SfhAUaIzrly6LUJ5+xuCwMaJMzqjTbyOn4ltCC/
+	 LswyqG0tYQhPeW7WKhS9GXG+Z1LI+S1BEoE+cD0tA6LCtoxqj0Hb2EOcsaOC7IoAo2QUn
+	 DV9Bu+u1fx2nIlKhxEXGYAha/1joIEeZRjRkIRK+bjaZD/VBvdYjnKeenaV83AFkq6UrC
+	 SE2hBF7skfK34yCdOOm93poO6NfOmHMAzBLTAIczAkXF87CIQUIVOjzJf2+miJYftrSCt
+	 LrwHw07YkvVTCHqwKRPQOWbSCufi+AULuTdgrzr/sZCBQzaudCNpgilMXXISalR4NHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VMGp2E3S;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y7ZBTivB;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65741606A683
-	for <linux-media@vger.kernel.org>; Fri,  1 Jan 2027 15:03:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65741606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CC5606A31F
+	for <linux-media@vger.kernel.org>; Fri,  1 Jan 2027 17:42:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4CC5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VMGp2E3S
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-49d05d51553so61220515e9.2
-        for <linux-media@vger.kernel.org>; Fri, 01 Jan 2027 07:03:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y7ZBTivB
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bf3936422aso34837105e9.0
+        for <linux-media@vger.kernel.org>; Fri, 01 Jan 2027 09:42:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798815830; x=1799420630; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=impyicma80nr5iCW1F2V01jSlS5N+59B8LWFc9AXq0o=;
-        b=VMGp2E3SSopklooRjlXIyIVx10hFx3uH9SlTyRfyki9VZs1fgF/xhD0nkshIIxCT6L
-         xvGPpcQIyMdLZxn2+3ibZXPbfYz+JBz8FHosVBj2/UIS270tanFtOXtNFPWbb3cOqeJc
-         jFIh+0VZi6cUzt+d+W+oIcnBbfQfJIESMXgHWsDhFGeB0P83nqEcFFW8Z7+pjolPO7Kh
-         QTJngX0aeZrsl9DsRK9QIzF3A+MRBnV5lq0rGQHtseLV2xaE/xCkcC+6JvIgfy41cd0J
-         1IECC8Ehq+oHnRv5dch7SZ0vtoUq0vW61JAhOaG6CvvhKkwufy42vBrrbdyJL+yQeHOk
-         N+GA==
+        d=gmail.com; s=20260707; t=1798825343; x=1799430143; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ESjqIAkpmJkfDNqqRVgOyZ0O44Y80+26QnZ7RoG3DDc=;
+        b=Y7ZBTivBDJO/bo6TK8IgUhBxf0EC+LTu2p94i6e4PUq6v0JswhencX1ohRM3D9KHBt
+         o3yNj6KiA8RyIH16NUgPEpQBUROW4jE5CsDECNxU2Rs7naJ08o2TXUOnKj7oM/n3hJKe
+         VVYlXfdvYk1DP5teJS/WHcYkpLlwUu6gecX+KTR9zf7xGCltwjBh45BNKsSZ5SlqBzRE
+         3UBFTlSRZtp3zVzBGLO8rrOtJ8omIUGTXG8GuxLFp8OlQAK3/ZODLoTB0jrT74ZPRXl7
+         BhIUCDz7BLK5n6nhJM7LPpxok4hgbKvbL0vPSDPa1954vVwdNxsgdrc+VUDzLMVVPOb2
+         PVQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798815830; x=1799420630;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=impyicma80nr5iCW1F2V01jSlS5N+59B8LWFc9AXq0o=;
-        b=Sv1SbrfG28NU1Xg4Nz7/YL0apS9fSOhpCAeigLGPR+6lszHVoITl9d7rs0bR5/im84
-         QmatcJGy49b3Iqt2cwMbD9r1hdv30zo/96dA2YB/S3JQDB854u0U4Rbwb0K5XWavj0ne
-         Qzm6gvfu1jP+0bxEQyuBChmxjGIeW79p4txggedQ9Gjc9JldPkgkBLnNM1gwcVbFzd7D
-         yM9AqwqxqB4aVkzpsW1t0STRPK9spLqPx/3cDLk7G4vZ51n6S4WPpZBLLfCb/+7tva6v
-         7S04JvB/HE7H4Nr+VeXYYdcWvjSDdeZTWxFfgrcU+4H1I2oSBxZQpTJpuDDBWbEqbyeC
-         nRpg==
-X-Gm-Message-State: AB4q+uFSNugHPaejeQFY+PNPUUyHurEbC2o7OQb6HZw6Mhx/vGCEq9aR
-	Ts/A4uXLtRHARCGv7c3uQ95KDeJfROiYvvPBoqM0ZM0BRElnILK7I9i5
-X-Gm-Gg: AZFdTZdW93x54pDvj95z8AEORV2Hnk6hFidQjo6A6Uu7NvFUKRd8opEgn1DN3/7P7G4
-	0IPj6xTae57JGmKvRyHy+/3zERwRCKBi2vRF+DY1wkifEhuNQTtJtHj22mW1DVZVDxRjFIecIl5
-	tPd3p1oREVqU9sOu7oPxmWz2e6ZcgIgxDpMVFpNd5o3fP/HgbQQc6LvGpU6Ziyg20PO/zwy+sd3
-	1P9FmweLh0ysWRYy63L3wmLPIjV+xx9pOuAFuuWd0gnhzynmsZ8Q3kJV/3jf7EmoxhKB+0YDjsn
-	Ewe86EpB58pHS/a6BeSnpa/BOUMO4jFF2Cp2x5qek/+FID8qzpxNHNDdwn8R0WLJGwORVglvYMX
-	CoRxohWGi5Q40fxzTwRTCx+Mi1Eye8hycNC1W4fuTwqW5bIvVJfDHpgfr96QmEl9Vp+ZSIlh+rn
-	pXU33bn2ZYpeQWjc0nmPVIi4IUSPeOJzu7Fk/t6tV6FsMUo9qzI/vviGCw6NC50IcSqU9JJInrS
-	fw8IUOUKdlXksiZosPoM5rxb+GzF0KNg3BcFfPQ5l4rT3i4czwe5i1kKrLvsn2k3BAXUfV8gSaE
-	+eH+nHWX9PtpOCCvTJz9qQdEAigB0B9So0C0UeT+Ztrbje6YQ7XnBK7whDSyZuXtK5v5yXffWke
-	UmqwxyhJ/Mf52qUw4tyo=
-X-Received: by 2002:a05:600d:82f1:b0:4bf:3937:a9e with SMTP id 5b1f17b1804b1-4bf39370c50mr222197365e9.3.1798815829555;
-        Fri, 01 Jan 2027 07:03:49 -0800 (PST)
-Received: from DESKTOP-OSK5VOE ([2a01:e0a:d10:7e20:e1a8:a691:7fba:7056])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm671264415e9.0.2027.01.01.07.03.48
+        d=1e100.net; s=20260707; t=1798825343; x=1799430143;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ESjqIAkpmJkfDNqqRVgOyZ0O44Y80+26QnZ7RoG3DDc=;
+        b=foIuK5wVQ7zA9gnolX0gggUhhdRFswa6KowRcHPAfAcgF2kyVHLQkFtXyWKSXDMvnA
+         E7IyZh01kdC5rhBDBU1I092DYdyoflu2VPoWrk6ZbJG39kM3/t5gIQM7hheWx7zqdg6g
+         WSZX/Vkp9TzBpVourWfCHey7dk2WFPYW5KuEdUxRrTOADjLj+M6Iyoj4INGsItCHpj3D
+         H2kvjYrEhjbfHZcltCP2zf1NOr+6VMPOncpwqRaXA5w9IU1pTccOrSqiNPgdS+UzxIFK
+         QcK6Sowp8BVcD8SCJnCPsM2XIZmTtcnhezxz8fseA8co95XHR9Q133AzqwIsV3GGlCvj
+         /oiA==
+X-Gm-Message-State: AB4q+uE89Ftd6JAvKPkOAg26J7oPNsfsa/OLbj8DER2HEA0W44/ffwKv
+	SbARbDskNynnh8EbwX3/yn0rDLG7O9odGyGkVlxFmQwvOccAEKDWTsE+VRGtEaNfN8+B/g==
+X-Gm-Gg: AZFdTZdsD5N8hBHX4ewyfMpMb8XerfLwLMowEO6XriY+UWp0oCSx5sTGbJMEBfVxxqq
+	UsANWG5UVcgd/emKNu3KNWpFVz36i8Um/wa4mCGERuZI5NkOVAkltUre9xxiSmK/habCHwN5Tnm
+	B7NHsOw7bl8SiL7w7nXApzfYCz+NqcoTiSR+TaO/NG4mlawzLSNjI4olVGAaZm3z2So3j1p7Xu7
+	75+pd3RRxGeXsmE4p8YPXWcqBudZSo4i9hphd18pDXh035CMoIhyE6Lqi0Lf2i8ilZxkHRvHcqv
+	C+poHunQAdudI7NcClj/m/Na3yh8Ii9KpEuVkEU853XcMa+cURHf938jXpijwI8U+749Zsva+pp
+	BfaBTEqOMwBVfutrTGNii82K2Oi80wNl0udTqUHT62d6QSRwytTrASUxBWaNlUUAQqtBMLKRo/P
+	x5udVx9tHksKoiFXYsIjDYpBBYXew620SK29y5Di3OPpUXHGY5BdR3LY0psUIB7rQAV9ROWG7ER
+	fjMofytYE4KnQYgwzyB60PW5iuUgllnFZQMFfJ8IOT/4FLjD9LkH+NI5j0ADBpXkFnQ9U/mWuiS
+	NB2+qtreIHbZiTY206zUXPmrVYXmOqFH1RncAW0gMEuBYIY7oHFhUqaoknM3p/dLe3lmPcXdIdE
+	OMh5K8UajMG9amJgE3eOq
+X-Received: by 2002:a05:600c:4049:b0:4bd:d10f:ff0b with SMTP id 5b1f17b1804b1-4bdd1100130mr350707125e9.32.1798825343022;
+        Fri, 01 Jan 2027 09:42:23 -0800 (PST)
+Received: from scxry (mm-173-40-215-37.mfilial.dynamic.pppoe.byfly.by. [37.215.40.173])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm1018065075e9.14.2027.01.01.09.42.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 07:03:49 -0800 (PST)
-From: =?UTF-8?q?St=C3=A9phane=20ANCELOT?= <sancelot88@gmail.com>
-To: sashiko-bot@kernel.org
-Cc: linux-media@vger.kernel.org,
-	neil.armstrong@linaro.org,
-	mchehab@kernel.org,
-	gregkh@linuxfoundation.org,
-	khilman@baylibre.com,
-	jbrunet@baylibre.com,
-	martin.blumenstingl@googlemail.com,
-	nicolas.dufresne@collabora.com,
-	doruk@0sec.ai,
-	linux.amoon@gmail.com,
-	christianshewitt@gmail.com,
-	linux-amlogic@lists.infradead.org,
-	linux-staging@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	sancelot88@gmail.com
-Subject: Re: [PATCH v2] media: meson: vdec: ignore the IRQ while a session is torn down
-Date: Fri,  1 Jan 2027 16:03:11 +0100
-Message-ID: <20270101150311.1746-1-sancelot88@gmail.com>
-X-Mailer: git-send-email 2.53.0.windows.1
-In-Reply-To: <sashiko-outbox-294737@kernel.org>
-References: <sashiko-outbox-294737@kernel.org>
+        Fri, 01 Jan 2027 09:42:22 -0800 (PST)
+From: Ivan Yanush <vanaanus45@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: mchehab@kernel.org
+Subject: [PATCH 1/2] media: docs: Include DTV_TUNE in the frontend property example
+Date: Fri,  1 Jan 2027 20:42:05 +0300
+Message-ID: <20270101174206.40807-1-vanaanus45@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -112,43 +92,36 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+The example defines seven properties but sets dtv_prop.num to six.
+FE_SET_PROPERTY therefore processes the delivery system and tuning
+parameters without processing the final DTV_TUNE command.
 
-I looked at the three points of the automatic review. I do not think any
-of them needs a v3, but I will send one if a maintainer prefers.
+Derive the property count from the array so that DTV_TUNE is included.
 
-> [Medium] synchronize_irq() called before stopping hardware IRQ
+Codex identified the issue and drafted this change and commit message.
+The supplied test compiles the documented example and intercepts ioctl
+to check the submitted count and final property.
 
-Possible in theory. To reach the next session, the IRQ would have to stay
-undelivered during the whole teardown, and then while the next session loads
-its firmware and starts. A second synchronize_irq() after vdec_ops->stop()
-is one line, but it waits for a handler that runs or an IRQ that is active
-at the chip, not for one that is only pending. It would narrow the window,
-not close it. I can add it in a v3.
+Fixes: e3dae8623d93 ("[media] DocBook: Add an example for using FE_SET_PROPERTY")
+Signed-off-by: Ivan Yanush <vanaanus45@gmail.com>
+---
+ Documentation/userspace-api/media/dvb/dvbproperty.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> [Medium] vdec_poweron() enables IRQ before setting irq_sess
+diff --git a/Documentation/userspace-api/media/dvb/dvbproperty.rst b/Documentation/userspace-api/media/dvb/dvbproperty.rst
+index 981da20af..4247d5763 100644
+--- a/Documentation/userspace-api/media/dvb/dvbproperty.rst
++++ b/Documentation/userspace-api/media/dvb/dvbproperty.rst
+@@ -89,7 +89,7 @@ The code that would that would do the above is show in
+     };
+ 
+     static struct dtv_properties dtv_prop = {
+-	.num = 6, .props = props
++	.num = sizeof(props) / sizeof(props[0]), .props = props
+     };
+ 
+     int main(void)
 
-The patch does not open this window. Before it, cur_sess was still NULL
-there too, and vdec_isr() would have dereferenced it. The decoder also has
-no bitstream at that time: esparser_queue_all_src() needs sess->lock, which
-is held during start_streaming.
-
-On 6.12.122 with my local patches, a build that logs any IRQ that comes
-without a session showed none, for H.264, HEVC and VP9. MPEG-2 was not
-tested.
-
-I would rather not set irq_sess before vdec_poweron(): the handlers could
-then run before codec_ops->start() has set sess->priv.
-
-> [Low] missing release-acquire ordering on core->irq_sess
-
-Right in theory, I have not seen any effect. smp_store_release() in
-vdec_start_streaming() would be enough, as the handlers only read through
-the pointer. I can add it in a v3.
-
-This text was written with an AI assistant (Claude Code).
-
-Stéphane
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
