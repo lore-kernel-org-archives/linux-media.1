@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798795617;
-	b=5T43MPkpM6Qhxkcj+VpELkO5LmPiWO+Ai25fmpcNqhw3ABH1CFMCRK7JThkbIWG3Gf33
-	 LuBcOZ1C3ETwMr96DUUsms8KcNQ5xi38s4WWggxeEPH6bR2+6OETgNN02soNxohKYzjJ0
-	 e7zjUAKPzUSlyO47ybMkF6u62KWXaOeXjO5dnWhvNUZdYD9XBuq46j7MxFlyD9qDFOotW
-	 Y9nONnCCC4YmagJNA/d4GsZXZCFYF2UlXQ5M6kJ9QdNHPPpqGb68dOoY9knnu49BcP9hh
-	 a8xcYIK5fSv6W5ewHCwA/GC2TCuOHR6uEAIiokgGhuG0dX/Ma15JcnGRg4C0i1Xi5Mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798795617;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798808627;
+	b=3lroeMUDYB4tez1LyFVNw4XO1rOIIoxDumcdtYIjMcTK8oJJQXVKr3XbTlP1VpA7KqET
+	 TLjMBbxBes7hYiVxHCOVFeFrYomUINCWHlDxB3vaIJgrxW4N62dqqV5fbxl8XcSHB+I1R
+	 3LrHmVSF4MUJ+dgPT9hFN+cdV4iQ0sgS/lO74dJN2OzmoPuNY9gqwemfAbXMSqUwTcR6Y
+	 6EDMsxOUDd3++H2mOyoooRb8fYRRwRD30Ay5s+h4CQ1UNUxt1iwlFD91qxKS3NY4iqDcy
+	 Ye1RMSdQstB3M6lbaUT38rSyibhibTWcgt74imlpeqZMy+ys/J1denmYUz3mQEx03mw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798808627;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=tXZGeXSC1JtQdSfsGzXBi016qWt4r/iQvvOjPLDBGhQ=;
-	b=YrjUumJn8EKWMB7/3l6ZDn2UnPsShFEQlfpMuV3sjB+X3T/BB69OmMO8gbIhLA1s1cW/
-	 0XslUd57o4WwY9sSpPeyr/0diHg743MUjntiguFQ/dR4fRP8KN/Kof8VdjxxoUSEeCZwt
-	 ParQOY83/Q7MbR1dhuM1qVndJXD2tQh4r0Dkxllp7xdni7jLeARElNlJuQtLDNMrSG3P3
-	 4BwTXsQwoiz0zJmOhFEqdIN3Fw0nvOlOdTyZBJC2NvYTR/b+ibZZcKs+zUVReQyIjfMw3
-	 Fypu+4HKHpM4Qz8HfzMh96buFCRxmVyx9NiDLpu+mRHqOJ+w0tpkNlz569M1CKKYQdg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=tL1eTDwP4HbjswkYR8vVbs4WleHfK+OZ0Km8VeMVV6o=;
+	b=av7+6EuBN2dqOpn3aXHZE8Gz78AtKlPVFFYRG8GwE84UL3+9z4cd7MF9KwDClgoOqjXp
+	 IVIZIOlfDSv+G9+fWy6gVL4uHtmObpm4tuEB3YecoVScohlg5BIJW1pEOjZ1+V/8F26f3
+	 4QG/dQaARCf0IByAt3XpWQtiTUG/KJ5tMwrNNECY2siNIyMTcoNHbGKSZnvYJTEuNCDAI
+	 ItjMrPATHxrkLJwZeayDsALD0QSusrjHIntOStWY9RHzCR5dBJwlRZEGoStTp+/raZoSc
+	 ixzosm7jrp8oXjOKGEYZ3AmwyXgDHJ4DxS3631/1GAnyxY8PdEujAG9hARCAH62WrQQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Et8e7lU0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.179
-Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kNcHFXYJ;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF5D606A31F
-	for <linux-media@vger.kernel.org>; Fri,  1 Jan 2027 09:26:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BF5D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B980A606A683
+	for <linux-media@vger.kernel.org>; Fri,  1 Jan 2027 13:03:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B980A606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Et8e7lU0
-Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-57ed36fe509so4550936b6e.3
-        for <linux-media@vger.kernel.org>; Fri, 01 Jan 2027 01:26:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798795616; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NZ85iBDM6YLjiztcnox5d4rumr4HIKn4b7K1cgdcFoukMqx2KIe86TwuCLIehHoPYT
-         bSuCdP3REbbU0B2zdxpGh27vgsrbFPQo9FmltRctt6oEmC5va5QId3TNSICY5jFBBQso
-         obBjqHAvujOWwgisEEAHhiPu6Z7EagDPkb8M8dgKIvtfsZuA9LuW9YQejLFBUsFkzwnZ
-         ZR7CvF2QFlDHRA5OIMPiCJDyK1hnG3i9GRO3yN/PvGnVMkyASj5h4McvtOaSGt79Xqvp
-         CtwyuGsUzK84o8aTwAMNu6BcD91PnD1w/1MuSLAFZ35SDuMhLkq/rYwqBVUfwJ/kNpgd
-         UnAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=tXZGeXSC1JtQdSfsGzXBi016qWt4r/iQvvOjPLDBGhQ=;
-        fh=TMBOzhDivvaNbJxsmtMyXgyOgAyTxwuK4dzrhFgzcRw=;
-        b=d9kfap446+ySc8lPVE3rhHxv4/AK/gWLSjKyHWhdo877Q2fgmd1TS8TpM0qpXiOz4/
-         PNVOZWVbHRLRH25c/aI4p4x4eRFEFwHTQvdpZrf4li3PMVdtHq6/lluZiUZlnkp4oiER
-         blC7Z9QggCSIsBb9j2YLOz4JDSk14OkhI+fYYOn4baP1PoGTOWfUZb46i36erwGlUTdS
-         OZ4A6K3/o373yz+tVQwrmQXTrD0so+lvm+A/HytYxsuBm1pms8XN9gwHND9F5ljRWakf
-         52jC9wcmnrW7486bCSUoan9W71nEqgso1HrsqVC0jCm43k45mMyX0y4VNkPzi1OQvJrZ
-         BPyA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kNcHFXYJ
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bf48982fa0so8799015e9.0
+        for <linux-media@vger.kernel.org>; Fri, 01 Jan 2027 05:03:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798795616; x=1799400416; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tXZGeXSC1JtQdSfsGzXBi016qWt4r/iQvvOjPLDBGhQ=;
-        b=Et8e7lU0k0Mo424R9m+iSChBvqRsJeoguSCWa1ift7adhqL6o1ulxHn43mE1ZtWv3X
-         C/gSpY3PRSkawBhrHmXo2EMSHFxag4SFRKA/SwGMxAAqedj3V5BNczBOo/L8D34mHe+Y
-         jCq6VNk6BlAsaKb5MQg1ZxSemRkYmu6loaN8M5ZyuElZpSRCeqs9nGmriWCr8d3ZU3Pb
-         dkDV3sQinkBBSNTvR2A2a8BRP783qyGAsVMeXc4bK75FxxFqLXbg79/zWp/6zxj0Jrqt
-         M5bm4QVunKK/7FrS5zf4z8O74tI/E4CHi608R/pYxZaFIURiDw8fj8EiyqofcWu73ruX
-         whhw==
+        d=gmail.com; s=20260707; t=1798808625; x=1799413425; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tL1eTDwP4HbjswkYR8vVbs4WleHfK+OZ0Km8VeMVV6o=;
+        b=kNcHFXYJW68oUWNfTHSNaSo4xS6tGUnv0yoxbQGlilqbbhNsGZ010hGVDF2X2W+Gep
+         hIfgfjRF3dnWQ63rxQpsNw8+JYu54dRhDJcnj53ed0EF8drxxH+61zF119HMazRhkMl1
+         r5zseE529DJ3HHmqjR+bD1qfT9Fhen5vjgAcpV8dTzliXBBHgXBK31DC1dKhfYKbFw3T
+         03NQoJ/MGE0L+vp5ptQv8h2hUzSocJNd0iDO4bOaS/ttfsn/mYtq4InVGzj87CjPm8GI
+         Dh59Ve43kfzEEfo6BXdDYOEuryUAStUtHhxCEqbaZCUH97CZU9OEa5jWd4tIvoc79L96
+         LN2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798795616; x=1799400416;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tXZGeXSC1JtQdSfsGzXBi016qWt4r/iQvvOjPLDBGhQ=;
-        b=DIkuHQWK9nRhWuonFaf+X/UHc8449f9yyBLsVnsM9fJx1o2mkCqqkF9BBkIPAXnxo6
-         Z3bHu3QiTMr9POwqIJJ8WOJaZoT4+0JLfbkBYoirvxqjxrL+KePRheHwTQ2M55F/Eqg6
-         LmFSNgR55kgFOsRsjxySP/gzvf3PE+pzJ6p0RDoz+ER51wsjwTUf26slqGC8joCJ/ZLT
-         0b1IuZG9HjT9PUVrpck+dMEYcvSO/v8+aGEUz43YTDUUUCsJlJFi39dylhto9FKDOCMs
-         KuCQpaAr/WiUAf/gnCdFNNKOU+VJQye5tkiUlMQ96jYmaQbIZ/ghfBQQ67FJxWbkmduE
-         Jf4A==
-X-Forwarded-Encrypted: i=1; AL+hErFOWAMQov09XrzPFdAwpWFkum1hcJs+0kfb/BhQzUOn4GgamLHmjbASK7KaUiMmTUvt3PH2nvjUil90Fw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTZ079wPFWsSwznkQ5T7ye7ngzqvHorV/26HoadCiuWzF4I3a5
-	euIumbrKJPq5lBh02W8xP6hoCXkgni4wFJ7369vbcshu5FZstFXCa2cksmW3jdZ317vLHFF+995
-	335qun0d6S8On7GUQj0y7hRAgk1GAsFI=
-X-Gm-Gg: AZFdTZff4DCQjGi9fWAwXeieBj9AzW0COyy+ftfbt9ZWRGnrwEnkIRoN9uUG3kxzlXZ
-	mXUzh64zTMlUp2Uf6YZkZJ87CBECFfe/zxR/04jffvyzpF2nnN0a02TkASvycqOJrMnkiwmR3Uq
-	iQU8Y5pInIcrPbiF/RaSTrx6qzO6EONOulIEE7ti5Ih1/oLaqsHHKsA34NNn9uySp7MAu3pLy6u
-	Cfb4qxhFVEDKRSSNWWxblcP83LL0UVUFOq2oqomykMP2VNoziqbN7gij0qOu8KV3eg0yyKVCfE0
-	9fb9rx1d61ntTRUk04bPurkTxdrnJaHpDycoVfUuaKhf2FNK4m6T9Hc6i0C4I6mU1bq+HulRVC+
-	9Ypsui+4sUzr/PAVs7vZpX0HSsBcYRNpBfbJ6lQ5t1T3F6q5DtLmg6PIUBdscwyw8Uxs4k/sQES
-	JhnEjzEtHW/8ep0iShPzF59BAhhde0cRK3zST5B6IiMSzOmjWHmayLp0Tr4SyWTCxdsmJgfqxx9
-	7GYlQJBcEZnU2H3dPK80tVNg/uqLdobDSaQct4FjKcIaKmT+rEOxS2x1supWV56odpc6l468FJS
-	QEBDcgM/jbZGlMAduz50FwvuX0H7aCm1wE+amnQ=
-X-Received: by 2002:a05:6808:2203:b0:580:45c3:124 with SMTP id
- 5614622812f47-5899b590af7mr28674524b6e.5.1798795616061; Fri, 01 Jan 2027
- 01:26:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798808625; x=1799413425;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tL1eTDwP4HbjswkYR8vVbs4WleHfK+OZ0Km8VeMVV6o=;
+        b=k3VowWkTsBlSQ6G1RGIHAwQFzqJLcHhkJHkCUSEpJPIKlS70BQVyhXLW7TZd8ONfQ6
+         8WM/LImyNcjwgmWXRRGTj6fPlHzRgQlxHlpAoneA1ppDoNORl15RwqEXj5+2U7ACG1fd
+         ddUhX7xe/jZ61Zk+4b59q3c9XYpCqY68L6BMQ1EvlySClgxPCBsSOWibupnJJRU2Il74
+         B0y42sSqtwRUwPC9vi+09FZn5uBgR9KfqEG2aS0R+/uf8MPS+AcarEZAH5ZTVfbn0vf3
+         9FRupnCxfEiX4/fkhnY1LncDek48X5kIC3qt1dmZZDY/gpCke4Rr3Uu7DXfNSEmu02eP
+         HvLQ==
+X-Forwarded-Encrypted: i=1; AL+hErEP3/YkoyubM4iArCXaoVwF9fErUP8SFtUwYSpC5wt0d5Qz+K5zZIMu9AL5vLdY589QM/unKbLYbz73Dg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+SxAjAl3dzYjF2SL4wGKCw/JrpZIBZ3FiAloKG2rL4cEGN8BE
+	qmyeHNMRMQmTl+B9iDZxj2Pt+l5fWQgBZqaNXsZcHQmZ0E81kq9PBO86
+X-Gm-Gg: AZFdTZfyNwSAip06QTE5Z85aJVAdqoRjfo1SaqIRnU+QJebaTO23CEdNBYOAzWr7/rx
+	o0fqvSyHsi2l2RZQtm4apflAkSdQuqdwn8buBfqImnZCNZEtrkoBzB+bAL5ZmDwsPYn7V+sEDP3
+	r89SpNSvczItK+no7KYCn4WCoNkxdY08O4mz7NU0vlu0NnOFvvIENmrIkZEU/PQ2ph2R9FDbH1V
+	2X2LOGtoyojwJzYubn1KFqxnp5Dtm0VbBqk76GA/5U6DhD90bi5clL+7vl+fvrlSQrzw6etORyU
+	j5o65NhVaSgJzJbVG3DiaE0S08ghtYZYhcsG2TheYzKEJYrgDRho31ksMc4O2YyfvrSW0LfC2V8
+	guLIzCQmcUsC2TBgLVmA9RsyDlkEPL7SHsVU7z0iVj6lDbV4tPQmHhePSLXabBODnX7ZvcddONA
+	EgY0F+P/K/aKZGZD1whgLvIzUy993ope5ELSsIJTAFGGoyeIDmZjCbSMVxtuUsds1CfdE3LLdVE
+	YW5TbjTU3vx0+dO5CAtdvI+dNUijNchrz+CjLecIkKCnHYEoKHw++74dabZNJgC9Vk2bsjWwk81
+	yYVAViyx7kArFdC/lykfk13PddDIePremPfToHXe/rmTfRbfLA4tvpMpbbFqAjI3MoR6x3cm7cq
+	YIb1UmCQR5nA+jYJEdnvUBRAUUK0GaX2At3klD1SK
+X-Received: by 2002:a05:600d:8492:b0:4bd:cccd:44f with SMTP id 5b1f17b1804b1-4bdcf8b8a7amr330914375e9.28.1798808624767;
+        Fri, 01 Jan 2027 05:03:44 -0800 (PST)
+Received: from DESKTOP-OSK5VOE ([2a01:e0a:d10:7e20:e1a8:a691:7fba:7056])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm1306492205e9.8.2027.01.01.05.03.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 05:03:44 -0800 (PST)
+From: =?UTF-8?q?St=C3=A9phane=20ANCELOT?= <sancelot88@gmail.com>
+To: doruk@0sec.ai
+Cc: nicolas@ndufresne.ca,
+	error27@gmail.com,
+	linux-media@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-staging@lists.linux.dev,
+	sancelot88@gmail.com
+Subject: Re: [PATCH v2] media: meson: vdec: fix use-after-free of in-use frames in codec_vp9_rm_noshow_frame()
+Date: Fri,  1 Jan 2027 14:03:28 +0100
+Message-ID: <20270101130328.939-1-sancelot88@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.1
+In-Reply-To: <20260627063905.79363-1-doruk@0sec.ai>
+References: <20260627063905.79363-1-doruk@0sec.ai>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -104,57 +103,66 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Nicola Fiorillo <nicfio@gmail.com>
-Date: Fri, 1 Jan 2027 10:26:45 +0100
-X-Gm-Features: Aa3M54pqOcEWeitWj5J_Vsa9lAh_oU51KMTgryb-78ylP05shgojmfb7qIwQytI
-Message-ID: <CAJn-UjXmw2giYW_7x5PwZoWC6ZskMx4jcNkywx6Qri2RGJ_e7g@mail.gmail.com>
-Subject: GC5035 and GC8034 on the Chuwi Hi10 X1: looking for someone to take
- over the drivers
-To: hansg@kernel.org
-Cc: sakari.ailus@linux.intel.com, dan.scally@ideasonboard.com, 
-	linux-media@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Hans,
+Hi Doruk,
 
-The GC5035 and GC8034 sensors of the Chuwi Hi10 X1 tablet (Intel N100,
-IPU6) are now in ipu-bridge, but the kernel still has no drivers for
-them.
+Nicolas asked for a test on hardware, so here is one, on an X96 Mini (Amlogic
+S905W, GXL). The bug is real: I see the bad frees without the patch. v2 stops
+them, but it can also stall the decoder, so I am not giving a Tested-by for v2
+as is.
 
-In October I posted drivers written with the help of an AI. I withdrew
-them because I am not a developer and cannot answer for that code. I
-am not asking to have them merged as they are.
+Setup: 6.12.122 with local meson-vdec patches (seek fixes, HEVC, and my fix
+for the NULL prev_frame), not mainline. codec_vp9_rm_noshow_frame(),
+codec_vp9_show_frame() and codec_vp9_sync_ref() were the same as in mainline.
+I added a message where a hidden frame that is still in use is freed or kept.
 
-I am looking for someone who knows these sensors and would like to
-take on the drivers, starting from my material or from scratch. The
-code, register dumps and measurements are here:
-https://github.com/nic-fio/chuwi-hi10x1-cameras
+Clip: 600 pictures at 720p, 279 hidden frames, libvpx-vp9 in two passes with
+-auto-alt-ref 6. Decoded with ffmpeg and vp9_v4l2m2m:
 
-The repository and all the code are at your disposal: feel free to
-use, modify and submit to the kernel anything you need, without asking
-me. The drivers are GPL-2.0 and partly derived from Intel and ChromeOS
-code.
+  without the patch: 152 frames freed while in use, 812 "couldn't find VP9 ref"
+  with v2:           no frame freed while in use, 0 "couldn't find VP9 ref"
 
-I saw that you forked the repository in October. Since then I have
-added a newer version of the drivers
-(upstream/driver-20261206-sospensione) and cleaned up the repository,
-so it is better to start from a fresh copy. Also, someone with a Chuwi
-Hi10 Max reports that the GC8034 works there, while the GC5035 does
-not (issue #1 in the repository).
+The stall: in Kodi, which holds more CAPTURE buffers, v2 stops after less than
+2 s on this clip with "No dst buffer available", and no vdec IRQ comes any more.
+Without the patch it goes on. My reading: the function returns after
+one free. When every hidden frame is still in use it now frees none, and that
+buffer is never caught up later.
 
-I own the tablet and I am available to run any test needed on this
-hardware: trying patches, collecting logs and register dumps, taking
-measurements and capturing images.
+Freeing every hidden frame that is not in use fixed that here:
 
-The patches already exist, and they are in use and working on my
-tablet with Linux 7.4. If it helps, I can also keep developing and
-testing them myself, still with the help of an AI, following your
-directions: but it takes someone who knows the code to review it and
-answer for it.
+-	struct vp9_frame *tmp;
++	struct vp9_frame *tmp, *n;
 
-If this is not for you, do you know whom I could ask?
+-	list_for_each_entry(tmp, &vp9->ref_frames_list, list) {
++	list_for_each_entry_safe(tmp, n, &vp9->ref_frames_list, list) {
 
-Thanks,
-Nicola
+ 		vp9->frames_num--;
+-		return;
+ 	}
 
-(Written with the help of an AI and translated from Italian.)
+The clip then plays to its end in Kodi, without a missing reference.
+
+Could you send a v3 along these lines? I can test it.
+
+Two clips without show_existing_frame (one with 26 hidden frames) are
+bit-exact with the software decoder in all three cases, 300 pictures of 300.
+
+The clip above is still decoded wrong in all three cases, but that is a
+separate bug: the driver only logs show_existing_frame = 1, and starts a
+decode instead of showing the frame it already has. With a local fix for that
+on top of v2 and the change above, all 600 pictures are bit-exact (9 before).
+
+Two more problems are separate too, and I have local fixes for them: the
+decoder never restarts after it ran out of CAPTURE buffers, and it decodes
+from a non-key frame after quick seeks. With everything applied, a one hour
+run in Kodi with seeks (166 plays, 33 of them VP9) had no crash, no "couldn't
+find VP9 ref" and no "No dst buffer available". That run does not detect frozen
+pictures. I plan to rebase these fixes on mainline and post
+them, on top of your patch.
+
+The tests, the analysis and this text were made with an AI assistant
+(Claude Code).
+
+Stéphane
