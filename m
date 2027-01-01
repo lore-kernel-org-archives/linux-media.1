@@ -1,80 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798831550;
-	b=PY2PlA7FVE1gCJjj0tm6nx7pt5vgD62n/CI2fCkHx8RHZkDRH/rJdMY/+eu7oxfWesWW
-	 cr83L5p7l8S6ywENRBouY9cEHgZJZ3rvutCcWGYadC24oe7K4PW+pOUdXGigdjQZD2nN0
-	 Sy+lhGLrcpOO2LvzUNJXU8F8di7JdtLQ8xS/WLVHv9ry6OKhWWZxikEyiPev4b3q9faeV
-	 XGFFW/mbm+KfAJvb/38ZDaNlSZ5K/etDAf1FfdmBfOI5GMEFJUsocxniABZoW0QJA/Oe2
-	 5Y9ZjpB7xKrtYbTzicjWot3qUCsVUez++b+viwjtEWO3S+wZE8ChaxILzSnYP/cXsNw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798831550;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=nHchPL7eZItodEuvsekuUUn3xsmoh04/OYPSF5I2VS4=;
-	b=SkJ3nQKtNWVS2jt4RLIcoTQknET+GQH3acQBStaU2UfXR4btjYOoyx5NHmhn/zsI/7UG
-	 KumxCUryoP8bDU9jvyP27OgxICmbUCLEzrvcvYTEFNvc8lTrK5wLHaoxdi3M4Ova6/AHH
-	 0/pZLEJU3Sph9gsiLMCm0Wfnzn/F//hQ+wDOkvvJFmTw40NXs3Km3Bc+mSpoGGGlNZ16T
-	 4yl0yU83V0Dyyb+jd5fB58C1HxBuJMRbF6Vn71L/s6E7iH394ryxPg3z28g5bq306DYNb
-	 VsRCVu+bhVFEB6cgCqdicP1ttxAdfQv7IJdytku4+d62i9gRAVcnyBqGql8kor+8WOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrkKdjrn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DEF9606A689;
-	Fri,  1 Jan 2027 19:25:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrkKdjrn
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798831549;
-	b=MQ2je2aDR8RI9Cik6ktY6otZPx4+znXJX44NhAqFnyk3qWyIfPVTDP2jcK4ouWGGBQbC
-	 441WrlJA6rLVJ4tqhuYGzGYWFB4by/pKS9V63yJ60b65EZ9d/vQVZtCQR86d8/mmP+50W
-	 cu4Ys6KYMuMxftu3ZnMyOOO/yvBjVrICPemTH1FA/FI/dS8bEc8x9LndLB6+ShTlHT3Z5
-	 o3sY+gsa28lS35BaUPxgSQPoBHggyOgAVky/3YmjvCT/n0K5veUaW19ePMJ/HNMkeFMOm
-	 Q/4ir7ljpR9qjb39cw4uq7St+jQ6Ij7+Pth4QkK4F9zEMgerRMSo8Blx9QyYNwzsiHA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798831549;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=nHchPL7eZItodEuvsekuUUn3xsmoh04/OYPSF5I2VS4=;
-	b=DiKi7e+kcdu2lfNJbPAlmvm3xLoSLsG7QMyo0s4MRAXcrcLWwZrzS+UWTK7tDo9NsGHo
-	 Ctn0oQQfluBr4+Uf7PeEkbpJ77iOxe3jksDsoBN26Ag3RuB6gYuh5lowPGhduEwRvf9KS
-	 18zD/pSaJVunrc7rHXDyW8jMFLKoWEHMvd4Sm+E9Z3TNSnt0TrVkDOrF+m5qhMLLidspH
-	 AFkET5ZLBSuzv2yAequTbhrLMuhtrZmdyGr39AJkVTUdmsJK/kFCgUmjx0qo05XOfWShC
-	 WDIeoI9Lsw0dtzfQAKyI75Z93K5WxPbtrzIaV67wr1hCC+Z0qJtnhlqIn1X1W3z81Jw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798832367;
+	b=SeNmIRNwJWgiP9wbrrFmerGLVzf6KA++R7+DqfDp5Xg9DO4qrWRB4kpbX2s5tTULOiwJ
+	 C8izcJiyYkJei/qvkkUdLilT2LH3RcXF1Zdy3d7iS55OGSJl8xznthpDLJTgfsO+rN+A9
+	 aqkyr2seaUFzzdPqyI9qmSzrPTieEVkDXDKnIHmIeZ1XvtNBJWSfakcY5qtfju2VgeaGK
+	 7XH5tHepzJUEmtfE1+ZFpTIVkoRXQwtC16PmhIF10QZ563gaVgxhNpG1eSshhFL+2vnmI
+	 Toa1MNQqX0ANJAdwEW3PeQej8K3vBc4SZbeHH+PVgBlzOhMBZ0d2XIs6BxWCPwXkx7g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798832367;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=CoPeF8tJRRnioQG6kPer8wWKhbgAuGTzu8D55B9hGOY=;
+	b=hxG4/1CLx/oU4MlcWRcUT6AgtHF7kOgWOu7OacQK52C6mxwOW2TsTUVsPbto7JyZZu44
+	 Z7iUcxi+6lbHHshIGGamKhzTBYaiYNCbxlqKEjbDWXNmp2MfQTJ7eOKZpycevS5VLYfh+
+	 t+UGgO1rt/UD+3bYazpF/7gCdZw5Y13WaQsEEt7HloGO2b4+S7Oeiewb0fQ2vJkGbwhcE
+	 19O1fnkCgGL1LAufTg6CeHeX/hqBIxbhqdj4SSmxQZRXkAjFkxT375JVgT0abhspa3E+M
+	 4ppPIoMht/UjIz6sxNolmWE/2cZduqOwldZ8GGhjTnpgPJIkjyj9W2BkU3ZvgGn4JAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="2CjXgY/k";
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 500BC1F000C4;
-	Fri,  1 Jan 2027 19:25:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798831549;
-	bh=nHchPL7eZItodEuvsekuUUn3xsmoh04/OYPSF5I2VS4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=RrkKdjrnEO1/9NZY+ca2oJbqqdsrDekCqgXhRGwAsE9I+AlwfrhXR/68EMEOjQS64
-	 LudDq7Oo7R1x/2XtlRAScxECIbj0nFHPvtEpuFfGU/n0IPirYHarCZTGxaItG7CUCS
-	 Nf+TBF9TfOPnpRF4Jw7itCF7mubgUVMOfo+++ARkAbrvmt1eSABfOVF9PIR6PT4Cer
-	 yGkJp++OiXxGtAN3EMIgVIsliX0y/kTuBNrwvPmjF/mhj0+qmAfKeSqNdTs7N5Uuo2
-	 ygHyyeycTirMt/sYHLt4Ky2g2Si6v0P8oCfxy8C9i1LMZhjvqI+XHEC2dSGvzlPIRT
-	 crdi9GFFRIPrg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D47E955198;
-	Fri,  1 Jan 2027 19:25:48 +0000 (UTC)
-From: Edward Jessen via B4 Relay <devnull+edwardjessen.gmail.com@kernel.org>
-Subject: [PATCH 0/3] media: venus: HFI 3xx CP IOVA, encoder buffer, and EOS
- fixes
-Date: Fri, 01 Jan 2027 13:25:47 -0600
-Message-Id: <20270101-venus-hfi3xx-v1-0-9d1590128219@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2171C606A31F;
+	Fri,  1 Jan 2027 19:39:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2171C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=2CjXgY/k
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id E76A353401E6;
+	Fri, 01 Jan 2027 20:39:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1798832357;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=CoPeF8tJRRnioQG6kPer8wWKhbgAuGTzu8D55B9hGOY=;
+	b=2CjXgY/kpR/yKrZIj1JZ2UZzy5eOfnr80l98ciNuhUj+hmzuonbyQ+1n9rn9vdzc7sk/ed
+	B80fm2eXkx9bRHYk2U9d0f3rvx7swYdtqdi5h3fxSmmpH74GLlS4xUHjmMCIiL6B3/1Ead
+	VND5GCKtL/DCIHs2K1sTzS/75HAkB04=
+Message-ID: <18a18945-2cfc-47bb-a88d-25a509aa609f@ixit.cz>
+Date: Fri, 1 Jan 2027 20:39:16 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,83 +60,108 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] media: i2c: ak7375: Add Asahi Kasei AK7371 VCM
+ support
+To: edwardjessen@gmail.com, Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Tianshu Qiu <tian.shu.qiu@intel.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org
+References: <20270101-ak7371-vcm-v1-0-cbd2bfee7e70@gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20270101-ak7371-vcm-v1-0-cbd2bfee7e70@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ6DMAxA0asgz0SK0yEqV0EdTDDFDAHFBUWKc
- nfSdnzD/wWUk7DC0BVIfInKHhuw7yCsFN9sZG4GZ523aNFcHE816yKPnM3TByJCdEgeWnIkXiT
- /duPrbz2njcPn+4Bab5mHvhlwAAAA
-X-Change-ID: 20270101-venus-hfi3xx-97caaa1121a7
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- Edward Jessen <edwardjessen@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798831547; l=2349;
- i=edwardjessen@gmail.com; h=from:subject:message-id;
- bh=V2BrQ33e0fO68EoIyHN3a9s4TSed/n43FkSDCiuav+k=;
- b=o/aqDL7ezRDSgWD8WHqYfqNpar1l5kR/u5OCjnweoPHi/f9BdLgNj8APC4x+5zwHp9VA+1BMc
- a8euPdURLZvCv2IUQKLoyXsO/IQTuh91QGYYn1oivaEP+K3hELu3B7q
-X-Developer-Key: i=edwardjessen@gmail.com; a=ed25519;
- pk=i/CaLjB/3M5LmIrYjEEcl4NadtmQXb5CS2fgn8A5PkQ=
-X-Endpoint-Received: by B4 Relay for edwardjessen@gmail.com/default with
- auth_id=2081
-X-Original-From: Edward Jessen <edwardjessen@gmail.com>
-Reply-To: edwardjessen@gmail.com
 
-This series fixes three HFI 3xx (Venus 4.4 / VIDEO.VE.4.4-00060) bugs
-uncovered during bring-up on SDM630 (Motorola Moto X4,
-sdm630-motorola-payton):
+On 01/01/2027 20:25, Edward Jessen via B4 Relay wrote:
+> This series adds support for the Asahi Kasei AK7371 10-bit voice coil
+> motor (VCM) lens actuator to the existing ak7375 driver and DT binding.
+> 
+> The AK7371 is used on the Motorola Moto X4 (sdm630-motorola-payton) rear
+> main camera (paired with Samsung S5K2L7 via lens-focus) and shares the
+> same I2C register layout and active/standby control register as AK7375
+> with 10-bit position resolution (0..1023, left-shifted by 6).
+> 
+> Verification:
+> - Tested live on Motorola Moto X4 (XT1900-1, 7.4.0-sdm660+): probes as
+>    MEDIA_ENT_F_LENS, links to S5K2L7 via MEDIA_LNK_FL_ANCILLARY_LINK, and
+>    passes a full focus_absolute sweep (0..1023) with zero I2C errors.
+> - scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks.
+> - make dt_binding_check (dtschema 2026.12, yamllint 1.37.1): clean.
+> - make CHECK_DTBS=y qcom/sdm630-motorola-payton-boe.dtb: 0 warnings on
+>    ak7371.
+> - AK7345 and AK7375 hardware variants were not tested (unchanged).
 
-1. Reserve max(core->res->cp_size, VENUS_NP_RESERVE_IOVA_SIZE) on
-   IS_V3() so non-pixel buffers stay outside the protected IOVA range.
-2. Operate HFI 1xx/3xx encoder sessions in static capture buffer mode
-   and use a no-op venc_m2m_device_run() (matching vdec.c) to avoid
-   double-submitting buffers and asserting VBUF_ReleaseByPtrEx.
-3. Handle untagged EOS FBD packets (packet_buffer = 0, output_tag = -1)
-   in vdec_buf_done() and venc_buf_done() and queue V4L2_EVENT_EOS.
+Except testing on the real hardware, no need to mentioning checkpatch, 
+dt_binding_check, nor CHECK_DTBS, these are considered always executed before 
+submission. Also no need to mention the untested variants, as it's obvious from 
+the code that there is no need for that.
 
-Note: These exclude HFI 3xx fixes already circulating separately (e.g.,
-H.264 8x8 transform on V3, V3 stop cmd device_addr = 0, and vdec real
-EOS buffer allocation).
+Thank you,
 
-Verification:
-- Previously hardware-tested together on Motorola Moto X4 (XT1900-1,
-  Venus 4.4 / VIDEO.VE.4.4-00060).
-- Each split patch compiles cleanly with zero warnings (arm64) and
-  passes scripts/checkpatch.pl --strict with 0 errors, 0 warnings,
-  0 checks.
-- Non-SDM630 Venus generations (HFI 1xx/4xx/6xx) were not
-  hardware-tested.
+Reviewed-by: David Heidelberg <david@ixit.cz>
 
-Tool-Generated Content Disclosure:
-- Tools used: Google Antigravity (patch splitting, commit messages, and
-  cover letter drafting), arm64 kernel build, and scripts/checkpatch.pl
-  --strict.
-- Scope: Patches, commit messages, and cover letter drafted with AI
-  assistance and reviewed, hardware-tested, and signed off by Edward
-  Jessen.
-- Not tested: Non-SDM630 Venus generations (HFI 1xx/4xx/6xx).
-
-Signed-off-by: Edward Jessen <edwardjessen@gmail.com>
----
-Edward Jessen (3):
-      media: venus: core: reserve full CP IOVA region on HFI 3xx
-      media: venus: venc: use static capture buffers and fix m2m double-submit
-      media: venus: handle untagged EOS FBD and queue V4L2_EVENT_EOS
-
- drivers/media/platform/qcom/venus/core.c    |  3 ++
- drivers/media/platform/qcom/venus/helpers.c |  9 +++++
- drivers/media/platform/qcom/venus/vdec.c    | 18 +++++++++-
- drivers/media/platform/qcom/venus/venc.c    | 55 +++++++++++++++++++++++++----
- 4 files changed, 78 insertions(+), 7 deletions(-)
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20270101-venus-hfi3xx-97caaa1121a7
-
-Best regards,
---  
-Edward Jessen <edwardjessen@gmail.com>
-
-
+> 
+> Tool-Generated Content Disclosure:
+> - Tools used: Google Antigravity (binding addition, ak7371_cdef table,
+>    commit messages, and cover letter drafting), scripts/checkpatch.pl
+>    --strict, dt-validate / dt_binding_check, and CHECK_DTBS=y.
+> - Scope: Binding, driver table entry, commit messages, and cover letter
+>    drafted with AI assistance and reviewed, hardware-tested, and signed
+>    off by Edward Jessen.
+> - Not tested: AK7345 and AK7375 hardware variants (unchanged).
+> 
+> Signed-off-by: Edward Jessen <edwardjessen@gmail.com>
+> ---
+> Edward Jessen (2):
+>        dt-bindings: media: i2c: asahi-kasei,ak7375: Add AK7371
+>        media: i2c: ak7375: Add AK7371 VCM support
+> 
+>   .../devicetree/bindings/media/i2c/asahi-kasei,ak7375.yaml |  1 +
+>   drivers/media/i2c/ak7375.c                                | 15 +++++++++++++++
+>   2 files changed, 16 insertions(+)
