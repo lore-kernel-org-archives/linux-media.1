@@ -1,100 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798830399;
-	b=UShAObAfmSxfUgl6PvpKqAhcPbCFkJhOZveft7R4WRD3MEzu6SqZAugV0k9hiHLSFRvu
-	 FYLqRAXfUaDMAlqK0GoO1FvRCUK9obpKYfJKgyKQ9Im+syiev7PPpzVX45xpyk2v/EaM8
-	 /+kLMDR7hDny3r3uJWzOmvq79/grWvyhFC7gJWczyO71c4jeWQUKdvOstfTJg1HlGsI+J
-	 L10FlBv9l9Iolx/+io3yAN+U3iXgWBJU8haK//o4HI3LFnAg+ohPnOMvpdW7tfaghfvnB
-	 D7gs8d8ozeH7fFDL0Nt5g6KmFEe4qAISi0KEOGvle3sufBBFz1m5Y4n+Pi4NFx6DVIA==
+	t=1798831544;
+	b=yYbxQ+nkhW7N6WoiBflUsc1YMhg+3TqPmSuFbhgE1agUePXxUpULOwNfPatn+6ubBiLF
+	 MgHKFOhZkXYEGiTBOGbriJDgBSyPlmIWTKKwkf6L4yYwSCZNH+Sbht6Y3ONJckEWkP5kW
+	 BhcTuB76D4eeKx58LjVDRkqqzCgMikVqdB4J6taUIftNTYrF2ISYv9wWFMdSy+g3JM685
+	 5z9QbuZULaEGiYaTzsRTu6sYtRAjX6LNK4wQvEkLxz1eZKhtb/lpW4CZUDGNJU1OBv2tm
+	 qJxftXpoM+O55yxibHQWkrbKTTqQ4RS+a1i78SIDaovhhV3SZH+aXsAqF7eyDn4k/gA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798830399;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=xMcAzyMoeCd2Lps1yRbOVYqoIGl2cywlXH7o23N3hVs=;
-	b=L9r261mbjXt/ePTsxhmGJdqCl6TjRjF1uaxWJ/BxngkWvSvGqx/dsJYfPcP01m3KJTBp
-	 STKqBAdwJ0ElzChD4A3nXZObOrpHhdNHjZTXDEtsIh0J7sgrAfllEL5DAvsm8yqcLIC9j
-	 gEx7U+lJ+Z5F8DE0xTszn/bUEiCcbav+XJ39u/3C6Fq/BfyRdvxG/v3LO43rOqugyHY1x
-	 uOZzMJIHFzuWE/IM4TlN6cYk3uV9DIIzXxwTs9PXUHopbkVNzeyTpA/x4OGc/Y5nzFeeO
-	 hMYu31LCJwV+t55Tle0Fr1pdYcL0wuRpr6utDDMLOMJGJIfPQmNtEZTqVIrP/mUBmkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798831544;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xji0MMUR+u1yTg2JNEpjY6OXVjbel+6HA7Rj5g0BylA=;
+	b=14JCesDVcdy7gNYh2M/EX36RSUtm76OpzgqkYQ0RsVn0FrqlbuyQDQUYTkGYbaDtYAvb
+	 juDLSo/hDUUrjWDkR6wz73DWT5Cgf7R2PWER82ZCsr8sKwChI/LetumCYQ6IXvcq4LAu5
+	 VMHze5pqqOThLBzFj903gV4TVKLgquOWciYIyGqaUMe4aJexoVhJxTng1PHJIRrz6KLcg
+	 0b3D4mYEDoY6X0UY8IVmvTfcQpS3S5A5V0+p2zoWULrj0xOaQjuZs+SX/giZYUkDsi8M/
+	 YLAeCi2L6/XC9PonrNIVSJZwmLYoDIqWNuxgeDn4nO3/dp2GpTaAz5QSyHTZ+EBv9bA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yz8YZ0Lq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oftLNcj/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE728606A684;
+	Fri,  1 Jan 2027 19:25:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oftLNcj/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798831544;
+	b=mRpKAGeLzJVlW5DERdE+r+Jjr0wZXsXSJBnNtYuFM+/e+2mZKSG8SQvZzoFA8MeOmJ1M
+	 A+lFkWU7eEXAYK/5o3f9opY+upbFtUewHeNLZHZyOwwWzyshUgogqn5TGyAOso22qhB8w
+	 mXrsOnC6JAD/N0AevJkEsIStQc1XBO8DsvJbsI9tyRu1+3AqAN7ZtZm4TbevXNSSVeU1g
+	 20m5LQsH/zJwygqj8YKHk2m5i8tHg/8w6Cbmf730sJk+R1GbKQlaoRwm7IzhTyTnoedtu
+	 MTlt9dF3+BG/TsYjTkWbqfZCYPddVWKy5rvosd12qAqzP3Kuy9glUohv6FZiwM2zZLg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798831544;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xji0MMUR+u1yTg2JNEpjY6OXVjbel+6HA7Rj5g0BylA=;
+	b=M5UHkIhr482n7f9bfEAn8bi61C7nZ7nrbs3+lpvELcqbPU9mnbyQp6sobZomxAkI224M
+	 JjaQvVs+L/hA3TasPtpMbMeZIDkJUjfRRQMiMti4U71OiIG3uZ5t977K+rzy/xIXC6MGQ
+	 3+BR0agFaDHODwoln0jiIdE7SJHIaUMWnWFwzE6XdZ/5HEP0/pnKSnkUPLG+AutDhjwPf
+	 QQxcr4Toca+AnnqBMmlYTiD1trd1HsgYlf6YwIAcUki+rgm/qN8PS9SR3SQbXxi35xZZb
+	 yOuoafiSB6HXJCB9ObTo2tI+cyMrsMzpjfKWN0etZy79SlWBuW17+KaEr4CvyNNiKIQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F1E606A683
-	for <linux-media@vger.kernel.org>; Fri,  1 Jan 2027 19:06:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3F1E606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yz8YZ0Lq
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-86652a70a63so5885499a34.1
-        for <linux-media@vger.kernel.org>; Fri, 01 Jan 2027 11:06:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798830398; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nlmk3vxSfN8E/nnrJfmG72voMKZsr41SHChHd4828cGxnXhT+BWoZ2AiY34V/hBgay
-         MvOJWamlLs3RUDPqMXDl0bjP0arWJydoQop6YEAtKzftBEHNVW3UUBAu+TrNGfijZixQ
-         e3WHe2roWaqiOCBbyEECCtwGmNPPtwtnlGkjFij89IFyNnuVOhWbNmQHlHqXppp3Lubr
-         QXrAf5L6VZPwOf1KdFVEq0j+v5BHoJUMDLREkIVnnGDSQ6e4q6bAnqLdk2CvFjZuHV6s
-         dbeA7lHzYgMC7FAGW/EhByyPTiLKxTV4+PrsMvot0jZ4UBG+rcPx0FsbAyLtqR++nVrv
-         ahEQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=xMcAzyMoeCd2Lps1yRbOVYqoIGl2cywlXH7o23N3hVs=;
-        fh=NNtADPkVMgzGshrBYPQ8JQdVosBUu2+77J3kbrJ+nro=;
-        b=PR5m7NTmr+FGZY8/HvNQb7kkmK4mErbthBECUmdwwJxHSi/R8Rcg9cxHkHrleJrm0F
-         V+RjDUZj8ZLU8OtY7RyOvudTYNAzcgmY+L9BspNFKnHNS/TEVrsgE7ZtQpW53o+Phiy0
-         qWeHshA+NzgmcF9G12v5FRlSrIh2wL/TOOHZxGlynTHRdq4hU1gtu7e/LIziPv1NvysQ
-         OajjCnhGQlMA057ws82D6d/YUKb7K0WXYHvBWa00LxBr9RlbV0kJJj7+QV+DoVnjCYWy
-         oRO5uGCn9NbgQqwf4v70VvKd6jqxcexpzatoqmLYxfQqOw8JIyxGvfukNYVZz1X8Iqca
-         wwWQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798830398; x=1799435198; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xMcAzyMoeCd2Lps1yRbOVYqoIGl2cywlXH7o23N3hVs=;
-        b=Yz8YZ0Lqv/rNOGARHWFkU7MESameIFOhpI0ra949zOdU3tVb72p1MOBjaE6pnpYo+2
-         tFVsAuVn088bhrSaTvzCqCXBptWtRUb/7KepRmJ54QA+ip5QBxeKgSHScrOTitBkr/ZR
-         twgGI9O6SXsaDNb7A+KhJNsEIuJ2z7cdDA2BYAlUAdGuE8jF1hAQNK1Ae7FrwRZojm83
-         GHbaLWUiyK9nnzsdZQcivs0vCi0qxDcQAu8jBIHBAtZD8QWXKJTV3IHukCvfxDFeoQQe
-         ozBhxZ61ahXPsEqHlDeEIUGEHXLK9eou3vVL19Xk+mSzDKaroNFLnHF5za6LWw5uhQ5b
-         MLYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798830398; x=1799435198;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xMcAzyMoeCd2Lps1yRbOVYqoIGl2cywlXH7o23N3hVs=;
-        b=I4SIc+vmxDGVurzEOmTInRxRB+8pdf8Y57afPbZH4GI4v0vZDBSxMW+2bG8nV9Wb7o
-         UCG1LljvPeRQ3VwcmThwrTmoq8U9VMQcrEUG1skdGrS+fi/OEhkwsrr4n2Du6eNCkRr3
-         xtOuPq8awsUhc7MpJO0NmRKoNq0wbzIWAhUB/04/KcDJ0wa221e/YYi8oDepkfMDbWJL
-         rabxdg5VM7zPvQ4ehyJdZ20lO2g1lXCfQFlclXjRpEdHp9sdQvmyAFFBdwoFPsAie3eS
-         lqHydc9PSd/zR0xTFsXV9mf298cvuGuTlHnCjML6Qw5l0qH+/tkNqKF8V2uGvM2xFle3
-         Sb0Q==
-X-Forwarded-Encrypted: i=1; AL+hErE5qO5s5CaZuOpoGp/82GdNf6vQUmHoicXVVgN9V/2RehVFB1aEdUNU3RF54wOjYtX6CVx54yL/yTmDaw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF87iZA9Cffo4mFpBM6f30RdnY5Pb04gl1HsWTDuYTGK2/Wpkej
-	GePMy64AwU9lCreutMczNwiquqnw6lwCnHk33iI9fqU3H5qrtz6QPqXEVv4qNZK6rbnMlpMgz0t
-	XG6Wh2TAku34R+OcETRsC9FSDamWq+YY=
-X-Gm-Gg: AZFdTZcDOwh1B+itvBr+yGICBRDnCqkyJMt2fRlyYxo46cb4JYQLF3ZH+thWPeaJYCb
-	k3Odtfq/FZPOx9pn+21KOTJRFadDJ/A41kT1DlgKWGn7jjn03ql5axcsAw5RZKCdgvTyY/+Ibfi
-	d7L77SJmshJK0LFRR9+hKEnWSe6qSPNnJqnflKL6I2AFSCLT60/DUkJ7LxrYcz6UJZCKvg/Q4Lo
-	Mep5THc2NHIjxe8folp1BKaCNWYoj8EVKEDoWnaADep6zQIPATHS9v6Tcob8EYEclRDI2OLCPjo
-	1iPcByjsmoc0CO/MJhmm839M++tXBe04q1jtdcdPeOgyawyuBBKO1TNW/lsKsGkPEi+4U3HEVD3
-	kMcVKlCWA1Hc0QZwpLR6RQ8F+yiNMUxjKYQVnIgBj5J4WC7bC5R1hk/fn9SI8rs7bCb5ndOwSSI
-	yRNDkTl5O7WercXwD56CXHIeKcGrg=
-X-Received: by 2002:a05:6809:a07:10b0:58d:17c6:59d6 with SMTP id
- 5614622812f47-58d17c65c0amr12763671b6e.28.1798830397967; Fri, 01 Jan 2027
- 11:06:37 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 49D3F1F000D0;
+	Fri,  1 Jan 2027 19:25:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798831544;
+	bh=xji0MMUR+u1yTg2JNEpjY6OXVjbel+6HA7Rj5g0BylA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=oftLNcj/wDC2PrDjSrMiLapBTP1kAP3fufZ9BBRBprRluajb2c2Pdjx1+U0uVuSUW
+	 sTVDGgpsug3rL2O93+MgSAiD1RtLzL2+4BA/4p7+b78+i4cTXbi4/tezTXYNYQjQjB
+	 VDcwVC9a2Xf4Yz7tqqkvZkge9UxlEn/iJmAk8ZQUzjL6g0YeeSQRxp5lZA4+7UfBMy
+	 Bz9QoBinZT5/nXjvoZwRoo0YaADILAd0cQkX1ocXPc8P5DwDJeiB5S6QKf072ZYBXh
+	 p78brYr5AFpaY6IDvt0m639HMcpSCbKhSQB7navTqkbxPZuY8WcdpjQgXQtIYU1ilw
+	 G1ahNX+pFfLog==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CB0575519C;
+	Fri,  1 Jan 2027 19:25:43 +0000 (UTC)
+From: Edward Jessen via B4 Relay <devnull+edwardjessen.gmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 13:25:44 -0600
+Subject: [PATCH 2/2] media: i2c: ak7375: Add AK7371 VCM support
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -104,16 +82,77 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CALzkJEKmOfH+R4GVTuO0G2p-EPc3Q1Z4N322_DD1jucemXjFDg@mail.gmail.com>
-In-Reply-To: <CALzkJEKmOfH+R4GVTuO0G2p-EPc3Q1Z4N322_DD1jucemXjFDg@mail.gmail.com>
-From: Vansh Kasera <kaseravanshnsut@gmail.com>
-Date: Sat, 2 Jan 2027 00:36:23 +0530
-X-Gm-Features: Aa3M54ocT6po1HoA7KgKDRBmFa1a7jAwd2-Gw-Fid5kZ4NW5jwax3KPKFQ3PwSU
-Message-ID: <CALzkJEJ=p09wa-NOiNFNs7TnWeUtDmQ0APHes+sjbbuRs--k+w@mail.gmail.com>
-Subject: Re: [BUG] media: rc: ir-xmp-decoder rejects every signal since 5.10
-To: sean@mess.org
-Cc: mchehab@kernel.org, linux-media@vger.kernel.org, 
-	regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-ak7371-vcm-v1-2-cbd2bfee7e70@gmail.com>
+References: <20270101-ak7371-vcm-v1-0-cbd2bfee7e70@gmail.com>
+In-Reply-To: <20270101-ak7371-vcm-v1-0-cbd2bfee7e70@gmail.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Tianshu Qiu <tian.shu.qiu@intel.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ Edward Jessen <edwardjessen@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798831542; l=1556;
+ i=edwardjessen@gmail.com; h=from:subject:message-id;
+ bh=X2IRN1HGZjLFRXq42dxUOnIMwo6iPadh485NzetpQG8=;
+ b=nd5EXjYsbpAdxxuSf73Jcuq6y2uIy/OLy3UxQQjgYa/rlWwJj+5Z9Nu2uCtVeEqHfVgEt0TMU
+ wJKOzsfjGPSASgIbH0/FEnXwZIKaXVLUIdOwRBvo0d7499oaHpG3wZR
+X-Developer-Key: i=edwardjessen@gmail.com; a=ed25519;
+ pk=i/CaLjB/3M5LmIrYjEEcl4NadtmQXb5CS2fgn8A5PkQ=
+X-Endpoint-Received: by B4 Relay for edwardjessen@gmail.com/default with
+ auth_id=2081
+X-Original-From: Edward Jessen <edwardjessen@gmail.com>
+Reply-To: edwardjessen@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Resending as plain text, because the lists refused my first mail.
+From: Edward Jessen <edwardjessen@gmail.com>
+
+Add support for the Asahi Kasei AK7371 voice coil lens actuator (used on
+the Motorola Moto X4 rear main camera). The AK7371 uses the same I2C
+register interface and active/standby control register as the AK7375
+with 10-bit position resolution (0..1023, left-shifted by 6).
+
+Signed-off-by: Edward Jessen <edwardjessen@gmail.com>
+---
+ drivers/media/i2c/ak7375.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/drivers/media/i2c/ak7375.c b/drivers/media/i2c/ak7375.c
+index 1ece5708b4b2..3523baae9a73 100644
+--- a/drivers/media/i2c/ak7375.c
++++ b/drivers/media/i2c/ak7375.c
+@@ -51,6 +51,20 @@ static const struct ak73xx_chipdef ak7345_cdef = {
+ 	.power_delay_us	= 20000,
+ };
+ 
++static const struct ak73xx_chipdef ak7371_cdef = {
++	.reg_position	= 0x0,
++	.reg_cont	= 0x2,
++	.shift_pos	= 6,	/* 10 bits position values, need to << 6 */
++	.mode_active	= 0x0,
++	.mode_standby	= 0x40,
++	.has_standby	= true,
++	.focus_pos_max	= 1023,
++	.focus_steps	= 1,
++	.ctrl_steps	= 32,
++	.ctrl_delay_us	= 1000,
++	.power_delay_us	= 10000,
++};
++
+ static const struct ak73xx_chipdef ak7375_cdef = {
+ 	.reg_position	= 0x0,
+ 	.reg_cont	= 0x2,
+@@ -329,6 +343,7 @@ static int __maybe_unused ak7375_vcm_resume(struct device *dev)
+ 
+ static const struct of_device_id ak7375_of_table[] = {
+ 	{ .compatible = "asahi-kasei,ak7345", .data = &ak7345_cdef, },
++	{ .compatible = "asahi-kasei,ak7371", .data = &ak7371_cdef, },
+ 	{ .compatible = "asahi-kasei,ak7375", .data = &ak7375_cdef, },
+ 	{ /* sentinel */ }
+ };
+
+-- 
+2.53.0
+
+
