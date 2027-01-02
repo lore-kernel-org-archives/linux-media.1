@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798890318;
-	b=hBAeQgjFdHBa7KF3JCRU+ueXkL11ZJoMXgbUCcOkD5Dr0PjIAITMBLbsRjbDXOolNrpI
-	 BgdY6PVvIGaN6C2REba3pOx1vd+dq2UEcqgNnoeTeDUZzaEHj764sEBRu6QQxqno9ujH4
-	 OFbthxkVrihg0+WMyUYLmQL+oGnZIXFDVzEBm+5dC2qSP5mTy8Hxbo0BM7FLSWRrGglQ2
-	 AY3UZaOTH5cWGjH0FcJdwRtkrD9Q1UHmQ2KBOgj2gKK9HWbZBcAx0X9nfxr+VkAbNoaWR
-	 OLkd0w6ZWe0UrujDOvh5pRIo4hxxp7XFTlYg/2u40PJvBcbH+Ku+qD1giJP6zD+m0XA==
+	t=1798890524;
+	b=kHhKbTjO3TQzI76j6mL69v+LvOp2W0fmIIqVivgNIQxfyaCsvO5mXSVpQZZ7sHiVq9Do
+	 t9YF8L9mK5wfv6uDBNb8r09YfynKHPz/VRMg52TfA2kvT/A8jFNl/3/68KujkajXOgNl4
+	 sDFDExxrqVVH5oDHsCqU21NDxAWMOxza+2X4s+27tWHwjosVCLpJOqXAOLKcld2cTTzaa
+	 8AmrG344C9MaWVnVPfHqne+9NQw3HXvksy0G/DX3tyHa++TpYr+3Rszg6bmnISRnkMa9P
+	 inilLSxK4ipJkZWaIhJoc+52sSRmnZjUVkQOuQnaFzw8IkKcwyXliOgurK7jGn8ZqtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798890524;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=fV+HklhfrdEPFhuEJER4hTW+C+x3vlot0Xfd4w2OmQY=;
-	b=aB9nYEaATYDfZWXi+/eAioMHtH3XoHUa2h141GF4WvIgPHLcZQbA9u+0sceDcThI65k0
-	 hZ2yc1+bQjhO2vFUGl5lhtQ7tcY8nehygFnsXbLLtErimEMMG6rGmjXKnqelRROYFaazf
-	 LFH94S/m92/JoEfOFV3WgSOcGIu1he3W6vOHtpnd21rbdBq7J8Wl/ZOksJYR4qOZo6Qg5
-	 HbOYn9uEZ/fcLm78tq2PNGPao3OTpNuuHE3hbHqaeaRUgkCoVcb2KUzztLHEl9bNjepGQ
-	 dRcqHvcYse7e/ZVYSSSaaycARsed0KsPL5ksD6uIhuGzdKGUrgJjjPxlxmn5sm8DZfw==
+	bh=Fz91JilBJeN5iAhk8WJ7q0vvzFltJ0xmtCANekBBSQI=;
+	b=fkS4S8B/6MeTCP5eniooSDS8H9IYOqVQlRbDh0+OAmgER3WhioVlRmItfRYzt+Zuy2EP
+	 dMzh9GfsScomjEHgaytXpp1xTn+8xcXxK/+CQhWxgubIM4SW3KmJlIEeU0pavWPTDYTuT
+	 Sfv7NvHJAVvRJ1CS9vna6LQOgViq1+vwcIfcoKO4Ei8dNT2YQnvfOSgxML6bFusqWm9ry
+	 ScgP+a+gR6kKx9Pn+qVkCAI75YAS/s87PwBkuzp1LuXzMvPhL4lpSlQkvOX8BMeYNfpGM
+	 wNUs6SSzGrp81ccNf8RnJ0S/TZwgJJV/d1y6VDHnEnHLlF+HX2Pa5CGK8AotcwprSzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KhS1NGRq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kn67qJZ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8CA0606A685;
-	Sat,  2 Jan 2027 11:45:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AF3606A31F;
+	Sat,  2 Jan 2027 11:48:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KhS1NGRq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED17B1F000CA;
-	Sat,  2 Jan 2027 11:45:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kn67qJZ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C7D1F000CA;
+	Sat,  2 Jan 2027 11:48:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798890318;
-	bh=fV+HklhfrdEPFhuEJER4hTW+C+x3vlot0Xfd4w2OmQY=;
+	s=k20260515; t=1798890524;
+	bh=Fz91JilBJeN5iAhk8WJ7q0vvzFltJ0xmtCANekBBSQI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=KhS1NGRq1H+5tBYYcjwk2lkaaZd5DPfzCieb5EJFHGIm6oEDzv78pfSPwn18nBs1a
-	 CCYwT/J5E1UxF9y9xJ6QY2bIWSePLEq8a7BqVp8GYFfzp2m6dxSazdNlmnN77NrNT3
-	 LqYlSvo9FzaRK7VJQn9tofJJeSik8GA9SmoQU82zd60QlmUxqx009aVr55i7HFikSU
-	 VQzcWq8tsFA2I/j27w2nvVlDfAAcLo00DhRwix902vaAxna1xIJyMDjhlN0L8XgidV
-	 Nt6oWF90WJUwu9EiH8lZFA1IUeqoz7SwkY9eAj0XbOFjAd1q6oZykK+3pB8lZ3gofV
-	 MZ0RFEoYwaaFg==
-Message-ID: <0c2fc5ac-88b8-41f6-8e4c-18b30e86b04e@kernel.org>
-Date: Sat, 2 Jan 2027 11:45:13 +0000
+	b=Kn67qJZ5tuKwVdpxE2vFRNLLS2GeN8iapkfqDIUrTdXkyvBLEMwFNsxU3DETeFJwc
+	 bGv0DbJvV190GZAie1RGiY1Z6pdXmFOMOGtT+nJkKToTEUourf1qPhZT9dl+nzEqZ4
+	 vCaUeogDnMg0P69ThnR/kOvneiJBQq6qFRwzZY8f/Lnf97Fq2kHxC09e2aqFmcOujE
+	 PLFHZW/bZBLWMdfRMJyxSFmBP9GlzEuCH2xMwK8fQ2ZVxcsGPIUIbNV1t/YHIA9B56
+	 nY5OzHzC5p2A5i600avOGp2+o7u+rIG2UiquaJ2pR9ImprqR8M1xchmYd9wQFd4O4g
+	 W14Eke7B0yVLg==
+Message-ID: <1ffcb1b6-4e7f-4076-801b-04124d8ed013@kernel.org>
+Date: Sat, 2 Jan 2027 11:48:39 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/4] media: venus: venc: avoid double-submitting
- buffers in m2m device_run
+Subject: Re: [PATCH v4 3/4] media: venus: keep registeredbufs and re-init
+ encoder session on STREAMON
 To: edwardjessen@gmail.com, Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
  Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
  Mauro Carvalho Chehab <mchehab@kernel.org>,
@@ -65,8 +65,8 @@ To: edwardjessen@gmail.com, Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
 Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
 References: <20270101-venus-hfi3xx-v4-0-b5321827f598@gmail.com>
- <SYadZFJ3PpzPF9i1VelAiWR3y37cG0vj9PfRNxPon3rjZ9T4Mg1MOs_LrJCBLoCSB9Rb-ISQMNyXqwfcP6e7qg==@protonmail.internalid>
- <20270101-venus-hfi3xx-v4-2-b5321827f598@gmail.com>
+ <7yrYCEduTQDsbdTTWsgC0lxr9zeDyafySwWTtkbQG2n_WkHXRaeNIcUlWM_jgoYmQMJQD6XEU2enNzUVfLm7lg==@protonmail.internalid>
+ <20270101-venus-hfi3xx-v4-3-b5321827f598@gmail.com>
 From: Bryan O'Donoghue <bod@kernel.org>
 Content-Language: en-GB
 Autocrypt: addr=bod@kernel.org; keydata=
@@ -112,151 +112,55 @@ Autocrypt: addr=bod@kernel.org; keydata=
  LKSGEglMpiX07M1AotgvylN5C8fjbouoK+/RAMsXkk8jba6rPfuuXPaDjCyyKn6zSVHETnHW
  3AJbgVY50T8STpnxayBQvWbCvu+6NOEjXCbyaOJig+5l0zlGN9XHjdANXC5HnwmyaGRL9YDq
  Jh2nVXVJDincOdQRdKcJjYLqaOAoWrYWSDi1iZGspHBTDrnOvfMQzzHY
-In-Reply-To: <20270101-venus-hfi3xx-v4-2-b5321827f598@gmail.com>
+In-Reply-To: <20270101-venus-hfi3xx-v4-3-b5321827f598@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 02/01/2027 05:06, Edward Jessen via B4 Relay wrote:
-> From: Edward Jessen <edwardjessen@gmail.com>
+> From: Edward Jessen<edwardjessen@gmail.com>
 > 
-> venus_helper_m2m_device_run() re-submits buffers that were already
-> queued to firmware by venus_helper_vb2_buf_queue(), triggering a
-> firmware assertion in VBUF_ReleaseByPtrEx (vbuffer.c:1219) on Venus 4.4
-> (SDM630).
-
-An example in the log + further analysis is warranted.
-
-> Switch venc_m2m_ops.device_run to a local no-op venc_m2m_device_run()
-> (matching vdec.c), submit initial queued capture and output buffers once
-> in venc_start_streaming(), and drop the now-unused
-> venus_helper_m2m_device_run() helper.
-
-But why.
-
-> Set inst->enc_state = VENUS_ENC_STATE_ENCODING before submitting initial
-> buffers so venc_buf_done() cannot clobber a restarted session back to
-> VENUS_ENC_STATE_STOPPED. On initial submission failure, signal
-> venus_helper_vb2_queue_error() and return 0 so vb2_start_streaming()
-> does not see a non-empty done_list and stop_streaming() performs full
-> HFI and internal-buffer teardown.
-
-What ? This is not a scrutable description. I'm seeing alot of this 
-pattern in submissions - code that is perhaps correct but the commit log 
-actually subtracts from the submission instead of enhances it.
-
-This is the machine has a logical state which it then expunges out into 
-the commit log - but not its too dense and paradoxically information light.
-
-It should be possible from a commit log to read the patch and its 
-description and basically understand what it does. If you have to build 
-a complex state in your head to capture that - either the commit log is 
-wrong or the patch is wrong.
-
-> Tested on Motorola Moto X4 (XT1900-1, SDM630 / Venus 4.4 /
-> VIDEO.VE.4.4-00060).
+> venus_helper_vb2_buf_init() adds capture buffers to inst->registeredbufs
+> only once when vb2 allocates them. Because venus_helper_unregister_bufs()
+> detaches each entry with list_del_init() and
+> venus_helper_vb2_stop_streaming() resets inst->registeredbufs, a
+> VIDIOC_STREAMON retry after hfi_session_load_res() failure or a
+> STREAMOFF/STREAMON restart without re-running REQBUFS registers zero
+> capture buffers in static buffer mode and submits unregistered buffers
+> to firmware.
 > 
-> Fixes: aaaa93eda64b ("[media] media: venus: venc: add video encoder files")
-> Signed-off-by: Edward Jessen <edwardjessen@gmail.com>
-> ---
->   drivers/media/platform/qcom/venus/helpers.c | 25 -------------------------
->   drivers/media/platform/qcom/venus/helpers.h |  1 -
->   drivers/media/platform/qcom/venus/venc.c    | 20 +++++++++++++++++++-
->   3 files changed, 19 insertions(+), 27 deletions(-)
+> In addition, venus_helper_vb2_stop_streaming() calls
+> hfi_session_deinit(), leaving inst->state in INST_UNINIT, while
+> venc_start_streaming() relies on venc_queue_setup() having initialized
+> the session. A subsequent STREAMON without REQBUFS fails in
+> venc_set_properties() with -EINVAL.
 > 
-> diff --git a/drivers/media/platform/qcom/venus/helpers.c b/drivers/media/platform/qcom/venus/helpers.c
-> index 59eee3dd9e06..29eae5673d91 100644
-> --- a/drivers/media/platform/qcom/venus/helpers.c
-> +++ b/drivers/media/platform/qcom/venus/helpers.c
-> @@ -1668,31 +1668,6 @@ int venus_helper_vb2_start_streaming(struct venus_inst *inst)
->   }
->   EXPORT_SYMBOL_GPL(venus_helper_vb2_start_streaming);
+> Leave entries on inst->registeredbufs in venus_helper_unregister_bufs(),
+> remove the list reset in venus_helper_vb2_stop_streaming(), call
+> venc_init_session() in venc_start_streaming() before
+> venus_pm_acquire_core() while runtime PM and inst->lock are held (a
+> no-op via -EALREADY when already initialized), and release the acquired
+> core on subsequent venc_start_streaming() errors.
 > 
-> -void venus_helper_m2m_device_run(void *priv)
-> -{
-> -	struct venus_inst *inst = priv;
-> -	struct v4l2_m2m_ctx *m2m_ctx = inst->m2m_ctx;
-> -	struct v4l2_m2m_buffer *buf, *n;
-> -	int ret;
-> -
-> -	mutex_lock(&inst->lock);
-> -
-> -	v4l2_m2m_for_each_dst_buf_safe(m2m_ctx, buf, n) {
-> -		ret = session_process_buf(inst, &buf->vb);
-> -		if (ret)
-> -			return_buf_error(inst, &buf->vb);
-> -	}
-> -
-> -	v4l2_m2m_for_each_src_buf_safe(m2m_ctx, buf, n) {
-> -		ret = session_process_buf(inst, &buf->vb);
-> -		if (ret)
-> -			return_buf_error(inst, &buf->vb);
-> -	}
-> -
-> -	mutex_unlock(&inst->lock);
-> -}
-> -EXPORT_SYMBOL_GPL(venus_helper_m2m_device_run);
-> -
->   void venus_helper_m2m_job_abort(void *priv)
->   {
->   	struct venus_inst *inst = priv;
-> diff --git a/drivers/media/platform/qcom/venus/helpers.h b/drivers/media/platform/qcom/venus/helpers.h
-> index 358e4f39c9c0..a3fb23b0b1b4 100644
-> --- a/drivers/media/platform/qcom/venus/helpers.h
-> +++ b/drivers/media/platform/qcom/venus/helpers.h
-> @@ -25,7 +25,6 @@ void venus_helper_vb2_buf_queue(struct vb2_buffer *vb);
->   void venus_helper_vb2_stop_streaming(struct vb2_queue *q);
->   int venus_helper_vb2_start_streaming(struct venus_inst *inst);
->   void venus_helper_vb2_queue_error(struct venus_inst *inst);
-> -void venus_helper_m2m_device_run(void *priv);
->   void venus_helper_m2m_job_abort(void *priv);
->   int venus_helper_get_bufreq(struct venus_inst *inst, u32 type,
->   			    struct hfi_buffer_requirements *req);
-> diff --git a/drivers/media/platform/qcom/venus/venc.c b/drivers/media/platform/qcom/venus/venc.c
-> index 79acf7c1ec9a..01e3e5ecee9d 100644
-> --- a/drivers/media/platform/qcom/venus/venc.c
-> +++ b/drivers/media/platform/qcom/venus/venc.c
-> @@ -1298,6 +1298,20 @@ static int venc_start_streaming(struct vb2_queue *q, unsigned int count)
-> 
->   	inst->enc_state = VENUS_ENC_STATE_ENCODING;
-> 
-> +	ret = venus_helper_process_initial_cap_bufs(inst);
-> +	if (ret) {
-> +		venus_helper_vb2_queue_error(inst);
-> +		mutex_unlock(&inst->lock);
-> +		return 0;
-> +	}
-> +
-> +	ret = venus_helper_process_initial_out_bufs(inst);
-> +	if (ret) {
-> +		venus_helper_vb2_queue_error(inst);
-> +		mutex_unlock(&inst->lock);
-> +		return 0;
-> +	}
-> +
->   	mutex_unlock(&inst->lock);
-> 
->   	return 0;
-> @@ -1403,8 +1417,12 @@ static const struct hfi_inst_ops venc_hfi_ops = {
->   	.event_notify = venc_event_notify,
->   };
-> 
-> +static void venc_m2m_device_run(void *priv)
-> +{
-> +}
-> +
->   static const struct v4l2_m2m_ops venc_m2m_ops = {
-> -	.device_run = venus_helper_m2m_device_run,
-> +	.device_run = venc_m2m_device_run,
+> Fixes: af2c3834c8ca ("[media] media: venus: adding core part and helper functions")
+> Fixes: bbd770aee018 ("media: venus: init registered list on streamoff")
+> Fixes: 5f2ca73dcca9 ("media: venus: venc: Init the session only once in queue_setup")
+> Signed-off-by: Edward Jessen<edwardjessen@gmail.com>
 
-Have a fake run, what, why ? For every hardware/firmware version that 
-points to this ?
+Check the commit log complexity versus the code.
 
-Have to say this looks very suspect to me.
+Its easier to read the code and try to understand it than the reverse, 
+which is the inversion of what a commit log should do.
 
->   	.job_abort = venus_helper_m2m_job_abort,
->   };
-> 
-> 
-> --
-> 2.53.0
+git log == "Executive summary"
+
+git show == "Perhaps complex stuff in code"
+
+This is the opposite. Relatively straight forward code, plus a dense 
+dump of the proverbial.
+
+Please God, fix this.
+
+---
+bod
+
 
