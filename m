@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798889518;
-	b=i0H2lnbUO4X2JzNhUOt+iKh2W19Y8hZZ/hahUlvvhBkoZUUwcRVq5yLA2L7EQIga87oO
-	 mX8a3Bqg3jLmp7pacRxfeGQNt9c+3o/SW55KsWRUOYzRhqFhj2bc86rJu773o+oTrcaGx
-	 cBzPpiZHSlGjHXZScfaZsNnxJpolUcDjJmztVQKGH4D10fi/43YMkQjNkhrF0TfF81Lhy
-	 8isezwhm/MXgzTX65ukaRD3EVLLWKr/t7fbFPOVM589Hj1lz+hJEXfJyQ1einLeQCpZp7
-	 dvzKV8nWro0QQk/DLvitXksvJUenSldiscvk8CwBCaXYJEZvSswg1ZyjzkY1CR0vhZA==
+	t=1798890318;
+	b=hBAeQgjFdHBa7KF3JCRU+ueXkL11ZJoMXgbUCcOkD5Dr0PjIAITMBLbsRjbDXOolNrpI
+	 BgdY6PVvIGaN6C2REba3pOx1vd+dq2UEcqgNnoeTeDUZzaEHj764sEBRu6QQxqno9ujH4
+	 OFbthxkVrihg0+WMyUYLmQL+oGnZIXFDVzEBm+5dC2qSP5mTy8Hxbo0BM7FLSWRrGglQ2
+	 AY3UZaOTH5cWGjH0FcJdwRtkrD9Q1UHmQ2KBOgj2gKK9HWbZBcAx0X9nfxr+VkAbNoaWR
+	 OLkd0w6ZWe0UrujDOvh5pRIo4hxxp7XFTlYg/2u40PJvBcbH+Ku+qD1giJP6zD+m0XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798889518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798890318;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=GixmUTzOVTAIUpMXpvPMHTqW283haSQqRwQLFwTnW3E=;
-	b=ky88zVo1OAq7GETSczXDsOpFiuq1dhCLTECqRvH3PRpjjf1eQXiYsMB2ZM2Du4TqjQoM
-	 PNYPePtXeQQALsuUFi4OS/pk2fM+KgQULfsOFvtQ9B5UVxFSDWiZrQ3mvIjat6a2vkcHp
-	 R3wFAY8Y7gSSFrzgS6kz7tqvo9AQs+zG/Xmax22E4bKwcLpk2M69MGHq1PU2oStl1Rduk
-	 rrn+3ZbTqC5OcFBLi5XjBxXl4e82Mi/SOd+QcWhQIW0qwLl4V14lbov2Hd/eNvCka3lRx
-	 A2wEkjoIlmo2FoeyRGl4VFzWjxgzHsSvaVn7pX0Fa/y2FbyHqUZ0RQWnDnBl8gzwt2w==
+	bh=fV+HklhfrdEPFhuEJER4hTW+C+x3vlot0Xfd4w2OmQY=;
+	b=aB9nYEaATYDfZWXi+/eAioMHtH3XoHUa2h141GF4WvIgPHLcZQbA9u+0sceDcThI65k0
+	 hZ2yc1+bQjhO2vFUGl5lhtQ7tcY8nehygFnsXbLLtErimEMMG6rGmjXKnqelRROYFaazf
+	 LFH94S/m92/JoEfOFV3WgSOcGIu1he3W6vOHtpnd21rbdBq7J8Wl/ZOksJYR4qOZo6Qg5
+	 HbOYn9uEZ/fcLm78tq2PNGPao3OTpNuuHE3hbHqaeaRUgkCoVcb2KUzztLHEl9bNjepGQ
+	 dRcqHvcYse7e/ZVYSSSaaycARsed0KsPL5ksD6uIhuGzdKGUrgJjjPxlxmn5sm8DZfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ha48Schg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KhS1NGRq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0959606A31F;
-	Sat,  2 Jan 2027 11:31:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8CA0606A685;
+	Sat,  2 Jan 2027 11:45:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ha48Schg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10AF61F000D3;
-	Sat,  2 Jan 2027 11:31:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KhS1NGRq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED17B1F000CA;
+	Sat,  2 Jan 2027 11:45:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798889518;
-	bh=GixmUTzOVTAIUpMXpvPMHTqW283haSQqRwQLFwTnW3E=;
+	s=k20260515; t=1798890318;
+	bh=fV+HklhfrdEPFhuEJER4hTW+C+x3vlot0Xfd4w2OmQY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ha48Schgw0R4vClC6AHsuBUeSOSXCs54WWyTKam+3pp4g5JkzIDR3qj9NPgJw0hwL
-	 jltxbunH8YIwq/MCzKxVCD26DMR2yN45KRCco2/7wnofr90MFaUv/ZfFR3K5/NU65U
-	 ndLMyA3/lZKDzTLJz5l1DJtId53h8MnegFeyHU6M3UQX1ByGlScsQ7JscI6B90aYuc
-	 HwvwKIZ53fer0gT5+gkApQgIAYKoPt7nx0u7PpBjjsUxB8w3JjMaA5P/Zw6Y92ytRa
-	 fFKPFIzISW5b9/6+ynMMLBBDqt4mYZhjamvMu7pNFY0c4Fs51Ex6nARGte1eYzReH+
-	 Y3uTaDM5611+g==
-Message-ID: <4b91e622-ca50-44ca-8fee-07cabddd180c@kernel.org>
-Date: Sat, 2 Jan 2027 12:31:51 +0100
+	b=KhS1NGRq1H+5tBYYcjwk2lkaaZd5DPfzCieb5EJFHGIm6oEDzv78pfSPwn18nBs1a
+	 CCYwT/J5E1UxF9y9xJ6QY2bIWSePLEq8a7BqVp8GYFfzp2m6dxSazdNlmnN77NrNT3
+	 LqYlSvo9FzaRK7VJQn9tofJJeSik8GA9SmoQU82zd60QlmUxqx009aVr55i7HFikSU
+	 VQzcWq8tsFA2I/j27w2nvVlDfAAcLo00DhRwix902vaAxna1xIJyMDjhlN0L8XgidV
+	 Nt6oWF90WJUwu9EiH8lZFA1IUeqoz7SwkY9eAj0XbOFjAd1q6oZykK+3pB8lZ3gofV
+	 MZ0RFEoYwaaFg==
+Message-ID: <0c2fc5ac-88b8-41f6-8e4c-18b30e86b04e@kernel.org>
+Date: Sat, 2 Jan 2027 11:45:13 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -52,110 +52,211 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face
- detection driver
-To: Justin Yeh <justin.yeh@mediatek.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Project_Global_Chrome_Upstream_Group@mediatek.com,
- linux-media@vger.kernel.org, linux-mediatek@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261216103924.1202381-1-justin.yeh@mediatek.com>
- <20261216103924.1202381-3-justin.yeh@mediatek.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261216103924.1202381-3-justin.yeh@mediatek.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v4 2/4] media: venus: venc: avoid double-submitting
+ buffers in m2m device_run
+To: edwardjessen@gmail.com, Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Stanimir Varbanov <stanimir.varbanov@linaro.org>,
+ Hans Verkuil <hverkuil@kernel.org>, Tomasz Figa <tfiga@chromium.org>,
+ Alexandre Courbot <acourbot@chromium.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+References: <20270101-venus-hfi3xx-v4-0-b5321827f598@gmail.com>
+ <SYadZFJ3PpzPF9i1VelAiWR3y37cG0vj9PfRNxPon3rjZ9T4Mg1MOs_LrJCBLoCSB9Rb-ISQMNyXqwfcP6e7qg==@protonmail.internalid>
+ <20270101-venus-hfi3xx-v4-2-b5321827f598@gmail.com>
+From: Bryan O'Donoghue <bod@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <20270101-venus-hfi3xx-v4-2-b5321827f598@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 16/12/2026 11:39, Justin Yeh wrote:
-> Add the MediaTek AI Engine (AIE) V4L2 memory-to-memory driver for the
-> MT8188 SoC, initially supporting face detection.
+On 02/01/2027 05:06, Edward Jessen via B4 Relay wrote:
+> From: Edward Jessen <edwardjessen@gmail.com>
 > 
-> The AIE hardware accelerator provides face detection, facial landmark
-> detection and face attribute analysis. Start with face detection so that
-> the driver can be reviewed one operation mode at a time; the remaining
-> modes are added by follow-up patches.
+> venus_helper_m2m_device_run() re-submits buffers that were already
+> queued to firmware by venus_helper_vb2_buf_queue(), triggering a
+> firmware assertion in VBUF_ReleaseByPtrEx (vbuffer.c:1219) on Venus 4.4
+> (SDM630).
+
+An example in the log + further analysis is warranted.
+
+> Switch venc_m2m_ops.device_run to a local no-op venc_m2m_device_run()
+> (matching vdec.c), submit initial queued capture and output buffers once
+> in venc_start_streaming(), and drop the now-unused
+> venus_helper_m2m_device_run() helper.
+
+But why.
+
+> Set inst->enc_state = VENUS_ENC_STATE_ENCODING before submitting initial
+> buffers so venc_buf_done() cannot clobber a restarted session back to
+> VENUS_ENC_STATE_STOPPED. On initial submission failure, signal
+> venus_helper_vb2_queue_error() and return 0 so vb2_start_streaming()
+> does not see a non-empty done_list and stop_streaming() performs full
+> HFI and internal-buffer teardown.
+
+What ? This is not a scrutable description. I'm seeing alot of this 
+pattern in submissions - code that is perhaps correct but the commit log 
+actually subtracts from the submission instead of enhances it.
+
+This is the machine has a logical state which it then expunges out into 
+the commit log - but not its too dense and paradoxically information light.
+
+It should be possible from a commit log to read the patch and its 
+description and basically understand what it does. If you have to build 
+a complex state in your head to capture that - either the commit log is 
+wrong or the patch is wrong.
+
+> Tested on Motorola Moto X4 (XT1900-1, SDM630 / Venus 4.4 /
+> VIDEO.VE.4.4-00060).
 > 
-> The driver is a memory-to-memory device that consumes a raw image on the
-> output queue and produces a V4L2_META_FMT_MTFD_RESULT metadata buffer on
-> the capture queue. Because it is a mem2mem driver that uses the request
-> API, the per-frame parameters are carried by request controls
-> (V4L2_CID_MTK_AIE_INIT and V4L2_CID_MTK_AIE_PARAM) rather than by the
-> buffer.
-> 
-> Face detection is pyramid based: the image is rescaled into up to three
-> levels so that faces of different sizes can be found. The result reports
-> the detected faces per level.
-> 
-> The hardware is configured through three tables in memory: YUV2RGB, RS
-> and FD. Each is described by a structure, so a field is set by name
-> rather than by masking it into a 32-bit word.
-> 
-> Userspace input is validated before it reaches the hardware: the frame
-> size is limited to what the 11-bit hardware fields can hold, the crop and
-> the pyramid level are checked against the allocated buffers, and a stream
-> that fails to start returns its buffers instead of leaving the queue
-> dangling.
-> 
-> The interrupt is requested after the register window, clocks and the
-> completion workqueue exist, so an early interrupt cannot dereference a
-> half-initialised device. Teardown drains the workqueue and unregisters
-> the media device before releasing the resources.
-> 
-> Signed-off-by: Justin Yeh <justin.yeh@mediatek.com>
-> 
+> Fixes: aaaa93eda64b ("[media] media: venus: venc: add video encoder files")
+> Signed-off-by: Edward Jessen <edwardjessen@gmail.com>
 > ---
->  MAINTAINERS                                   |   42 +-
->  arch/arm64/boot/dts/mediatek/mt8188.dtsi      |   13 +
+>   drivers/media/platform/qcom/venus/helpers.c | 25 -------------------------
+>   drivers/media/platform/qcom/venus/helpers.h |  1 -
+>   drivers/media/platform/qcom/venus/venc.c    | 20 +++++++++++++++++++-
+>   3 files changed, 19 insertions(+), 27 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/venus/helpers.c b/drivers/media/platform/qcom/venus/helpers.c
+> index 59eee3dd9e06..29eae5673d91 100644
+> --- a/drivers/media/platform/qcom/venus/helpers.c
+> +++ b/drivers/media/platform/qcom/venus/helpers.c
+> @@ -1668,31 +1668,6 @@ int venus_helper_vb2_start_streaming(struct venus_inst *inst)
+>   }
+>   EXPORT_SYMBOL_GPL(venus_helper_vb2_start_streaming);
+> 
+> -void venus_helper_m2m_device_run(void *priv)
+> -{
+> -	struct venus_inst *inst = priv;
+> -	struct v4l2_m2m_ctx *m2m_ctx = inst->m2m_ctx;
+> -	struct v4l2_m2m_buffer *buf, *n;
+> -	int ret;
+> -
+> -	mutex_lock(&inst->lock);
+> -
+> -	v4l2_m2m_for_each_dst_buf_safe(m2m_ctx, buf, n) {
+> -		ret = session_process_buf(inst, &buf->vb);
+> -		if (ret)
+> -			return_buf_error(inst, &buf->vb);
+> -	}
+> -
+> -	v4l2_m2m_for_each_src_buf_safe(m2m_ctx, buf, n) {
+> -		ret = session_process_buf(inst, &buf->vb);
+> -		if (ret)
+> -			return_buf_error(inst, &buf->vb);
+> -	}
+> -
+> -	mutex_unlock(&inst->lock);
+> -}
+> -EXPORT_SYMBOL_GPL(venus_helper_m2m_device_run);
+> -
+>   void venus_helper_m2m_job_abort(void *priv)
+>   {
+>   	struct venus_inst *inst = priv;
+> diff --git a/drivers/media/platform/qcom/venus/helpers.h b/drivers/media/platform/qcom/venus/helpers.h
+> index 358e4f39c9c0..a3fb23b0b1b4 100644
+> --- a/drivers/media/platform/qcom/venus/helpers.h
+> +++ b/drivers/media/platform/qcom/venus/helpers.h
+> @@ -25,7 +25,6 @@ void venus_helper_vb2_buf_queue(struct vb2_buffer *vb);
+>   void venus_helper_vb2_stop_streaming(struct vb2_queue *q);
+>   int venus_helper_vb2_start_streaming(struct venus_inst *inst);
+>   void venus_helper_vb2_queue_error(struct venus_inst *inst);
+> -void venus_helper_m2m_device_run(void *priv);
+>   void venus_helper_m2m_job_abort(void *priv);
+>   int venus_helper_get_bufreq(struct venus_inst *inst, u32 type,
+>   			    struct hfi_buffer_requirements *req);
+> diff --git a/drivers/media/platform/qcom/venus/venc.c b/drivers/media/platform/qcom/venus/venc.c
+> index 79acf7c1ec9a..01e3e5ecee9d 100644
+> --- a/drivers/media/platform/qcom/venus/venc.c
+> +++ b/drivers/media/platform/qcom/venus/venc.c
+> @@ -1298,6 +1298,20 @@ static int venc_start_streaming(struct vb2_queue *q, unsigned int count)
+> 
+>   	inst->enc_state = VENUS_ENC_STATE_ENCODING;
+> 
+> +	ret = venus_helper_process_initial_cap_bufs(inst);
+> +	if (ret) {
+> +		venus_helper_vb2_queue_error(inst);
+> +		mutex_unlock(&inst->lock);
+> +		return 0;
+> +	}
+> +
+> +	ret = venus_helper_process_initial_out_bufs(inst);
+> +	if (ret) {
+> +		venus_helper_vb2_queue_error(inst);
+> +		mutex_unlock(&inst->lock);
+> +		return 0;
+> +	}
+> +
+>   	mutex_unlock(&inst->lock);
+> 
+>   	return 0;
+> @@ -1403,8 +1417,12 @@ static const struct hfi_inst_ops venc_hfi_ops = {
+>   	.event_notify = venc_event_notify,
+>   };
+> 
+> +static void venc_m2m_device_run(void *priv)
+> +{
+> +}
+> +
+>   static const struct v4l2_m2m_ops venc_m2m_ops = {
+> -	.device_run = venus_helper_m2m_device_run,
+> +	.device_run = venc_m2m_device_run,
 
-DTS cannot be mixed with drivers.
+Have a fake run, what, why ? For every hardware/firmware version that 
+points to this ?
 
-Best regards,
-Krzysztof
+Have to say this looks very suspect to me.
+
+>   	.job_abort = venus_helper_m2m_job_abort,
+>   };
+> 
+> 
+> --
+> 2.53.0
+
