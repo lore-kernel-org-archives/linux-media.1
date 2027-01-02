@@ -1,87 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798876111;
-	b=ABb/87NWy/mwt2C+FoJED8PUvvT4Xt7UZSF+vT3p0WPWSHr6UXnxPVuM96OWWzPPZ4L/
-	 i7Qh1STZmxMgxIilueKg/fGBitpoK+qwwk8Wcu7XsAJnJpbKPlai0lCXSb8m7U2hHcNnx
-	 g8ET/lS4ErCeehvD4wkjcxtlpdxRd4iPPQi8fEK74qBCzvX+E0IiNAdb2yYqKP8ZvgnTa
-	 OW+XGtt+qKUdnw5+uduye3HOSgvRBfpf/hkkWGBORz6gqAQBcwWHUvMPFgP8kiiWQSiTk
-	 FvRYHV9N4OI13Lt/BTz9x1FiFhWVAxSg47w+zNbtOhPEhYeZzxLxjqlb6nZJVncbVPA==
+	t=1798887689;
+	b=Tdhvw1kfXiJbvqV0330tskMxMaZEB8jr5RPH5dj2G7A5j+M/2IOq7IDEaUlr/eH78MgL
+	 g/HCPDxqX3KGvlNdHuUsxlwaSVQwqC/9qoqw0chvBIcdhtAVIm/hLLKr66vyWpcZO/GYR
+	 X/sZsY1ewauowx8aUt0MUXR61ARgO1JGUSuJf9B/hMjEAapgYLWEm3giWK81k20cmmlx7
+	 6PgEi8Sez9Xjf7zd+pm0f6gwtYQjZ5UVU9zYi8TeZOYTx1DXt3mHrEQ26h4lyMXrXJqIS
+	 vTtMwOsqoRVvnscgaya5CL7EZpwM7PG2HcRRWHeazAnEYTAHOjQoRnm+CIaX8cmK7fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798876111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798887689;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Subject;
-	bh=3JG5bmJQInPHTJvFc9kWJb0xZ+b0UijCiSX5VUTcG8k=;
-	b=BQ7YHzxmUJXOghPMUBsxc1c+qeLExEjsMq1uchRC2y5um90Ml5PFIEEQFKVO9SJtMnEn
-	 R0C8YeqkBJ9R0yaP2lyapzSkioxE6tQAT//07/WbHo64low/1fBlvyvor2Wd6qURTRYBM
-	 9mKfq14aYRWWEfJ9iTU7nj5gDL9pcdoWyWVm815tshGmwb++kbO1hD5D+PcoG4QroR5bx
-	 Plcwbe6BuzhUPnQ9Xjv2Us9oBQC0w9uKdxMyTnjIkAS7YjatU+yBy9mnZqjfzvBuURM6A
-	 YQ74vL0jWBl7qdvki2+VX2g9+RmYGBYJfGzILWlb8JZg8ifgLbMjYkbQO5vY3omWKpg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+q/he4Oz/Y7IDCN8rs/7/KmyKb2wTJXcOEcxXD7ngdM=;
+	b=4pEnerb6U7YNa9lq2NZx0AQwWngGrBufRsbWKJpn4Kn6KRMrL4KmAL71wPwd+F+HlsKq
+	 g/I88mBk63q9KpLgOjX9wabpkHlwVZa62ysDkeOzlAlpW6Elsbq8l2o6v7xCOqO77qPl8
+	 0aLdLSc5riJqvL+zlR+UcDyXzSxHuXWFaJ0fzOL4g+uEuyGxqTOC6ra1AOwLcTsUd6Ygt
+	 nD2c+3WxRqXsN4rGcpn0pomBz6gL6mfCqgADb4G8FLBZOdoXpVtsjf00/o/uUrZHG+ztr
+	 CayvtheY8k78CAAfwaOEI133s9TQCUGrvICAnYyHkvjoJ/owp2c4YT+rcgT5ZuBEicg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WG3yxbln;
-	arc=none smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M33d4Bim;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69AC1606A683
-	for <linux-media@vger.kernel.org>; Sat,  2 Jan 2027 07:48:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69AC1606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F167606A683
+	for <linux-media@vger.kernel.org>; Sat,  2 Jan 2027 11:01:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F167606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WG3yxbln
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-926505c05cbso78000536d6.3
-        for <linux-media@vger.kernel.org>; Fri, 01 Jan 2027 23:48:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M33d4Bim
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-387486ad5abso17731582eec.0
+        for <linux-media@vger.kernel.org>; Sat, 02 Jan 2027 03:01:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798876110; x=1799480910; darn=vger.kernel.org;
-        h=subject:content-transfer-encoding:content-type:mime-version
-         :message-id:cc:to:from:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3JG5bmJQInPHTJvFc9kWJb0xZ+b0UijCiSX5VUTcG8k=;
-        b=WG3yxblniZGLEl9I2QPaL+otmvOQ5LhtY6sNmexCjWAenCC8Lro+s5tOVFygqOv5qI
-         jrMb/FMlFOCqKMfROczGy4avZ49DM6E2wPSiBKM3pKHildHVLnlWlZXv1dwuPJ/EHSfF
-         P3JuWpeo7n6F2cUa9ItcUJ2tj/CG3scIrxiSeH4aCAZnLuwvDTv74A43FKsOUvldlLxP
-         2ZB2fqGOXUTomsrcOBXrfs12gv3Hn7WH8xM6J62LdVr47lq1uW/HmCUt+XEg/AF/F8NL
-         N1N36j1kfYIbZkjTCYeZYcIUuBx9xOqY4X/3v8LV9l9iqxyrDxjjEUHLL5CpsGMPmX4p
-         6GdA==
+        d=gmail.com; s=20260707; t=1798887688; x=1799492488; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+q/he4Oz/Y7IDCN8rs/7/KmyKb2wTJXcOEcxXD7ngdM=;
+        b=M33d4BimthzZVMKhNkzAzFA+f+bRjqoiBZauOxkhRucIlrWoiE+JQ1p8LjVlLIhqPX
+         5bdjYcExlCWvya5AknoSqjTT1UljpWrsvu1x+M3UBX42c2btluDFXF5CFXXu/706M5w/
+         LKIKhA94lMulTCdvBGMhFMo5E8ZR3Qr5UowGWZ8RtNCOwdY4OuIUfIWb4yZsHU9CQ9io
+         oUPIWJDJ0PhYeSzggKovKpPHBIBYwKy/xntHrK7TGFMkeVNMx2K12sG72eyacFCuxpBx
+         3biZSD+NAq8y375qG4ir2X+6PoJJzsPCsKtL6FgVJ2/nrvFhgHsT3cz2kcW/WyiwPd30
+         RH2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798876110; x=1799480910;
-        h=subject:content-transfer-encoding:content-type:mime-version
-         :message-id:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3JG5bmJQInPHTJvFc9kWJb0xZ+b0UijCiSX5VUTcG8k=;
-        b=z9OWZXTwp7KTSQxfPs/0ExUttdDm/MEXLj5gmArwNvhMhHEPJRSOPfDMYyaam2Flzs
-         jDtXQHcj1k1jzqqpbL6Tqobp7oaCpboOMBoUbYP8MTUkcFx/uSdPUk9jVswIi/+YSsI5
-         /f7yYluMNEH04QdeZm4haqud+rEi0vEE80EAwUp+kpi77m1Y9uHxnkweSOeJrnYN0Abv
-         hkzJ0cQRQ3aYpe4ShVI86eTjCQjDxlAMIJAVANBNWCg7qwenj30gMbCVqQJbqRsw30nw
-         hIYmXdeV0lvo4tYst52mHFcD5tw+m+3EfHGV7ZJ+ucY1PP45FFTrg9ekte/8lmM2tVVm
-         +H/Q==
-X-Gm-Message-State: AB4q+uEu6a9UbcwAP1aty17VKKrWw0th41S3oXhZ7UkAYnNuVsf4nNPc
-	G64e5g3ZqQUyMJY/EitUwlT3555ysFh17j8lzUPZ/OjEoxvFT2oXBUVJj4OB+q9ux/U=
-X-Gm-Gg: AZFdTZd77L0dvfRnmJQXnh+OQyVGK59hsagUPCG4n2kvQPF7l7kkv884W7q73JEGHDN
-	n3IUITVa/mflxsbjeaalH7QOwSp3ZYtXBitK02bIvteMO2wo7ZiQsoIPAqWeInHt+A8nmqGaZx3
-	wyJ3qNbANCawhQnt+zkvtUSd9rFyfWOqpqK9/f/HKiRx7xv1VTmg/PAo03YrOjJT8pRRryamcu2
-	zaPooRKxb7SSmH3YtClTkpDfeQIc44H7jMNoBkkYtPxmrrrtvbmak/K5s9xnEMg4pOAmvzDuwpc
-	yw/zTkgMQReEKQYCS4cYCL0zMu/VWZkFrf53XP+OIRtCPDQwu0WvMm1Is5vWJycgDKyAN4veraF
-	M9k2ghDpRO5CpPUhgOFbZNBYH847YFN7+sb++kaYqpohPGYDp5ofPh9dXkTTbRl9pOXpquoRmav
-	t/WuJNVX0C2f8u5CTN7a5z8JhReoORnOj8M1Zb7embIrWZwavkunlCCmeKJBsJZz9FndPLknphB
-	Db+KhJrSs6VDUKdYgzELuly5cwH1qqlwHw4tCeDAHMMbsLORkvtnY4CFI3Vm9EklzgqupdsU4wQ
-	+gQEYqEx3QCwZPj5sAPxXX7H1pnB0riFUXsj7gQSkA==
-X-Received: by 2002:a05:6214:4992:b0:924:8fab:cb9d with SMTP id 6a1803df08f44-9249fde0b3cmr583361136d6.48.1798876110282;
-        Fri, 01 Jan 2027 23:48:30 -0800 (PST)
-Received: from fedora ([74.72.148.79])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2f5e4sm348793816d6.27.2027.01.01.23.48.29
+        d=1e100.net; s=20260707; t=1798887688; x=1799492488;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+q/he4Oz/Y7IDCN8rs/7/KmyKb2wTJXcOEcxXD7ngdM=;
+        b=jfhu98qhuUcz7WEIzjKBq5YAx54vl94Z97ywc4+0ma8npyTdbLwyfz4tknUHTZ6f6E
+         aRCbhvV+m/tDBI1ZUoxmsk5DGomKlZaa2M10aBJgvbX/1FG+WmNL9Mbk+unBo9db9eRU
+         CjXf/vbS8FF/nI98T9UoV2e1j5IxH51DzQDtR9IuhaqeBVtsH5RpbEyVK52O8hicvPry
+         moazXGvv0uBeHvyQgLoDGTVexAJGdMKpSvXkpad44Is7a4oOgo0G2JfP6enJWHDFo+bl
+         +s9MjXwlFY3LhdjsvgKwA3cFDU2F3xEhYHYTDE/bQANnfn9KOKuxXBqlMGYJDIcBKQWe
+         Brmw==
+X-Forwarded-Encrypted: i=1; AL+hErGepGZan23OzRNKZ9FXdndADzx+CsBGAwjMAmgr/W0g7gLqYNqqTzux42yQ4thQD17BEHyB9LDWTHiUOw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGWSkzssqXY4vX/nt2rys1yd+ISrNUCLc8RGb5pzJKVIqoNTf4
+	viHbjJo25up4AOCR5IIyf1OvJZ2fTgnKOR062RO5xwhVafdT1ENgtGM4
+X-Gm-Gg: AZFdTZc3gK2ypQf/uQ9kGlAsfTzEbwXHaUB8IHsTZNQnPq0tB0AewEy+P2c5ZJw6x8C
+	sGTe33U7l1AXEG2zHbzoQNAPUtnCxYRNOwXeybdJ0TSWcKg2edmzQOVMOPEtwybStICQUJTqxYc
+	Oc+erdBF3MTk5rX7fduo1gw3HhCk4yRdAR2DsqT6bm8X0/qUdKSxv/K1FIPgbduqxzYXGwpt/h/
+	eTg8ZTScpz4nX07TOVufbajwrtgVwqWIg8I8PIPVlDXEXAIIJ87aTjqUmYKt/Ti8pS28yXb8JBb
+	c0YwR3qKnoJkzWezWVfYfL6yjdJl81vgPekhLWu43vsSLGCgPANgFPt2do3Yfnk+CsvayxqN7vA
+	u7XOKsJ1iZ/NLdlP5Xslj+6iR8+MIkJ8LSb5S5iFT2AlRDMCR3NStDXanhqIYDo3apPKgOjtQdq
+	XrXOcI2gDiLVvyI5hnwcfNOEXTLRDka+2yGLMegSdAJOobQDDpPLHDOzD9JQb6oqVQ0BD+AYvYS
+	Rq6cqGwPNkEa5nxvw/mqCVWXNENhaNOaPDfitCdIVw6SR5OWlNowBclImu5/exrtVl3WSH44siw
+	igxJVa56sV3wFLGiU0mx4ZToP64ZtVkGt6JibQcAUUxoA8dh4oBQ5IevybeOTdCwQ2oODtGXP7m
+	dE/H7SSiei3sK0p5z
+X-Received: by 2002:a05:7300:2d06:b0:389:cc60:a569 with SMTP id 5a478bee46e88-38b180cdf07mr56584604eec.3.1798887688189;
+        Sat, 02 Jan 2027 03:01:28 -0800 (PST)
+Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm104554947eec.28.2027.01.02.03.01.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 23:48:29 -0800 (PST)
-Date: Sat, 02 Jan 2027 02:48:27 -0500
-From: Chase Fiore <chasefiore@gmail.com>
-To: Hans Verkuil <hverkuil@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-ID: <20270102-vivid-bufsize-v2-ba01f673e031@mail.gmail.com>
+        Sat, 02 Jan 2027 03:01:27 -0800 (PST)
+From: Utsav Balar <utsavbalar1231@gmail.com>
+To: Jacob Chen <jacob-chen@iotwrt.com>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	=?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>,
+	Michael Tretter <m.tretter@pengutronix.de>,
+	Artem Butusov <art.sormy@gmail.com>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: rockchip: rga: Fix swapped horizontal and vertical flip
+Date: Sat,  2 Jan 2027 16:31:20 +0530
+Message-ID: <20270102110112.158730729c893bbb@lapis-mainline>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -91,118 +102,74 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Subject: [PATCH v2] media: vivid: fix capture buffer size calculation
 
-For formats that put several planes in one buffer, tpg_g_line_width()
-divides each plane's bytesperline by its vertical subsampling, drops the
-remainder, and the caller then multiplies the sum by the height.
-vivid_thread_vid_cap() places the planes multiplying first. The buffer
-can therefore be too small for the planes written into it.
+V4L2_CID_HFLIP turns the picture upside down and V4L2_CID_VFLIP mirrors
+it left to right.
 
-Replace tpg_g_line_width() with tpg_g_buffer_size(), which multiplies by
-the height before dividing.
+Mirror mode X exchanges left and right, mode Y top and bottom. The table
+of start corners in rga_lookup_draw_pos() agrees with that: for mode X it
+starts at the right top, for mode Y at the left bottom. But the driver
+sets mode X for the vertical flip and mode Y for the horizontal one.
 
-Found and fixed with the help of Claude, an AI assistant.
+Exchange the two. Users who swapped the controls to work around this have
+to swap them back.
 
-Fixes: ba01f673e031 ("[media] vivid-tpg: add hor/vert downsampling fields")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-sonnet-5-6
-Signed-off-by: Chase Fiore <chasefiore@gmail.com>
+Fixes: f7e7b48e6d79 ("[media] rockchip/rga: v4l2 m2m support")
+Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
 ---
-Tested on 4282ca8931bb in QEMU with KASAN: the out-of-bounds write is
-reported without the patch and not with it.
+Tested on a PamirAI Lapis One (RK3576) with next-20261229 and two patches
+that add the RK3576 to this driver, which I have not sent yet. A random
+640x360 picture in RGB24 and NV12: without this patch each flip gives the
+exact result of the other one, with it both are right.
 
-Changes in v2:
-- add Cc: stable
-- use unsigned int in the new function
-- say in the changelog that an AI assistant was used
-- match the case of the From and Signed-off-by addresses
-Link to v1: https://lore.kernel.org/r/20270102-vivid-bufsize-ba01f673e031@mail.gmail.com
+I have no board with a chip that the driver supports today. A test on an
+RK3288, RK3399, RK356x or RK3588 would be welcome:
 
-diff --git a/drivers/media/test-drivers/vivid/vivid-vid-cap.c b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-index 147af0f9b077..9922d1ce933c 100644
---- a/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-+++ b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-@@ -109,15 +109,13 @@ static int vid_cap_queue_setup(struct vb2_queue *vq,
- 		if (*nplanes != buffers)
- 			return -EINVAL;
- 		for (p = 0; p < buffers; p++) {
--			if (sizes[p] < tpg_g_line_width(&dev->tpg, p) * h /
--					dev->fmt_cap->vdownsampling[p] +
-+			if (sizes[p] < tpg_g_buffer_size(&dev->tpg, p, h) +
- 					dev->fmt_cap->data_offset[p])
- 				return -EINVAL;
+  f=width=640,height=360,pixelformat=RGB3
+  v4l2-ctl -d /dev/videoN --set-fmt-video-out $f --set-fmt-video $f \
+    --set-ctrl horizontal_flip=1 --stream-mmap --stream-out-mmap \
+    --stream-from in.rgb --stream-to out.rgb --stream-count 1
+
+Artem Butusov found the same on an RK3528 and has the identical change in
+his tree, a few days before mine. Artem, if you want to send yours, I am
+happy to drop this one:
+https://github.com/sormy/tvbian/blob/HEAD/patches/linux/tvbian/rockchip/media-rga-mirror-axes.patch
+
+Based on media-committers next.
+
+ drivers/media/platform/rockchip/rga/rga-hw.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/media/platform/rockchip/rga/rga-hw.c b/drivers/media/platform/rockchip/rga/rga-hw.c
+index 2e7ec8b7c20f..e6f6bd61dc4f 100644
+--- a/drivers/media/platform/rockchip/rga/rga-hw.c
++++ b/drivers/media/platform/rockchip/rga/rga-hw.c
+@@ -221,10 +221,10 @@ static void rga_cmd_set_trans_info(struct rga_ctx *ctx)
  		}
- 	} else {
- 		for (p = 0; p < buffers; p++)
--			sizes[p] = (tpg_g_line_width(&dev->tpg, p) * h) /
--					dev->fmt_cap->vdownsampling[p] +
-+			sizes[p] = tpg_g_buffer_size(&dev->tpg, p, h) +
- 					dev->fmt_cap->data_offset[p];
  	}
  
-@@ -151,9 +149,8 @@ static int vid_cap_buf_prepare(struct vb2_buffer *vb)
- 		return -EINVAL;
- 	}
- 	for (p = 0; p < buffers; p++) {
--		size = (tpg_g_line_width(&dev->tpg, p) *
--			dev->fmt_cap_rect.height) /
--			dev->fmt_cap->vdownsampling[p] +
-+		size = tpg_g_buffer_size(&dev->tpg, p,
-+					 dev->fmt_cap_rect.height) +
- 			dev->fmt_cap->data_offset[p];
+-	if (ctx->vflip)
++	if (ctx->hflip)
+ 		src_info.data.mir_mode |= RGA_SRC_MIRR_MODE_X;
  
- 		if (vb2_plane_size(vb, p) < size) {
-@@ -554,8 +551,7 @@ int vivid_g_fmt_vid_cap(struct file *file, void *priv,
- 	for (p = 0; p < mp->num_planes; p++) {
- 		mp->plane_fmt[p].bytesperline = tpg_g_bytesperline(&dev->tpg, p);
- 		mp->plane_fmt[p].sizeimage =
--			(tpg_g_line_width(&dev->tpg, p) * mp->height) /
--			dev->fmt_cap->vdownsampling[p] +
-+			tpg_g_buffer_size(&dev->tpg, p, mp->height) +
- 			dev->fmt_cap->data_offset[p];
- 	}
- 	return 0;
-diff --git a/include/media/tpg/v4l2-tpg.h b/include/media/tpg/v4l2-tpg.h
-index a55088921d1d..88ee131092fe 100644
---- a/include/media/tpg/v4l2-tpg.h
-+++ b/include/media/tpg/v4l2-tpg.h
-@@ -478,19 +478,26 @@ static inline void tpg_s_bytesperline(struct tpg_data *tpg, unsigned plane, unsi
- }
+-	if (ctx->hflip)
++	if (ctx->vflip)
+ 		src_info.data.mir_mode |= RGA_SRC_MIRR_MODE_Y;
  
+ 	switch (ctx->rotate) {
+@@ -353,9 +353,9 @@ static void rga_cmd_set_dst_info(struct rga_ctx *ctx,
+ 	dst_x = ctx->out.crop.left;
+ 	dst_y = ctx->out.crop.top;
  
--static inline unsigned tpg_g_line_width(const struct tpg_data *tpg, unsigned plane)
-+/*
-+ * Size of one buffer holding @height lines. The planes of a single-buffer
-+ * format follow each other, each bytesperline * height / vdownsampling bytes
-+ * long, so multiply before dividing: dividing bytesperline first loses bytes
-+ * on every line when it is not a multiple of vdownsampling.
-+ */
-+static inline unsigned int tpg_g_buffer_size(const struct tpg_data *tpg,
-+					     unsigned int buffer,
-+					     unsigned int height)
- {
--	unsigned w = 0;
--	unsigned p;
-+	unsigned int size = 0;
-+	unsigned int p;
+-	if (ctx->vflip)
+-		mir_mode |= RGA_SRC_MIRR_MODE_X;
+ 	if (ctx->hflip)
++		mir_mode |= RGA_SRC_MIRR_MODE_X;
++	if (ctx->vflip)
+ 		mir_mode |= RGA_SRC_MIRR_MODE_Y;
  
- 	if (tpg->buffers > 1)
--		return tpg_g_bytesperline(tpg, plane);
--	for (p = 0; p < tpg_g_planes(tpg); p++) {
--		unsigned plane_w = tpg_g_bytesperline(tpg, p);
--
--		w += plane_w / tpg->vdownsampling[p];
--	}
--	return w;
-+		return tpg_g_bytesperline(tpg, buffer) * height /
-+		       tpg->vdownsampling[buffer];
-+	for (p = 0; p < tpg_g_planes(tpg); p++)
-+		size += tpg_g_bytesperline(tpg, p) * height /
-+			tpg->vdownsampling[p];
-+	return size;
- }
- 
- static inline unsigned tpg_calc_line_width(const struct tpg_data *tpg,
+ 	switch (ctx->rotate) {
+-- 
+2.98.0
+
