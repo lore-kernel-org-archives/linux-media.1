@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798866396;
-	b=FKZschV/4iqyBAzrnZPEYOd6OeVVUyKArdSPE9KojTCKNlAK2iwlu/37PgdFpx4j+rxN
-	 V2oS0JhWEoMmCZXehmuUBsqzgo/EhuoKF6VZqgavoQvEVaNtsOAwp3i0dms6qNHX1AvzE
-	 /B/4YQYA5kLVVkHeyWqHkeT+kB3a0UQdplTkxV5PVmo4J6lSo7X++yyHSR35Tc55Siko/
-	 CXHgutpcw3536SdHVqcpFX0M28sg7gp4K23Powcs4qiH3v6hdbOTLHX4ZB4488TsvdSbq
-	 OsQ4hWW9Aae6STP2QfxncvxpEqPzhih5KClql1zKsl3mM2EFRjdCvvRvAHa8JxcbBVA==
+	b=46a/Ndn3+NsyOWlZtHRVpU+3MvaFk4g1QYD495PTom8Ji0BQRfE/mB+O3yC6FvOvmeGQ
+	 6CcC/cJt3Wq8An0+tCsVJ8kxNB1QkohiSEyfmCyMrS8JC2PLXL0XmT4Nc5gpzJvevM/Jt
+	 NKP1KFZYnFrodUkUz3z6ic0yotyLnK8t178rAcvJjJp3k9xvy6dDVRYdIXvSKcIcANBiB
+	 +h8x0bqUCPaVRdrsGACLnRitI+3NjYm6u4RBTISL8duZkZH63lfL4t7MWKqXqlBXtzRJf
+	 ZcpfzoJrIlStt47LYz5VjqCpmlYUwwLDSa35uoTHO0BAt+8OZ2rNtAKUJXLMc5PuFqw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798866396;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ovGpeDWxSCVOAcTR9eqzmQ1iOV5a6MXEInSRSUdXrGQ=;
-	b=ho4Cajbr/myZG/EJuxtDkaR4dq/yabdFg7Rhl7fOhMbeMAXLR2ah19hBpER9iHZatzLJ
-	 K/yfvRoCWFhik1sgegQHB97WyFIjELPRMvRa2ISJS29a1tzQCxbLO9I0NzWfvVrlBvReM
-	 ptj1W3q8pOwz0QGjH+gJDqjxS96HedwF5FZvGPuDC3Evsk7xoE4MUZvBqIwK0JYyjwjEZ
-	 vbi3UrgX78ZY58z9dtzTNgEFbp7kDJRjaar18xz2jpNvMCZqRQqF157p89DiCvEmFRuzH
-	 gETWwt/UzJvVPb4eIVWusArn65BUMNmwcVzGTAe1y5ZyHVpPrdstyKm1IMrwy1ycQRw==
+	bh=S2SrirCzRvUQm2OJ1iKmv62GHm+KjPjrlvNPqNEV0B0=;
+	b=Nxih2uhfAdlWZK5OI5vk8mbU17Js605otAb3J1JC0mILzxI+JMllZKsifn1gQGI/rkzF
+	 a3xWRuMsXwxL8ieh7o0n4Zpc6+FWKjw8zb8+pHu2dvrcg9DfPe54R+0nbz0GtWEh3Nxx1
+	 4X31SJmSLB3zqT78GzHSkUHdPCXvR1U1bcpHsYunHJm/MFQElAZ++cKoOgKGE2ZfAU7yH
+	 Z9NWu/t7X0ZS9jfV4Hethbp4bWqe9zCdmKQognhhWW5Tsoh+5foidxFHzYkRYKqvc2NIP
+	 5qNmkx9VeK/CEHmDRVMogAXU13+w9g25nGKQjVjQuz4A1U/qNFTZ+9hYsJWhod/qtOg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7wRciYb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OG8w57Yo;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74868606A687;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B550606A688;
 	Sat,  2 Jan 2027 05:06:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7wRciYb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OG8w57Yo
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798866396;
-	b=Yhw81TnWsCpW8bsDnFvAK6K3X9qzR4LmulFEwBpNaniPk4Y+FOJ1UghsmNOjF38Gneml
-	 3ajpVQvOT5Zd08Tam1rnMAAxQAFunFgk/t6+xB8dyMwu/xV5Xidgl6cNHF7yZcYa/mbjH
-	 ayZrtdP1ZbVLgCm8jZFimnb6LNqrI4kbkftujgGi+L7YbbzmAEyfKn8diE1LNUSCZagtk
-	 Kczy0V8n6bH8rGKi3wdV3vElhfuHlJX/0lEG7vhdBjnaEUEnbvA0wR+WI84kF2wZaBPeg
-	 uheJnpksnBI3UOMcX8y0jgk9RR8EWAB9CiJke56DE3dlrsKWzumh7PvWtVCCXuhHG3g==
+	b=QRAfrOY9R3zlbdPsWf4/Ah6a2HOxZxUOOwXTru5pwABWK/sQ80jzUQhjpDqFjHzulzRz
+	 fFED7DTGftFcMoiHWbfuiIOi8tM9mWifcv8KiyhYllHjDf2IgesisYTkJ421eN7vLBNIi
+	 1SbIv0iO/Q9BMl9vNb27r1Bz86/rIjVxNAO3rxqDf/mE9SXTh8XFSeYDFepPK48QyscL5
+	 JooUOX8IAGe9FkC1jxwgqOB/uda0MBE24Fyh2aQBaOjQbbbwTysza0h52LqcVm1D45ROw
+	 AnQswLPQPBchc6g0xhpT0iSk6Q7Fq7WKgtWoAkgRzebkuBhE1OWolXF0TU0QnsQD6cQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798866396;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ovGpeDWxSCVOAcTR9eqzmQ1iOV5a6MXEInSRSUdXrGQ=;
-	b=VyO/Hr8nnCCat9YTXLdsGmtpnN5iVa98ysvXhMYX/Up+Q9Tc4NKHwtjcweZn5ikakY62
-	 ZQA9vdHkj68JO7+dzJaySI4C9mimlxLXl96z6rGc9ekfLuJxxwhCLyTAx9EJG16cdvU5V
-	 i1NmX4Vi0UvvbcrdWso9tfHL5m9m8KADDmfcGkM5JyHWjpTjS2GGtHtH+5Kr372nOREv3
-	 KjRKRgxknZ9PDE/ME9y7DpU996OHdf2G3laOKsxCiwmYqc+stA6hBaFphcR9WBgoSUfK1
-	 lCA+oLyEuJvzOiKPefiD2sHj+D7/mBG1ikL5k+dmXbnB6jFhu2k13GqQq9Jjlr2VlWg==
+	bh=S2SrirCzRvUQm2OJ1iKmv62GHm+KjPjrlvNPqNEV0B0=;
+	b=wF1gHLOzjV9ihN7puXqBnrBNoBE6AHedVa2wMeUl8jHqYHQ4IlkA7qHbKFYkHd3gmLir
+	 q7492pffypOUOquPrD11LEAcMEFwg3c7AjgUSuYY9BBnUEGBD8d0OkQpw/6NBFtLe8iuh
+	 yFJalGdrtf7r5shxXqtik68UjiKmwGX+XN8B/CmAWsRu1HAeTsTv9gskgkaf0etJK0nTW
+	 olre/jRcqvfFgUiC2tUsqUZ4ATEqmXVdjVhbfKCcbIymc4b4zvIo6lSMzc1mZ/6kJ8+su
+	 bJ/WZ/BZsrHIpqEL/ED9hac38oTcics1hgX5ege99HxBSxdYvIhfUpSJlcWJi0HbH4w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7F0221F000CA;
+	by smtp.kernel.org (Postfix) with ESMTPS id C52771F000D0;
 	Sat,  2 Jan 2027 05:06:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798866396;
-	bh=ovGpeDWxSCVOAcTR9eqzmQ1iOV5a6MXEInSRSUdXrGQ=;
+	bh=S2SrirCzRvUQm2OJ1iKmv62GHm+KjPjrlvNPqNEV0B0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Z7wRciYbv3UBogu+88uGbCsMEASjyz9Ykg/QPkBVv/9oZHF/y7ZYhi/IvNMH4kfpe
-	 z/oEOp5rpNtTgImIW98XtDtNNNq3NUSBEjQc7l6zwFa9e8Da27hySgVqJsJGrLWIJq
-	 vW4Y7t6D8+0PGg7cMspNslQ5IcGR/hkvOPjISxnm3iUwPVrgHiKeOjDadLilUJ+ux3
-	 a+gIYtRGUudMkPaLhoNr92blVsDl3ep+XBhb7Kl6o+CcbH6HKWNu3hjnuBjxT29v5Q
-	 5eIY1yJ9uAQxPxZBpCsFFvl/rh07VjgLgaBWVX2AQAZh2q8HZA24NchUB5lehUh9G6
-	 0inRFX9FW7O7A==
+	b=OG8w57Yor+Ni0YXb9whWkVKe2Gytr51UAhwOfLcYkJxhoqRSEsZn/HMYkZjrVwLho
+	 uwPpL8ZN+9FDzxTfNOIoKbp9A0bGxNkVWE4fk8Xo0B1tQjtmgL1nSDF6gSy49VJ2s0
+	 hfdb2lRK9G51esapF9T1IdKyurOe3uBu7BOwwhMUqCXC3WOWEitp+I+sYULeIZ/4u3
+	 EaJkNkR0jcRm74kz+WNpgfOOdGviCBniHQuE2LTsKejv3zpl5W7qdj9gM5R7by9V0G
+	 HkCJ24U881c7n5UnAUdKhtjvZZiW/w0acUO1XnwbgsM/vNiLcERQ5dF2nPhbLMXidM
+	 PMo0A1/1ZBQIA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 087A55947A;
+	by lkml.kernel.org (Postfix) with ESMTP id 4CF8659480;
 	Sat,  2 Jan 2027 05:06:35 +0000 (UTC)
 From: Edward Jessen via B4 Relay <devnull+edwardjessen.gmail.com@kernel.org>
-Date: Fri, 01 Jan 2027 23:06:34 -0600
-Subject: [PATCH v4 1/4] media: venus: core: reserve full CP IOVA region
+Date: Fri, 01 Jan 2027 23:06:35 -0600
+Subject: [PATCH v4 2/4] media: venus: venc: avoid double-submitting buffers
+ in m2m device_run
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-venus-hfi3xx-v4-1-b5321827f598@gmail.com>
+Message-Id: <20270101-venus-hfi3xx-v4-2-b5321827f598@gmail.com>
 References: <20270101-venus-hfi3xx-v4-0-b5321827f598@gmail.com>
 In-Reply-To: <20270101-venus-hfi3xx-v4-0-b5321827f598@gmail.com>
 To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
@@ -99,11 +100,11 @@ Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  Mauro Carvalho Chehab <mchehab+samsung@kernel.org>, 
  Edward Jessen <edwardjessen@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798866394; l=2373;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798866394; l=4277;
  i=edwardjessen@gmail.com; h=from:subject:message-id;
- bh=FmO4if5K8+0AJZns6iWYj7SQj81F7Fu6nf1wULKa+hE=;
- b=TQ97jm4dj0qm8m8NP1Y9ql7HGoGJUoDL4/+XTtOzKcTXGmfYvzEJHBydx0MlDH+PCSq4fYL3V
- rjOvQR1VzZDCNXTe79k/+S/KRr6JTNUA+2AUTaaL7EWACSaf+i9jWpY
+ bh=mBX6BsdR+4gjZQNwend4A6g2yAExjy0idROcBsTni5U=;
+ b=F8HpyyAiwxcD/kfozhtJxmKtgS/h6dxbj86R3wRGurAMaxfRa8rGtTX3SvqhwBUltFz/aJslP
+ bmAvYjZgUMJBanBmbClEYiyYxgk9tTWI2RQSbIgivSt5xh8eE6NbeIV
 X-Developer-Key: i=edwardjessen@gmail.com; a=ed25519;
  pk=i/CaLjB/3M5LmIrYjEEcl4NadtmQXb5CS2fgn8A5PkQ=
 X-Endpoint-Received: by B4 Relay for edwardjessen@gmail.com/default with
@@ -114,61 +115,120 @@ Content-Transfer-Encoding: 7bit
 
 From: Edward Jessen <edwardjessen@gmail.com>
 
-core->res->cp_size exceeds VENUS_NP_RESERVE_IOVA_SIZE (0x25800000) on
-both HFI 3xx (sdm660_res: 0x79000000) and HFI 4xx (sdm845_res_v2,
-sc7180_res, and qcm2290_res: 0x70800000). Because venus_boot() protects
-cp_size via qcom_scm_mem_protect_video_var() when core->use_tz and
-res->cp_size are set, leaving the upper part of cp_size unreserved
-allows non-pixel DMA allocations to land in the TrustZone-protected
-range and trigger SMMU faults.
+venus_helper_m2m_device_run() re-submits buffers that were already
+queued to firmware by venus_helper_vb2_buf_queue(), triggering a
+firmware assertion in VBUF_ReleaseByPtrEx (vbuffer.c:1219) on Venus 4.4
+(SDM630).
 
-Reserve max_t(unsigned long, core->res->cp_size,
-VENUS_NP_RESERVE_IOVA_SIZE) only when no video-firmware child node is
-present (matching venus_firmware_init(), which sets core->use_tz in that
-case). Non-TZ platforms such as sc7180-trogdor keep the existing
-VENUS_NP_RESERVE_IOVA_SIZE reservation without losing 1200 MiB of
-usable IOVA space. Resource tables with cp_size equal to 0 or
-VENUS_NP_RESERVE_IOVA_SIZE are unchanged.
+Switch venc_m2m_ops.device_run to a local no-op venc_m2m_device_run()
+(matching vdec.c), submit initial queued capture and output buffers once
+in venc_start_streaming(), and drop the now-unused
+venus_helper_m2m_device_run() helper.
+
+Set inst->enc_state = VENUS_ENC_STATE_ENCODING before submitting initial
+buffers so venc_buf_done() cannot clobber a restarted session back to
+VENUS_ENC_STATE_STOPPED. On initial submission failure, signal
+venus_helper_vb2_queue_error() and return 0 so vb2_start_streaming()
+does not see a non-empty done_list and stop_streaming() performs full
+HFI and internal-buffer teardown.
 
 Tested on Motorola Moto X4 (XT1900-1, SDM630 / Venus 4.4 /
 VIDEO.VE.4.4-00060).
 
-Fixes: 953439251b59 ("media: venus: Fix iova allocation from restrict region")
+Fixes: aaaa93eda64b ("[media] media: venus: venc: add video encoder files")
 Signed-off-by: Edward Jessen <edwardjessen@gmail.com>
 ---
- drivers/media/platform/qcom/venus/core.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/media/platform/qcom/venus/helpers.c | 25 -------------------------
+ drivers/media/platform/qcom/venus/helpers.h |  1 -
+ drivers/media/platform/qcom/venus/venc.c    | 20 +++++++++++++++++++-
+ 3 files changed, 19 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/venus/core.c b/drivers/media/platform/qcom/venus/core.c
-index ad10d9746d1d..8b748d923197 100644
---- a/drivers/media/platform/qcom/venus/core.c
-+++ b/drivers/media/platform/qcom/venus/core.c
-@@ -430,7 +430,9 @@ static int venus_reserve_iova_region(struct device *dev, struct dma_iova_state *
+diff --git a/drivers/media/platform/qcom/venus/helpers.c b/drivers/media/platform/qcom/venus/helpers.c
+index 59eee3dd9e06..29eae5673d91 100644
+--- a/drivers/media/platform/qcom/venus/helpers.c
++++ b/drivers/media/platform/qcom/venus/helpers.c
+@@ -1668,31 +1668,6 @@ int venus_helper_vb2_start_streaming(struct venus_inst *inst)
+ }
+ EXPORT_SYMBOL_GPL(venus_helper_vb2_start_streaming);
  
- static int venus_probe(struct platform_device *pdev)
+-void venus_helper_m2m_device_run(void *priv)
+-{
+-	struct venus_inst *inst = priv;
+-	struct v4l2_m2m_ctx *m2m_ctx = inst->m2m_ctx;
+-	struct v4l2_m2m_buffer *buf, *n;
+-	int ret;
+-
+-	mutex_lock(&inst->lock);
+-
+-	v4l2_m2m_for_each_dst_buf_safe(m2m_ctx, buf, n) {
+-		ret = session_process_buf(inst, &buf->vb);
+-		if (ret)
+-			return_buf_error(inst, &buf->vb);
+-	}
+-
+-	v4l2_m2m_for_each_src_buf_safe(m2m_ctx, buf, n) {
+-		ret = session_process_buf(inst, &buf->vb);
+-		if (ret)
+-			return_buf_error(inst, &buf->vb);
+-	}
+-
+-	mutex_unlock(&inst->lock);
+-}
+-EXPORT_SYMBOL_GPL(venus_helper_m2m_device_run);
+-
+ void venus_helper_m2m_job_abort(void *priv)
  {
-+	unsigned long iova_size = VENUS_NP_RESERVE_IOVA_SIZE;
- 	struct device *dev = &pdev->dev;
-+	struct device_node *fw_np;
- 	struct venus_core *core;
- 	int ret;
+ 	struct venus_inst *inst = priv;
+diff --git a/drivers/media/platform/qcom/venus/helpers.h b/drivers/media/platform/qcom/venus/helpers.h
+index 358e4f39c9c0..a3fb23b0b1b4 100644
+--- a/drivers/media/platform/qcom/venus/helpers.h
++++ b/drivers/media/platform/qcom/venus/helpers.h
+@@ -25,7 +25,6 @@ void venus_helper_vb2_buf_queue(struct vb2_buffer *vb);
+ void venus_helper_vb2_stop_streaming(struct vb2_queue *q);
+ int venus_helper_vb2_start_streaming(struct venus_inst *inst);
+ void venus_helper_vb2_queue_error(struct venus_inst *inst);
+-void venus_helper_m2m_device_run(void *priv);
+ void venus_helper_m2m_job_abort(void *priv);
+ int venus_helper_get_bufreq(struct venus_inst *inst, u32 type,
+ 			    struct hfi_buffer_requirements *req);
+diff --git a/drivers/media/platform/qcom/venus/venc.c b/drivers/media/platform/qcom/venus/venc.c
+index 79acf7c1ec9a..01e3e5ecee9d 100644
+--- a/drivers/media/platform/qcom/venus/venc.c
++++ b/drivers/media/platform/qcom/venus/venc.c
+@@ -1298,6 +1298,20 @@ static int venc_start_streaming(struct vb2_queue *q, unsigned int count)
  
-@@ -472,8 +474,14 @@ static int venus_probe(struct platform_device *pdev)
- 			return ret;
- 	}
+ 	inst->enc_state = VENUS_ENC_STATE_ENCODING;
  
--	ret = venus_reserve_iova_region(dev, &core->iova_state, VENUS_NP_RESERVE_IOVA_START,
--					VENUS_NP_RESERVE_IOVA_SIZE);
-+	fw_np = of_get_child_by_name(dev->of_node, "video-firmware");
-+	if (!fw_np)
-+		iova_size = max_t(unsigned long, core->res->cp_size,
-+				  VENUS_NP_RESERVE_IOVA_SIZE);
-+	of_node_put(fw_np);
++	ret = venus_helper_process_initial_cap_bufs(inst);
++	if (ret) {
++		venus_helper_vb2_queue_error(inst);
++		mutex_unlock(&inst->lock);
++		return 0;
++	}
 +
-+	ret = venus_reserve_iova_region(dev, &core->iova_state,
-+					VENUS_NP_RESERVE_IOVA_START, iova_size);
- 	if (ret)
- 		goto err_core_put;
++	ret = venus_helper_process_initial_out_bufs(inst);
++	if (ret) {
++		venus_helper_vb2_queue_error(inst);
++		mutex_unlock(&inst->lock);
++		return 0;
++	}
++
+ 	mutex_unlock(&inst->lock);
+ 
+ 	return 0;
+@@ -1403,8 +1417,12 @@ static const struct hfi_inst_ops venc_hfi_ops = {
+ 	.event_notify = venc_event_notify,
+ };
+ 
++static void venc_m2m_device_run(void *priv)
++{
++}
++
+ static const struct v4l2_m2m_ops venc_m2m_ops = {
+-	.device_run = venus_helper_m2m_device_run,
++	.device_run = venc_m2m_device_run,
+ 	.job_abort = venus_helper_m2m_job_abort,
+ };
  
 
 -- 
