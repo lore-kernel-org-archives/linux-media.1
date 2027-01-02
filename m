@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.35.74
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.1
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798902417;
-	b=5aFIQ+5EbqL8Lrv8Z/wAqYvueoE8v4z22bvdR48TKKfCFJKVabElik6S5vTidHM44e+W
-	 8us/x/I/pP6X33xHpXrUJ9aKJOOWRsCOrUpaMN310NzVBkIdF5cpsVb80a8BIcVjO4Cj/
-	 LY63S8ytFwVwnc0nvsm9zgc5w3aWdjjkBUWkNMQDgLoLU/qnW3z9zODXvzNIBKVxzgqZQ
-	 TRnWysOPHyPiVdW9gXRdwWuCacWo+q9Ig5ZNWfY63EwfGSpHO6YDMnrzOIR7j0ztjnPvq
-	 vqbYMDWkle4rNuMAWGTgWbkhliHCQTlxpKgY5vZlC3aCHmd/PhA4M7W+GWD9mj0EGyg==
+	t=1798902413;
+	b=dqgUuIuJEGk5oVOD5fRtKWfgX5eWbUf1yO7qG0Jgfy18VcktJg4nnXD+yucLMyJJafn+
+	 1+wFLVQBsBWJPSoaBSidDAssgL5eWFyDeYGDbTCk9Ac/bUiBk1wk26jQXgi+n+AfTJujK
+	 niH140VI7Q3RmVa+KFUgeDf2Ze4rB39X8aWBovVQoRpmJisQt3XB+FrO/TOhDZdYocxgO
+	 yCDgbnog1DJOAmt5q102McrxGZrJzcKwofZ9T0uojCSwky2evy5si81zLtE6x/S6lbQKQ
+	 cOy1G5rUHIyTU47rf5K+eLj+QqYcQxR9OzqjfdmiLOF8axVwD6nWQo1LPjWHl+SVFdg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798902417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798902413;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
@@ -25,49 +25,49 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:
 	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=PwUqsDTurtGPQoD8xcRUTaDD6D9ylBENEUWrlEIWENw=;
-	b=DfVaWfbOAw2r3Q7peWup4kF1GtRQ4cbQ3QIlLbAoQCxXlMq0sXE7F8uQspcR4WUlVL04
-	 2cjRpYF7QoayRQO7E+HQj//e9HP0FQGXl3rzr7fvMjxbXQRetQCOwXSsj1EnR84zChLI+
-	 xSpU/uBZaZNyBiH5D3s4j3JGb0xwoX+CefEi8K6UCBMsG5O8AyUjHRskFjEQwCSwdY4wU
-	 yoQkya+hzWDgucC13Om/b/BNA1v0wj+f/Qlp//biEaA1dFL6UTT5jHZrnRg0SS4jywO7Y
-	 eT5Ma/1pNUD6mFq8JqzGxyi87xzRL9pTK+kfUpfSkyAApshR/GeGgKz71rfndFuSQeg==
+	bh=8P8+atDzmhnEd9W+jg3ldcXks/P9qG2/w+x0Ct0jy20=;
+	b=DIkVVRIhucCODT8gaX3bV2YI0eOHnxI+tnLYD3qvHaIegq2Nhl5IlkLT5mYTJojxdGrc
+	 A7m+Zo3h1BRMRcRHTebcOlEyjHeknqjsjDXfCxw6zU0F5zqSyaSs7wYjC7K/2tretwVcz
+	 +GBoROUpMIkidrQd5XsxGRIm9dfhDKfLxCM7zOXwKAXH7V1APVFA8ndfjUIUVfcoF+cRC
+	 u3/949okCfHSmCrjSIykrWGCpWNJgh2Oj2V3VD49x0KqXlFfd5BaJzOOvCnrpaoR7l4do
+	 sQhi9B+4o2m0K59XgO9Is74WcPvH8p+OrfiD6KajZJV9cRikm474UYqyK0h5+Ig0PQg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hotmail.com;
 	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b="S/jQTPNP";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.35.74
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazolkn19013074.outbound.protection.outlook.com [52.103.35.74])
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=crsjwiaK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.1
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazolkn19010001.outbound.protection.outlook.com [52.103.32.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9754B606A31F;
-	Sat,  2 Jan 2027 15:06:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9754B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B2E5606A683;
+	Sat,  2 Jan 2027 15:06:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B2E5606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=S/jQTPNP
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=crsjwiaK
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uYIsLQVRyK4PbLxfe8E7GcsjECenptEb2GmKjel9KCzHDakQuGqQq/mTZO6xNLQXG9KN36E6D07ZgvWbd8DYSX5lG8zcLoSd0H5JWzSNP+awHUtJI/b2KGt5svuk4W8EXsm0c7/812Hn2QYfGtDODMPEoFFjUNYHo7VAtcN6Rc+7qhLNi1WzHs4X22oMpY0jklbag3395xzpe/B13UvSFnVTU0NTfxvT20WLfFM9rB30SjQ6Lhz1x0oZhXI9iKcotapw5h81NVqO5iaDO2eUaPq3FA2rPu3G9GTLr9AUzDGgZs3FzXbSwa+IMP9squNOJmtVvDgVKOJPM+FTP+dPag==
+ b=XGqX05tpf3hei/BIA5EtZgMUmKJz9cDaQMWfnMFm71AYlqxJ85lr3feRJ5WZm9QDuJkQyjad1BbbYPAFKqrLVWcmL5rTvLa8kNHAFJp/t4f2dbNtqPsKjJBpgBAy2PxC8Lmk1VI27cGerwR+uh7/8X39VkMcSBFhJbmEQIRE4KxOku11jamz1GGktm/ZF0Eehtfaii9H62cyWBJptTh1JM46KViYmizm3cj+OVaiAbpH/M9Wbj8Oumm0Agb0u4280VXYbUuwMoju4uuFi/cJcFS2+OciGApyg8DGIsywRJ8QqxS6tvfueOTVOWNhPqk2d8X/dhAoh8aBV2L7mXW3EA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PwUqsDTurtGPQoD8xcRUTaDD6D9ylBENEUWrlEIWENw=;
- b=HYRrk5Vs941NciKpzy1YeHXxri5YdZQgWx3UDbiaD+2WBrg6x5fzHj+5peKvO0+8DcjIH5U+oyEE331AKO8KcHABT+Y2uXF6GD0jzDN3XHRYqYvWyWH46046ZZkpEPlPDfrUQlcX1ydcoeWmmZCJo6+gHrulkkPG6FuznqUHNzqevKRyhqvm52lTnkqd4KajlAKK5s85Ij7VrNpLrO/xg4uLVlQkKMMIlPs0Nz4bkULJT/eSx5N7SlgXKiM8x0Ohbo+PhfuRn//ZieebfENJjqwR1USJXXK5J4JQerJBVajDC1NfsIQtqkyoKlZWAzNhpxkhBsB8oKdDphQs7/7bZQ==
+ bh=8P8+atDzmhnEd9W+jg3ldcXks/P9qG2/w+x0Ct0jy20=;
+ b=GD5aYvBAQSpsBTU+JiCIKJKYy+/umAudyuFw473gc+wpotyRzWD7fpGjxfpnpEbKPzenHnRbWdTP6edFV8mX4gMUVGtkQ3Ss3F3Z0/M49E3ILSaUYIy/LUulwGU2IM1jXlHaDLAUPHeB9U5i6eaiP7WDP96CEQ21BTYAJeQ642u+BnvgVNPUvMMZRroN1G2RKTJj8PyQxKyfLxN9PSN4YsBTDSJf3ind3L62Npc8ZREzJUFTNJqscjezO3xa6V0YbMnD2A3n+TTjekKuuPC2fIqrfQOHzt5DjzWt13PlzW8YBVUWjC3YZ3Fr7i6s6BvYHfoyGYSydYnBPW9gUcQNkg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PwUqsDTurtGPQoD8xcRUTaDD6D9ylBENEUWrlEIWENw=;
- b=S/jQTPNPvSZa3XF6/gwpIagMNxqnTc7dFIPUBsrQnSqvM7FxBFWF5DiuNzPIBf3fnMHRH5hGznYDB41Wz5dlguda7w3UQg4NcSBgU4Q2gapbSlnhKWcH4KD6E6dbPzch8q3aqawk8XCt729lO+dOXxth9ceX06J7+49IgmtL7qu3ybDC1gKMRcNMeWPlGAZPR417/qIMkXL5bGU2ndZFcBmAAmIH9ea2vE/i9McIIeJU1avrDNgaGJxXQtmN0zTUoRzDEhrXvovt5HRUYrMgz720cQ2QFWAxuOTmceE4CBEVTaJH+CxhGI2BHSHifYvJdeiSfC3eUP5phQw8NybbAg==
+ bh=8P8+atDzmhnEd9W+jg3ldcXks/P9qG2/w+x0Ct0jy20=;
+ b=crsjwiaKuE13/B1AneCWFcpgHhhYANkUVlMK2+QHCaDtmPhG+v87/TOvyuQeySEw5CaGiJyrNCZfgBUiwIhomIV9+F05R5VyUwG4+u2/Ke0iCKL7nVETMWPD/Vf7OGwkhTEjxOS4cRcfWhZJLCglIp03Gydx+kiy5kXAlDsHtuA+J66IWsJrAzm2/fKn54tU7B/HDXNNysb64cPBft56f+vGtKwsbJW9abzkeYkiVVC/BougDn72PH8nzrtknrwKYsoKnT+6wEknjgbysEgSWrAfdgmfJJctEjueWaEEaJsUdX5NWu7vwsdXfx5U04KMceWQrqZYkULJwnoAV/4kVg==
 Received: from PA1P192MB3260.EURP192.PROD.OUTLOOK.COM (2603:10a6:102:503::7)
- by VI6PPF7072418CA.EURP192.PROD.OUTLOOK.COM with HTTP via P2P; Sat, 2 Jan
- 2027 15:06:53 +0000
+ by DB8P192MB0567.EURP192.PROD.OUTLOOK.COM with HTTP via P2P; Sat, 2 Jan 2027
+ 15:06:48 +0000
 Received: from PA1P192MB3260.EURP192.PROD.OUTLOOK.COM
  ([fe80::4cd9:8fb1:a060:f39e]) by PA1P192MB3260.EURP192.PROD.OUTLOOK.COM
  ([fe80::4cd9:8fb1:a060:f39e%5]) with mapi id 15.21.0779.012; Sat, 2 Jan 2027
- 15:06:53 +0000
+ 15:06:48 +0000
 From: Kennedy Cheskaki <kkituyi@hotmail.com>
 To: Hans de Goede <johannes.goede@oss.qualcomm.com>,
 	linux-media@vger.kernel.org
@@ -78,19 +78,19 @@ Cc: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Kennedy Cheskaki <kkituyi@hotmail.com>
-Subject: [PATCH v4 3/3] media: i2c: Add Himax HM2051 camera sensor driver
-Date: Sat,  2 Jan 2027 18:06:29 +0300
+Subject: [PATCH v4 2/3] media: v4l2-cci: Add CCI_REG_NO_AUTO_ADDR_INC and CCI_REG2X8()
+Date: Sat,  2 Jan 2027 18:06:28 +0300
 Message-ID:
- <PA1P192MB32601611EDE877D87E416F75B72DA@PA1P192MB3260.EURP192.PROD.OUTLOOK.COM>
+ <PA1P192MB3260267AAF652ACE14BC3EECB72DA@PA1P192MB3260.EURP192.PROD.OUTLOOK.COM>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20270102150629.58343-1-kkituyi@hotmail.com>
 References: <4c44ef5f-28da-4659-af61-fdbf8ac64386@oss.qualcomm.com>
  <20270102150629.58343-1-kkituyi@hotmail.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: JN3P275CA0015.ZAFP275.PROD.OUTLOOK.COM (2603:1086:0:70::8)
+X-ClientProxiedBy: JN3P275CA0054.ZAFP275.PROD.OUTLOOK.COM (2603:1086:0:cc::17)
  To PA1P192MB3260.EURP192.PROD.OUTLOOK.COM (2603:10a6:102:503::7)
-X-Microsoft-Original-Message-ID: <20270102150629.58343-3-kkituyi@hotmail.com>
+X-Microsoft-Original-Message-ID: <20270102150629.58343-2-kkituyi@hotmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -101,607 +101,174 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: PA1P192MB3260:EE_|VI6PPF7072418CA:EE_
+X-MS-TrafficTypeDiagnostic: PA1P192MB3260:EE_|DB8P192MB0567:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 22ace618-746d-419e-a569-f2878c5c80d1
-request-id: 271cfc9d-e46e-4f00-43ef-08df68e2092a
-X-MS-Office365-Filtering-Correlation-Id: 271cfc9d-e46e-4f00-43ef-08df68e2092a
+client-request-id: 39bc8636-4e76-4ba3-9e01-b25d6aa7dd0d
+request-id: 385f8b26-2042-4e75-2ab8-08df68e2060b
+X-MS-Office365-Filtering-Correlation-Id: 385f8b26-2042-4e75-2ab8-08df68e2060b
 X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|25010399006|5072599009|24021099003|8060799015|51005399006|261223233016899003|41001999006|19110799012|25031999004|260925184616899003|15080799012|23021999003|440099028|3412199025|40105399003|1710799026;
+	BCL:0;ARA:14566002|19110799012|8060799015|260925184616899003|51005399006|24021099003|25010399006|25031999004|15080799012|23021999003|5072599009|41001999006|261223233016899003|40105399003|3412199025|440099028|1710799026;
 X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?dSqoRozBT0ZhyN5KbKjPGP4iYGAk0u6kNmU1Sw+IgXb1fZSucVeTV6+z0lQw?=
- =?us-ascii?Q?PNN4EbqtFf6U2xvfUpFBhgrxi7h/9yY4K/HPWQNQ6/ZMIrN/X1+GiyAW9r+n?=
- =?us-ascii?Q?15TEEqJRjCESICR/2svGGdV41CKxgllbxtdY+3mDfWqipFSKn5PIUgTVFV8J?=
- =?us-ascii?Q?PE79hSqcpNw7mL2wodND/2x6bdpR/9hd3n3saMH0B4G1gIQ+K0HOq2DGzRxG?=
- =?us-ascii?Q?0gA67trnGQlK138RThz0tTZzAFEMkV0k3xXytjmPH6x7/sursf8SOQDzx/Rf?=
- =?us-ascii?Q?RNxQ8lFXfXz77uu4fUKnH3CcA9LU+IpoTO6e4rIRIsfy94WGA7VsdA+61qQj?=
- =?us-ascii?Q?YAPweAhptgp5eiV+3tqdgExnM2ep7FxiFzBjDvhf/OfmEWMOnvsy/X1U6GR2?=
- =?us-ascii?Q?aFwczsOdEg5UXOKhbOfwzdVZJAlh3vKWSxLb/KNfb991XfjTpU5Fvk+mQ8BJ?=
- =?us-ascii?Q?qYDBN1UddJhqr3mb9P30ADnf6Fc6R28GhMPUEQ2IOP5MldQ1g26l9/BHdOEj?=
- =?us-ascii?Q?k3qZf6s/NIfTl43QLsCnRm2N3YYxVNoM4LamHk0jqynFFt61ky2a8YFm0DYd?=
- =?us-ascii?Q?fPP1yzBy69erzuHivbcFrBqNR/pIDaSlOMIHoXaODIzYJbHuecj7LMnlbUoZ?=
- =?us-ascii?Q?QEtS9+vzQ8nE54KLYhdPuLnQjK7O9sVIPHBACMLhX+vHyAn2e5aRkwGofTb8?=
- =?us-ascii?Q?bvaErqxtVvq1NKr/DawJvOoZtwtayp3hPkJQaxJevKPqRwftzvtFv75UTUeG?=
- =?us-ascii?Q?lqTZHwEIEswuv1ZYpSje30qtrC/ycC04QOgYHvirCevumTA19odk6ONGGpQb?=
- =?us-ascii?Q?VD3bbZM6tJOhg7d3H1khpMX0w0czrri13a/8gAFlfmXsABjHea8Dhhw9u9TX?=
- =?us-ascii?Q?mUk65Onn3E1ReMkAPcl5RDfczqXVCo5w1f+i4rBPW07lvqxd5gpROd/5ruOa?=
- =?us-ascii?Q?wMuXIo4OelJcCVuyHlqpLVLo+/Y8em0ZxJ+0TLL+SH1cNe1f/VTY/xzdTA3V?=
- =?us-ascii?Q?qRarzDCxSHsmnX8fk9E5dwoEFA=3D=3D?=
+	=?us-ascii?Q?4VaNqS2vFwz4cdNvh/2bZbrgScISWHmuwAk6dcqJByDFXXowgqChyBbKa4Ry?=
+ =?us-ascii?Q?5+XEUO/5eG04aIP+8IKGwyFdXgE8x9gGgA9jRj5rN05AukeY5rWMMFXufQU2?=
+ =?us-ascii?Q?W7ITkN7tKHAeQguSzKSnRtFqheno0+nhg7JiHugANxvzgJa/99Pp59CiIqAO?=
+ =?us-ascii?Q?DDTIm/1uMsSM4eqcpiu31W2jG6X8EFhd/u+56se7/wDa5jnYvR0NgZFeYoSn?=
+ =?us-ascii?Q?uW9xaTojfDjUchYSwqX8l/fngKxBMRm3DadkY+MDHXl1nZ2rotWRCjLy+OK7?=
+ =?us-ascii?Q?XFEufJ6agoApL/D0IYHvrM63BnGLgblJSmbtte8rxjozCtPawsI2AS3+c7dJ?=
+ =?us-ascii?Q?ramTZG9tOG7Wq3Xvd79nb2y30Icg1JnwzeoeyY/0L0yhpC7hGQ+tXTh71QEc?=
+ =?us-ascii?Q?v70GiPViu2EcM+pcZKiutCdkWo7kC6HgcxLRQLbrI423G5rUcm3hFXEStSHh?=
+ =?us-ascii?Q?3sD3dG3HYqKonT5lOpPwi9+qc+i/PmkvbVE3851X2kxDWywlVL2hjCUSl/1E?=
+ =?us-ascii?Q?zZm7wGklA5VHmziMo9v3h1BO7yHQ7Xx75kUZtwha7LDQJ69a8KKbqVNrU+r0?=
+ =?us-ascii?Q?p+PLlXEEOdxBwU9SUOFXT4Y2ydgPEsi8t5o1jeu5E3z3MihjtHj47uvuQZOr?=
+ =?us-ascii?Q?vh/cpwfMdGL6h2JxCASLpkp5utJFD5qbzli9Jfc04NAb/iE9P+aetmsLcfgp?=
+ =?us-ascii?Q?cewLZiRziHyEc8qcQgOPz4RyTd386wID5tftpPCEwoIhl2eO0hyOP8ead04X?=
+ =?us-ascii?Q?FXnnlysiF7hi6Tj3sEj9nIXv8dcNP+KPEujkFh/jd8DqHx2AUBeXLw2fDsRT?=
+ =?us-ascii?Q?q1HGpG79VTA2ACQ5xk1KPcMfTSj07DNUcrwfUIJAA1t9wJML1Z73RhDr9O9g?=
+ =?us-ascii?Q?/K5IUDIL6lP2iD+OB7+vqkY13aTq6oB2+bh7KYZahgA8N4sv28uhdp8Bf7mr?=
+ =?us-ascii?Q?TcZz9Hav49Ef+ov0P2IKS8B2yzW2qvPcu7zx6LHB8gpRNNSERM6sUoxLETQ5?=
+ =?us-ascii?Q?3kRBmkJqpyaaYd68e1pblBpgVg=3D=3D?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?gYTs5OqRO6nKjxhEvT5jlQ9x7eFWEaLzOB2x0dzMVq15lc+wPwB6tR0b5EhU?=
- =?us-ascii?Q?xTMwjzZwzYXcGXNWkHoxHQh/zryrz1EUmBSHOpr5gMJaIbffuvSY9qHo325U?=
- =?us-ascii?Q?b4NFw4X2ZIJKec6A0ThLHYDK8Z0HstOmyuvXa+uHjUKE2h5IU2H4zmpCehQc?=
- =?us-ascii?Q?GUijyM4oBGtWYFcBFmw/rIQ0TSasRYUl4db6aWk/NUqToVlrAHE8l9MiVPBs?=
- =?us-ascii?Q?8bE8VPaFbP+UWel199IC5IV0CULb67eyl8a/ZnEUPhWZB6iRLzy14HyhSe8C?=
- =?us-ascii?Q?pyjIgSYtZ/2yL4qWxnbhPxaspDUNpsU4+7l246cS7s/nSLsFmd4xqCiNNYFD?=
- =?us-ascii?Q?B1kjWUVPsDNiqzty5cbV8FXnelH1gYkL1kY5EvxDnG9Dg8+rkkryfwcF31kp?=
- =?us-ascii?Q?80EF7VqgLEvtl4S39uWDXO8Fg1I36lmNya/1IB9rkwbiTTQWLlqi2PpRKqm6?=
- =?us-ascii?Q?/BV9NMxOrRP7bFhlZMzwSX3t7bFoWNogbDSB91Q+GHhdrgStUd2d598GFjqe?=
- =?us-ascii?Q?hYa5MPgu3j4VpeTg60A0jR4RxsN8JmtcY/8vzQJmyQRVD6iTonKYBWSIT0/V?=
- =?us-ascii?Q?NqOFjEc4KFoEI1tueZP0l0mOx1ET+KF4WOETA0tNMAo+Cz0BXz4M6IzeffXT?=
- =?us-ascii?Q?jk5hObGtsSEWR44xHvh4yeHiZMykuSvi6JoWSAGAfaC9zZG8D35AZRfNcnwE?=
- =?us-ascii?Q?E7Ws1+fISJ3yeZQPpCWCAVSqhw0FLPv9a5MNsq3i6fP7FGgFnmpbNmB8QBpI?=
- =?us-ascii?Q?7dQY8yk5rsvPiRdbHf9wodcljWcQDKQyRt2NQ0NXx52+XQKoEthHIehLb7TJ?=
- =?us-ascii?Q?o7T3kB0ZKgRHLsVIhwGZPD86e4C88L6KVwtSfF8E1ZLxNfkMf3Lrl5lAsSx1?=
- =?us-ascii?Q?lY/FX3E1bW6vRsmTVmcm0Ct5i8yrjn6SOTG5RgDDrYgWNRk1z3yuYpQa0n1Y?=
- =?us-ascii?Q?dhxuH4hmxXje7mLEO2h0Zl6atSKABiZ3eob/rOCA5DpDt757xYtYNKCpH5pc?=
- =?us-ascii?Q?fpRhxmJsRzU/HcyNMyxAjHpoak51C9nmwPgOYDzZUfrqi9uO1Iw77EqEMxIc?=
- =?us-ascii?Q?0K5Wfx3C+8fSr/Bonyd+6c9pxn1aTDjSmrUX8kB/WmAJgfrQ3UtXDXrH7KGH?=
- =?us-ascii?Q?HMsXlyu1HQguW8HXiW3398rhgSojVdrqJRRcrUze92XSCf4eyly+8rTe+kFS?=
- =?us-ascii?Q?HXOEQAnOMljOM7OTPFgLAayVw6gB7RkERyCn4Kmmip1suAnAMkLb9aq9ptLG?=
- =?us-ascii?Q?4KnfgKQWrMVPQKdxNJeSnVdE3HKQLx/SzoqPo9zmNhr4Ar/FMjTJXk9jtiep?=
- =?us-ascii?Q?6NFRaal9QMRFu96apAyWEogtwzozsHVumxLjCs5JagmrY0k17by8/ADGv82t?=
- =?us-ascii?Q?GCGR1N6OLFaU9EgD+y1WRPoFlDhY?=
+	=?us-ascii?Q?nA1JQfIGKqNL0SOIeeLJ4dVyydK8GIhY+qDbGaurPYY07XJ3C8zmvoMANAT5?=
+ =?us-ascii?Q?HDNUnnCXnr6Bo28qhDVZv5ZJpN7hjuxJSpkwRaMaHfpM1kjs9il0y1KW9Pzx?=
+ =?us-ascii?Q?wOEpntDZ/BKZUb3S/jx3WiIt7uhBU1LGmORRnrZ2NdUXrck2wNArzzRRmmCa?=
+ =?us-ascii?Q?KdRr+ch6SQ3VPas1LHL85oH9vFtAz+5u1WaEYpyzD2PU59iGpjE1nh0Pdcdo?=
+ =?us-ascii?Q?1f3yhcBT5Tpa7J2SDYmlX+Ie206P5tJySyE8EN/HH+foj21Vy1kjtUDpHhAo?=
+ =?us-ascii?Q?EpCdTHFefcRAicRl4rJ5nIrl8ZiuiFFwMJF4P7peGX00tihGZW5ndXea791o?=
+ =?us-ascii?Q?natmC6w3ZoJ+Q7B1J8pCAwywrWBimnwmD4CDIaogGLZMmQRwq1kz+u6/0vs/?=
+ =?us-ascii?Q?nzwolI/8YJcBqo1jBifTNWi84u1QAORYy/FIb//X2IKK3qUGPfd0HJ15E6uU?=
+ =?us-ascii?Q?1zw9tzGZyEMxRIPAXXdJUmZKHw7JB44jJyxnBWrIoJ6p0UzBcW56zU8Yo0yf?=
+ =?us-ascii?Q?lSpDTwttTxESUVuQeXs7gjrXRMcKpNv09bDen45B8ZQm8ARvdDrjGLWZFyKR?=
+ =?us-ascii?Q?fXLD6VpXJRrR/gQEX1qLomYxBoY2lUNokC6q15qY1C0UwdgwmMMb6puMznsv?=
+ =?us-ascii?Q?Pkmay/ca06+sWoeeGtHVHkfsmZzC40vyozZnncp79pLCV/4ehnbv0y2OaAeT?=
+ =?us-ascii?Q?Ft/vJkhUl4o3GvSbElR5s/+3Q2WRyQqliF4N+oaXfkwNaAkyX8NjUN5c4DoK?=
+ =?us-ascii?Q?myErM2OdEctgjmMaU3UeD6CxLYBpPemf4+2ajgq+Yd1SDruZByxz4Dw8vQG7?=
+ =?us-ascii?Q?mUUIq9FYGOIJBCNjYXREzKF0KyeQWaFv8d05Fvl07KYopOpLRKJoXj3D+IQg?=
+ =?us-ascii?Q?cexfRYIb4dt/kGLIXgAo5knUXPMFj2sI9lZo2MAQCEMIamz7DF/HE1PsLiwK?=
+ =?us-ascii?Q?MQhYo8VZ1zA1VEd5VFJE1F4iYTMz8b7QjWl/GWP2WE2/cnAKmVMa6D4ZEDnD?=
+ =?us-ascii?Q?ySIg7+qryvec/i19kB/lJJraKyRyWNd38WVoWzZWOiUo9C1Hhr7wdFyz9C6q?=
+ =?us-ascii?Q?tNhihDORlSvy6mZanQvEgZd3fgL72Lr1LD5mNbLEtJKO3OFDqiZJcU/2JfBJ?=
+ =?us-ascii?Q?MHdEfvG3QxHRobzXL79zISGE7nBQsGuwTVmXH3Ozlc51e05J4v91aNja6z+i?=
+ =?us-ascii?Q?pPOMyZWbq8byQgCjdvPYPLO1djezei3uNjXT2Y4stjwBYGPMSKDK6pJzCIQn?=
+ =?us-ascii?Q?urOm2dJpmrZtbHV6AcTBHyzam+3WZ+J33M1srWtuldvjmSGjOexdSEdKnUUq?=
+ =?us-ascii?Q?L8EVJevS1v4nNjbcGozZvpoNyC5c9qdp4NVENc3QzRrYFRQH8pg4roWiCRBY?=
+ =?us-ascii?Q?uwPS/mHkZLJKFVifvMQN2hwjaZhV?=
 X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-4fb8a.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 271cfc9d-e46e-4f00-43ef-08df68e2092a
+X-MS-Exchange-CrossTenant-Network-Message-Id: 385f8b26-2042-4e75-2ab8-08df68e2060b
 X-MS-Exchange-CrossTenant-AuthSource: PA1P192MB3260.EURP192.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Jan 2027 15:06:53.7528
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Jan 2027 15:06:48.6117
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI6PPF7072418CA
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8P192MB0567
 
-Add V4L2 subdevice driver for the Himax HM2051 2MP CMOS image sensor
-(ACPI HID HIMX2051), supporting 1616x1216 and 1296x736 at 30 fps.
+Add CCI_REG_NO_AUTO_ADDR_INC and CCI_REG2X8(x) for sensors whose
+multi-byte registers do not support I2C auto-incrementing reads/writes
+and must be accessed as separate 8-bit register operations.
 
+Suggested-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 Signed-off-by: Kennedy Cheskaki <kkituyi@hotmail.com>
 ---
-Changes in v4:
-- Rebase onto Hans de Goede's v4l2-ml-sensor framework
-- Use CCI_DELAY_US() in hm2051_init_regs instead of custom reg_block splits
-- Use CCI_REG2X8() for chip ID (0x0001) and exposure (0x0015)
+ drivers/media/v4l2-core/v4l2-cci.c | 24 ++++++++++++++++++++----
+ include/media/v4l2-cci.h           |  4 ++++
+ 2 files changed, 24 insertions(+), 4 deletions(-)
 
-Changes in v3:
-- Use devm_v4l2_sensor_clk_get() to obtain xvclk on ACPI/ipu-bridge platforms
-- Use separate CCI_REG8() accesses for chip ID (0x0001/0x0002) and exposure
-  (0x0015/0x0016), as HM2051 does not support 16-bit auto-increment reads/writes
-
-Changes in v2:
-- Keep register tables inside drivers/media/i2c/hm2051.c (drop hm2051_tables.h)
-- Use container_of_const() in to_hm2051()
-- Convert register read/write operations to the V4L2 CCI interface
-- Use enable_streams and disable_streams pad ops (with v4l2_subdev_s_stream_helper)
-
- drivers/media/i2c/hm2051.c | 507 ++++++++++++++++++++++++++++++
- 1 file changed, 507 insertions(+)
- create mode 100644 drivers/media/i2c/hm2051.c
-
-diff --git a/drivers/media/i2c/hm2051.c b/drivers/media/i2c/hm2051.c
-new file mode 100644
-index 0000000..1111111
---- /dev/null
-+++ b/drivers/media/i2c/hm2051.c
-@@ -0,0 +1,507 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Himax HM2051 CMOS image sensor V4L2 subdevice driver
-+ * Register tables and mode parameters extracted from Intel Unicam Windows driver.
-+ */
-+
-+#include <linux/acpi.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/regmap.h>
-+#include <linux/time64.h>
-+#include <media/v4l2-cci.h>
-+#include <media/v4l2-ctrls.h>
-+#include <media/v4l2-ml-sensor.h>
-+
-+#define HM2051_REG_CHIP_ID		CCI_REG2X8(0x0001)
-+#define HM2051_CHIP_ID			0x2051
-+
-+#define HM2051_REG_CMU_UPDATE		CCI_REG8(0x0000)
-+#define HM2051_REG_EXPOSURE		CCI_REG2X8(0x0015)
-+#define HM2051_REG_GAIN			CCI_REG8(0x0018)
-+
-+#define HM2051_EXPOSURE_MIN		1
-+#define HM2051_EXPOSURE_MARGIN		16
-+
-+#define HM2051_GAIN_MIN			0
-+#define HM2051_GAIN_MAX			0xff
-+
-+#define HM2051_DATA_LANES		1
-+#define HM2051_LINK_FREQ		240000000ULL
-+
-+#define HM2051_NATIVE_WIDTH		1616
-+#define HM2051_NATIVE_HEIGHT		1216
-+
-+static const struct cci_reg_sequence hm2051_init_regs[] = {
-+	{ CCI_REG8(0x0022), 0x00 },
-+	{ CCI_REG8(0x0000), 0x00 },
-+	{ CCI_REG8(0x0100), 0x00 },
-+	{ CCI_REG8(0x0101), 0x00 },
-+	{ CCI_REG8(0x0005), 0x02 },
-+	{ CCI_DELAY_US(100 * USEC_PER_MSEC) },
-+	{ CCI_REG8(0x0026), 0x08 },
-+	{ CCI_REG8(0x002a), 0x52 },
-+	{ CCI_REG8(0x0006), 0x00 },
-+	{ CCI_REG8(0x000f), 0x00 },
-+	{ CCI_REG8(0x0024), 0x40 },
-+	{ CCI_REG8(0x0027), 0x23 },
-+	{ CCI_REG8(0x0065), 0x01 },
-+	{ CCI_REG8(0x0074), 0x13 },
-+	{ CCI_REG8(0x002b), 0x00 },
-+	{ CCI_REG8(0x002c), 0x06 },
-+	{ CCI_REG8(0x0040), 0x00 },
-+	{ CCI_REG8(0x0044), 0x03 },
-+	{ CCI_REG8(0x0045), 0x63 },
-+	{ CCI_REG8(0x0046), 0x5f },
-+	{ CCI_REG8(0x0049), 0xc0 },
-+	{ CCI_REG8(0x004b), 0x03 },
-+	{ CCI_REG8(0x0070), 0x2f },
-+	{ CCI_REG8(0x0072), 0xfb },
-+	{ CCI_REG8(0x0073), 0x77 },
-+	{ CCI_REG8(0x0075), 0x40 },
-+	{ CCI_REG8(0x0078), 0x65 },
-+	{ CCI_REG8(0x0080), 0x98 },
-+	{ CCI_REG8(0x0082), 0x09 },
-+	{ CCI_REG8(0x0083), 0x3c },
-+	{ CCI_REG8(0x0087), 0x41 },
-+	{ CCI_REG8(0x008d), 0x20 },
-+	{ CCI_REG8(0x008e), 0x30 },
-+	{ CCI_REG8(0x009d), 0x11 },
-+	{ CCI_REG8(0x009e), 0x12 },
-+	{ CCI_REG8(0x0090), 0x00 },
-+	{ CCI_REG8(0x0091), 0x01 },
-+	{ CCI_REG8(0x0092), 0x02 },
-+	{ CCI_REG8(0x0093), 0x03 },
-+	{ CCI_REG8(0x00c0), 0x64 },
-+	{ CCI_REG8(0x00c1), 0x15 },
-+	{ CCI_REG8(0x00c2), 0x00 },
-+	{ CCI_REG8(0x00c3), 0x02 },
-+	{ CCI_REG8(0x00c4), 0x0b },
-+	{ CCI_REG8(0x00c6), 0x83 },
-+	{ CCI_REG8(0x00c7), 0x02 },
-+	{ CCI_REG8(0x00cc), 0x00 },
-+	{ CCI_REG8(0x4b3b), 0x12 },
-+	{ CCI_REG8(0x4b41), 0x10 },
-+	{ CCI_REG8(0x0165), 0x03 },
-+	{ CCI_REG8(0x018c), 0x00 },
-+	{ CCI_REG8(0x0195), 0x06 },
-+	{ CCI_REG8(0x0196), 0x4f },
-+	{ CCI_REG8(0x0197), 0x04 },
-+	{ CCI_REG8(0x0198), 0xbf },
-+	{ CCI_REG8(0x0144), 0x12 },
-+	{ CCI_REG8(0x0140), 0x20 },
-+	{ CCI_REG8(0x015a), 0x80 },
-+	{ CCI_REG8(0x015d), 0x20 },
-+	{ CCI_REG8(0x0160), 0x65 },
-+	{ CCI_REG8(0x001d), 0x40 },
-+	{ CCI_REG8(0x0006), 0x00 },
-+	{ CCI_REG8(0x000d), 0x00 },
-+	{ CCI_REG8(0x000e), 0x00 },
-+	{ CCI_REG8(0x000f), 0x00 },
-+	{ CCI_REG8(0x0024), 0x40 },
-+	{ CCI_REG8(0x0027), 0x23 },
-+	{ CCI_REG8(0x0065), 0x01 },
-+	{ CCI_REG8(0x0074), 0x13 },
-+	{ CCI_REG8(0x0160), 0x65 },
-+	{ CCI_REG8(0x0183), 0x00 },
-+	{ CCI_REG8(0x0123), 0xc5 },
-+	{ CCI_REG8(0x4b50), 0x08 },
-+	{ CCI_REG8(0x4b51), 0xe2 },
-+	{ CCI_REG8(0x4b0a), 0x06 },
-+	{ CCI_REG8(0x4b0b), 0x50 },
-+	{ CCI_REG8(0x4b20), 0x9e },
-+	{ CCI_REG8(0x4b07), 0xbd },
-+	{ CCI_REG8(0x4b30), 0x0e },
-+	{ CCI_REG8(0x4b30), 0x0f },
-+};
-+
-+static const struct reg_sequence hm2051_1616x1216_regs[] = {
-+	{ 0x0022, 0x00 },
-+	{ 0x0000, 0x00 },
-+	{ 0x0100, 0x00 },
-+	{ 0x0101, 0x00 },
-+	{ 0x0005, 0x02, 150 * USEC_PER_MSEC },
-+	{ 0x0026, 0x07 },
-+	{ 0x002a, 0x43 },
-+	{ 0x0006, 0x00 },
-+	{ 0x000f, 0x00 },
-+	{ 0x0024, 0x40 },
-+	{ 0x0027, 0x23 },
-+	{ 0x0065, 0x01 },
-+	{ 0x0074, 0x13 },
-+	{ 0x002b, 0x00 },
-+	{ 0x002c, 0x06 },
-+	{ 0x0040, 0x00 },
-+	{ 0x0044, 0x03 },
-+	{ 0x0045, 0x63 },
-+	{ 0x0046, 0x5f },
-+	{ 0x0049, 0xc0 },
-+	{ 0x004b, 0x03 },
-+	{ 0x0070, 0x2f },
-+	{ 0x0072, 0xfb },
-+	{ 0x0073, 0x77 },
-+	{ 0x0075, 0x40 },
-+	{ 0x0078, 0x65 },
-+	{ 0x0080, 0x98 },
-+	{ 0x0082, 0x09 },
-+	{ 0x0083, 0x3c },
-+	{ 0x0087, 0x41 },
-+	{ 0x008d, 0x20 },
-+	{ 0x008e, 0x30 },
-+	{ 0x009d, 0x11 },
-+	{ 0x009e, 0x12 },
-+	{ 0x0090, 0x00 },
-+	{ 0x0091, 0x01 },
-+	{ 0x0092, 0x02 },
-+	{ 0x0093, 0x03 },
-+	{ 0x00c0, 0x64 },
-+	{ 0x00c1, 0x15 },
-+	{ 0x00c2, 0x00 },
-+	{ 0x00c3, 0x02 },
-+	{ 0x00c4, 0x0b },
-+	{ 0x00c6, 0x83 },
-+	{ 0x00c7, 0x02 },
-+	{ 0x00cc, 0x00 },
-+	{ 0x4b3b, 0x12 },
-+	{ 0x4b41, 0x10 },
-+	{ 0x0165, 0x03 },
-+	{ 0x018c, 0x00 },
-+	{ 0x0195, 0x06 },
-+	{ 0x0196, 0x4f },
-+	{ 0x0197, 0x04 },
-+	{ 0x0198, 0xbf },
-+	{ 0x0144, 0x12 },
-+	{ 0x0140, 0x20 },
-+	{ 0x015a, 0x80 },
-+	{ 0x015d, 0x20 },
-+	{ 0x0160, 0x65 },
-+	{ 0x001d, 0x40 },
-+	{ 0x0006, 0x00 },
-+	{ 0x000d, 0x00 },
-+	{ 0x000e, 0x00 },
-+	{ 0x000f, 0x00 },
-+	{ 0x0024, 0x40 },
-+	{ 0x0027, 0x23 },
-+	{ 0x0065, 0x01 },
-+	{ 0x0074, 0x13 },
-+	{ 0x0160, 0x65 },
-+	{ 0x0183, 0x00 },
-+	{ 0x0123, 0xc5 },
-+	{ 0x4b50, 0x08 },
-+	{ 0x4b51, 0xe2 },
-+	{ 0x4b0a, 0x06 },
-+	{ 0x4b0b, 0x50 },
-+	{ 0x4b20, 0x9e },
-+	{ 0x4b07, 0xbd },
-+	{ 0x4b30, 0x0e },
-+	{ 0x4b30, 0x0f },
-+	{ 0x0000, 0x00 },
-+	{ 0x0100, 0x00 },
-+	{ 0x0101, 0x00 },
-+	{ 0x0005, 0x02 },
-+	{ 0x0025, 0x00 },
-+	{ 0x0100, 0x01 },
-+	{ 0x0165, 0x03 },
-+	{ 0x018c, 0x00 },
-+	{ 0x0195, 0x06 },
-+	{ 0x0196, 0x4f },
-+	{ 0x0197, 0x04 },
-+	{ 0x0198, 0xbf },
-+	{ 0x0144, 0x10 },
-+	{ 0x0140, 0x20 },
-+	{ 0x015a, 0x30 },
-+	{ 0x015d, 0xff },
-+	{ 0x0160, 0x61 },
-+};
-+
-+static const struct reg_sequence hm2051_1296x736_regs[] = {
-+	{ 0x0022, 0x00, 40 * USEC_PER_MSEC },
-+	{ 0x0000, 0x00 },
-+	{ 0x0100, 0x00 },
-+	{ 0x0101, 0x00, 50 * USEC_PER_MSEC },
-+	{ 0x0005, 0x02, 100 * USEC_PER_MSEC },
-+	{ 0x0026, 0x07 },
-+	{ 0x002a, 0x43 },
-+	{ 0x0006, 0x04 },
-+	{ 0x000f, 0x00 },
-+	{ 0x0024, 0x40 },
-+	{ 0x0027, 0x23 },
-+	{ 0x0065, 0x01 },
-+	{ 0x0074, 0x1b },
-+	{ 0x002b, 0x00 },
-+	{ 0x002c, 0x06 },
-+	{ 0x0040, 0x00 },
-+	{ 0x0044, 0x03 },
-+	{ 0x0045, 0x63 },
-+	{ 0x0046, 0x5f },
-+	{ 0x0049, 0xc0 },
-+	{ 0x004b, 0x03 },
-+	{ 0x0070, 0x2f },
-+	{ 0x0072, 0xfb },
-+	{ 0x0073, 0x77 },
-+	{ 0x0075, 0x40 },
-+	{ 0x0078, 0x65 },
-+	{ 0x0080, 0x98 },
-+	{ 0x0082, 0x09 },
-+	{ 0x0083, 0x3c },
-+	{ 0x0087, 0x41 },
-+	{ 0x008d, 0x20 },
-+	{ 0x008e, 0x30 },
-+	{ 0x009d, 0x11 },
-+	{ 0x009e, 0x12 },
-+	{ 0x0090, 0x00 },
-+	{ 0x0091, 0x01 },
-+	{ 0x0092, 0x02 },
-+	{ 0x0093, 0x03 },
-+	{ 0x00c0, 0x64 },
-+	{ 0x00c1, 0x15 },
-+	{ 0x00c2, 0x00 },
-+	{ 0x00c3, 0x02 },
-+	{ 0x00c4, 0x0b },
-+	{ 0x00c6, 0x83 },
-+	{ 0x00c7, 0x02 },
-+	{ 0x00cc, 0x00 },
-+	{ 0x4b3b, 0x12 },
-+	{ 0x4b41, 0x10 },
-+	{ 0x0165, 0x03 },
-+	{ 0x018c, 0x00 },
-+	{ 0x0195, 0x06 },
-+	{ 0x0196, 0x4f },
-+	{ 0x0197, 0x04 },
-+	{ 0x0198, 0xbf },
-+	{ 0x0144, 0x12 },
-+	{ 0x0140, 0x20 },
-+	{ 0x015a, 0x80 },
-+	{ 0x015d, 0x20 },
-+	{ 0x0160, 0x65 },
-+	{ 0x0123, 0xd5 },
-+	{ 0x0660, 0x00 },
-+	{ 0x0661, 0xa0 },
-+	{ 0x0662, 0x05 },
-+	{ 0x0663, 0xaf },
-+	{ 0x0664, 0x00 },
-+	{ 0x0665, 0x2e },
-+	{ 0x0666, 0x03 },
-+	{ 0x0667, 0x0d },
-+	{ 0x4b50, 0x00 },
-+	{ 0x4b51, 0xcd },
-+	{ 0x4b0a, 0x05 },
-+	{ 0x4b0b, 0x10 },
-+	{ 0x4b20, 0xde },
-+	{ 0x4b07, 0xbd },
-+	{ 0x0000, 0x00 },
-+	{ 0x0100, 0x00 },
-+	{ 0x0101, 0x00 },
-+	{ 0x0005, 0x03 },
-+	{ 0x0025, 0x00 },
-+	{ 0x0100, 0x01 },
-+	{ 0x0165, 0x03 },
-+	{ 0x018c, 0x00 },
-+	{ 0x0195, 0x06 },
-+	{ 0x0196, 0x4f },
-+	{ 0x0197, 0x04 },
-+	{ 0x0198, 0xbf },
-+	{ 0x0144, 0x10 },
-+	{ 0x0140, 0x20 },
-+	{ 0x015a, 0x30 },
-+	{ 0x015d, 0xff },
-+	{ 0x0160, 0x61 },
-+};
-+
-+static const struct cci_reg_sequence hm2051_stream_on_regs[] = {
-+	{ CCI_REG8(0x0100), 0x01 },
-+	{ CCI_REG8(0x0101), 0x01 },
-+	{ CCI_REG8(0x0005), 0x01 },
-+};
-+
-+static const struct cci_reg_sequence hm2051_stream_off_regs[] = {
-+	{ CCI_REG8(0x0005), 0x00 },
-+};
-+
-+static const int hm2051_mbus_codes[] = {
-+	MEDIA_BUS_FMT_SBGGR10_1X10,
-+};
-+
-+static const s64 link_freq_menu_items[] = {
-+	HM2051_LINK_FREQ,
-+};
-+
-+static const int link_freq_lanes_mask[] = {
-+	BIT(HM2051_DATA_LANES),
-+};
-+
-+static const unsigned long valid_clk_rates[] = {
-+	19200000,
-+	24000000,
-+};
-+
-+static const struct v4l2_ml_sensor_mode supported_modes[] = {
-+	{
-+		.width = 1616,
-+		.height = 1216,
-+		.hts = 1800,
-+		.vts_def = 1260,
-+		.vts_min = 1260,
-+		.vts_max = 1260,
-+		.lanes_mask = BIT(HM2051_DATA_LANES),
-+		.link_freq_mask = BIT(0),
-+		.bpp = 10,
-+		.mode_regs = {
-+			.regs = hm2051_1616x1216_regs,
-+			.len = ARRAY_SIZE(hm2051_1616x1216_regs),
-+		},
-+	},
-+	{
-+		.width = 1296,
-+		.height = 736,
-+		.hts = 1800,
-+		.vts_def = 800,
-+		.vts_min = 800,
-+		.vts_max = 800,
-+		.lanes_mask = BIT(HM2051_DATA_LANES),
-+		.link_freq_mask = BIT(0),
-+		.bpp = 10,
-+		.mode_regs = {
-+			.regs = hm2051_1296x736_regs,
-+			.len = ARRAY_SIZE(hm2051_1296x736_regs),
-+		},
-+	},
-+};
-+
-+static int hm2051_detect(struct v4l2_ml_sensor_data *mls)
-+{
-+	struct device *dev = regmap_get_device(mls->regmap);
-+	u64 id = 0;
-+	int ret;
-+
-+	ret = cci_read(mls->regmap, HM2051_REG_CHIP_ID, &id, NULL);
-+	if (ret)
-+		return ret;
-+
-+	if (id != HM2051_CHIP_ID) {
-+		dev_err(dev, "chip id mismatch: 0x%04llx (expected 0x%04x)\n",
-+			id, HM2051_CHIP_ID);
-+		return -ENODEV;
+diff --git a/drivers/media/v4l2-core/v4l2-cci.c b/drivers/media/v4l2-core/v4l2-cci.c
+index 1111111..2222222 100644
+--- a/drivers/media/v4l2-core/v4l2-cci.c
++++ b/drivers/media/v4l2-core/v4l2-cci.c
+@@ -18,8 +18,8 @@
+ 
+ int cci_read(struct regmap *map, u32 reg, u64 *val, int *err)
+ {
+-	bool little_endian;
+-	unsigned int len;
++	bool little_endian, no_auto_inc;
++	unsigned int i, len;
+ 	u8 buf[8];
+ 	int ret;
+ 
+@@ -36,10 +36,19 @@
+ 		return *err;
+ 
+ 	little_endian = reg & CCI_REG_LE;
++	no_auto_inc = reg & CCI_REG_NO_AUTO_ADDR_INC;
+ 	len = CCI_REG_WIDTH_BYTES(reg);
+ 	reg = CCI_REG_ADDR(reg);
+ 
+-	ret = regmap_bulk_read(map, reg, buf, len);
++	if (no_auto_inc) {
++		for (i = 0; i < len; i++) {
++			ret = regmap_bulk_read(map, reg + i, &buf[i], 1);
++			if (ret)
++				break;
++		}
++	} else {
++		ret = regmap_bulk_read(map, reg, buf, len);
 +	}
-+
-+	dev_info(dev, "found HM2051 sensor (chip id 0x%04llx)\n", id);
-+	return 0;
-+}
-+
-+static int hm2051_set_ctrl(struct v4l2_ml_sensor_data *mls,
-+			   struct v4l2_ctrl *ctrl)
-+{
-+	int ret = 0;
-+
-+	switch (ctrl->id) {
-+	case V4L2_CID_EXPOSURE:
-+		cci_write(mls->regmap, HM2051_REG_EXPOSURE, ctrl->val, &ret);
-+		cci_write(mls->regmap, HM2051_REG_CMU_UPDATE, 0x01, &ret);
-+		break;
-+	case V4L2_CID_ANALOGUE_GAIN:
-+		cci_write(mls->regmap, HM2051_REG_GAIN, ctrl->val & 0xff, &ret);
-+		cci_write(mls->regmap, HM2051_REG_CMU_UPDATE, 0x01, &ret);
-+		break;
-+	default:
-+		return -EINVAL;
+ 	if (ret) {
+ 		dev_err(regmap_get_device(map), "Error reading reg 0x%04x: %d\n",
+ 			reg, ret);
+@@ -91,8 +100,8 @@
+ 
+ int cci_write(struct regmap *map, u32 reg, u64 val, int *err)
+ {
+-	bool little_endian;
+-	unsigned int len;
++	bool little_endian, no_auto_inc;
++	unsigned int i, len;
+ 	u8 buf[8];
+ 	int ret;
+ 
+@@ -100,6 +109,7 @@
+ 		return *err;
+ 
+ 	little_endian = reg & CCI_REG_LE;
++	no_auto_inc = reg & CCI_REG_NO_AUTO_ADDR_INC;
+ 	len = CCI_REG_WIDTH_BYTES(reg);
+ 	reg = CCI_REG_ADDR(reg);
+ 
+@@ -138,7 +148,15 @@
+ 		goto out;
+ 	}
+ 
+-	ret = regmap_bulk_write(map, reg, buf, len);
++	if (no_auto_inc) {
++		for (i = 0; i < len; i++) {
++			ret = regmap_bulk_write(map, reg + i, &buf[i], 1);
++			if (ret)
++				break;
++		}
++	} else {
++		ret = regmap_bulk_write(map, reg, buf, len);
 +	}
+ 	if (ret)
+ 		dev_err(regmap_get_device(map), "Error writing reg 0x%04x: %d\n",
+ 			reg, ret);
+diff --git a/include/media/v4l2-cci.h b/include/media/v4l2-cci.h
+index 1111111..2222222 100644
+--- a/include/media/v4l2-cci.h
++++ b/include/media/v4l2-cci.h
+@@ -47,6 +47,7 @@
+ 
+ /* Flag to indicate a delay rather than a reg-write in a cci_reg_sequence */
+ #define CCI_REG_DELAY			BIT(21)
++#define CCI_REG_NO_AUTO_ADDR_INC	BIT(22)
+ 
+ /* Indicates a delay rather than a reg-write in a cci_reg_sequence */
+ #define CCI_DELAY_US(us)		(CCI_REG_DELAY | (us))
+@@ -61,6 +62,9 @@
+ #define CCI_REG32_LE(x)			(CCI_REG_LE | (4U << CCI_REG_WIDTH_SHIFT) | (x))
+ #define CCI_REG64_LE(x)			(CCI_REG_LE | (8U << CCI_REG_WIDTH_SHIFT) | (x))
+ 
++/* 16-bit value in 2 separate 8-bit register accesses */
++#define CCI_REG2X8(x)			(CCI_REG_NO_AUTO_ADDR_INC | (2U << CCI_REG_WIDTH_SHIFT) | (x))
 +
-+	return ret;
-+}
-+
-+static int hm2051_enable_streams(struct v4l2_ml_sensor_data *mls,
-+				 struct v4l2_subdev_state *state)
-+{
-+	const struct v4l2_ml_sensor_reg_seq *seq = &mls->cur_mode->mode_regs;
-+	int ret;
-+
-+	ret = cci_multi_reg_write(mls->regmap, hm2051_init_regs,
-+				  ARRAY_SIZE(hm2051_init_regs), NULL);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_multi_reg_write(mls->regmap, seq->regs, seq->len);
-+	if (ret)
-+		return ret;
-+
-+	ret = __v4l2_ctrl_handler_setup(&mls->ctrl_handler);
-+	if (ret)
-+		return ret;
-+
-+	return cci_multi_reg_write(mls->regmap, hm2051_stream_on_regs,
-+				   ARRAY_SIZE(hm2051_stream_on_regs), NULL);
-+}
-+
-+static void hm2051_disable_streams(struct v4l2_ml_sensor_data *mls,
-+				   struct v4l2_subdev_state *state)
-+{
-+	cci_multi_reg_write(mls->regmap, hm2051_stream_off_regs,
-+			    ARRAY_SIZE(hm2051_stream_off_regs), NULL);
-+}
-+
-+static const struct v4l2_ml_sensor_desc hm2051_desc = {
-+	.native_size = { 0, 0, HM2051_NATIVE_WIDTH, HM2051_NATIVE_HEIGHT },
-+	.crop_bounds = { 0, 0, HM2051_NATIVE_WIDTH, HM2051_NATIVE_HEIGHT },
-+	.supported_modes = supported_modes,
-+	.supported_modes_count = ARRAY_SIZE(supported_modes),
-+	.mbus_pixelcodes = hm2051_mbus_codes,
-+	.mbus_pixelcodes_count = ARRAY_SIZE(hm2051_mbus_codes),
-+	.link_freq_menu_items = link_freq_menu_items,
-+	.link_freq_lanes_mask = link_freq_lanes_mask,
-+	.link_freq_count = ARRAY_SIZE(link_freq_menu_items),
-+	.valid_clk_rates = valid_clk_rates,
-+	.valid_clk_rates_count = ARRAY_SIZE(valid_clk_rates),
-+	.clk_id = "xvclk",
-+	.def_clk_rate = 19200000,
-+	.poweron_delay_us = 10000,
-+	.cci_lanes_mask = BIT(HM2051_DATA_LANES),
-+	.cci_address_bits = 16,
-+	.again_min = HM2051_GAIN_MIN,
-+	.again_max = HM2051_GAIN_MAX,
-+	.exposure_min = HM2051_EXPOSURE_MIN,
-+	.exposure_margin = HM2051_EXPOSURE_MARGIN,
-+	.detect = hm2051_detect,
-+	.enable_streams = hm2051_enable_streams,
-+	.disable_streams = hm2051_disable_streams,
-+	.set_ctrl = hm2051_set_ctrl,
-+};
-+
-+static int hm2051_probe(struct i2c_client *client)
-+{
-+	struct v4l2_ml_sensor_data *mls;
-+
-+	mls = v4l2_ml_sensor_probe_i2c(client, &hm2051_desc, 0);
-+	return PTR_ERR_OR_ZERO(mls);
-+}
-+
-+static void hm2051_remove(struct i2c_client *client)
-+{
-+	v4l2_ml_sensor_remove_i2c(client);
-+}
-+
-+static const struct acpi_device_id hm2051_acpi_ids[] = {
-+	{ "HIMX2051" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(acpi, hm2051_acpi_ids);
-+
-+static const struct i2c_device_id hm2051_id_table[] = {
-+	{ "hm2051" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, hm2051_id_table);
-+
-+static struct i2c_driver hm2051_i2c_driver = {
-+	.driver = {
-+		.name = "hm2051",
-+		.acpi_match_table = hm2051_acpi_ids,
-+		.pm = &v4l2_ml_sensor_pm_ops,
-+	},
-+	.probe = hm2051_probe,
-+	.remove = hm2051_remove,
-+	.id_table = hm2051_id_table,
-+};
-+module_i2c_driver(hm2051_i2c_driver);
-+
-+MODULE_DESCRIPTION("Himax HM2051 CMOS image sensor driver");
-+MODULE_LICENSE("GPL");
+ /**
+  * cci_read() - Read a value from a single CCI register
+  *
 -- 
 2.56.1
