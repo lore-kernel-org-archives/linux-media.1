@@ -1,47 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798890524;
-	b=kHhKbTjO3TQzI76j6mL69v+LvOp2W0fmIIqVivgNIQxfyaCsvO5mXSVpQZZ7sHiVq9Do
-	 t9YF8L9mK5wfv6uDBNb8r09YfynKHPz/VRMg52TfA2kvT/A8jFNl/3/68KujkajXOgNl4
-	 sDFDExxrqVVH5oDHsCqU21NDxAWMOxza+2X4s+27tWHwjosVCLpJOqXAOLKcld2cTTzaa
-	 8AmrG344C9MaWVnVPfHqne+9NQw3HXvksy0G/DX3tyHa++TpYr+3Rszg6bmnISRnkMa9P
-	 inilLSxK4ipJkZWaIhJoc+52sSRmnZjUVkQOuQnaFzw8IkKcwyXliOgurK7jGn8ZqtA==
+	t=1798891052;
+	b=zeBtbfvsluP9vqz/xCG4eF78l7mIdnjX0GCqZ1pGHYaAANUWPQYb67jEZ5F7yCT8RM29
+	 gwQJ5cJa4/DkKogC6RLiQYfU9bk13wYYM+9gki6007NWgBc5V60pVQk1nEa4tvuXSPuw0
+	 vCzXjy2ZmUth6bhPP9aMtttCA8YiaHmejUO7PyLraK292/cBDLy9NZYZMRhxA5C8KGzm9
+	 cjuv3Xl5VTN6oUit+pygiueMhvFVH7PJH23vtDfgrIeWwQLlt5F2h4WiSvA7zmG1KjUf7
+	 V79CQAf2H4AIa1UOjaMQvYZs1FlCFJ8DQ23lxCE7gWC+mNSaTe1IC8oDjKr3BmrEZoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890524;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Fz91JilBJeN5iAhk8WJ7q0vvzFltJ0xmtCANekBBSQI=;
-	b=fkS4S8B/6MeTCP5eniooSDS8H9IYOqVQlRbDh0+OAmgER3WhioVlRmItfRYzt+Zuy2EP
-	 dMzh9GfsScomjEHgaytXpp1xTn+8xcXxK/+CQhWxgubIM4SW3KmJlIEeU0pavWPTDYTuT
-	 Sfv7NvHJAVvRJ1CS9vna6LQOgViq1+vwcIfcoKO4Ei8dNT2YQnvfOSgxML6bFusqWm9ry
-	 ScgP+a+gR6kKx9Pn+qVkCAI75YAS/s87PwBkuzp1LuXzMvPhL4lpSlQkvOX8BMeYNfpGM
-	 wNUs6SSzGrp81ccNf8RnJ0S/TZwgJJV/d1y6VDHnEnHLlF+HX2Pa5CGK8AotcwprSzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798891052;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qeHRloIkPhUnoZ+EiAoTGg8FrZ2tuq3OgCLBTgwuyO0=;
+	b=2VmbS+4oeNpbsSbVOi41mV9QTWHf5T0lrGjhNGITBrazIgQp79Smr5+UkHVNtZaC2UJU
+	 jyBMXg3EwcziGjlO7IdpEQ1Svx2CHWUSvAwYoXA3zLKgFMHQU/eYBQdntiF/T3ZBPWMnu
+	 6xv6MRuW7qkvg2lTmZAsp88YODSVQr9df4vhnkPcPY4YSVKkH7vyOi710QkRUrodgxpbY
+	 uZp4LMeg+xFb8Bys2fNuyunvnokf2Xuzl6YQhkFc7qcRq6xNTPpfKWop+0OnJ6KujQqEK
+	 Gy9T64rufOILDXgkGpxrkHiBwpPjQQCsU9Jpb5RUBAuCWq4wCvEOHqkZt1koNPPHNyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kn67qJZ5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQcL2hZe;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AF3606A31F;
-	Sat,  2 Jan 2027 11:48:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F2B606A68F
+	for <linux-media@vger.kernel.org>; Sat,  2 Jan 2027 11:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61F2B606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kn67qJZ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C7D1F000CA;
-	Sat,  2 Jan 2027 11:48:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798890524;
-	bh=Fz91JilBJeN5iAhk8WJ7q0vvzFltJ0xmtCANekBBSQI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Kn67qJZ5tuKwVdpxE2vFRNLLS2GeN8iapkfqDIUrTdXkyvBLEMwFNsxU3DETeFJwc
-	 bGv0DbJvV190GZAie1RGiY1Z6pdXmFOMOGtT+nJkKToTEUourf1qPhZT9dl+nzEqZ4
-	 vCaUeogDnMg0P69ThnR/kOvneiJBQq6qFRwzZY8f/Lnf97Fq2kHxC09e2aqFmcOujE
-	 PLFHZW/bZBLWMdfRMJyxSFmBP9GlzEuCH2xMwK8fQ2ZVxcsGPIUIbNV1t/YHIA9B56
-	 nY5OzHzC5p2A5i600avOGp2+o7u+rIG2UiquaJ2pR9ImprqR8M1xchmYd9wQFd4O4g
-	 W14Eke7B0yVLg==
-Message-ID: <1ffcb1b6-4e7f-4076-801b-04124d8ed013@kernel.org>
-Date: Sat, 2 Jan 2027 11:48:39 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQcL2hZe
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso6095090b3a.2
+        for <linux-media@vger.kernel.org>; Sat, 02 Jan 2027 03:57:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798891052; x=1799495852; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qeHRloIkPhUnoZ+EiAoTGg8FrZ2tuq3OgCLBTgwuyO0=;
+        b=EQcL2hZe1YrhGc1oXVmH8jVJetsdNr85wY+fOfWW4AgBAMBT2OoXWtsBtwood9E0XH
+         +aR+z5prlE4XmBThNMWSIQQsnA8zGaGI+vFxtH9270kLI0QSoTRaMMuljGppiHYj2olc
+         9S+TFKrgc3gBZaVcYuDcW0ajW1pbzHGjSCWvc7qg0lLps3/RisILfaH4k5GtuFlS9OxP
+         J2xMi5QOMY5J4GNGkS0vdUzuwHOegyGBo/IhRnz9m7cHu2Ng+KpNNAm97ID0pCYVFpgQ
+         OwyXPbVR+X279qjdscNjsWI7l49hU9ZJPLgGsY6zJztQYRMQZBHkgoAViEAydXI43ZcR
+         G59Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798891052; x=1799495852;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qeHRloIkPhUnoZ+EiAoTGg8FrZ2tuq3OgCLBTgwuyO0=;
+        b=WVisv04C+w+mHWLVrw0yYJK50o4GMdzd+1CLchVbqadKMInQHBMCRwTZv8Tr0regTL
+         6cyJvPFrciqpWRLLDHFMwmuK6AWOF287aIxjhP2HIEB9Aqv9T5QW+ipiYi+Am2ib4MIQ
+         Iu+RrMNdXJTtSBG3Q0z1CHo1nbCahYwfNhqj7dfAzffUst+z9xi2HGa9tiHMbadD4ub9
+         z3mXRd/ALaqyTjvqIn8FYKzjBcFidCWCmMVi+bKA6oEjUzKiZPY5DaXelIuCGGbJ32vn
+         yeTLxbRn4E6PlB4/XfWoaBicrlo5bLnyPt+IXJt+iUTTkPmH5zIgRrl8Ll892Fujyymq
+         gWLg==
+X-Forwarded-Encrypted: i=1; AL+hErFpN6jK2NrlVjGqR/hVZTX3Vtf09edyn01xTprlVWrQZZIzwXCGbQHOQWWHGeQPddMATblKWL5yw8tiuA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHy8xTZYxqLqnw3XjV6wrYRIbM+HQjFhAMUTUH2Zvsl9v4/Gg5f
+	AAtm14tvGKltjAEq8XkHbbiEKN6nduZcicwrw7YB2Od8QiPaSs4lLCYp
+X-Gm-Gg: AZFdTZdVcTKVN+EdTOSkrh/sdchcU9PX1XMYb2dWE0fO+++85NRlJIlUwSctrsBZ/Qv
+	Sb0BtijSJAtvA6UsrXYsINRwNqsqZE6qxnFJfLwblPled9jrUvi7y+nQuKD5uNVsEvp3PgQ1uir
+	Sk6HQHAscrybyy+m42hmVlJxFO82h83g4VvzzPK2TTAn42rBBHjH+Mp11yRAUFmd+l/fXbOOQ+5
+	26MuUU2NzeddY1ZyWDQWO5DPmQTb/79FkAvWCM/CqTRE4TdQ81qNTXZ9w6woD6K97mh4mP1kOqM
+	Anx6lhwyZQO6OI7IbLWjJhlChPJTqPm1ff2kkmIumFMixHNS0V/861k96uzl7mKWTyYoyq/ESnD
+	9RdeYNWWUQHGfkH3RHGKpqx1dBselRUdLvTdyM4uZbrPWES0IGGQgCPm3AM6DyaH9p1t4/b0eEd
+	o+PqWG/KhZ9/N2KEJJAnCmauPVJD+9xYPX2Vo67T2rpyy+HP6yMvmmcUmtxGiMnh8my9PVg22kz
+	bO8AMcqiDil9oXwf1M7PDu2NU6+PgiBqLJjEeF4EtyZE/AoaeqyzqZsvziXW71jhaqu8muQAJFg
+	AnLtBXofc+ztuNju5q41UGlWMtqMjeZ6M3OhuM5s2W+eJvSUxPg/Y/1qjl7aHQv8QaiVAwLQklD
+	0pMD+JEJZ7uWVKlCbz+3yMLDqjtBSd3MVZS6KOLIbzCJAIEYS
+X-Received: by 2002:a17:90b:384e:b0:3bb:c2b3:2f7 with SMTP id 98e67ed59e1d1-3bbc2b30314mr28573022a91.3.1798891051575;
+        Sat, 02 Jan 2027 03:57:31 -0800 (PST)
+Received: from iris.localdomain (sangam.nsit.ac.in. [14.139.226.237])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc3cbbeca6sm43118275a91.0.2027.01.02.03.57.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 03:57:31 -0800 (PST)
+From: Vansh Kasera <kaseravanshnsut@gmail.com>
+To: sean@mess.org
+Cc: mchehab@kernel.org,
+	linux-media@vger.kernel.org,
+	Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] media: rc: ir-xmp-decoder: fix divider left in nanoseconds
+Date: Sat,  2 Jan 2027 11:56:58 +0000
+Message-ID: <20270102115658.588-1-kaseravanshnsut@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,116 +97,47 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] media: venus: keep registeredbufs and re-init
- encoder session on STREAMON
-To: edwardjessen@gmail.com, Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Stanimir Varbanov <stanimir.varbanov@linaro.org>,
- Hans Verkuil <hverkuil@kernel.org>, Tomasz Figa <tfiga@chromium.org>,
- Alexandre Courbot <acourbot@chromium.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
-References: <20270101-venus-hfi3xx-v4-0-b5321827f598@gmail.com>
- <7yrYCEduTQDsbdTTWsgC0lxr9zeDyafySwWTtkbQG2n_WkHXRaeNIcUlWM_jgoYmQMJQD6XEU2enNzUVfLm7lg==@protonmail.internalid>
- <20270101-venus-hfi3xx-v4-3-b5321827f598@gmail.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <20270101-venus-hfi3xx-v4-3-b5321827f598@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 02/01/2027 05:06, Edward Jessen via B4 Relay wrote:
-> From: Edward Jessen<edwardjessen@gmail.com>
-> 
-> venus_helper_vb2_buf_init() adds capture buffers to inst->registeredbufs
-> only once when vb2 allocates them. Because venus_helper_unregister_bufs()
-> detaches each entry with list_del_init() and
-> venus_helper_vb2_stop_streaming() resets inst->registeredbufs, a
-> VIDIOC_STREAMON retry after hfi_session_load_res() failure or a
-> STREAMOFF/STREAMON restart without re-running REQBUFS registers zero
-> capture buffers in static buffer mode and submits unregistered buffers
-> to firmware.
-> 
-> In addition, venus_helper_vb2_stop_streaming() calls
-> hfi_session_deinit(), leaving inst->state in INST_UNINIT, while
-> venc_start_streaming() relies on venc_queue_setup() having initialized
-> the session. A subsequent STREAMON without REQBUFS fails in
-> venc_set_properties() with -EINVAL.
-> 
-> Leave entries on inst->registeredbufs in venus_helper_unregister_bufs(),
-> remove the list reset in venus_helper_vb2_stop_streaming(), call
-> venc_init_session() in venc_start_streaming() before
-> venus_pm_acquire_core() while runtime PM and inst->lock are held (a
-> no-op via -EALREADY when already initialized), and release the acquired
-> core on subsequent venc_start_streaming() errors.
-> 
-> Fixes: af2c3834c8ca ("[media] media: venus: adding core part and helper functions")
-> Fixes: bbd770aee018 ("media: venus: init registered list on streamoff")
-> Fixes: 5f2ca73dcca9 ("media: venus: venc: Init the session only once in queue_setup")
-> Signed-off-by: Edward Jessen<edwardjessen@gmail.com>
+From: Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>
 
-Check the commit log complexity versus the code.
+The XMP decoder rejects every frame, so no key is ever reported. Infrared
+durations were changed from nanoseconds to microseconds, but the 2000 that
+is subtracted from the divider was not converted. This makes the divider
+negative, and the decoder drops any frame with a divider below 50.
 
-Its easier to read the code and try to understand it than the reverse, 
-which is the inversion of what a commit log should do.
+Subtract 2 instead, which is the same 2 us as before. Tested with
+rc-loopback on the Raspberry Pi 6.18.71 kernel: 0 of 30 XMP signals were
+decoded before this change and 30 of 30 after it. It has not been tested
+with a real XMP remote.
 
-git log == "Executive summary"
-
-git show == "Perhaps complex stuff in code"
-
-This is the opposite. Relatively straight forward code, plus a dense 
-dump of the proverbial.
-
-Please God, fix this.
-
+Fixes: 528222d853f9 ("media: rc: harmonize infrared durations to microseconds")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>
 ---
-bod
+v2: wrap the commit message at 75 characters, no code change
+v1: https://lore.kernel.org/linux-media/20270102110851.1436-1-kaseravanshnsut@gmail.com/
 
+ drivers/media/rc/ir-xmp-decoder.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/rc/ir-xmp-decoder.c b/drivers/media/rc/ir-xmp-decoder.c
+index dc36b68..69ab688 100644
+--- a/drivers/media/rc/ir-xmp-decoder.c
++++ b/drivers/media/rc/ir-xmp-decoder.c
+@@ -87,10 +87,10 @@ static int ir_xmp_decode(struct rc_dev *dev, struct ir_raw_event ev)
+ 			n = data->durations;
+ 			/*
+ 			 * the 4th nibble should be 15 so base the divider on this
+-			 * to transform durations into nibbles. Subtract 2000 from
++			 * to transform durations into nibbles. Subtract 2 from
+ 			 * the divider to compensate for fluctuations in the signal
+ 			 */
+-			divider = (n[3] - XMP_NIBBLE_PREFIX) / 15 - 2000;
++			divider = (n[3] - XMP_NIBBLE_PREFIX) / 15 - 2;
+ 			if (divider < 50) {
+ 				dev_dbg(&dev->dev, "divider to small %d.\n",
+ 					divider);
+-- 
+2.53.0
 
