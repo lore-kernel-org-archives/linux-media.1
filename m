@@ -1,98 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798887689;
-	b=Tdhvw1kfXiJbvqV0330tskMxMaZEB8jr5RPH5dj2G7A5j+M/2IOq7IDEaUlr/eH78MgL
-	 g/HCPDxqX3KGvlNdHuUsxlwaSVQwqC/9qoqw0chvBIcdhtAVIm/hLLKr66vyWpcZO/GYR
-	 X/sZsY1ewauowx8aUt0MUXR61ARgO1JGUSuJf9B/hMjEAapgYLWEm3giWK81k20cmmlx7
-	 6PgEi8Sez9Xjf7zd+pm0f6gwtYQjZ5UVU9zYi8TeZOYTx1DXt3mHrEQ26h4lyMXrXJqIS
-	 vTtMwOsqoRVvnscgaya5CL7EZpwM7PG2HcRRWHeazAnEYTAHOjQoRnm+CIaX8cmK7fg==
+	t=1798888162;
+	b=uGWN7HoZlrMyE5ZLVuhMsNd4oqtN9LLDCDXKKnRck1PcHGkx4rrpm9G96YYwzJNY9w32
+	 uNgej9xSx2GDq/03e5i/ZjQEuFp5VIJi1u7e3KHxkqLaSV1YRGU3QOKOBoNLW3OEYjRXk
+	 OggC9dt2CNJwhyu3ze2G8hw1sLbW3Gz2OYPUI4mDDj1lkRBS55dm1ESyFPFCYBKHefgZO
+	 jcijZ27k2WVqyYSSA/Hp/BlEnr+3VP+8y07xEBziVQUIVy2u+r17JkKX5jGtEOecoEUSv
+	 Vlzjwi2KrLI9i6zA3h2B0otR/X3A4hyi8fmhj0XvMxblWe9lJknJtjXUu5gn+3wfVWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798887689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798888162;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+q/he4Oz/Y7IDCN8rs/7/KmyKb2wTJXcOEcxXD7ngdM=;
-	b=4pEnerb6U7YNa9lq2NZx0AQwWngGrBufRsbWKJpn4Kn6KRMrL4KmAL71wPwd+F+HlsKq
-	 g/I88mBk63q9KpLgOjX9wabpkHlwVZa62ysDkeOzlAlpW6Elsbq8l2o6v7xCOqO77qPl8
-	 0aLdLSc5riJqvL+zlR+UcDyXzSxHuXWFaJ0fzOL4g+uEuyGxqTOC6ra1AOwLcTsUd6Ygt
-	 nD2c+3WxRqXsN4rGcpn0pomBz6gL6mfCqgADb4G8FLBZOdoXpVtsjf00/o/uUrZHG+ztr
-	 CayvtheY8k78CAAfwaOEI133s9TQCUGrvICAnYyHkvjoJ/owp2c4YT+rcgT5ZuBEicg==
+	bh=LlWY+C1VOAo/AbW5tj03WfZjPDWsxnBsqu407udyhIw=;
+	b=CaJlXvSXMMiFFrx+4cLdnIj0WTRDtQ/SCShJAGvDv3IoKN9KiaAIdaz/doFwdqg68Vj+
+	 9giA6v9ZOQ4vDlX62erPoJHHzDDwL4e+oBFmgC2A2n1NNCWAg3+rEaZMZ9jSQJce+PTQL
+	 ODIDxA7qClp/gy+nkrFxnWY93N1CDLHS5FoEkrmtXoNXKLA9no0aCmo54koXUmui4sAKt
+	 aFJf7dgAyMAGpXXxDdn3clVP85RDQjHv6ncUnSKNARPofivYYQz/fiUs8Prd3Saezh/9H
+	 3aJj7HdTfNsOL1kAXMfQWTOM0juA6y0Au140uI6YkVPjQnA5RCY0GSEs1KNw6gPLrdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M33d4Bim;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4zWBPbK;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F167606A683
-	for <linux-media@vger.kernel.org>; Sat,  2 Jan 2027 11:01:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F167606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 431F4606A683
+	for <linux-media@vger.kernel.org>; Sat,  2 Jan 2027 11:09:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 431F4606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M33d4Bim
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-387486ad5abso17731582eec.0
-        for <linux-media@vger.kernel.org>; Sat, 02 Jan 2027 03:01:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4zWBPbK
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f843a0e381so24010285ad.3
+        for <linux-media@vger.kernel.org>; Sat, 02 Jan 2027 03:09:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798887688; x=1799492488; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798888161; x=1799492961; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+q/he4Oz/Y7IDCN8rs/7/KmyKb2wTJXcOEcxXD7ngdM=;
-        b=M33d4BimthzZVMKhNkzAzFA+f+bRjqoiBZauOxkhRucIlrWoiE+JQ1p8LjVlLIhqPX
-         5bdjYcExlCWvya5AknoSqjTT1UljpWrsvu1x+M3UBX42c2btluDFXF5CFXXu/706M5w/
-         LKIKhA94lMulTCdvBGMhFMo5E8ZR3Qr5UowGWZ8RtNCOwdY4OuIUfIWb4yZsHU9CQ9io
-         oUPIWJDJ0PhYeSzggKovKpPHBIBYwKy/xntHrK7TGFMkeVNMx2K12sG72eyacFCuxpBx
-         3biZSD+NAq8y375qG4ir2X+6PoJJzsPCsKtL6FgVJ2/nrvFhgHsT3cz2kcW/WyiwPd30
-         RH2g==
+        bh=LlWY+C1VOAo/AbW5tj03WfZjPDWsxnBsqu407udyhIw=;
+        b=G4zWBPbKy3XYatRRlBJ13rnTz37bz62I+iVcXPTGmiCcjVw86l0iNOEZvKZwArFl3S
+         E4gKiPgmPaw32ypfxX2mmbyBfbQBgpbHryOc1W8pV8Ywesc1s8sTu86FiDcIF9QuiRAo
+         MppBIJ+s9NJTzfVj2rIgFLbMMvm838mzdfxwdrBzKqZAk561c7U66MRPd7EzT4pTZn6i
+         /hK2B1UBmhO3IbRSEh8uI4AEPCVWyCiADXFfbqdzkNJF4qCnIBAkEsqRAX+mmF7FjrFC
+         iMzsyqjgYr+CLPc1iy5SvaEMMuRm04Ey+HxOBcv0C1Jmq1+XP9s97O82hD2XNj2cxUqG
+         eh8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798887688; x=1799492488;
+        d=1e100.net; s=20260707; t=1798888161; x=1799492961;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+q/he4Oz/Y7IDCN8rs/7/KmyKb2wTJXcOEcxXD7ngdM=;
-        b=jfhu98qhuUcz7WEIzjKBq5YAx54vl94Z97ywc4+0ma8npyTdbLwyfz4tknUHTZ6f6E
-         aRCbhvV+m/tDBI1ZUoxmsk5DGomKlZaa2M10aBJgvbX/1FG+WmNL9Mbk+unBo9db9eRU
-         CjXf/vbS8FF/nI98T9UoV2e1j5IxH51DzQDtR9IuhaqeBVtsH5RpbEyVK52O8hicvPry
-         moazXGvv0uBeHvyQgLoDGTVexAJGdMKpSvXkpad44Is7a4oOgo0G2JfP6enJWHDFo+bl
-         +s9MjXwlFY3LhdjsvgKwA3cFDU2F3xEhYHYTDE/bQANnfn9KOKuxXBqlMGYJDIcBKQWe
-         Brmw==
-X-Forwarded-Encrypted: i=1; AL+hErGepGZan23OzRNKZ9FXdndADzx+CsBGAwjMAmgr/W0g7gLqYNqqTzux42yQ4thQD17BEHyB9LDWTHiUOw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGWSkzssqXY4vX/nt2rys1yd+ISrNUCLc8RGb5pzJKVIqoNTf4
-	viHbjJo25up4AOCR5IIyf1OvJZ2fTgnKOR062RO5xwhVafdT1ENgtGM4
-X-Gm-Gg: AZFdTZc3gK2ypQf/uQ9kGlAsfTzEbwXHaUB8IHsTZNQnPq0tB0AewEy+P2c5ZJw6x8C
-	sGTe33U7l1AXEG2zHbzoQNAPUtnCxYRNOwXeybdJ0TSWcKg2edmzQOVMOPEtwybStICQUJTqxYc
-	Oc+erdBF3MTk5rX7fduo1gw3HhCk4yRdAR2DsqT6bm8X0/qUdKSxv/K1FIPgbduqxzYXGwpt/h/
-	eTg8ZTScpz4nX07TOVufbajwrtgVwqWIg8I8PIPVlDXEXAIIJ87aTjqUmYKt/Ti8pS28yXb8JBb
-	c0YwR3qKnoJkzWezWVfYfL6yjdJl81vgPekhLWu43vsSLGCgPANgFPt2do3Yfnk+CsvayxqN7vA
-	u7XOKsJ1iZ/NLdlP5Xslj+6iR8+MIkJ8LSb5S5iFT2AlRDMCR3NStDXanhqIYDo3apPKgOjtQdq
-	XrXOcI2gDiLVvyI5hnwcfNOEXTLRDka+2yGLMegSdAJOobQDDpPLHDOzD9JQb6oqVQ0BD+AYvYS
-	Rq6cqGwPNkEa5nxvw/mqCVWXNENhaNOaPDfitCdIVw6SR5OWlNowBclImu5/exrtVl3WSH44siw
-	igxJVa56sV3wFLGiU0mx4ZToP64ZtVkGt6JibQcAUUxoA8dh4oBQ5IevybeOTdCwQ2oODtGXP7m
-	dE/H7SSiei3sK0p5z
-X-Received: by 2002:a05:7300:2d06:b0:389:cc60:a569 with SMTP id 5a478bee46e88-38b180cdf07mr56584604eec.3.1798887688189;
-        Sat, 02 Jan 2027 03:01:28 -0800 (PST)
-Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm104554947eec.28.2027.01.02.03.01.23
+        bh=LlWY+C1VOAo/AbW5tj03WfZjPDWsxnBsqu407udyhIw=;
+        b=bXXSS4/veWcCvYRVpDbbdZghnizg75ZBjYpJYXmQ5jvRRX+XKydMCcIya9MHMtrTEJ
+         ebyKZcsvcMqQqml2Hc4YUMY/JnBum7WI2XaUE/HzTKc0Yyw/uv3nuTViGUFHsRmK4K6A
+         +qkBTzqXR8+r4G0ipM7QtPAV/CVLI2UZ7bYHmd4viNeEq5p9O7RNaRhVntdWWb1Ht7af
+         vk5MlqXs2dPcpHGxi/4fgRutIUezYckFLJP3Ccpj/uq9U2GbkaeQlnBPdoPYHKRALhYc
+         tP4iYoEQMadfftE4V1DIFGkdZrUImLorREOZZN4Rrdmho19HKtnw4GUO2QlZQuZGbYU/
+         G0KQ==
+X-Forwarded-Encrypted: i=1; AL+hErHI2WlaMhIfPAnfRbrfPtsQF3z1jtLezfbv8wa510BC1qGE+3ck91nrpHNmd1sCLDUsXoX8EU8LVE0wbA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGMUsJHUgyOVJVdDEYJYOwLUKdiFQjHVJLfXPHw0wp0Z0BOnnN
+	TPF485u6A9Vk2coXLxekqJvBIjkssIwN0pfXnSmrwc7RMQDmZDju1a8wsyxNsvEn
+X-Gm-Gg: AZFdTZft3HS17g8dkeix7YWD5vEgCLgRSIqvAweGqvC44h9gesKt4m84lFZV1O/U2u3
+	/lHJnu74d5qAue2o0IMKt+LdsilGYU0R3UNcVzHHpG6GmFzpvRGrSUUWRvpwZRbXY4tds74dRHg
+	IgaKa0tyjLox/apVSswhEBY4OUwou14VXiVRjaXrTPBRLHsQbj9iQ5+YbOlq2tCWT4fo9v+ypVu
+	O+4tEI0K+aJhdQ2sucwOx9ZbVjg6O5ly0pOF9F62tpIkpfrrqTnUPhPRqHpQBT0bnNG+3aDzhNT
+	9pK118JYKGx11p1folSq5xBr50gtgJxRu9aqxcJzHwXZ+Zw6vi8O7q6KH2Crqd4TM5XIUnVxGg5
+	mpaK85jj30AENSYfYzqlJhCM/0Xc8GWWqZZ92ubtCw85AyPqwp1vOF4fZwjWD3tzn9EACmlgmnZ
+	YfPhZFFqKZqU/jJizxhczTaemRRwLZEsNtUwWfKvtIIse/BFz+kjr29I5yE7O14NTN4cdppLsW/
+	XSe9b7mEkFkvv2+hXFNNOV6kT4MBLhTypmbdnmLLGEkn/Z/Tu4Ds6Z9nXOjts8+ZJFmc+Rb+gYm
+	tZ8T/VQ1tdt1cwxZSO3QWc8laSMYx7/OhS7SFlxUy+SbyCYgOox+jjwEZHzdzy9QGwMcwgMLTZi
+	zR8NUmIsKboPitG8f0sVwLXE3lvJFqgTT8N5nvtxzXY4mCZIo
+X-Received: by 2002:a17:902:f685:b0:2f7:395c:56e4 with SMTP id d9443c01a7336-2f772126fd7mr292679245ad.25.1798888160572;
+        Sat, 02 Jan 2027 03:09:20 -0800 (PST)
+Received: from iris.localdomain (sangam.nsit.ac.in. [14.139.226.237])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm284199785ad.60.2027.01.02.03.09.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 03:01:27 -0800 (PST)
-From: Utsav Balar <utsavbalar1231@gmail.com>
-To: Jacob Chen <jacob-chen@iotwrt.com>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	=?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>,
-	Michael Tretter <m.tretter@pengutronix.de>,
-	Artem Butusov <art.sormy@gmail.com>,
+        Sat, 02 Jan 2027 03:09:19 -0800 (PST)
+From: kaseravanshnsut@gmail.com
+To: sean@mess.org
+Cc: mchehab@kernel.org,
 	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: rockchip: rga: Fix swapped horizontal and vertical flip
-Date: Sat,  2 Jan 2027 16:31:20 +0530
-Message-ID: <20270102110112.158730729c893bbb@lapis-mainline>
+	Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>,
+	stable@vger.kernel.org
+Subject: [PATCH] media: rc: ir-xmp-decoder: fix divider left in nanoseconds
+Date: Sat,  2 Jan 2027 11:08:50 +0000
+Message-ID: <20270102110851.1436-1-kaseravanshnsut@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -104,72 +99,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-V4L2_CID_HFLIP turns the picture upside down and V4L2_CID_VFLIP mirrors
-it left to right.
+From: Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>
 
-Mirror mode X exchanges left and right, mode Y top and bottom. The table
-of start corners in rga_lookup_draw_pos() agrees with that: for mode X it
-starts at the right top, for mode Y at the left bottom. But the driver
-sets mode X for the vertical flip and mode Y for the horizontal one.
+The XMP decoder rejects every frame, so no key is ever reported. Infrared durations were changed from nanoseconds to microseconds, but the 2000 that is subtracted from the divider was not converted. This makes the divider negative, and the decoder drops any frame with a divider below 50.
 
-Exchange the two. Users who swapped the controls to work around this have
-to swap them back.
+Subtract 2 instead, which is the same 2 us as before. Tested with rc-loopback on the Raspberry Pi 6.18.71 kernel: 0 of 30 XMP signals were decoded before this change and 30 of 30 after it. It has not been tested with a real XMP remote.
 
-Fixes: f7e7b48e6d79 ("[media] rockchip/rga: v4l2 m2m support")
-Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
+Fixes: 528222d853f9 ("media: rc: harmonize infrared durations to microseconds")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>
 ---
-Tested on a PamirAI Lapis One (RK3576) with next-20261229 and two patches
-that add the RK3576 to this driver, which I have not sent yet. A random
-640x360 picture in RGB24 and NV12: without this patch each flip gives the
-exact result of the other one, with it both are right.
+ drivers/media/rc/ir-xmp-decoder.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I have no board with a chip that the driver supports today. A test on an
-RK3288, RK3399, RK356x or RK3588 would be welcome:
-
-  f=width=640,height=360,pixelformat=RGB3
-  v4l2-ctl -d /dev/videoN --set-fmt-video-out $f --set-fmt-video $f \
-    --set-ctrl horizontal_flip=1 --stream-mmap --stream-out-mmap \
-    --stream-from in.rgb --stream-to out.rgb --stream-count 1
-
-Artem Butusov found the same on an RK3528 and has the identical change in
-his tree, a few days before mine. Artem, if you want to send yours, I am
-happy to drop this one:
-https://github.com/sormy/tvbian/blob/HEAD/patches/linux/tvbian/rockchip/media-rga-mirror-axes.patch
-
-Based on media-committers next.
-
- drivers/media/platform/rockchip/rga/rga-hw.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/media/platform/rockchip/rga/rga-hw.c b/drivers/media/platform/rockchip/rga/rga-hw.c
-index 2e7ec8b7c20f..e6f6bd61dc4f 100644
---- a/drivers/media/platform/rockchip/rga/rga-hw.c
-+++ b/drivers/media/platform/rockchip/rga/rga-hw.c
-@@ -221,10 +221,10 @@ static void rga_cmd_set_trans_info(struct rga_ctx *ctx)
- 		}
- 	}
- 
--	if (ctx->vflip)
-+	if (ctx->hflip)
- 		src_info.data.mir_mode |= RGA_SRC_MIRR_MODE_X;
- 
--	if (ctx->hflip)
-+	if (ctx->vflip)
- 		src_info.data.mir_mode |= RGA_SRC_MIRR_MODE_Y;
- 
- 	switch (ctx->rotate) {
-@@ -353,9 +353,9 @@ static void rga_cmd_set_dst_info(struct rga_ctx *ctx,
- 	dst_x = ctx->out.crop.left;
- 	dst_y = ctx->out.crop.top;
- 
--	if (ctx->vflip)
--		mir_mode |= RGA_SRC_MIRR_MODE_X;
- 	if (ctx->hflip)
-+		mir_mode |= RGA_SRC_MIRR_MODE_X;
-+	if (ctx->vflip)
- 		mir_mode |= RGA_SRC_MIRR_MODE_Y;
- 
- 	switch (ctx->rotate) {
+diff --git a/drivers/media/rc/ir-xmp-decoder.c b/drivers/media/rc/ir-xmp-decoder.c
+index dc36b68..69ab688 100644
+--- a/drivers/media/rc/ir-xmp-decoder.c
++++ b/drivers/media/rc/ir-xmp-decoder.c
+@@ -87,10 +87,10 @@ static int ir_xmp_decode(struct rc_dev *dev, struct ir_raw_event ev)
+ 			n = data->durations;
+ 			/*
+ 			 * the 4th nibble should be 15 so base the divider on this
+-			 * to transform durations into nibbles. Subtract 2000 from
++			 * to transform durations into nibbles. Subtract 2 from
+ 			 * the divider to compensate for fluctuations in the signal
+ 			 */
+-			divider = (n[3] - XMP_NIBBLE_PREFIX) / 15 - 2000;
++			divider = (n[3] - XMP_NIBBLE_PREFIX) / 15 - 2;
+ 			if (divider < 50) {
+ 				dev_dbg(&dev->dev, "divider to small %d.\n",
+ 					divider);
 -- 
-2.98.0
+2.53.0
 
