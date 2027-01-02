@@ -1,95 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798908869;
-	b=D/+42TVX1HTpQ/jWWPlkDbOUZHeKW+0R0mhKiVRQJil74Why1HzDPWLnv6DhiCAkj0B8
-	 pqUg7oBQ1z4sBA8rfjlGejzVv3i6dJ9c0PMevqZtMPodJyKfDo8t0726hkKWDB5qx8vIP
-	 irgezT3eUY226ZjZt4xoSGQHNIeVIC6aKY8KyofMmyfcdiphF/0Gf24T+JvAY0BoLF+oV
-	 +4eH72DvI6DQnhWgNLamCtKwofOQEcYwEiHjPPdQ5PFqF2Uf4zd+YJUt7jjVTSgd6phYV
-	 NMAYksUJcSgOtLk8zp/NWJrVM9Bda+ysQSWqrQWOAQ/+o8dmW2SJtXmgCCWVStwI6bw==
+	t=1798910302;
+	b=DWzhRPG+HuJP9F34QaqIvrSRNHdqtN866LrplZMRp4dSMN9vzaMPv0zl9cRKAd1Ifngz
+	 F5262M8Yh6C6HTELIP00lVdr/eSgloUnOxcAzrr0U6+cP8msQQAxuDBSaKsssO9Y/6oMu
+	 JqLwPIntB6/yds5ZruLwTpbNl4OPR0Wuw2YZdzDaL0uMsJTC/j5QZgv15Tjw3h5iSLZju
+	 KfdLfKvdz1YXGTiIdZePHgx4QNA3sGFk5KCfFw2SwZIolQ+EauQDxaQyCHn6T1dHvaABD
+	 LQe9/VgggDByQIO1KxVf3bI8KHgZ0Mfhdr0hWTF/kmd+ITOVisLJD9x/zJODb+pMZrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798908869;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1zou97NxUhHz2XQsf2sRnfOlDa4cGmTgbhOWZtaXXkc=;
-	b=1X6Kq72BUSS5QltcgXaNQvIn7rwV8b3s/3xGMNZ1MVwTnbzX5XW5bgWsXv2ed0U15Qhx
-	 n7O+Ll3Z28KPwX2BmxHbUczhjHLLuSOHEAp090GTK9gS9bspf6xQzUw/tbwt6dUD1xioI
-	 Maz9lTcg68qTIUP8Z+tZ5g/fkuioRMZ+Q20acxXY/BZa5GHI6GS7mIvBa/p6sNGHyjxoC
-	 1PwbTmyOXNFlHKrOjAGVXngXqIwOGbSIiruUFmJcpXBAN8827WAPdOdiMdaWOi2lOTUcn
-	 R1q6xRRNEJZY0sBFtG9IEU9B2s+wdka8pkw9b0wjAf+XR7AqeVi0LtVngszZ0hXgpvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798910302;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=YwjLmQE8Z0QhIcY/plvHqWGaCzuDu7eyzYzZ0srFXjs=;
+	b=0zrz5DlCAXSfFDteqmynQZF92CINEauJrpLYc/KPdLAIGvQjwcRoXbHbfccP9fOxhghW
+	 0Jt2cFczYa1wM8lZ91xU3HIr8a36lSa5kwyMGOfSuA8LfpfLsAdEhaAXyq+v5n2Otcha0
+	 iWWbmJ9MBzCz8EAER1IPIC0mkrLB0cpPNrOSkeuhcil+Ecsxmk5CMQ+HGCYzWGud8kb7F
+	 wc6k8wB0r+sJxs5TzzwuhyntN8iDHcVMaEk3im2M/J1xmGKYL6BmyCAO/9+lrCi7Cvaea
+	 Zhoqov2pEiDuJOue3F49ujbytumW40SZwPdnuB2Lpw0Ru9Vo3Bt5BHMsOovlrmY7sbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tamBnS+4;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TaMU0xTa;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37060606A683
-	for <linux-media@vger.kernel.org>; Sat,  2 Jan 2027 16:54:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37060606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C33606A689
+	for <linux-media@vger.kernel.org>; Sat,  2 Jan 2027 17:18:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50C33606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tamBnS+4
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b9c1371301so4349458a91.3
-        for <linux-media@vger.kernel.org>; Sat, 02 Jan 2027 08:54:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798908868; x=1799513668; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1zou97NxUhHz2XQsf2sRnfOlDa4cGmTgbhOWZtaXXkc=;
-        b=tamBnS+4slIGD1FFBHh67eEaw34C5/01bBaEoeJRUpKTb+s1NXtIsafB4NuG/M80aY
-         cWjL/euR672XrPpTeH37k/IZ0FVKwX+GnO/g2Ttcj3cresh9jgzWjhBkGx9HbarpmWEJ
-         Uvl+NkX6GySucPdt6WAlMJ2glPzSRgsB9p2jkvMHWRcrRCuZgrjHbyxceXItJuRAGtOO
-         5XlB4MotaYkd0AwqLBb4+TqrfkzBDml0QI6u7eUdtMh3P5XqztqaeTXB/Ar2PB264avW
-         nuBj8xj+8reP82QZ2uh3YUx5/Ev38tvare7/+TAl7eN8e/JF6GAXjZIJ6GRjWfIvKBMo
-         KUlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798908868; x=1799513668;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1zou97NxUhHz2XQsf2sRnfOlDa4cGmTgbhOWZtaXXkc=;
-        b=atXYXZRHxjt+RDn6nFfwOEqtz92yY/Pv3Lde3S/bcFxm8gK17KaC4qUWgNoeawmGot
-         vgzddqy/texcdXLL6cKM1QNWQkAmYCm/Go/bW0tUFe2rSVaRirn8ypuNuK1x/al+yeBn
-         W/pHNGKFPvIZItVS+oySupu8qOVJ7hOMPLKXUGPU/GFypkp/v3zyNqLz1UFiwWuXK7fv
-         3qGKcjY57OA9MfwW1zlWhR1RzF3ogMu6Ym7Xfg1O5dBhW1egonvC9NGqNVbrzOYAhu8D
-         9r04CFHqPMbYcQLVBxx+h05u/WAUb88l5B61p49Mg1yCqaAgZUcKO5fdTmU/mcpA6Gft
-         ZtAQ==
-X-Forwarded-Encrypted: i=1; AL+hErEXOEkEAWRI//JmoV5B//WQbkswTUCfhj278T5nJOhgoObvX7N1pXJC8VXcxNFFFu6NdwJfrr3JYwTfpg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdRm8dO7Vd0JmqcqaR2E7CE2tmwE6OcQW7R6G0c+bn+1hEDLI7
-	M67lANmqA2854nZ2nIIhmi4j5d786QT9pOQBopu0HjYoapS601EfsPIxFqZaoZLY
-X-Gm-Gg: AZFdTZcygW/VVdQZciw0fvF0CyyANvkD14htzd5fsTBv99UXm5zUBxxaO5s9/jDIrHP
-	Ckmk+2NHELRKoxCD3QahpcTF0dHPU67G9iWUj9QKWxHw03aN5W6/AOPaQ4m35xO5pnPJ2Okd4rV
-	I4/5/kIErVMJjoJtIoHLFmtY2dBwZ+nZ0eaRsIDLJ+BY5BMFFwE7D7QtnvCmqpB6RvK3Bf+R402
-	JsT3DxqnKR7oQuHhFLlkKlWF2uApn1AOo2Wx0Qx6lEdIUQaU04Jy66DSRRxlGa+go7iZ8DqfF5Q
-	yv3riGdQiHOPOzeyz/2ijoZXMqkLiAPhHPDjS8vdcdSacXMFmwoYQYDWh5hANTbxBVcpZpAMCzL
-	+aabh4cgzHXBB0+W+fDFQclmpguysRacWPGNikcAEmHGxeyWAEt0icSFAgvyI5iHkdX6xtXIUUA
-	IjM+zoLjU9TSyOpnJY+W5CYD3HscHcnR78X4QP4ZXTs10wUunhXID4PwSNZXkUma84xd41Vyywr
-	uamD8mV0YP2Zq0Oi8ueEwm8tARjKW0YzXCTZev9zYOtPOxEGS5bOrDK5NiMa6JaHbpRgS4kWd22
-	/UOJxQ1be5Ul6V2JaxMzAy/Rn6NAJ9NzHrlFkCwsixmnljDeCDWkrlIZar6zCRFXMub9lUvPiAm
-	Z3+eoul4xfu0zZa5h6zOOvGjnTz6t8lAwEytEXWNaD4uveisKm4CsCo8vVPUPPN+cdXB4kA==
-X-Received: by 2002:a17:90b:2641:b0:3b5:a01a:2bde with SMTP id 98e67ed59e1d1-3bbbb487c6emr22827731a91.20.1798908868480;
-        Sat, 02 Jan 2027 08:54:28 -0800 (PST)
-Received: from iris.localdomain (sangam.nsit.ac.in. [14.139.226.237])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460987c5sm30104215b3a.6.2027.01.02.08.54.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 08:54:27 -0800 (PST)
-From: Vansh Kasera <kaseravanshnsut@gmail.com>
-To: sean@mess.org
-Cc: mchehab@kernel.org,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TaMU0xTa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Yw
+	jLmQE8Z0QhIcY/plvHqWGaCzuDu7eyzYzZ0srFXjs=; b=TaMU0xTaABRUmhacB3
+	IdyLTndkR6FDEJqyGoAZ7CQwD1djyTPW+nniq56MHJCfRJzgHTJmjp1oQatj5+kF
+	UQQoP+PH9W0lUUED0b81beuK9TMnq8bJYItSKrMSQh4oqHFg/fKs1HPntP9zhWNe
+	m6UOhVKFEANj8qmzzyq98GMEo=
+Received: from shaos-yushu.wingtecher.com (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDnwyA_MTlr1IDXSw--.36120S2;
+	Sun, 03 Jan 2027 01:17:52 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: jacopo.mondi@ideasonboard.com
+Cc: kernel-list@raspberrypi.com,
+	mchehab@kernel.org,
 	linux-media@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] media: rc: ir-xmp-decoder: fix divider left in nanoseconds
-Date: Sat,  2 Jan 2027 16:53:53 +0000
-Message-ID: <20270102165353.529-1-kaseravanshnsut@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <azkUA85vYjZ3T4CV@extorris.mess.org>
-References: <azkUA85vYjZ3T4CV@extorris.mess.org>
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] media: raspberrypi: check PiSP plane size arithmetic
+Date: Sat,  2 Jan 2027 17:17:51 +0000
+Message-Id: <20270102171751.991862-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -100,16 +63,175 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnwyA_MTlr1IDXSw--.36120S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtw1kKF4ktw17AF48Ar1kKrg_yoWxAr4kpr
+	4Yy3Z0kF4UJF4Ygr4kta95CFsI9ws3trW2grW7W3yIy3s0kryxAF4kGrySyr95Gr98Wr15
+	AFWkKa45Aw1UJ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbManUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8gCFk2s5MUDzXgAA3q
 
-On Sat, Jan 02, 2027, Sean Young wrote:
-> I am wondering whether we can simply remove the xmp decoder, noone with
-> real hardware has complained about it and the issue was only found
-> recently with LLMs.
+The PiSP BE config validator multiplies userspace-provided output stride and
+height in 32 bits before comparing the result with the negotiated plane size.
+A large height can wrap below `sizeimage` and let a config with a larger
+output span pass validation. Keep the products in `u64` before comparing
+them.
 
-I don't have a real XMP remote either. I found this with an FPGA that
-sends XMP signals, so I can't say that anyone needs the decoder.
+The V4L2 format path can also overflow while computing the required plane
+size and then store the truncated result in the 32-bit `sizeimage` field.
+Calculate the plane size in `u64` and reject values the V4L2 format cannot
+represent.
 
-Removing the decoder is fine with me, and I can send a patch for that if
-you like. If you'd rather keep it, v2 fixes the divider.
+Fixes: 12187bd5d4f8 ("media: raspberrypi: Add support for PiSP BE")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Tested: `W=1` build of `drivers/media/platform/raspberrypi/pisp_be/pisp_be.o`,
+        checked C arithmetic model, `git apply --check`, strict checkpatch.
+Reproduction material: https://gist.github.com/shaos26/fac35835f0c385a0378555acdeaf86d2
 
-Vansh
+ drivers/media/platform/raspberrypi/pisp_be/pisp_be.c | 51 ++++++++++++----------
+ 1 file changed, 29 insertions(+), 22 deletions(-)
+
+diff --git a/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c b/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c
+index 8fb723029977..e4ae033941fa 100644
+--- a/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c
++++ b/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c
+@@ -686,7 +686,8 @@ static int pisp_be_validate_config(struct pispbe_dev *pispbe,
+ 	u32 rgb_enables = config->config.global.rgb_enables;
+ 	struct device *dev = pispbe->dev;
+ 	struct v4l2_format *fmt;
+-	unsigned int bpl, size;
++	unsigned int bpl;
++	u64 size;
+ 
+ 	if (!(bayer_enables & PISP_BE_BAYER_ENABLE_INPUT) ==
+ 	    !(rgb_enables & PISP_BE_RGB_ENABLE_INPUT)) {
+@@ -705,7 +706,7 @@ static int pisp_be_validate_config(struct pispbe_dev *pispbe,
+ 	fmt = &pispbe->node[TDN_OUTPUT_NODE].format;
+ 	if (bayer_enables & PISP_BE_BAYER_ENABLE_TDN_OUTPUT) {
+ 		bpl = config->config.tdn_output_format.stride;
+-		size = bpl * config->config.tdn_output_format.height;
++		size = (u64)bpl * config->config.tdn_output_format.height;
+ 
+ 		if (fmt->fmt.pix_mp.plane_fmt[0].bytesperline < bpl) {
+ 			dev_dbg(dev, "%s: bpl mismatch on tdn_output\n",
+@@ -723,7 +724,7 @@ static int pisp_be_validate_config(struct pispbe_dev *pispbe,
+ 	fmt = &pispbe->node[STITCH_OUTPUT_NODE].format;
+ 	if (bayer_enables & PISP_BE_BAYER_ENABLE_STITCH_OUTPUT) {
+ 		bpl = config->config.stitch_output_format.stride;
+-		size = bpl * config->config.stitch_output_format.height;
++		size = (u64)bpl * config->config.stitch_output_format.height;
+ 
+ 		if (fmt->fmt.pix_mp.plane_fmt[0].bytesperline < bpl) {
+ 			dev_dbg(dev, "%s: bpl mismatch on stitch_output\n",
+@@ -750,7 +751,7 @@ static int pisp_be_validate_config(struct pispbe_dev *pispbe,
+ 		for (unsigned int i = 0; i < fmt->fmt.pix_mp.num_planes; i++) {
+ 			bpl = !i ? config->config.output_format[j].image.stride
+ 			    : config->config.output_format[j].image.stride2;
+-			size = bpl * config->config.output_format[j].image.height;
++			size = (u64)bpl * config->config.output_format[j].image.height;
+ 
+ 			if (config->config.output_format[j].image.format &
+ 						PISP_IMAGE_FORMAT_SAMPLING_420)
+@@ -1059,8 +1060,8 @@ static const struct pisp_be_format *pispbe_find_fmt(unsigned int fourcc)
+ 	return NULL;
+ }
+ 
+-static void pispbe_set_plane_params(struct v4l2_format *f,
+-				    const struct pisp_be_format *fmt)
++static int pispbe_set_plane_params(struct v4l2_format *f,
++				   const struct pisp_be_format *fmt)
+ {
+ 	unsigned int nplanes = f->fmt.pix_mp.num_planes;
+ 	unsigned int total_plane_factor = 0;
+@@ -1070,25 +1071,32 @@ static void pispbe_set_plane_params(struct v4l2_format *f,
+ 
+ 	for (unsigned int i = 0; i < nplanes; i++) {
+ 		struct v4l2_plane_pix_format *p = &f->fmt.pix_mp.plane_fmt[i];
+-		unsigned int bpl, plane_size;
++		u64 bpl, plane_size;
+ 
+-		bpl = (f->fmt.pix_mp.width * fmt->bit_depth) >> 3;
+-		bpl = ALIGN(max(p->bytesperline, bpl), fmt->align);
++		bpl = ((u64)f->fmt.pix_mp.width * fmt->bit_depth) >> 3;
++		bpl = ALIGN(max_t(u64, p->bytesperline, bpl), (u64)fmt->align);
++		if (bpl > UINT_MAX)
++			return -EINVAL;
+ 
+ 		plane_size = bpl * f->fmt.pix_mp.height *
+-		      (nplanes > 1 ? fmt->plane_factor[i] : total_plane_factor);
++			(nplanes > 1 ? fmt->plane_factor[i] : total_plane_factor);
+ 		/*
+ 		 * The shift is to divide out the plane_factor fixed point
+ 		 * scaling of 8.
+ 		 */
+-		plane_size = max(p->sizeimage, plane_size >> 3);
++		plane_size >>= 3;
++		if (plane_size > UINT_MAX)
++			return -EINVAL;
++		plane_size = max_t(u64, p->sizeimage, plane_size);
+ 
+-		p->bytesperline = bpl;
+-		p->sizeimage = plane_size;
++		p->bytesperline = (unsigned int)bpl;
++		p->sizeimage = (unsigned int)plane_size;
+ 	}
++
++	return 0;
+ }
+ 
+-static void pispbe_try_format(struct v4l2_format *f, struct pispbe_node *node)
++static int pispbe_try_format(struct v4l2_format *f, struct pispbe_node *node)
+ {
+ 	struct pispbe_dev *pispbe = node->pispbe;
+ 	u32 pixfmt = f->fmt.pix_mp.pixelformat;
+@@ -1140,7 +1148,8 @@ static void pispbe_try_format(struct v4l2_format *f, struct pispbe_node *node)
+ 					      f->fmt.pix_mp.ycbcr_enc);
+ 
+ 	/* Set plane size and bytes/line for each plane. */
+-	pispbe_set_plane_params(f, fmt);
++	if (pispbe_set_plane_params(f, fmt))
++		return -EINVAL;
+ 
+ 	for (unsigned int i = 0; i < f->fmt.pix_mp.num_planes; i++) {
+ 		dev_dbg(pispbe->dev,
+@@ -1150,6 +1159,8 @@ static void pispbe_try_format(struct v4l2_format *f, struct pispbe_node *node)
+ 			f->fmt.pix_mp.plane_fmt[i].bytesperline,
+ 			f->fmt.pix_mp.plane_fmt[i].sizeimage);
+ 	}
++
++	return 0;
+ }
+ 
+ static int pispbe_node_try_fmt_vid_cap(struct file *file, void *priv,
+@@ -1165,9 +1176,7 @@ static int pispbe_node_try_fmt_vid_cap(struct file *file, void *priv,
+ 		return -EINVAL;
+ 	}
+ 
+-	pispbe_try_format(f, node);
+-
+-	return 0;
++	return pispbe_try_format(f, node);
+ }
+ 
+ static int pispbe_node_try_fmt_vid_out(struct file *file, void *priv,
+@@ -1183,9 +1192,7 @@ static int pispbe_node_try_fmt_vid_out(struct file *file, void *priv,
+ 		return -EINVAL;
+ 	}
+ 
+-	pispbe_try_format(f, node);
+-
+-	return 0;
++	return pispbe_try_format(f, node);
+ }
+ 
+ static int pispbe_node_try_fmt_meta_out(struct file *file, void *priv,
+@@ -1380,7 +1387,7 @@ static void pispbe_node_def_fmt(struct pispbe_node *node)
+ 			.fmt.pix_mp.height = 1080,
+ 			.type = node->buf_type,
+ 		};
+-		pispbe_try_format(&f, node);
++		WARN_ON(pispbe_try_format(&f, node));
+ 		node->format = f;
+ 	}
+ 
+
