@@ -1,93 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798891052;
-	b=zeBtbfvsluP9vqz/xCG4eF78l7mIdnjX0GCqZ1pGHYaAANUWPQYb67jEZ5F7yCT8RM29
-	 gwQJ5cJa4/DkKogC6RLiQYfU9bk13wYYM+9gki6007NWgBc5V60pVQk1nEa4tvuXSPuw0
-	 vCzXjy2ZmUth6bhPP9aMtttCA8YiaHmejUO7PyLraK292/cBDLy9NZYZMRhxA5C8KGzm9
-	 cjuv3Xl5VTN6oUit+pygiueMhvFVH7PJH23vtDfgrIeWwQLlt5F2h4WiSvA7zmG1KjUf7
-	 V79CQAf2H4AIa1UOjaMQvYZs1FlCFJ8DQ23lxCE7gWC+mNSaTe1IC8oDjKr3BmrEZoQ==
+	t=1798892074;
+	b=JsaMUd8PE8qFyMDPtlYINRlUrmM2zHQ4YyhuIBBh1yoooGwiH3zNigYtyo6ECZEeqNtN
+	 ZpILeXWXUc4oQzSujkoRAV60PouhXnuoS7cU36xo2Im5bUc/F98xSsbBeUGm8N25FbTX0
+	 WkVYX1+62QED/Lt0POiD5dheOKj/ROr73YH97ydnPOq/ZXV8xpoAuYyaT1LHGGnToYfcB
+	 XmauS3yI19HEYuVSbett7rdbDhZeChgtsDyCcH+Q69SXwuGGQHDzPcfdidjFGIpl4/6IC
+	 c1XjPnPpQfwGwSohNC+Oi27/OtZKhJIlOcOq3zGVTR3NZ2k4hU7PMu3HSmgl9BA0uSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798891052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798892074;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qeHRloIkPhUnoZ+EiAoTGg8FrZ2tuq3OgCLBTgwuyO0=;
-	b=2VmbS+4oeNpbsSbVOi41mV9QTWHf5T0lrGjhNGITBrazIgQp79Smr5+UkHVNtZaC2UJU
-	 jyBMXg3EwcziGjlO7IdpEQ1Svx2CHWUSvAwYoXA3zLKgFMHQU/eYBQdntiF/T3ZBPWMnu
-	 6xv6MRuW7qkvg2lTmZAsp88YODSVQr9df4vhnkPcPY4YSVKkH7vyOi710QkRUrodgxpbY
-	 uZp4LMeg+xFb8Bys2fNuyunvnokf2Xuzl6YQhkFc7qcRq6xNTPpfKWop+0OnJ6KujQqEK
-	 Gy9T64rufOILDXgkGpxrkHiBwpPjQQCsU9Jpb5RUBAuCWq4wCvEOHqkZt1koNPPHNyg==
+	bh=GDmSYHWUq+3szfqNzD2M6Ujb5LjLYA14SGAnRvB83YA=;
+	b=JfeRbB89QCTmAed2FEzBz1pmSE/OcxyffUDBMtLRmxxawxA2QyKVDK1+RRinQh/rvS27
+	 gLlQRg1lfjEFOiPmnUE3+pPlxG1hdxSP7PjbGEFVfyo1ZTA75zkAb2cYykXDKN0J+FT6X
+	 XM2z6gsVcP9vxiTzNrQqFqYsSSZeBkgKATbBG6dREGkX0hPSkFNskgDfFu8DFcuESMN/L
+	 pSg0MyR9Sw2yjafp8t2e1P9c1t2H29JaEAQ6Xgkiy3MtCZXog/IJK8WnA4b8T9hyNF6+1
+	 6rK4lkrXAkjQIansGpiCXhSqZUgjN6vaR1B2GQ96JgtOGTQTnZDky1m8yzt/o9SYj6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQcL2hZe;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iagm+gnU;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F2B606A68F
-	for <linux-media@vger.kernel.org>; Sat,  2 Jan 2027 11:57:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61F2B606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB388606A31F
+	for <linux-media@vger.kernel.org>; Sat,  2 Jan 2027 12:14:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB388606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQcL2hZe
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso6095090b3a.2
-        for <linux-media@vger.kernel.org>; Sat, 02 Jan 2027 03:57:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iagm+gnU
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a2761c69fbso19022055c88.0
+        for <linux-media@vger.kernel.org>; Sat, 02 Jan 2027 04:14:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798891052; x=1799495852; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798892073; x=1799496873; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qeHRloIkPhUnoZ+EiAoTGg8FrZ2tuq3OgCLBTgwuyO0=;
-        b=EQcL2hZe1YrhGc1oXVmH8jVJetsdNr85wY+fOfWW4AgBAMBT2OoXWtsBtwood9E0XH
-         +aR+z5prlE4XmBThNMWSIQQsnA8zGaGI+vFxtH9270kLI0QSoTRaMMuljGppiHYj2olc
-         9S+TFKrgc3gBZaVcYuDcW0ajW1pbzHGjSCWvc7qg0lLps3/RisILfaH4k5GtuFlS9OxP
-         J2xMi5QOMY5J4GNGkS0vdUzuwHOegyGBo/IhRnz9m7cHu2Ng+KpNNAm97ID0pCYVFpgQ
-         OwyXPbVR+X279qjdscNjsWI7l49hU9ZJPLgGsY6zJztQYRMQZBHkgoAViEAydXI43ZcR
-         G59Q==
+        bh=GDmSYHWUq+3szfqNzD2M6Ujb5LjLYA14SGAnRvB83YA=;
+        b=iagm+gnUD0B/MAQ+tsdZrQ9/dScul7DtdYpviFMA4cGN7SMa5CnaON2HTPtm62upUs
+         58aGlF70/bOl5Ku184kHDgmUR/hOR3IafxvROr06NWpK9NwMHyd+MoGwbQcwXC1zo7zu
+         Ykz/1wB9/cTFeT/yNijAfg76DAVxIJr3Z3KlihMWIbXXawrfxNJhTZ/m+98OdkECpimI
+         Z5ZF4O4cTYkzdGBudyWee2IErAK1fRZ6bjg4xEd/TJebqz/tV0FdG6ky0fTrs1WvC7jE
+         +Np4yt8MgDlm6STqrG3rRUbyCn4KM+y+4NVyrmaoGsviTS1uURDelU7dOrVqBhOdMV7e
+         RrkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798891052; x=1799495852;
+        d=1e100.net; s=20260707; t=1798892073; x=1799496873;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qeHRloIkPhUnoZ+EiAoTGg8FrZ2tuq3OgCLBTgwuyO0=;
-        b=WVisv04C+w+mHWLVrw0yYJK50o4GMdzd+1CLchVbqadKMInQHBMCRwTZv8Tr0regTL
-         6cyJvPFrciqpWRLLDHFMwmuK6AWOF287aIxjhP2HIEB9Aqv9T5QW+ipiYi+Am2ib4MIQ
-         Iu+RrMNdXJTtSBG3Q0z1CHo1nbCahYwfNhqj7dfAzffUst+z9xi2HGa9tiHMbadD4ub9
-         z3mXRd/ALaqyTjvqIn8FYKzjBcFidCWCmMVi+bKA6oEjUzKiZPY5DaXelIuCGGbJ32vn
-         yeTLxbRn4E6PlB4/XfWoaBicrlo5bLnyPt+IXJt+iUTTkPmH5zIgRrl8Ll892Fujyymq
-         gWLg==
-X-Forwarded-Encrypted: i=1; AL+hErFpN6jK2NrlVjGqR/hVZTX3Vtf09edyn01xTprlVWrQZZIzwXCGbQHOQWWHGeQPddMATblKWL5yw8tiuA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHy8xTZYxqLqnw3XjV6wrYRIbM+HQjFhAMUTUH2Zvsl9v4/Gg5f
-	AAtm14tvGKltjAEq8XkHbbiEKN6nduZcicwrw7YB2Od8QiPaSs4lLCYp
-X-Gm-Gg: AZFdTZdVcTKVN+EdTOSkrh/sdchcU9PX1XMYb2dWE0fO+++85NRlJIlUwSctrsBZ/Qv
-	Sb0BtijSJAtvA6UsrXYsINRwNqsqZE6qxnFJfLwblPled9jrUvi7y+nQuKD5uNVsEvp3PgQ1uir
-	Sk6HQHAscrybyy+m42hmVlJxFO82h83g4VvzzPK2TTAn42rBBHjH+Mp11yRAUFmd+l/fXbOOQ+5
-	26MuUU2NzeddY1ZyWDQWO5DPmQTb/79FkAvWCM/CqTRE4TdQ81qNTXZ9w6woD6K97mh4mP1kOqM
-	Anx6lhwyZQO6OI7IbLWjJhlChPJTqPm1ff2kkmIumFMixHNS0V/861k96uzl7mKWTyYoyq/ESnD
-	9RdeYNWWUQHGfkH3RHGKpqx1dBselRUdLvTdyM4uZbrPWES0IGGQgCPm3AM6DyaH9p1t4/b0eEd
-	o+PqWG/KhZ9/N2KEJJAnCmauPVJD+9xYPX2Vo67T2rpyy+HP6yMvmmcUmtxGiMnh8my9PVg22kz
-	bO8AMcqiDil9oXwf1M7PDu2NU6+PgiBqLJjEeF4EtyZE/AoaeqyzqZsvziXW71jhaqu8muQAJFg
-	AnLtBXofc+ztuNju5q41UGlWMtqMjeZ6M3OhuM5s2W+eJvSUxPg/Y/1qjl7aHQv8QaiVAwLQklD
-	0pMD+JEJZ7uWVKlCbz+3yMLDqjtBSd3MVZS6KOLIbzCJAIEYS
-X-Received: by 2002:a17:90b:384e:b0:3bb:c2b3:2f7 with SMTP id 98e67ed59e1d1-3bbc2b30314mr28573022a91.3.1798891051575;
-        Sat, 02 Jan 2027 03:57:31 -0800 (PST)
-Received: from iris.localdomain (sangam.nsit.ac.in. [14.139.226.237])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc3cbbeca6sm43118275a91.0.2027.01.02.03.57.29
+        bh=GDmSYHWUq+3szfqNzD2M6Ujb5LjLYA14SGAnRvB83YA=;
+        b=CCYWAQWmENCsCkf9UoNFN9NF5M7ShAX7jZemX68TOIUs+S7eyVDKp7Wv+sO0UeZ+uA
+         7a+F1poKI7+BP/lYgK8h6xWMywnlSkBNC/3qrBzkuBLsWhmSamljptQJTFbvu+48jl2k
+         ucC6UPCkSMIOwMPn78t4eQPLZDqgXXPT7BzANjk1WCMAetsx5Am1vctXkqZXQYoQkU6U
+         poM5hrNq7Y9An/auy3atN3SlWqSMN+25kEmplzE5EW0vGKBjp6LI9PQQkW3SoL2tYNnk
+         v9NMpw9XWVNZJCpO2AD5TrLCcGkDvQeyqTNBbjo/Jg+XOuhG9fOH4wpvzh0LpVEkn1g9
+         Aq0g==
+X-Forwarded-Encrypted: i=1; AL+hErFg24EmJTXGds10BgI5oUwIAdpJxCYU1rYJrt6fcw5pAVV0OFfO4z9snQa5bxKCCBcrHylm6ScpLc0oKg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF55iaGS6LGxq8QaOmYUSqBCrNyogzbuj3wWDJ5QfWdpR0fZ16g
+	5cCfsSBIfEuTTUDJzo1uPYQYRSSGIHx2muecMk8DdQ20V7FXnfhNkZ6a
+X-Gm-Gg: AZFdTZc1ziLTj/11XC08vTSDH1p9q0oRPASS8YIRzvh5uLWGFCKumf1M1BNu9sM82N9
+	AeqPgoLgWgmPFidmHo8A/m7j4BwLDvtMiNQiMYZlzE+cd+yLr2j1+MVUwe3LU14lNlHowKoEMPf
+	7MSGlHJffB+bGgSs11sx4YWG5sE0gGpHWAWgccA4BVBeZdjgATR5uHCuQP8ArS0gHLc+ANeLuzR
+	vlRT98jiOIUM59mCw6xxeH4CrGkhUhHEXgXj4D9rmfD19LHk+naCqhUP6bZ/a+CIzd3bwXEShnG
+	QsUNFakpSZOkmtXn5AMpIFG1NBA8Dir+aPpYZtiMGgCm4tCqhNbsSpoHOgdo9ZjlgxkJvYAXheu
+	sEba2JqSnpsgPeDddfEQTQbymVeIeekfKWEYW+viK4j0kWgxKSm5Coszk9fitzPKu6EhE78Q0ZF
+	VVfP8dkxE29u0mPvc8+1vkvF9nDqt6UFNwR3++gxZTBghjtNgtz9ngYxggmpkCEuGI3tAh5fwl+
+	MrIq5pcbqv0ArMwiynVPwmVSgbKNvymL72TnI7g4M4veGNxdzr3yrBSa798O2LEoCxfbnLVNeRl
+	tG+AdOHOr1+i6S7e4eNrAg5njzpAGAMqRuq4SQ4c/+n2YLzfH2JQrQxiSlWHtJ/RByFi3pk9jmS
+	hozHmvQ7NlOIrNOS5
+X-Received: by 2002:a05:701a:cc4c:10b0:1dd:cca0:f921 with SMTP id a92af1059eb24-1ddcca0faaemr13412860c88.21.1798892072797;
+        Sat, 02 Jan 2027 04:14:32 -0800 (PST)
+Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm120378256c88.12.2027.01.02.04.14.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 03:57:31 -0800 (PST)
-From: Vansh Kasera <kaseravanshnsut@gmail.com>
-To: sean@mess.org
-Cc: mchehab@kernel.org,
+        Sat, 02 Jan 2027 04:14:32 -0800 (PST)
+From: Utsav Balar <utsavbalar1231@gmail.com>
+To: Detlev Casanova <detlev.casanova@collabora.com>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Lin Huiyi <xinghui79@qq.com>,
 	linux-media@vger.kernel.org,
-	Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] media: rc: ir-xmp-decoder: fix divider left in nanoseconds
-Date: Sat,  2 Jan 2027 11:56:58 +0000
-Message-ID: <20270102115658.588-1-kaseravanshnsut@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: rkvdec: vdpu383: Set the address of the last HEVC reference
+Date: Sat,  2 Jan 2027 17:44:26 +0530
+Message-ID: <20270102121418.e2a14ea0484cac43@lapis-mainline>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -99,45 +102,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>
+The decoder has address registers for 16 reference pictures. The driver
+sets the first 15 and leaves the last one at 0.
 
-The XMP decoder rejects every frame, so no key is ever reported. Infrared
-durations were changed from nanoseconds to microseconds, but the 2000 that
-is subtracted from the divider was not converted. This makes the divider
-negative, and the decoder drops any frame with a divider below 50.
+A stream that lost pictures, for example to packet loss, makes the hardware
+read from there. On a PamirAI Lapis One (RK3576) with v7.4, GStreamer
+played a 1080p clip with 8 of its 240 pictures removed. The IOMMU reported
+page faults at address 0, the decoder stopped after 44 interrupts and the
+player never finished:
 
-Subtract 2 instead, which is the same 2 us as before. Tested with
-rc-loopback on the Raspberry Pi 6.18.71 kernel: 0 of 30 XMP signals were
-decoded before this change and 30 of 30 after it. It has not been tested
-with a real XMP remote.
+  rk_iommu 27b00800.iommu: Page fault at 0x0000000000000000 of type read
 
-Fixes: 528222d853f9 ("media: rc: harmonize infrared durations to microseconds")
+With all 16 addresses set, the clip plays to its end in 2 seconds without a
+fault, and an intact clip after it is still decoded correctly.
+
+No picture of the clip has more than 4 references, so the 16th entry is not
+one the stream asks for. It seems to be what the hardware falls back to
+when it does not find a reference.
+
+Set all 16 addresses. get_ref_buf() returns the destination buffer for an
+entry that is not in use, so the fallback now reads valid memory.
+
+Fixes: e3b5b77e3689 ("media: rkvdec: Add HEVC support for the VDPU383 variant")
 Cc: stable@vger.kernel.org
-Signed-off-by: Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>
+Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
 ---
-v2: wrap the commit message at 75 characters, no code change
-v1: https://lore.kernel.org/linux-media/20270102110851.1436-1-kaseravanshnsut@gmail.com/
+With v7.4 the clip hung the decoder in 6 of 6 runs without this patch and
+played to its end in 6 of 6 runs with it. With next-20261229 and KASAN it
+was 3 of 3 and 3 of 3. Both kernels had a few more patches that the board
+needs, none of them for the decoder.
 
- drivers/media/rc/ir-xmp-decoder.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Lin Huiyi's "Fix off-by-one in DPB POC setup" limits the loop for the POC
+fields to 15 entries and names this loop as the model. The two do not
+conflict: the parameter set has 15 POC fields, but there are 16 address
+registers.
+https://lore.kernel.org/all/tencent_686D20895E59693EE0103399340AD321AC09@qq.com/
 
-diff --git a/drivers/media/rc/ir-xmp-decoder.c b/drivers/media/rc/ir-xmp-decoder.c
-index dc36b68..69ab688 100644
---- a/drivers/media/rc/ir-xmp-decoder.c
-+++ b/drivers/media/rc/ir-xmp-decoder.c
-@@ -87,10 +87,10 @@ static int ir_xmp_decode(struct rc_dev *dev, struct ir_raw_event ev)
- 			n = data->durations;
- 			/*
- 			 * the 4th nibble should be 15 so base the divider on this
--			 * to transform durations into nibbles. Subtract 2000 from
-+			 * to transform durations into nibbles. Subtract 2 from
- 			 * the divider to compensate for fluctuations in the signal
- 			 */
--			divider = (n[3] - XMP_NIBBLE_PREFIX) / 15 - 2000;
-+			divider = (n[3] - XMP_NIBBLE_PREFIX) / 15 - 2;
- 			if (divider < 50) {
- 				dev_dbg(&dev->dev, "divider to small %d.\n",
- 					divider);
+Based on media-committers next.
+
+ .../media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c   | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c
+index 6223b89e2d91..b194781cc11f 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c
+@@ -406,8 +406,11 @@ static void config_registers(struct rkvdec_ctx *ctx,
+ 
+ 	regs->common.reg016_error_ctrl_set.error_proc_disable = 1;
+ 
+-	/* Set ref pic address & poc */
+-	for (i = 0; i < ARRAY_SIZE(dec_params->dpb) - 1; i++) {
++	/*
++	 * Set ref pic address. No picture uses the last entry, but the hardware
++	 * has been seen to read from it when a reference is missing.
++	 */
++	for (i = 0; i < ARRAY_SIZE(dec_params->dpb); i++) {
+ 		struct vb2_buffer *vb_buf = get_ref_buf(ctx, run, i);
+ 		dma_addr_t buf_dma;
+ 
 -- 
-2.53.0
+2.98.0
 
